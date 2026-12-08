@@ -84,10 +84,17 @@ object Emulation {
 
     // Eden and its Eden Duo fork (Eden's docs/user/ThirdParty.md, ES-DE's rule): the yuzu activity, given the game's
     // document with the action ES-DE uses; they play dumps, not the native ports' .nup
+    // Eden Nightly is the same app built with the `.nightly` suffix (eden-ci/nightly); Lemon (Ghael-V/Lemon-Project) is an
+    // Eden fork whose activity moved to its own package; its nightly takes the same suffix
     private const val EDEN = "dev.eden.eden_emulator"
+    private const val EDEN_NIGHTLY = "$EDEN.nightly"
     private const val EDEN_DUO = "dev.igawa6.edenduo"
-    private val EDEN_FAMILY = listOf(EDEN, EDEN_DUO).map {
+    private const val LEMON = "dev.lemon.lemon_emulator"
+    private const val LEMON_NIGHTLY = "$LEMON.nightly"
+    private val EDEN_FAMILY = listOf(EDEN, EDEN_NIGHTLY, EDEN_DUO).map {
         EmulatorLaunch.Saf(it, "org.yuzu.yuzu_emu.activities.EmulationActivity", "android.nfc.action.TECH_DISCOVERED", extensions = setOf("nsp", "xci"))
+    } + listOf(LEMON, LEMON_NIGHTLY).map {
+        EmulatorLaunch.Saf(it, "dev.lemon.lemon_emu.activities.EmulationActivity", "android.nfc.action.TECH_DISCOVERED", extensions = setOf("nsp", "xci"))
     }
 
     val systems: List<EmuSystem> = listOf(
@@ -188,7 +195,10 @@ object Emulation {
         packageName == PEANUTS_NATIVE -> "Peanuts Native"
         packageName == BANANA_NATIVE -> "Banana Native"
         packageName == EDEN -> "Eden"
+        packageName == EDEN_NIGHTLY -> "Eden Nightly"
         packageName == EDEN_DUO -> "Eden Duo"
+        packageName == LEMON -> "Lemon"
+        packageName == LEMON_NIGHTLY -> "Lemon Nightly"
         else -> packageName
     }
 

@@ -19,6 +19,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -45,6 +46,10 @@ import dev.odinportal.lumen.home.ui.glideHost
 import dev.odinportal.lumen.home.ui.glideTarget
 import dev.odinportal.lumen.home.ui.rememberGlideHighlight
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -99,6 +104,8 @@ private class GameOption(
     val sub: String?,
     val icon: LumenIcon,
     val toggle: Boolean? = null,
+    /** One of a list where exactly one is chosen (Play with, a platform's icon): a radio button, on when chosen. */
+    val radio: Boolean? = null,
     /** Opens another screen: Selene's chevron at the right. */
     val opens: Boolean = false,
     /** Removes something (Selene's Warn rows): the icon in quiet ink instead of the accent; it asks first. */
@@ -186,8 +193,9 @@ fun GameOptionsScreen(controller: ShellController, entry: BackStackEntry, gameId
                 false
             }
             InputAction.CONFIRM -> {
-                // Selene: a switch flips with the Key sound, anything else confirms
-                controller.sounds.play(if (options[index].toggle != null) UiSound.KEY else UiSound.CONFIRM)
+                // Selene: a switch flips (or a radio button is picked) with the Key sound, anything else confirms
+                val picks = options[index].toggle != null || options[index].radio != null
+                controller.sounds.play(if (picks) UiSound.KEY else UiSound.CONFIRM)
                 options[index].run()
                 true
             }
@@ -445,16 +453,16 @@ private fun metadataOptions(controller: ShellController, game: GameEntry): List<
 
 internal const val SYSTEM_DEFAULT = "System default"
 
-/** Play with: the system's default, then each installed emulator; the one chosen is switched on. */
+/** Play with: the system's default, then each installed emulator; the one chosen has its radio button on. */
 private fun emulatorOptions(controller: ShellController, game: GameEntry, emulatorChoice: String?): List<GameOption> {
     val emulators = emulatorsFor(controller, game)
     val chosen = emulatorChoice?.takeIf { it in emulators }
     return listOf(
-        GameOption(SYSTEM_DEFAULT, null, LumenIcon.EMULATION, toggle = chosen == null) {
+        GameOption(SYSTEM_DEFAULT, null, LumenIcon.EMULATION, radio = chosen == null) {
             if (chosen != null) controller.setGameEmulator(game, null)
         },
     ) + emulators.map { pkg ->
-        GameOption(Emulation.emulatorLabel(pkg, emulators), null, LumenIcon.EMULATION, toggle = chosen == pkg) {
+        GameOption(Emulation.emulatorLabel(pkg, emulators), null, LumenIcon.EMULATION, radio = chosen == pkg) {
             if (chosen != pkg) controller.setGameEmulator(game, pkg)
         }
     }
@@ -492,12 +500,12 @@ private fun platformOptions(
     })
 }
 
-/** The console icons for the game's platform, the one it shows switched on. */
+/** The console icons for the game's platform, the one it shows with its radio button on. */
 private fun platformIconOptions(controller: ShellController, game: GameEntry, platforms: List<dev.odinportal.lumen.home.shell.GameCollection>): List<GameOption> {
     val platform = platforms.firstOrNull { it.holds(game.id) } ?: return emptyList()
     val current = dev.odinportal.lumen.home.ui.platformShape(platform.name, platform.icon)
     return dev.odinportal.lumen.home.ui.SystemShape.entries.map { shape ->
-        GameOption(shape.label, null, LumenIcon.COLLECTION, toggle = shape == current) {
+        GameOption(shape.label, null, LumenIcon.COLLECTION, radio = shape == current) {
             controller.platforms.setIcon(platform.id, shape.name)
         }
     }
@@ -611,6 +619,10 @@ private fun OptionRow(option: GameOption, focused: Boolean) {
             Spacer(Modifier.width(24.su))
             OptionToggle(option.toggle)
         }
+        if (option.radio != null) {
+            Spacer(Modifier.width(24.su))
+            OptionRadio(option.radio)
+        }
         if (option.opens) {
             Spacer(Modifier.width(24.su))
             dev.odinportal.lumen.home.ui.ChevronGlyph(colors.inkAt(0.5f))
@@ -639,6 +651,37 @@ private fun OptionToggle(on: Boolean) {
         )
     }
 }
+
+/** A radio button the size of the switch's knob track: a 30 su ring, the accent with a white dot growing in when chosen. */
+@Composable
+private fun OptionRadio(on: Boolean) {
+    val colors = Lumen.colors
+    val dot by animateFloatAsState(if (on) 1f else 0f, tween(160, easing = LumenEasing.CubicOut), label = "optionRadio")
+    Box(
+        Modifier
+            .size(30.su)
+            .semantics {
+                role = Role.RadioButton
+                selected = on
+            }
+            .testTag(OPTION_RADIO_TAG)
+            .background(if (on) colors.accent else Color.Transparent, CircleShape)
+            .border(2.su, if (on) colors.accent else colors.inkAt(0.4f), CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(
+            Modifier
+                .graphicsLayer {
+                    scaleX = dot
+                    scaleY = dot
+                }
+                .size(12.su)
+                .background(Color.White, CircleShape),
+        )
+    }
+}
+
+internal const val OPTION_RADIO_TAG = "gameOptions:radio"
 
 @Composable
 private fun OptionGlyph(icon: LumenIcon, color: Color) {

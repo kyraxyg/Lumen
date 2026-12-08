@@ -158,6 +158,25 @@ class CredentialStore(private val cipher: SecretCipher, private val storage: Sea
         else -> CredentialState.PRESENT
     }
 
+    /** The player's own iiDB API key, or removed with null/blank. Throws [IllegalArgumentException] when malformed. */
+    suspend fun setIidbKey(key: String?) {
+        if (key.isNullOrBlank()) {
+            storage.write(IIDB, null)
+            return
+        }
+        require(Iidb.isValidKey(key)) { "That isn't an iiDB API key" }
+        storage.write(IIDB, cipher.encrypt(key.trim().toByteArray(Charsets.UTF_8)))
+    }
+
+    /** Null when no key is stored or it can no longer be decrypted (see [iidbState]). */
+    suspend fun iidbKey(): String? = open(IIDB)?.takeIf(Iidb::isValidKey)
+
+    suspend fun iidbState(): CredentialState = when {
+        storage.read(IIDB) == null -> CredentialState.ABSENT
+        iidbKey() == null -> CredentialState.NEEDS_REENTRY
+        else -> CredentialState.PRESENT
+    }
+
     /** The player's own Steam Web API key, or removed with null/blank. Throws [IllegalArgumentException] when malformed. */
     suspend fun setSteamWebApiKey(key: String?) {
         if (key.isNullOrBlank()) {
@@ -244,5 +263,6 @@ class CredentialStore(private val cipher: SecretCipher, private val storage: Sea
         const val RA_USER = "retroachievements.user"
         const val RA_KEY = "retroachievements.key"
         const val STEAM_WEB_API = "steam.webapi"
+        const val IIDB = "iidb"
     }
 }

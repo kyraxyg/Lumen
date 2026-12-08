@@ -281,6 +281,7 @@ private fun DestinationHost(controller: ShellController, saveableStateHolder: Sa
                 Destination.Settings -> SettingsScreen(controller, entry)
                 Destination.SteamGridDbKey -> SteamGridDbKeyScreen(controller, entry)
                 Destination.SteamWebApiKey -> dev.odinportal.lumen.home.screens.SteamWebApiKeyScreen(controller, entry)
+                Destination.IidbKey -> dev.odinportal.lumen.home.screens.IidbKeyScreen(controller, entry)
                 Destination.ArtworkServer -> ArtworkServerScreen(controller, entry)
                 Destination.RetroAchievementsSignIn -> dev.odinportal.lumen.home.screens.RetroAchievementsSignInScreen(controller, entry)
                 Destination.SteamSignIn -> SteamSignInScreen(controller, entry)

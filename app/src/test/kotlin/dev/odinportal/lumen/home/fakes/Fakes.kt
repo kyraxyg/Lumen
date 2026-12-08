@@ -446,6 +446,15 @@ class FakeArtworkKeys(initial: CredentialState = CredentialState.ABSENT) : Artwo
     override suspend fun setArtServer(url: String?) {
         server.value = if (url.isNullOrBlank()) null else requireNotNull(ArtServer.normalize(url)) { "Use an https:// address." }
     }
+
+    val iidbState = MutableStateFlow<CredentialState?>(CredentialState.ABSENT)
+    var iidbStored: String? = null
+    override val iidbKey: StateFlow<CredentialState?> = iidbState
+    override suspend fun setIidbKey(key: String?) {
+        require(key == null || dev.odinportal.lumen.core.metadata.Iidb.isValidKey(key)) { "That isn't an iiDB API key" }
+        iidbStored = key
+        iidbState.value = if (key == null) CredentialState.ABSENT else CredentialState.PRESENT
+    }
 }
 
 class FakeMediaStorage(initial: MediaDownloads? = MediaDownloads(consent = MediaConsent.ALLOWED)) : MediaStorage {

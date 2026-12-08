@@ -112,7 +112,7 @@ val SETTINGS_LAYOUT: Map<SettingsGroup, List<SettingsSection>> = linkedMapOf(
         SettingsSection("Controls", listOf(SettingsKeys.HINTS_AUTO_HIDE)),
     ),
     SettingsGroup.DOWNLOADS to listOf(
-        SettingsSection("Art", listOf(SettingsKeys.STEAMGRIDDB_KEY, SettingsKeys.STEAMGRIDDB_REMOVE, SettingsKeys.ART_SERVER)),
+        SettingsSection("Art", listOf(SettingsKeys.STEAMGRIDDB_KEY, SettingsKeys.STEAMGRIDDB_REMOVE, SettingsKeys.IIDB_KEY, SettingsKeys.IIDB_REMOVE, SettingsKeys.ART_SERVER)),
         SettingsSection(
             "Downloads",
             listOf(

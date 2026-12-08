@@ -5,6 +5,10 @@ import android.view.KeyEvent
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.performTextInput
@@ -224,6 +228,27 @@ class GameOptionsTest {
         press(KeyEvent.KEYCODE_DPAD_UP, 2)
         press(KeyEvent.KEYCODE_BUTTON_A)
         assertEquals(null, shell.library.emulators.value.games[rom.id])
+    }
+
+    /** Play with is one choice of several (user, 2026-12-08): radio buttons, exactly one on, picked with the Key sound. */
+    @Test
+    fun playWithIsARadioGroupWithExactlyOneChosen() {
+        start(rom.id)
+        press(KeyEvent.KEYCODE_DPAD_DOWN) // Play, Play with…
+        press(KeyEvent.KEYCODE_BUTTON_A)
+        val radios = compose.onAllNodesWithTag(OPTION_RADIO_TAG, useUnmergedTree = true)
+        radios.assertCountEquals(3) // System default, DuckStation, RetroArch
+        radios[0].assertIsSelected()
+        radios[1].assertIsNotSelected()
+        radios[2].assertIsNotSelected()
+
+        press(KeyEvent.KEYCODE_DPAD_DOWN, 2)
+        shell.sounds.played.clear()
+        press(KeyEvent.KEYCODE_BUTTON_A)
+        assertEquals(listOf(UiSound.KEY), shell.sounds.played)
+        compose.waitForIdle()
+        radios[0].assertIsNotSelected()
+        radios[2].assertIsSelected()
     }
 
     @Test

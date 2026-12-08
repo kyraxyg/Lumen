@@ -2468,6 +2468,26 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
     }
 
     /**
+     * Saves the player's iiDB key, or removes it with null, then reports success to [onResult]. The metadata repository
+     * fetches every ROM again after a save.
+     */
+    fun setIidbKey(key: String?, onResult: (Boolean) -> Unit = {}) {
+        deps.scope.launch {
+            try {
+                deps.artworkKeys.setIidbKey(key)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                showNotice(if (key == null) "Couldn't remove the key" else "Couldn't save the key", "")
+                onResult(false)
+                return@launch
+            }
+            sounds.play(if (key != null) UiSound.SUCCESS else UiSound.CONFIRM)
+            onResult(true)
+        }
+    }
+
+    /**
      * Saves the player's own Steam Web API key, or removes it with null, then reports success to [onResult]. The owned
      * games are fetched again with it, and the achievements hub reads every game again when next opened.
      */

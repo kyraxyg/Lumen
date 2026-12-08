@@ -55,6 +55,7 @@ object MetadataProviders {
     const val STEAM = "steam"
     const val STEAMGRIDDB = "steamgriddb"
     const val IGDB = "igdb"
+    const val IIDB = "iidb"
     const val LOCAL = "local"
     const val NONE = "none"
 }
@@ -425,6 +426,39 @@ class SteamMetadataRepository(
 
     /** [CredentialState.NEEDS_REENTRY] when a stored key can no longer be decrypted (e.g. after a device restore). */
     suspend fun steamGridDbKeyState(): CredentialState = credentials.steamGridDbState()
+
+    /**
+     * Stores the player's iiDB key (or removes it with null) and refetches every ROM, whose box art iiDB is first for, and
+     * every game still without found art. Throws [IllegalArgumentException] for a malformed key.
+     */
+    suspend fun setIidbKey(key: String?) {
+        credentials.setIidbKey(key)
+        if (key.isNullOrBlank()) return
+        val roms = library.games.value.filter { it.source == GameSource.EMULATION }.map { it.id }
+        val missing = metadataDao.getAll()
+            .filter { it.status != MetadataStatus.OK || it.source == MetadataProviders.LOCAL }
+            .map { it.gameId }
+        requestIngest((roms + missing).distinct(), force = true)
+    }
+
+    /** [CredentialState.NEEDS_REENTRY] when a stored key can no longer be decrypted (e.g. after a device restore). */
+    suspend fun iidbKeyState(): CredentialState = credentials.iidbState()
+
+    /** iiDB's art for [title], with the player's key; null without a key, without an exact match, or when iiDB fails. */
+    private suspend fun iidbArt(game: GameEntity, title: String): IidbArt? {
+        val key = credentials.iidbKey() ?: return null
+        val system = game.launchExtras[dev.odinportal.lumen.core.library.Emulation.EXTRA_SYSTEM]
+            ?.takeIf { game.source == GameSource.EMULATION.name }
+        return optional("iiDB lookup") {
+            val body = Iidb.resolveBody(title, system).toByteArray(Charsets.UTF_8)
+            val json = try {
+                String(pausingHttp.post(Iidb.resolveUrl, body, "application/json", Iidb.authHeaders(key), MetadataHttp.MAX_JSON_BYTES), Charsets.UTF_8)
+            } catch (_: HttpNotFoundException) {
+                null
+            }
+            json?.let(Iidb::parseResolve)?.takeUnless { it.isEmpty }
+        }
+    }
 
     /** Pins a game to a Steam app, or to "no match" with null, and refetches it. */
     suspend fun setManualMatch(gameId: String, steamAppId: Int?) {
@@ -834,6 +868,12 @@ class SteamMetadataRepository(
             saveMatch(gameId, match)
             collected = collect(match, title, sgdb)
         }
+        // iiDB (the player's key): a ROM's box art, background and logo first, as its own console's; any other game only
+        // when no other source found it
+        val isRom = game.source == GameSource.EMULATION.name
+        if (wanted.gameArt && (isRom || collected == null)) {
+            iidbArt(game, title)?.let { art -> collected = withIidb(collected, art) }
+        }
         if (!wanted.gameArt) collected = collected?.withoutImages()
         var trailerCheckedAt = 0L
         if (collected != null && collected.trailers.isEmpty() && wanted.trailers) {
@@ -889,6 +929,18 @@ class SteamMetadataRepository(
         metadataDao.upsert(MetadataMapping.toEntity(metadata, built.bytes, trailerCheckedAt = trailerCheckedAt))
         gameDir.listFiles()?.filter { it.name != stamp }?.forEach { it.deleteRecursively() }
     }
+
+    /** [collected] with iiDB's pictures tried first, or iiDB's alone when no other source matched the game. */
+    private fun withIidb(collected: Collected?, art: IidbArt): Collected = collected?.copy(
+        coverUrls = (art.boxart + collected.coverUrls).distinct(),
+        heroUrls = (art.background + collected.heroUrls).distinct(),
+        logoUrls = (art.logo + collected.logoUrls).distinct(),
+    ) ?: Collected(
+        source = MetadataProviders.IIDB,
+        coverUrls = art.boxart,
+        heroUrls = art.background,
+        logoUrls = art.logo,
+    )
 
     private suspend fun resolveMatch(game: GameEntity, title: String, sgdb: SgdbAccess?, force: Boolean): Match {
         val knownAppId = IngestPolicy.steamAppIdOf(game)

@@ -15,6 +15,9 @@ sealed interface Destination {
     /** Entering the optional SteamGridDB key, from Settings > Artwork. */
     data object SteamGridDbKey : Destination
 
+    /** Entering the player's iiDB key, from Settings > Downloads > Art. */
+    data object IidbKey : Destination
+
     /** Entering the player's own Steam Web API key, from Settings > Games under the Steam account. */
     data object SteamWebApiKey : Destination
 

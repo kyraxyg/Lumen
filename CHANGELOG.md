@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **iiDB.** Add your own iiDB key (Settings > Art and Downloads > Add iiDB key) and ROMs get box art, backgrounds and
+  logos from iiSU's game database first; other games get its art when no other source found any.
+- **Switch:** Eden Nightly, Lemon and Lemon Nightly play your `switch` dumps (`.nsp`, `.xci`), each its own choice.
+- **Play with** is a list of radio buttons, as is a platform's icon: one is always chosen.
+
 ## 2.0.0
 
 - **Four home layouts.** Spotlight and Shelf (Selene's Collection) are joined by **Library**, a PS5-style grid with the
