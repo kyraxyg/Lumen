@@ -120,6 +120,7 @@ fun OnboardingScreen(controller: ShellController, entry: BackStackEntry, firstRu
     var usageAccess by remember { mutableStateOf(deps.systemActions.hasUsageAccess()) }
     val shizuku by deps.privileged.state.collectAsStateWithLifecycle()
     val steamGridDbKey by deps.artworkKeys.steamGridDbKey.collectAsStateWithLifecycle()
+    val iidbKey by deps.artworkKeys.iidbKey.collectAsStateWithLifecycle()
     OnResume {
         installedSources = deps.sourceApps.installedSources()
         loadingScreenOn = deps.launchCover.isTurnedOn()
@@ -181,6 +182,21 @@ fun OnboardingScreen(controller: ShellController, entry: BackStackEntry, firstRu
                 missingWord = "Needed",
                 action = "Add key",
                 run = { controller.navigate(Destination.SteamGridDbKey) },
+            ),
+        )
+        // iiDB (user, 2026-12-09): box art, backgrounds and logos for ROMs with the player's own key from iiSU Accounts
+        add(
+            SetupItem(
+                key = "iidb",
+                title = "iiDB",
+                icon = SetupIcon.ROMS,
+                about = "Box art, backgrounds and logos for your ROMs. Sign in at accounts.iisu.network and copy the iiDB API key from your profile.",
+                ready = iidbKey == dev.odinportal.lumen.core.metadata.CredentialState.PRESENT,
+                optional = true,
+                readyWord = "Set",
+                missingWord = "Optional",
+                action = "Add key",
+                run = { controller.navigate(Destination.IidbKey) },
             ),
         )
         add(

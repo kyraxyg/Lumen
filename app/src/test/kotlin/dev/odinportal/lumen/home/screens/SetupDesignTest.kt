@@ -95,7 +95,7 @@ class SetupDesignTest {
             LumenScale.from(1334, 750, 2f, 1.5f, 1f),
         )
         for (scale in canvases) {
-            for (count in 3..5) {
+            for (count in 3..7) {
                 val fit = setupRowFit(count, scale)
                 val row = count * fit.cardSu + (count - 1) * fit.gapSu
                 val grown = row + fit.cardSu * 0.06f

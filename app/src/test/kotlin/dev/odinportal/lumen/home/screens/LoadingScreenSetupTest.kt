@@ -24,6 +24,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -168,5 +170,19 @@ class LoadingScreenSetupTest {
             opened++
             return true
         }
+    }
+
+    /** iiDB on the setup check (user, 2026-12-09): an optional card whose A opens the iiDB key page. */
+    @Test
+    fun theIidbCardIsOptionalAndOpensItsKeyPage() {
+        start(on = true)
+        val card = compose.onNodeWithTag(SetupKeys.card("iidb"))
+        card.assertExists()
+        compose.onNode(hasText("OPTIONAL") and hasAnyAncestor(hasTestTag(SetupKeys.card("iidb"))), useUnmergedTree = true).assertExists()
+        card.performClick() // focuses it
+        compose.waitForIdle()
+        card.performClick() // and A
+        compose.waitForIdle()
+        assertEquals(Destination.IidbKey, controller.navigator.current.destination)
     }
 }
