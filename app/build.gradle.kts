@@ -44,6 +44,14 @@ android {
     }
 
     signingConfigs {
+        // The dev (debug) build's own key, kept in the repo so every CI build is signed alike and installs over the last
+        // one. Not a secret: it signs only the .dev app, never a release (which keeps its key outside the repo).
+        create("lumenDev") {
+            storeFile = file("lumen-dev.keystore")
+            storePassword = "android"
+            keyAlias = "lumendev"
+            keyPassword = "android"
+        }
         if (releaseSigning != null) {
             create("lumenRelease") {
                 storeFile = file(releaseSigning.getProperty("storeFile"))
@@ -58,6 +66,7 @@ android {
         debug {
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
+            signingConfig = signingConfigs.getByName("lumenDev")
         }
         release {
             isMinifyEnabled = true
