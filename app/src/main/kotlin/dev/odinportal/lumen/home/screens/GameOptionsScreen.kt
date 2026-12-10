@@ -122,6 +122,7 @@ internal enum class OptionLevel(val title: String) {
     ARTWORK("Artwork"),
     METADATA("Metadata source"),
     EMULATOR("Play with"),
+    CORE("Core"),
     RUNNER("Play with"),
     SOURCES("Play on"),
     COLLECTIONS("Collections and platform"),
@@ -183,11 +184,12 @@ fun GameOptionsScreen(controller: ShellController, entry: BackStackEntry, gameId
     val level = levels.last()
     val options = when (level) {
         OptionLevel.MAIN -> GameCopies.copiesOf(game, games).let { copies ->
-            gameOptions(controller, game, emulatorChoices.games[game.id], copies.any { it.id in offHome }, copies.size, thermalTool) { levels.add(it) }
+            gameOptions(controller, game, emulatorChoices.games[game.id], emulatorChoices.gameCores[game.id], copies.any { it.id in offHome }, copies.size, thermalTool) { levels.add(it) }
         }
         OptionLevel.ARTWORK -> artworkOptions(controller, game, userArt[game.id].orEmpty())
         OptionLevel.METADATA -> metadataOptions(controller, game)
         OptionLevel.EMULATOR -> emulatorOptions(controller, game, emulatorChoices.games[game.id])
+        OptionLevel.CORE -> coreOptions(controller, game, emulatorChoices.gameCores[game.id])
         OptionLevel.RUNNER -> emulatorChoices.runners.let { runnerOptions(controller, game, games) }
         OptionLevel.SOURCES -> sourceOptions(controller, game, games)
         OptionLevel.COLLECTIONS -> collectionOptions(controller, game, collections) + platformOptions(controller, game, platforms) { levels.add(it) }
@@ -409,10 +411,18 @@ private fun emulatorsFor(controller: ShellController, game: GameEntry): List<Str
     return controller.deps.libraryActions.installedEmulators(system, Emulation.fileNameOf(game.launchExtras[Emulation.EXTRA_DOCUMENT_ID]))
 }
 
+/** The RetroArch cores [game] can pick from, its system's default first: empty unless it plays in RetroArch with a choice. */
+internal fun coresFor(game: GameEntry): List<String> {
+    if (game.source != GameSource.EMULATION || !Emulation.isRetroArch(game.packageName)) return emptyList()
+    val system = game.launchExtras[Emulation.EXTRA_SYSTEM]?.let(Emulation::system) ?: return emptyList()
+    return Emulation.coresOf(system).takeIf { it.size > 1 }.orEmpty()
+}
+
 private fun gameOptions(
     controller: ShellController,
     game: GameEntry,
     emulatorChoice: String?,
+    coreChoice: String?,
     offHome: Boolean,
     copies: Int,
     thermalTool: ThermalTool,
@@ -453,6 +463,12 @@ private fun gameOptions(
     if (emulators.size > 1) {
         val current = emulatorChoice?.takeIf { it in emulators }?.let { Emulation.emulatorLabel(it, emulators) } ?: SYSTEM_DEFAULT
         add(GameOption("Play with…", current, LumenIcon.EMULATION, opens = true) { open(OptionLevel.EMULATOR) })
+    }
+    // a ROM that plays in RetroArch: which core (Lumen can't see the installed ones, so the player says)
+    val cores = coresFor(game)
+    if (cores.isNotEmpty()) {
+        val current = coreChoice?.takeIf { it in cores }?.let(Emulation::coreName) ?: SYSTEM_DEFAULT
+        add(GameOption("Core…", current, LumenIcon.EMULATION, opens = true) { open(OptionLevel.CORE) })
     }
     // a PC game pinned from Winlator or GameHub: which runner Play starts it in (issue 18)
     val runnerCopies = GameCopies.copiesOf(game, controller.deps.library.games.value).filter { PcRunners.runnerOf(it) != null }
@@ -590,6 +606,33 @@ private fun clusterTuneOptions(controller: ShellController, game: GameEntry, vie
 
 /** No profile from Lumen: the app keeps ClusterTune's own. */
 internal const val CLUSTERTUNE_OWN = "ClusterTune's own"
+
+/**
+ * Core: the system's core, then each core RetroArch offers for it; the one chosen is switched on. With one chosen, Use
+ * for all makes it the system's (Settings > Emulators) and this game follows it.
+ */
+private fun coreOptions(controller: ShellController, game: GameEntry, coreChoice: String?): List<GameOption> {
+    val cores = coresFor(game)
+    val chosen = coreChoice?.takeIf { it in cores }
+    val system = game.launchExtras[Emulation.EXTRA_SYSTEM]?.let(Emulation::system)
+    val systemCore = system?.let { Emulation.resolveCore(it, systemChoice = controller.deps.libraryActions.emulatorChoices.value.systemCores[it.id]) }
+    val forAll = if (chosen != null && system != null) {
+        listOf(GameOption("Use for all ${system.name} games", Emulation.coreName(chosen), LumenIcon.EMULATION) {
+            controller.useGameCoreForSystem(game, chosen)
+        })
+    } else {
+        emptyList()
+    }
+    return listOf(
+        GameOption(SYSTEM_DEFAULT, systemCore?.let(Emulation::coreName), LumenIcon.EMULATION, radio = chosen == null) {
+            if (chosen != null) controller.setGameCore(game, null)
+        },
+    ) + cores.map { core ->
+        GameOption(Emulation.coreName(core), null, LumenIcon.EMULATION, radio = chosen == core) {
+            if (chosen != core) controller.setGameCore(game, core)
+        }
+    } + forAll
+}
 
 /** A checklist of the player's collections (A puts the game in or takes it out), then New collection. */
 private fun collectionOptions(controller: ShellController, game: GameEntry, collections: List<dev.odinportal.lumen.home.shell.GameCollection>): List<GameOption> =
