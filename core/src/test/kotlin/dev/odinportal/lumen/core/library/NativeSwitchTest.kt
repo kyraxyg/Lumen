@@ -37,22 +37,55 @@ class NativeSwitchTest {
         assertEquals("Eden", Emulation.emulatorName("dev.eden.eden_emulator"))
     }
 
-    /** Eden Nightly and Lemon (user, 2026-12-08): each its own choice with its own name, playing dumps like Eden. */
+    /** Lemon (user, 2026-12-08): its stable and nightly builds each their own choice, playing dumps like Eden. */
     @Test
-    fun edenNightlyAndLemonAreSwitchEmulatorsOfTheirOwn() {
-        val packages = switch.emulators.map { it.packageName }
-        for (pkg in listOf("dev.eden.eden_emulator.nightly", "dev.lemon.lemon_emulator", "dev.lemon.lemon_emulator.nightly")) {
-            assertTrue(pkg, pkg in packages)
-            assertEquals(pkg, Emulation.resolveEmulator(switch, { it == pkg }, fileName = "Game.xci")?.packageName)
+    fun lemonAndLemonNightlyPlaySwitchDumps() {
+        for ((pkg, name) in mapOf("dev.lemon.lemon_emulator" to "Lemon", "dev.lemon.lemon_emulator.nightly" to "Lemon Nightly")) {
+            val lemon = Emulation.resolveEmulator(switch, { it == pkg }, fileName = "Game.xci")
+            assertEquals(pkg, lemon?.packageName)
             assertEquals(null, Emulation.resolveEmulator(switch, { it == pkg }, fileName = "Game.nup"))
+            assertEquals(name, Emulation.emulatorName(pkg))
+            val intent = Emulation.intent(lemon!!, Uri.parse("content://x/document/primary%3AROMs%2Fswitch%2FGame.nsp"), "primary:ROMs/switch/Game.nsp", "Game")
+            assertEquals("$pkg/dev.lemon.lemon_emu.activities.EmulationActivity", intent.component!!.flattenToString())
         }
         assertEquals("dev.eden.eden_emulator", Emulation.resolveEmulator(switch, { true }, fileName = "Game.nsp")?.packageName)
-        assertEquals("Eden Nightly", Emulation.emulatorName("dev.eden.eden_emulator.nightly"))
-        assertEquals("Lemon", Emulation.emulatorName("dev.lemon.lemon_emulator"))
-        assertEquals("Lemon Nightly", Emulation.emulatorName("dev.lemon.lemon_emulator.nightly"))
-        val lemon = Emulation.resolveEmulator(switch, { it == "dev.lemon.lemon_emulator" }, fileName = "Game.nsp")!!
-        val intent = Emulation.intent(lemon, Uri.parse("content://x/document/primary%3AROMs%2Fswitch%2Fgame.nsp"), "primary:ROMs/switch/game.nsp", "Game")
-        assertEquals("dev.lemon.lemon_emulator/dev.lemon.lemon_emu.activities.EmulationActivity", intent.component!!.flattenToString())
+    }
+
+    /** Reddit, 2.0.0: Eden Nightly installed, yet Play said no Switch emulator was installed. */
+    @Test
+    fun edenNightlyAndOtherEdenBuildsPlaySwitchDumps() {
+        val builds = mapOf(
+            "dev.eden.eden_emulator.nightly" to "Eden Nightly",
+            "dev.legacy.eden_emulator" to "Eden Legacy",
+            "dev.legacy.eden_emulator.nightly" to "Eden Legacy Nightly",
+        )
+        for ((pkg, name) in builds) {
+            val eden = Emulation.resolveEmulator(switch, { it == pkg }, fileName = "Game.xci")
+            assertEquals(pkg, eden?.packageName)
+            assertEquals(name, Emulation.emulatorName(pkg))
+            assertTrue("kept out of the Android tab", pkg in Emulation.emulatorPackages)
+            val intent = Emulation.intent(eden!!, Uri.parse("content://x/document/primary%3AROMs%2Fswitch%2FGame.xci"), "primary:ROMs/switch/Game.xci", "Game")
+            assertEquals("$pkg/org.yuzu.yuzu_emu.activities.EmulationActivity", intent.component!!.flattenToString())
+            assertEquals("android.nfc.action.TECH_DISCOVERED", intent.action)
+        }
+        assertEquals("dev.eden.eden_emulator.nightly", Emulation.resolveEmulator(switch, { it == "dev.eden.eden_emulator.nightly" }, fileName = "Game.nsz")?.packageName)
+    }
+
+    @Test
+    fun kenjiNxGetsTheGameInItsBootPath() {
+        val kenji = Emulation.resolveEmulator(switch, { it == "org.kenjinx.android" }, fileName = "Game.nsp")!!
+        val uri = Uri.parse("content://x/document/primary%3AROMs%2Fswitch%2FGame.nsp")
+        val intent = Emulation.intent(kenji, uri, "primary:ROMs/switch/Game.nsp", "Game")
+        assertEquals("org.kenjinx.android/org.kenjinx.android.MainActivity", intent.component!!.flattenToString())
+        assertEquals("org.kenjinx.android.LAUNCH_GAME", intent.action)
+        assertEquals(uri.toString(), intent.getStringExtra("bootPath"))
+        assertEquals("Kenji-NX", Emulation.emulatorName("org.kenjinx.android"))
+    }
+
+    @Test
+    fun noEmulatorNamesOnlyTheAppsThatOpenTheFile() {
+        assertEquals("No emulator for Nintendo Switch is installed. Install Eden, Eden Duo, Lemon or Kenji-NX.", Emulation.missingEmulatorMessage(switch, "Game.xci"))
+        assertEquals("No emulator for Nintendo Switch is installed. Install Peanuts Native or Banana Native.", Emulation.missingEmulatorMessage(switch, "Game.nup"))
     }
 
     @Test
