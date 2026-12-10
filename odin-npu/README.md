@@ -35,7 +35,7 @@ itself off on the next boot.
 - **QNN library for apps** (on): adds the firmware's own `/vendor/etc/ASR_binary/Whisper/libQnnHtpV79Skel.so` to
   `/vendor/dsp/cdsp` through the module (systemless). The NPU runs without it; apps that use Qualcomm's QNN HTP backend
   and don't ship this file look for it there.
-- **Report chip as SM8750** (off): sets `ro.soc.model`, `ro.vendor.qti.soc_id` and `/sys/devices/soc0/*` to the
+- **Report chip as SM8750** (on): sets `ro.soc.model`, `ro.vendor.qti.soc_id` and `/sys/devices/soc0/*` to the
   Snapdragon 8 Elite values, for apps that only know that chip name. Every app sees it.
 
 ## Build

@@ -23,7 +23,7 @@ data class UiState(
     val busy: Boolean = false,
     val log: String = "",
     val skel: Boolean = true,
-    val spoof: Boolean = false,
+    val spoof: Boolean = true,
     val ask: Ask? = null,
 )
 
@@ -33,7 +33,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         UiState(
             session = Session(rootAsked = prefs.getBoolean(KEY_ROOT_ASKED, false), loadInterrupted = prefs.getBoolean(KEY_LOADING, false)),
             skel = prefs.getBoolean(KEY_SKEL, true),
-            spoof = prefs.getBoolean(KEY_SPOOF, false),
+            spoof = prefs.getBoolean(KEY_SPOOF, true),
         ),
     )
     val ui: StateFlow<UiState> = _ui.asStateFlow()
