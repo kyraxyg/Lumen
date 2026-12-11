@@ -7,7 +7,7 @@ name: Pre-release
 on:
   push:
     branches: ['claude/**']
-    paths: ['app/build.gradle.kts']
+    paths: ['app/build.gradle.kts', '.github/workflows/prerelease.yml']
   workflow_dispatch:
 
 permissions:
