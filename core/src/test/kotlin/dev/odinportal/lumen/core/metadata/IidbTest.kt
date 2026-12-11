@@ -72,4 +72,30 @@ class IidbTest {
         assertFalse(Iidb.isAssetUrl("http://assets.iisu.network/a.png"))
         assertFalse(Iidb.isAssetUrl("https://assets.iisu.network.evil.example/a.png"))
     }
+
+    @Test
+    fun aSearchPrefersTheExactNameThenIidbsOrder() {
+        val json = """{"query": "yakuza 0", "normalized_query": "yakuza 0", "results": [
+            {"parent_id": 7, "name": "Yakuza 0 Soundtrack", "is_exact_match": false},
+            {"parent_id": 42, "name": "Yakuza 0", "is_exact_match": true}]}"""
+        assertEquals(42L, Iidb.parseSearch(json))
+        assertEquals(7L, Iidb.parseSearch("""{"results": [{"parent_id": 7, "name": "A"}, {"parent_id": 8, "name": "B"}]}"""))
+        assertNull(Iidb.parseSearch("""{"results": [], "empty_reason": "no_match"}"""))
+        assertTrue(Iidb.searchUrl("Yakuza 0").endsWith("search/parents?q=Yakuza+0&limit=5&assets_only=true"))
+    }
+
+    @Test
+    fun aGalleryKeepsOnlyIisusPicturesWithTheirPreviews() {
+        val json = """{"parent_id": 42, "name": "Yakuza 0", "type": "boxart", "page": {"limit": 30}, "items": [
+            {"id": 1, "type": "boxart", "url": "https://assets.iisu.network/a.png", "thumbnail_url": "https://cdn.iisu.network/a_t.png"},
+            {"id": 2, "type": "boxart", "url": "https://assets.iisu.network/b.png"},
+            {"id": 3, "type": "boxart", "url": "https://evil.example/c.png"}]}"""
+        assertEquals(
+            listOf("https://assets.iisu.network/a.png" to "https://cdn.iisu.network/a_t.png", "https://assets.iisu.network/b.png" to "https://assets.iisu.network/b.png"),
+            Iidb.parseGallery(json),
+        )
+        assertTrue(Iidb.galleryUrl(42, "hero").endsWith("assets/parents/42/gallery?asset_type=hero&limit=30"))
+        assertEquals(listOf("hero", "banner"), Iidb.assetTypesFor(ArtKind.BACKGROUND))
+        assertEquals(listOf("icon"), Iidb.assetTypesFor(ArtKind.TILE))
+    }
 }

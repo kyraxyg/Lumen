@@ -3,7 +3,12 @@
 ## Unreleased
 
 - **iiDB.** Add your own iiDB key (on the setup check, or Settings > Art and Downloads > Add iiDB key) and ROMs get box art, backgrounds and
-  logos from iiSU's game database first; other games get its art when no other source found any.
+  logos from iiSU's game database first; other games get its art when no other source found any. iiDB checks the key
+  when you save it and says so if it doesn't take it.
+- **Choose art from iiDB.** Game options > Artwork has Choose cover, tile, background and logo from iiDB too, for any
+  game, once your iiDB key is in. In either picker, Y searches another name when the game was matched wrong.
+- **Fixed:** on a light theme (Catppuccin Latte) the setup check's focused Done button was a blank white pill, and so
+  were the focused buttons of Game sources.
 - **Switch:** Lemon and Lemon Nightly play your `switch` dumps (`.nsp`, `.xci`), each its own choice.
 - **Play with** is a list of radio buttons, as is a platform's icon: one is always chosen.
 

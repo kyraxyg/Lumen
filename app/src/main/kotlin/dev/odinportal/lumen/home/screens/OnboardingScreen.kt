@@ -634,7 +634,9 @@ private fun ContinuePill(label: String, focused: Boolean) {
             .testTag(SetupKeys.CONTINUE),
         contentAlignment = Alignment.Center,
     ) {
-        LText(label, Lumen.typography.bodyStrong, color = if (focused) colors.onFocus else colors.ink)
+        // the scrim's dark on the ink fill, as every button's: onFocus is made for the focus colour, and on a light theme
+        // (Catppuccin Latte) it is as pale as the ink, which left a blank white pill (user, 2026-12-10)
+        LText(label, Lumen.typography.bodyStrong, color = dev.odinportal.lumen.home.ui.buttonText(colors, if (focused) 1f else 0f))
     }
 }
 

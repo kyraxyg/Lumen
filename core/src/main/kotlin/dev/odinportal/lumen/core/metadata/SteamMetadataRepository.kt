@@ -462,6 +462,10 @@ class SteamMetadataRepository(
      * every game still without found art. Throws [IllegalArgumentException] for a malformed key.
      */
     suspend fun setIidbKey(key: String?) {
+        if (!key.isNullOrBlank()) {
+            require(Iidb.isValidKey(key)) { "Not an iiDB key" }
+            checkIidbKey(key.trim())
+        }
         credentials.setIidbKey(key)
         if (key.isNullOrBlank()) return
         val roms = library.games.value.filter { it.source == GameSource.EMULATION }.map { it.id }
@@ -469,6 +473,28 @@ class SteamMetadataRepository(
             .filter { it.status != MetadataStatus.OK || it.source == MetadataProviders.LOCAL }
             .map { it.gameId }
         requestIngest((roms + missing).distinct(), force = true)
+    }
+
+    /**
+     * Asks iiDB whether it takes [key] (its developers' connection check) and throws [IidbKeyRefused] when it answers no. Offline
+     * or with iiDB down the key is kept unchecked: the art fetches show whether it works.
+     */
+    private suspend fun checkIidbKey(key: String) {
+        val code = try {
+            http.get(Iidb.accessUrl, Iidb.authHeaders(key), MetadataHttp.MAX_JSON_BYTES)
+            return
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: HttpNotFoundException) {
+            e.code
+        } catch (e: HttpStatusException) {
+            e.code
+        } catch (e: IOException) {
+            LumenLog.w(TAG, "iiDB key check failed", e.message)
+            return
+        }
+        if (code == 401 || code == 403) throw IidbKeyRefused()
+        LumenLog.w(TAG, "iiDB key check answered", code.toString())
     }
 
     /** [CredentialState.NEEDS_REENTRY] when a stored key can no longer be decrypted (e.g. after a device restore). */
@@ -640,13 +666,16 @@ class SteamMetadataRepository(
      * SteamGridDB's pictures of [kind] for [gameId], best first (Next art's order); empty with the downloads off, no access to
      * SteamGridDB or no game there. Throws [IOException], [JSONException] or [DownloadsStopped].
      */
-    private suspend fun providerImages(gameId: String, kind: ArtKind): List<SgdbImage> {
+    private suspend fun providerImages(gameId: String, kind: ArtKind, query: String? = null): List<SgdbImage> {
         // the downloads are off (or paused for good): nothing to fetch
         if (wanted()?.gameArt != true) return emptyList()
         val sgdb = sgdbAccess() ?: return emptyList()
         val game = gameDao.get(gameId) ?: return emptyList()
-        val title = game.customTitle?.takeIf { it.isNotBlank() } ?: game.title
-        val sgdbGameId = metadataDao.match(gameId)?.takeIf { it.provider == MetadataProviders.STEAMGRIDDB }?.providerId?.toLongOrNull()
+        val typed = query?.trim()?.takeIf { it.isNotEmpty() }
+        val title = typed ?: game.customTitle?.takeIf { it.isNotBlank() } ?: game.title
+        // a name the player typed is searched for afresh, never the game's own match
+        val matched = if (typed == null) metadataDao.match(gameId)?.takeIf { it.provider == MetadataProviders.STEAMGRIDDB } else null
+        val sgdbGameId = matched?.providerId?.toLongOrNull()
             ?: searchSgdb(title, sgdb)?.providerId?.toLongOrNull()
             ?: return emptyList()
         return when (kind) {
@@ -657,16 +686,40 @@ class SteamMetadataRepository(
         }.take(MAX_ART_CHOICES)
     }
 
-    override suspend fun providerArtChoices(gameId: String, kind: ArtKind): List<ArtChoice> = withContext(Dispatchers.IO) {
-        try {
-            providerImages(gameId, kind).mapIndexed { index, image ->
-                ArtChoice(index, image.url, image.thumb ?: image.url, image.width, image.height)
+    override suspend fun providerArtChoices(gameId: String, kind: ArtKind, source: ArtSource, query: String?): List<ArtChoice> =
+        withContext(Dispatchers.IO) {
+            try {
+                when (source) {
+                    ArtSource.STEAMGRIDDB -> providerImages(gameId, kind, query).mapIndexed { index, image ->
+                        ArtChoice(index, image.url, image.thumb ?: image.url, image.width, image.height)
+                    }
+                    ArtSource.IIDB -> iidbImages(gameId, kind, query).mapIndexed { index, (url, thumb) ->
+                        ArtChoice(index, url, thumb, 0, 0, ArtSource.IIDB)
+                    }
+                }
+            } catch (_: DownloadsStopped) {
+                emptyList()
+            } catch (e: JSONException) {
+                throw IOException("${source.label} sent something Lumen can't read", e)
             }
-        } catch (_: DownloadsStopped) {
-            emptyList()
-        } catch (e: JSONException) {
-            throw IOException("SteamGridDB sent something Lumen can't read", e)
         }
+
+    /**
+     * iiDB's pictures of [kind] for [gameId] (full picture, preview), best first: the game found by its name (or [query]),
+     * then its gallery of [kind]'s asset types. Empty with the downloads off, without an iiDB key or without the game there.
+     */
+    private suspend fun iidbImages(gameId: String, kind: ArtKind, query: String?): List<Pair<String, String>> {
+        if (wanted()?.gameArt != true) return emptyList()
+        val key = credentials.iidbKey() ?: return emptyList()
+        val game = gameDao.get(gameId) ?: return emptyList()
+        val title = query?.trim()?.takeIf { it.isNotEmpty() } ?: game.customTitle?.takeIf { it.isNotBlank() } ?: game.title
+        val headers = Iidb.authHeaders(key)
+        val parentId = fetchTextOrNull(Iidb.searchUrl(title), headers)?.let(Iidb::parseSearch) ?: return emptyList()
+        for (type in Iidb.assetTypesFor(kind)) {
+            val found = fetchTextOrNull(Iidb.galleryUrl(parentId, type), headers)?.let(Iidb::parseGallery).orEmpty()
+            if (found.isNotEmpty()) return found.take(MAX_ART_CHOICES)
+        }
+        return emptyList()
     }
 
     override suspend fun useProviderArt(gameId: String, kind: ArtKind, choice: ArtChoice): Boolean = providerArtLock.withLock {
@@ -674,7 +727,10 @@ class SteamMetadataRepository(
             if (wanted()?.gameArt != true) return@withContext false
             try {
                 val bytes = fetch(choice.url, maxBytes = MetadataHttp.MAX_IMAGE_BYTES)
-                keepUserArt(gameId, kind, bytes).also { kept -> if (kept) savePick(gameId, kind, choice.index) }
+                // Next art goes through SteamGridDB's: an iiDB picture leaves its place there as it was
+                keepUserArt(gameId, kind, bytes).also { kept ->
+                    if (kept && choice.source == ArtSource.STEAMGRIDDB) savePick(gameId, kind, choice.index)
+                }
             } catch (e: CancellationException) {
                 throw e
             } catch (_: DownloadsStopped) {

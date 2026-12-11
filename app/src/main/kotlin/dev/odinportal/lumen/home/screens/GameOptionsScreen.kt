@@ -788,6 +788,7 @@ private fun sourceOptions(controller: ShellController, game: GameEntry, library:
  */
 private fun artworkOptions(controller: ShellController, game: GameEntry, chosen: Set<dev.odinportal.lumen.core.metadata.ArtKind>): List<GameOption> = buildList {
     val online = controller.deps.mediaStorage.downloads.value?.allowed == true
+    val iidbKey = controller.deps.artworkKeys.iidbKey.value == dev.odinportal.lumen.core.metadata.CredentialState.PRESENT
     dev.odinportal.lumen.core.metadata.ArtKind.entries.forEach { kind ->
         add(GameOption("${kind.label} from device", if (kind in chosen) "Your picture" else null, LumenIcon.FOLDER) { controller.chooseGameArt(game, kind) })
     }
@@ -796,6 +797,14 @@ private fun artworkOptions(controller: ShellController, game: GameEntry, chosen:
             add(GameOption("Choose ${kind.label.lowercase()} from SteamGridDB", null, LumenIcon.APPS, opens = true) {
                 controller.navigate(Destination.ArtworkPicker(game.id, kind))
             })
+        }
+        // iiDB's pictures, with the player's own key (Settings > Art and Downloads)
+        if (iidbKey) {
+            dev.odinportal.lumen.core.metadata.ArtKind.entries.forEach { kind ->
+                add(GameOption("Choose ${kind.label.lowercase()} from iiDB", null, LumenIcon.APPS, opens = true) {
+                    controller.navigate(Destination.ArtworkPicker(game.id, kind, dev.odinportal.lumen.core.metadata.ArtSource.IIDB))
+                })
+            }
         }
         dev.odinportal.lumen.core.metadata.ArtKind.entries.forEach { kind ->
             add(GameOption("Next ${kind.label.lowercase()} from SteamGridDB", null, LumenIcon.REFRESH) { controller.nextProviderArt(game, kind) })

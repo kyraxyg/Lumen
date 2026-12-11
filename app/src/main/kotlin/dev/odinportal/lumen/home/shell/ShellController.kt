@@ -2964,7 +2964,15 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
-                showNotice(if (key == null) "Couldn't remove the key" else "Couldn't save the key", "")
+                val refused = error is dev.odinportal.lumen.core.metadata.IidbKeyRefused
+                showNotice(
+                    when {
+                        key == null -> "Couldn't remove the key"
+                        refused -> "iiDB didn't accept this key"
+                        else -> "Couldn't save the key"
+                    },
+                    if (refused) "Copy it again from accounts.iisu.network." else "",
+                )
                 onResult(false)
                 return@launch
             }

@@ -482,7 +482,16 @@ class FakeMetadataRepository(initial: Map<String, GameMetadata> = emptyMap()) : 
 
     var artChoices: List<dev.odinportal.lumen.core.metadata.ArtChoice> = emptyList()
     val usedArt = mutableListOf<Triple<String, dev.odinportal.lumen.core.metadata.ArtKind, dev.odinportal.lumen.core.metadata.ArtChoice>>()
-    override suspend fun providerArtChoices(gameId: String, kind: dev.odinportal.lumen.core.metadata.ArtKind) = artChoices
+    val artQueries = mutableListOf<Pair<dev.odinportal.lumen.core.metadata.ArtSource, String?>>()
+    override suspend fun providerArtChoices(
+        gameId: String,
+        kind: dev.odinportal.lumen.core.metadata.ArtKind,
+        source: dev.odinportal.lumen.core.metadata.ArtSource,
+        query: String?,
+    ): List<dev.odinportal.lumen.core.metadata.ArtChoice> {
+        artQueries += source to query
+        return artChoices
+    }
     override suspend fun useProviderArt(
         gameId: String,
         kind: dev.odinportal.lumen.core.metadata.ArtKind,
