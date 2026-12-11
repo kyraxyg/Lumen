@@ -1,0 +1,1287 @@
+# English (as written in the Kotlin source)	Turkish. Lines with {0}, {1}... are sentences with parts filled in at run time.
+1 article	1 makale
+1 day ago	1 gün önce
+1 game	1 oyun
+1 game installed	1 oyun yüklü
+1 game this week	bu hafta 1 oyun
+1 player	1 oyuncu
+1 point	1 puan
+1 second	1 saniye
+1 session	1 oturum
+1 source	1 kaynak
+1 system	1 sistem
+10 minutes	10 dakika
+100% complete	%100 tamamlandı
+2.5 seconds	2,5 saniye
+20 minutes	20 dakika
+24-hour clock	24 saat biçimi
+30 min	30 dk
+5 minutes	5 dakika
+5 seconds	5 saniye
+A game is running	Bir oyun çalışıyor
+A new preview is taken next time it's on screen	Ekranda bir sonraki görünüşünde yeni önizleme alınır
+A tab of its own on the home.	Ana ekranda kendine ait bir sekme.
+A Web API key is letters and digits only.	Web API anahtarı yalnızca harf ve rakamdan oluşur.
+About & credits	Hakkında ve emeği geçenler
+Access lost	Erişim kaybedildi
+Accessibility	Erişilebilirlik
+Accessibility service	Erişilebilirlik hizmeti
+Achievements	Başarımlar
+Achievements for your ROMs. Your Web API key is at retroachievements.org/settings.	ROM'ların için başarımlar. Web API anahtarın retroachievements.org/settings adresinde.
+Activity	Etkinlik
+Add another folder	Başka klasör ekle
+Add emulator	Emülatör ekle
+Add games and Lumen picks one for you.	Oyun ekle, Lumen senin için birini seçsin.
+Add iiDB key	iiDB anahtarı ekle
+Add installed games	Yüklü oyunları ekle
+Add key	Anahtar ekle
+Add SteamGridDB key	SteamGridDB anahtarı ekle
+Add to collection	Koleksiyona ekle
+Add to games	Oyunlara ekle
+Add to home screen in an app (Winlator, GameHub…) adds the game to Android.	Bir uygulamada (Winlator, GameHub…) "Ana ekrana ekle" oyunu Android'e ekler.
+Add your Steam games	Steam oyunlarını ekle
+Added automatically	Otomatik eklendi
+Added to games	Oyunlara eklendi
+Added to Lumen	Lumen'e eklendi
+Adding games…	Oyunlar ekleniyor…
+Address	Adres
+Address, such as 192.168.1.20	Adres, örneğin 192.168.1.20
+Adds its favourites and hidden games to your ROMs.	Favorilerini ve gizli oyunlarını ROM'larına ekler.
+Airplane mode	Uçak modu
+All	Tümü
+All apps	Tüm uygulamalar
+All games	Tüm oyunlar
+All set	Her şey hazır
+Allow	İzin ver
+Allow folder access first.	Önce klasör erişimine izin ver.
+Allow Lumen in Shizuku and it turns on by itself. Double Home needs it too.	Shizuku'da Lumen'e izin ver, kendiliğinden açılır. Çift Home için de gerekli.
+Allow Lumen in Shizuku.	Shizuku'da Lumen'e izin ver.
+Allowed	İzin verildi
+Allowed games	İzin verilen oyunlar
+Also B to cancel a launch, and Close game. Turns on by itself with Shizuku, otherwise in Accessibility.	Ayrıca B ile başlatmayı iptal eder ve oyunu kapatır. Shizuku ile kendiliğinden açılır, yoksa Erişilebilirlik'ten.
+Also on when Android's Remove animations is on.	Android'in "Animasyonları kaldır" ayarı açıkken de açık.
+Always	Her zaman
+Always 120 Hz	Her zaman 120 Hz
+Always 60 Hz	Her zaman 60 Hz
+Always on	Her zaman açık
+Among your most played	En çok oynadıkların arasında
+An iiDB key is letters and digits, with no spaces.	iiDB anahtarı boşluk içermeyen harf ve rakamlardan oluşur.
+Android asks you to confirm. Lumen starts again once it's in.	Android onay isteyecek. Yüklenince Lumen yeniden başlar.
+Android didn't install it.	Android yüklemedi.
+Android didn't take the update. Allow Lumen to install apps, then try again.	Android güncellemeyi almadı. Lumen'in uygulama yüklemesine izin ver ve tekrar dene.
+Android refused the pin request	Android sabitleme isteğini reddetti
+Android settings	Android ayarları
+Android wallpaper	Android duvar kağıdı
+API key	API anahtarı
+Approve on your phone	Telefonunda onayla
+Approve the sign-in on your phone	Girişi telefonunda onayla
+Apps	Uygulamalar
+Arcade	Atari salonu
+Arcade stick	Atari çubuğu
+Art	Görseller
+Art and Downloads	Görseller ve İndirmeler
+Art and trailers download only for games you have installed.	Görseller ve fragmanlar yalnızca yüklü oyunlar için indirilir.
+Art it already found stays.	Daha önce bulunan görseller kalır.
+Art, details and trailers from Steam, IGDB, RAWG and SteamGridDB.	Steam, IGDB, RAWG ve SteamGridDB'den görsel, ayrıntı ve fragman.
+Artwork	Görseller
+Artwork server	Görsel sunucusu
+As Android's setting.	Android'in ayarı gibi.
+Ask each time	Her seferinde sor
+Asking Steam for a code	Steam'den kod isteniyor
+At once	Hemen
+Audio device	Ses aygıtı
+Australian dollar	Avustralya doları
+Auto-brightness	Otomatik parlaklık
+Auto-rotate	Otomatik döndürme
+Automatic	Otomatik
+Autoplay a game's trailer while it's focused, in every layout. Off keeps the art still.	Odaktaki oyunun fragmanı her düzende otomatik oynar. Kapalıyken görsel sabit kalır.
+Availabilities	Uygunluk
+Available	Mevcut
+B held	B basılı
+Back	Geri
+Back up settings	Ayarları yedekle
+Background	Arka plan
+Background music	Arka plan müziği
+Background only	Yalnızca arka plan
+Background shade	Arka plan gölgesi
+Backup and restore	Yedekleme ve geri yükleme
+Base Game	Ana oyun
+Basic	Temel
+Basic 	Temel 
+Battery	Pil
+Battery percentage	Pil yüzdesi
+Battery saver	Pil tasarrufu
+Best deals	En iyi fırsatlar
+Best deals in other stores	Diğer mağazalardaki en iyi fırsatlar
+Bestsellers	Çok satanlar
+Biggest discount	En büyük indirim
+Blue	Mavi
+Both	İkisi de
+Box art, backgrounds and logos for your ROMs from iiSU's game database.	iiSU'nun oyun veritabanından ROM'ların için kutu görseli, arka plan ve logo.
+Box art, backgrounds and logos for your ROMs. Sign in at accounts.iisu.network and copy the iiDB API key from your profile.	ROM'ların için kutu görseli, arka plan ve logo. accounts.iisu.network adresinde giriş yap ve profilindeki iiDB API anahtarını kopyala.
+Brazilian real	Brezilya reali
+Brightness	Parlaklık
+British pound	İngiliz sterlini
+Broken	Bozuk
+Bronze	Bronz
+Browse	Göz at
+Button guide	Tuş rehberi
+Button layout	Tuş düzeni
+Bypass charging	Bypass şarj
+Can't be opened	Açılamıyor
+Can't reach RetroAchievements.	RetroAchievements'a ulaşılamıyor.
+Can't reach Steam.	Steam'e ulaşılamıyor.
+Canadian dollar	Kanada doları
+Cancel	İptal
+Captures	Yakalamalar
+Catalog	Katalog
+Certificate changed	Sertifika değişti
+Change	Değiştir
+Change default home app	Varsayılan ana ekran uygulamasını değiştir
+Change folder	Klasörü değiştir
+Change Frontend Sync folder	Frontend Sync klasörünü değiştir
+Change its place on Spotlight.	Spotlight'taki yerini değiştir.
+Change PIN	PIN'i değiştir
+Charging speed	Şarj hızı
+Check again	Tekrar kontrol et
+Check for updates	Güncellemeleri denetle
+Check the username and key.	Kullanıcı adını ve anahtarı kontrol et.
+Checking	Kontrol ediliyor
+Checking for updates…	Güncellemeler denetleniyor…
+Checking GameNative	GameNative kontrol ediliyor
+Checking…	Kontrol ediliyor…
+Checks for a new Lumen once a day.	Günde bir kez yeni Lumen sürümünü denetler.
+Chilean peso	Şili pesosu
+Chinese yuan	Çin yuanı
+Choose	Seç
+Choose a 4-digit PIN	4 haneli bir PIN seç
+Choose a picture	Bir resim seç
+Choose a ROMs folder in Game sources first: games from RomM are saved there.	Önce Oyun kaynakları'nda bir ROM klasörü seç: RomM'dan gelen oyunlar oraya kaydedilir.
+Choose another folder	Başka klasör seç
+Choose folder	Klasör seç
+Choose Frontend Sync folder	Frontend Sync klasörünü seç
+Choose Open page, or scan the code with your phone.	Sayfayı aç'ı seç ya da kodu telefonunla tara.
+Choose Paste, or type it below.	Yapıştır'ı seç ya da aşağıya yaz.
+Choose ROMs folder	ROM klasörünü seç
+Choose Use this folder, then Allow.	"Bu klasörü kullan"ı, ardından İzin ver'i seç.
+Choose your avatar	Avatarını seç
+Choose your background	Arka planını seç
+Choose your currency	Para birimini seç
+Choose your theme	Temanı seç
+Classic controller	Klasik kontrolcü
+Clear	Temizle
+Clear all	Tümünü temizle
+Clear downloaded media	İndirilen medyayı temizle
+Clear downloaded media?	İndirilen medya temizlensin mi?
+Clear folder	Klasörü temizle
+Clip	Klip
+Clips	Klipler
+Clock	Saat
+Close	Kapat
+Close and play	Kapat ve oyna
+Close game	Oyunu kapat
+Close Game	Oyunu Kapat
+Close it from Recents	Son uygulamalardan kapat
+Close the game first	Önce oyunu kapat
+Closed before it started	Başlamadan kapandı
+Closing this game or app	Bu oyun ya da uygulama kapatılıyor
+Code expired	Kodun süresi doldu
+Collection	Koleksiyon
+Collections	Koleksiyonlar
+Collections and platform	Koleksiyonlar ve platform
+Colombian peso	Kolombiya pesosu
+Coming	Yakında
+Coming soon	Çok yakında
+Compact	Kompakt
+Compatibility	Uyumluluk
+Connect	Bağlan
+Connect Shizuku	Shizuku'yu bağla
+Connected	Bağlı
+Connecting	Bağlanıyor
+Console panels	Konsol panelleri
+Continue	Devam
+Controller	Kontrolcü
+Controller as mouse	Fare olarak kontrolcü
+Controls	Kontroller
+Copy it again from accounts.iisu.network.	accounts.iisu.network adresinden tekrar kopyala.
+Copy the key and choose Paste, or type it below.	Anahtarı kopyalayıp Yapıştır'ı seç ya da aşağıya yaz.
+Couldn't add the emulator	Emülatör eklenemedi
+Couldn't change the emulator	Emülatör değiştirilemedi
+Couldn't change the runner	Çalıştırıcı değiştirilemedi
+Couldn't check	Kontrol edilemedi
+Couldn't clear media	Medya temizlenemedi
+Couldn't clear the folder	Klasör temizlenemedi
+Couldn't download	İndirilemedi
+Couldn't measure media	Medya ölçülemedi
+Couldn't open	Açılamadı
+Couldn't read the picture	Resim okunamadı
+Couldn't remove the emulator	Emülatör kaldırılamadı
+Couldn't remove the folder	Klasör kaldırılamadı
+Couldn't remove the key	Anahtar kaldırılamadı
+Couldn't remove the picture	Resim kaldırılamadı
+Couldn't resume	Devam ettirilemedi
+Couldn't save settings	Ayarlar kaydedilemedi
+Couldn't save the address	Adres kaydedilemedi
+Couldn't save the key	Anahtar kaydedilemedi
+Couldn't save the screenshot	Ekran görüntüsü kaydedilemedi
+Couldn't sign out of RetroAchievements	RetroAchievements'tan çıkış yapılamadı
+Couldn't sign out of Steam	Steam'den çıkış yapılamadı
+Couldn't start	Başlatılamadı
+Couldn't take a screenshot	Ekran görüntüsü alınamadı
+Couldn't turn off art server	Görsel sunucusu kapatılamadı
+Couldn't uninstall	Kaldırılamadı
+Couldn't use that folder	Bu klasör kullanılamadı
+Couldn't use the picture	Resim kullanılamadı
+Counts playtime for games started outside Lumen.	Lumen dışında başlatılan oyunların süresini sayar.
+Counts playtime for games started outside Lumen. The data stays on this device.	Lumen dışında başlatılan oyunların süresini sayar. Veriler bu cihazda kalır.
+Cover	Kapak
+Covers, backgrounds, logos and screenshots · a few MB per game	Kapaklar, arka planlar, logolar ve ekran görüntüleri · oyun başına birkaç MB
+Covers, backgrounds, logos and screenshots: a few MB per game.	Kapaklar, arka planlar, logolar ve ekran görüntüleri: oyun başına birkaç MB.
+CPU and GPU	CPU ve GPU
+CPU, GPU and fan profile for this game.	Bu oyun için CPU, GPU ve fan profili.
+Create profile	Profil oluştur
+Critics	Eleştirmenler
+Currency	Para birimi
+Custom	Özel
+Custom emulators	Özel emülatörler
+Cyan	Camgöbeği
+Daily play time	Günlük oyun süresi
+Default	Varsayılan
+Default home app	Varsayılan ana ekran uygulaması
+Default order	Varsayılan sıra
+Delete	Sil
+Description	Açıklama
+Detailed	Ayrıntılı
+Details	Ayrıntılar
+Device	Cihaz
+Device features and Shizuku.	Cihaz özellikleri ve Shizuku.
+Didn't open	Açılmadı
+Digital	Dijital
+Disc	Disk
+Disconnect	Bağlantıyı kes
+Display	Ekran
+Do Not Disturb	Rahatsız Etmeyin
+Done	Bitti
+Double Home needs it too.	Çift Home için de gerekli.
+Download	İndir
+Download game media	Oyun medyasını indir
+Download game media?	Oyun medyası indirilsin mi?
+Downloaded	İndirildi
+Downloaded files stay.	İndirilen dosyalar kalır.
+Downloading	İndiriliyor
+Downloading game media	Oyun medyası indiriliyor
+Downloading…	İndiriliyor…
+Downloads	İndirmeler
+DroidDeck folder	DroidDeck klasörü
+DroidDeck frontend files	DroidDeck frontend dosyaları
+Drop	Bırak
+Dual screen	Çift ekran
+Dynamic	Dinamik
+Dynamic drops to 60 Hz while Lumen is still; games aren't affected.	Lumen hareketsizken Dinamik 60 Hz'e iner; oyunlar etkilenmez.
+Each console's ROMs, PC games and Android games get a tab of their own.	Her konsolun ROM'ları, PC oyunları ve Android oyunları kendi sekmesini alır.
+Each time Lumen starts. Off: the last player signs in.	Lumen her başladığında. Kapalı: son oyuncu oturum açar.
+Edit profile	Profili düzenle
+Emulators	Emülatörler
+Enabled	Etkin
+End search	Aramayı bitir
+Enter address	Adres gir
+Enter again	Tekrar gir
+Enter it again	Tekrar gir
+Enter PIN	PIN gir
+Enter the password, or a client API token.	Parolayı ya da bir istemci API jetonunu gir.
+Enter the PC's address, such as 192.168.1.20.	PC'nin adresini gir, örneğin 192.168.1.20.
+Enter the username and password.	Kullanıcı adını ve parolayı gir.
+Enter your RetroAchievements username.	RetroAchievements kullanıcı adını gir.
+Enter your username, then paste or type the key.	Kullanıcı adını gir, sonra anahtarı yapıştır ya da yaz.
+Every game	Her oyun
+Every game you own on Steam shows in the GameNative tab, installed or not.	Steam'de sahip olduğun her oyun, yüklü olsun olmasın GameNative sekmesinde görünür.
+Every installed Steam game is on the PC.	Yüklü her Steam oyunu PC'de.
+Fade games not installed	Yüklü olmayan oyunları soluklaştır
+Fade stick lights	Çubuk ışıklarını söndür
+Failed	Başarısız
+Fast	Hızlı
+Favourite	Favori
+Favourites	Favoriler
+Favourites stay first.	Favoriler başta kalır.
+Featured	Öne çıkanlar
+Fetch this game's screenshots again.	Bu oyunun ekran görüntülerini yeniden getir.
+Find a game	Oyun bul
+Find a setting	Ayar bul
+Finding your games…	Oyunların bulunuyor…
+Fix pending	Düzeltme bekleniyor
+Fixes and improvements.	Düzeltmeler ve iyileştirmeler.
+Folder access	Klasör erişimi
+Follow	Takip et
+Following	Takip ediliyor
+Font	Yazı tipi
+Force stop	Zorla durdur
+Forget this PC	Bu PC'yi unut
+Forgot the PIN? Clearing Lumen's storage in Android Settings > Apps removes it, with Lumen's profiles and settings.	PIN'i mi unuttun? Android Ayarlar > Uygulamalar'dan Lumen'in depolamasını temizlemek onu, Lumen'in profilleri ve ayarlarıyla birlikte siler.
+Found	Bulundu
+Free	Ücretsiz
+Free from 	Ücretsiz: 
+Free next	Sıradaki ücretsiz
+Free now	Şimdi ücretsiz
+Free this week	Bu hafta ücretsiz
+Free to keep	Ücretsiz sahip ol
+Free until 	Şu tarihe kadar ücretsiz: 
+Frost	Buz
+Frosted glass	Buzlu cam
+Full	Tam
+Game	Oyun
+Game art	Oyun görseli
+Game art background	Oyun görseli arka planı
+Game details stay.	Oyun ayrıntıları kalır.
+Game info	Oyun bilgisi
+Game info from IGDB (via Playnite's service) and RAWG: details, backgrounds and screenshots for 	IGDB (Playnite'ın hizmeti üzerinden) ve RAWG'den oyun bilgisi: ayrıntılar, arka planlar ve ekran görüntüleri: 
+Game logos	Oyun logoları
+Game media	Oyun medyası
+Game media and GameNative downloads.	Oyun medyası ve GameNative indirmeleri.
+Game media downloads	Oyun medyası indirmeleri
+Game music	Oyun müziği
+Game music is streamed from YouTube, never saved.	Oyun müziği YouTube'dan akış olarak çalınır, asla kaydedilmez.
+Game music without trailers	Fragmansız oyun müziği
+Game names	Oyun adları
+Game options	Oyun seçenekleri
+Game source panels	Oyun kaynağı panelleri
+Game sources	Oyun kaynakları
+Game stats	Oyun istatistikleri
+Game title	Oyun adı
+GameNative closed it	GameNative kapattı
+GameNative compatibility from GameNative's public compatibility list, built from players' 	GameNative uyumluluğu, oyuncuların raporlarıyla oluşturulan GameNative'in herkese açık uyumluluk listesinden: 
+GameNative didn't open	GameNative açılmadı
+GameNative download alerts	GameNative indirme uyarıları
+GameNative folder	GameNative klasörü
+GameNative left the front	GameNative ön plandan çıktı
+GameNative uses this folder. Choose another one for DroidDeck.	GameNative bu klasörü kullanıyor. DroidDeck için başka bir klasör seç.
+Games	Oyunlar
+Games and Emulators	Oyunlar ve Emülatörler
+Games on your PC through Moonlight, from Sunshine or Apollo.	Sunshine ya da Apollo'dan, Moonlight ile PC'ndeki oyunlar.
+Games shown	Gösterilen oyunlar
+Genres	Türler
+Get Shizuku	Shizuku'yu edin
+Getting new screenshots	Yeni ekran görüntüleri getiriliyor
+Getting new square art	Yeni kare görsel getiriliyor
+GitHub didn't answer in time. Try again later.	GitHub zamanında yanıt vermedi. Daha sonra tekrar dene.
+GitHub isn't answering right now. Try again later.	GitHub şu an yanıt vermiyor. Daha sonra tekrar dene.
+GitHub's answer couldn't be read.	GitHub'ın yanıtı okunamadı.
+Gives up your pictures for this game.	Bu oyun için seçtiğin resimlerden vazgeçer.
+Gold	Altın
+Green	Yeşil
+Handheld	El konsolu
+Header	Başlık
+Help	Yardım
+Hidden	Gizli
+Hidden achievement	Gizli başarım
+Hidden games	Gizli oyunlar
+Hidden games in Settings brings it back.	Ayarlar'daki Gizli oyunlar onu geri getirir.
+Hidden games stay out of your lists.	Gizli oyunlar listelerinde görünmez.
+Hide after 2.5 seconds	2,5 saniye sonra gizle
+Hide games not installed	Yüklü olmayan oyunları gizle
+Hide games you own	Sahip olduğun oyunları gizle
+Hide keyboard	Klavyeyi gizle
+High	Yüksek
+High contrast	Yüksek kontrast
+Highest price	En yüksek fiyat
+Hold: Settings	Basılı tut: Ayarlar
+Hold: Surprise me	Basılı tut: Beni şaşırt
+Home	Ana ekran
+Home layout	Ana ekran düzeni
+Home Screen	Ana Ekran
+Hong Kong dollar	Hong Kong doları
+How does it open games?	Oyunları nasıl açıyor?
+How long you played, after a game closes.	Bir oyun kapandıktan sonra ne kadar oynadığın.
+How much the art darkens behind text.	Görselin yazının arkasında ne kadar koyulaştığı.
+Icon	Simge
+Images	Görseller
+Import from ES-DE	ES-DE'den içe aktar
+In your library	Kütüphanende
+Indian rupee	Hindistan rupisi
+Indonesian rupiah	Endonezya rupisi
+Install	Yükle
+Installed	Yüklü
+Installed games only	Yalnızca yüklü oyunlar
+Installed only	Yalnızca yüklü
+Interface size	Arayüz boyutu
+Interface sounds	Arayüz sesleri
+Internal storage	Dahili depolama
+Israeli new shekel	İsrail yeni şekeli
+It isn't signed like this Lumen, so Android kept the one you have.	Bu Lumen gibi imzalanmamış, bu yüzden Android mevcut olanı tuttu.
+It may still be open in the same emulator. Unsaved progress is lost.	Aynı emülatörde hâlâ açık olabilir. Kaydedilmemiş ilerleme kaybolur.
+It stays installed, and Hidden games in Settings brings it back.	Yüklü kalır; Ayarlar'daki Gizli oyunlar onu geri getirir.
+Its performance mode, fan and refresh rate. Yours come back when it closes.	Performans modu, fanı ve yenileme hızı. Kapanınca seninkiler geri gelir.
+Japanese yen	Japon yeni
+Jump here	Buraya atla
+Just now	Az önce
+Kazakhstani tenge	Kazak tengesi
+Keep	Tut
+Keep it	Kalsın
+Keep running	Çalışmaya devam et
+Keep screen on	Ekranı açık tut
+Keep them	Kalsınlar
+Keeps watched trailers so they start faster.	İzlenen fragmanları saklar, böylece daha hızlı başlar.
+Keyboard	Klavye
+Kids' profile	Çocuk profili
+Korean won	Kore wonu
+Kuwaiti dinar	Kuveyt dinarı
+Large	Büyük
+Last crash	Son çökme
+Last played	Son oynanan
+Last unlocked	Son açılan
+Last used	Son kullanılan
+Later	Sonra
+Latest from 	En yeni: 
+Launching	Başlatılıyor
+Layout	Düzen
+Layouts	Düzenler
+Least complete	En az tamamlanan
+Leave empty for the original name	Orijinal ad için boş bırak
+Leave off if Android already swaps them.	Android zaten yer değiştiriyorsa kapalı bırak.
+Leaves out games already in your library.	Kütüphanende olan oyunları dışarıda bırakır.
+Let's get Lumen ready	Lumen'i hazırlayalım
+Lets Lumen change the screen brightness.	Lumen'in ekran parlaklığını değiştirmesine izin verir.
+Lets Lumen show and clear your notifications here.	Lumen'in bildirimlerini burada göstermesine ve temizlemesine izin verir.
+Lets Lumen turn auto-rotate on and off.	Lumen'in otomatik döndürmeyi açıp kapatmasına izin verir.
+Lets Lumen turn Do Not Disturb on and off.	Lumen'in Rahatsız Etmeyin'i açıp kapatmasına izin verir.
+Library	Kütüphane
+Library didn't open	Kütüphane açılmadı
+Library folder	Kütüphane klasörü
+Library folder ready	Kütüphane klasörü hazır
+Library refresh failed	Kütüphane yenilenemedi
+Library, Shelf and Art Book.	Kütüphane, Raf ve Art Book.
+Light brightness	Işık parlaklığı
+Light colour	Işık rengi
+Lights after wake	Uyanınca ışıklar
+Likely broken	Muhtemelen bozuk
+Limited	Sınırlı
+Loading achievements…	Başarımlar yükleniyor…
+Loading screen	Yükleme ekranı
+Loading screen over games	Oyunların üstünde yükleme ekranı
+Loading the code	Kod yükleniyor
+Loading the news…	Haberler yükleniyor…
+Loading the store…	Mağaza yükleniyor…
+Loading your games…	Oyunların yükleniyor…
+Locked	Kilitli
+Log out	Çıkış yap
+Logos	Logolar
+Long	Uzun
+Looking for PCs…	PC'ler aranıyor…
+Lowest price	En düşük fiyat
+Lumen can no longer read your ROMs folder. Choose it again in Settings > Game sources.	Lumen artık ROM klasörünü okuyamıyor. Ayarlar > Oyun kaynakları'ndan tekrar seç.
+Lumen can't keep a Web API key here	Lumen burada Web API anahtarı saklayamaz
+Lumen can't save in your ROMs folder. Choose it again in Game sources.	Lumen ROM klasörüne kaydedemiyor. Oyun kaynakları'ndan tekrar seç.
+Lumen couldn't keep the key safely on this device.	Lumen anahtarı bu cihazda güvenle saklayamadı.
+Lumen couldn't read the saved key. Enter it again.	Lumen kayıtlı anahtarı okuyamadı. Tekrar gir.
+Lumen couldn't read the saved Steam sign-in. Sign in again.	Lumen kayıtlı Steam oturumunu okuyamadı. Tekrar giriş yap.
+Lumen finds the games you install in GameNative by itself.	Lumen, GameNative'de yüklediğin oyunları kendisi bulur.
+Lumen finds your PC running Sunshine or Apollo and adds its games.	Lumen, Sunshine ya da Apollo çalıştıran PC'ni bulur ve oyunlarını ekler.
+Lumen is not the default home app; Moonlight shortcut discovery needs it	Lumen varsayılan ana ekran uygulaması değil; Moonlight kısayollarını bulmak için gerekli
+Lumen is the default home app	Lumen varsayılan ana ekran uygulaması
+Lumen isn't home	Lumen ana ekran değil
+Lumen keeps stopping	Lumen durmaya devam ediyor
+Lumen loading screen is off	Lumen yükleme ekranı kapalı
+Lumen lost access to it. Remove it, then add it again.	Lumen erişimini kaybetti. Kaldır, sonra tekrar ekle.
+Lumen lost access to the DroidDeck frontend files folder. Pick the folder again.	Lumen, DroidDeck frontend dosyaları klasörüne erişimini kaybetti. Klasörü tekrar seç.
+Lumen lost access to the GameNative folder. Choose it again.	Lumen, GameNative klasörüne erişimini kaybetti. Tekrar seç.
+Lumen needs access to your photos and videos.	Lumen'in fotoğraflarına ve videolarına erişmesi gerekiyor.
+Lumen needs access to your photos and videos. Nothing leaves the device.	Lumen'in fotoğraflarına ve videolarına erişmesi gerekiyor. Hiçbir şey cihazdan çıkmaz.
+Lumen picks from your 	Lumen şunlardan seçer: 
+Lumen problem report	Lumen sorun raporu
+Lumen reads only GameNative's notifications.	Lumen yalnızca GameNative'in bildirimlerini okur.
+Lumen's look recreates Selene, the Playnite theme by Matthew Silva (mattxslv), used under the MIT License. 	Lumen'in görünümü, Matthew Silva'nın (mattxslv) Playnite teması Selene'yi MIT Lisansı altında yeniden yaratır. 
+Lumen's own shortcuts aren't games	Lumen'in kendi kısayolları oyun değil
+Make Lumen your home app, then add the shortcut again in its app (Winlator, GameHub…).	Lumen'i ana ekran uygulaman yap, sonra kısayolu uygulamasında (Winlator, GameHub…) tekrar ekle.
+Malaysian ringgit	Malezya ringgiti
+Manage feeds	Akışları yönet
+Matched by title. Unlocks count only with a version RetroAchievements supports.	Ada göre eşleşti. Açılan başarımlar yalnızca RetroAchievements'ın desteklediği bir sürümle sayılır.
+Matte Black	Mat Siyah
+Media	Medya
+Medium	Orta
+Menu	Menü
+Metadata source	Meta veri kaynağı
+Mexican peso	Meksika pesosu
+MIT License.	MIT Lisansı.
+Mixed	Karışık
+Mono audio	Mono ses
+Moonlight closed it	Moonlight kapattı
+More	Daha fazla
+More like this	Buna benzer
+More stores	Daha fazla mağaza
+Most complete	En çok tamamlanan
+Most played	En çok oynanan
+Most trophies	En çok kupa
+Motion remote	Hareket kumandası
+Move	Taşı
+Moving	Taşınıyor
+Music	Müzik
+Music volume	Müzik sesi
+Mute	Sessize al
+Muted	Sessiz
+Name	Ad
+Name A–Z	Ad A–Z
+Needed	Gerekli
+Needs accessibility service	Erişilebilirlik hizmeti gerekli
+Needs folder access	Klasör erişimi gerekli
+Needs permission	İzin gerekli
+Never	Asla
+Never played	Hiç oynanmadı
+Never: trailers play only when opened.	Asla: fragmanlar yalnızca açılınca oynar.
+New	Yeni
+New code	Yeni kod
+New collection	Yeni koleksiyon
+New on Steam	Steam'de yeni
+New platform	Yeni platform
+New releases	Yeni çıkanlar
+New Taiwan dollar	Yeni Tayvan doları
+New Zealand dollar	Yeni Zelanda doları
+Newest unlocked	En yeni açılan
+News	Haberler
+Next	Sonraki
+Next square art	Sonraki kare görsel
+Night Light	Gece Işığı
+No achievements for this game.	Bu oyun için başarım yok.
+No Android games yet	Henüz Android oyunu yok
+No apps found	Uygulama bulunamadı
+No apps match	Eşleşen uygulama yok
+No articles came back. Y checks your feeds.	Hiç makale gelmedi. Y akışlarını kontrol eder.
+No browser installed	Yüklü tarayıcı yok
+No browser to open the page. Scan the code with your phone.	Sayfayı açacak tarayıcı yok. Kodu telefonunla tara.
+No capabilities reported	Bildirilen yetenek yok
+No captures of this game yet	Bu oyunun henüz yakalaması yok
+No captures yet	Henüz yakalama yok
+No clips here.	Burada klip yok.
+No code	Kod yok
+No description for this game yet.	Bu oyunun henüz açıklaması yok.
+No emulator games yet	Henüz emülatör oyunu yok
+No favourites yet	Henüz favori yok
+No file picker	Dosya seçici yok
+No folder picker	Klasör seçici yok
+No game called that.	Bu adda oyun yok.
+No game lists found	Oyun listesi bulunamadı
+No games here	Burada oyun yok
+No games in this pool.	Bu havuzda oyun yok.
+No games yet	Henüz oyun yok
+No hidden games	Gizli oyun yok
+No installed games	Yüklü oyun yok
+No installed games here	Burada yüklü oyun yok
+No installed Steam games to add. Add apps in Sunshine or Apollo, then sync.	Eklenecek yüklü Steam oyunu yok. Sunshine ya da Apollo'da uygulama ekle, sonra eşitle.
+No internet connection	İnternet bağlantısı yok
+No matching games	Eşleşen oyun yok
+No news right now	Şu an haber yok
+No notifications	Bildirim yok
+No picture picker	Resim seçici yok
+No play time left today	Bugün oyun süresi kalmadı
+No privileged backend; Tier 0 features only	Ayrıcalıklı arka uç yok; yalnızca Tier 0 özellikleri
+No screenshots for this game	Bu oyun için ekran görüntüsü yok
+No screenshots here.	Burada ekran görüntüsü yok.
+No screenshots or clips yet. Press Power + Volume down in a game to take one.	Henüz ekran görüntüsü ya da klip yok. Bir oyunda Güç + Ses kısma ile al.
+No setting matches that.	Bununla eşleşen ayar yok.
+No store apps found.	Mağaza uygulaması bulunamadı.
+No updates available	Güncelleme yok
+No updates yet	Henüz güncelleme yok
+None	Hiçbiri
+None found yet	Henüz bulunamadı
+None of your Steam games has achievements yet.	Steam oyunlarının hiçbirinde henüz başarım yok.
+Norwegian krone	Norveç kronu
+Not a Lumen backup	Lumen yedeği değil
+Not allowed	İzin verilmedi
+Not answering	Yanıt vermiyor
+Not available	Kullanılamıyor
+Not checked yet	Henüz kontrol edilmedi
+Not connected	Bağlı değil
+Not exporting yet	Henüz dışa aktarmıyor
+Not granted; play time ends when you return to Lumen	İzin verilmedi; oyun süresi Lumen'e dönünce biter
+Not installed	Yüklü değil
+Not loaded	Yüklenmedi
+Not now	Şimdi değil
+Not played	Oynanmadı
+Not played yet	Henüz oynanmadı
+Not refreshed yet	Henüz yenilenmedi
+Not running	Çalışmıyor
+Not set	Ayarlanmadı
+Not signed in	Giriş yapılmadı
+Not sure what to play?	Ne oynayacağından emin değil misin?
+Not synced	Eşitlenmedi
+Not yet	Henüz değil
+Nothing changed yet.	Henüz bir şey değişmedi.
+Nothing here right now.	Şu an burada bir şey yok.
+Nothing installed here	Burada yüklü bir şey yok
+Nothing is followed yet. Y adds feeds.	Henüz hiçbir şey takip edilmiyor. Y akış ekler.
+Nothing new to import	İçe aktarılacak yeni bir şey yok
+Nothing played this week	Bu hafta hiçbir şey oynanmadı
+Nothing played yet	Henüz hiçbir şey oynanmadı
+Nothing played yet.	Henüz hiçbir şey oynanmadı.
+Nothing saved	Kaydedilen bir şey yok
+Nothing unlocked yet.	Henüz hiçbir şey açılmadı.
+Nothing yet	Henüz yok
+Notification sound	Bildirim sesi
+Notification time	Bildirim süresi
+Notifications	Bildirimler
+Off	Kapalı
+Off (optional); in-game window detection is unavailable	Kapalı (isteğe bağlı); oyun içi pencere algılama kullanılamıyor
+Off: each panel shows its name.	Kapalı: her panel adını gösterir.
+Off: Home opens the system launcher.	Kapalı: Home sistem başlatıcısını açar.
+Off: out of All, still in its own tab.	Kapalı: Tümü'nde değil, yine de kendi sekmesinde.
+Off: reload them from Steam account.	Kapalı: Steam hesabından yeniden yükle.
+Off: the game's name.	Kapalı: oyunun adı.
+Offline	Çevrimdışı
+OLED black	OLED siyahı
+On sale	İndirimde
+One folder per system inside (nes, snes, gba, psx…), as in ES-DE.	İçinde her sistem için bir klasör (nes, snes, gba, psx…), ES-DE'deki gibi.
+Online	Çevrimiçi
+Only if you reinstalled Sunshine or Apollo on the PC.	Yalnızca PC'de Sunshine ya da Apollo'yu yeniden yüklediysen.
+Only shortcuts can be pinned	Yalnızca kısayollar sabitlenebilir
+Only Steam games and ROMs have achievements.	Yalnızca Steam oyunlarının ve ROM'ların başarımı var.
+Only the games you allow, a daily play time, and your PIN to leave.	Yalnızca izin verdiğin oyunlar, günlük oyun süresi ve çıkmak için PIN'in.
+Only this profile uses this sign-in. It stays encrypted on this device.	Bu girişi yalnızca bu profil kullanır. Bu cihazda şifreli kalır.
+Open	Aç
+Open first	Önce aç
+Open GitHub	GitHub'ı aç
+Open launcher	Başlatıcıyı aç
+Open page	Sayfayı aç
+Open Shizuku	Shizuku'yu aç
+Open Steam on your phone	Telefonunda Steam'i aç
+Open system launcher	Sistem başlatıcısını aç
+Open the ROM	ROM'u aç
+Open the Steam app on your phone	Telefonunda Steam uygulamasını aç
+Opens on	Açılış
+Optional	İsteğe bağlı
+Optional. Lumen works without Shizuku.	İsteğe bağlı. Lumen, Shizuku olmadan da çalışır.
+Order	Sıra
+Origin	Kaynak
+Other	Diğer
+Other PC	Diğer PC
+Out when the screen turns off, in when it wakes. Needs root.	Ekran kapanınca söner, uyanınca yanar. Root gerekir.
+Overlay	Kaplama
+Owned	Sahip olunan
+Owned Steam games not on this device leave the home. They stay in Search.	Bu cihazda olmayan Steam oyunların ana ekrandan çıkar. Arama'da kalırlar.
+Panel art	Panel görseli
+Parallax	Paralaks
+Parallax strength	Paralaks gücü
+Parental PIN	Ebeveyn PIN'i
+Password	Parola
+Password or token	Parola ya da jeton
+Paste	Yapıştır
+Patch notes and news of the games you play	Oynadığın oyunların yama notları ve haberleri
+Pause downloads	İndirmeleri duraklat
+Paused	Duraklatıldı
+PC is off	PC kapalı
+PC offline	PC çevrimdışı
+PC streaming	PC akışı
+Performance	Performans
+Performance in PULSE	PULSE'ta performans
+Performance mode	Performans modu
+Performance tuner conflict	Performans ayarlayıcı çakışması
+Peruvian sol	Peru solü
+Philippine peso	Filipin pesosu
+Photos and videos access is off. Turn it on in Lumen's app info under Permissions.	Fotoğraf ve video erişimi kapalı. Lumen'in uygulama bilgisinde İzinler'den aç.
+Pick up again	Kaldığın yerden devam et
+Picture in use	Kullanılan resim
+Pictures under cards	Kartların altındaki resimler
+PIN removed	PIN kaldırıldı
+PIN set	PIN ayarlandı
+Pin to home	Ana ekrana sabitle
+Pinned to home	Ana ekrana sabitlendi
+Platform: a tab of its own. A game is in one at most.	Platform: kendine ait bir sekme. Bir oyun en fazla birinde olur.
+Platforms	Platformlar
+Platinum	Platin
+Play	Oyna
+Play on	Şurada oyna
+Play on…	Şurada oyna…
+Play time uses exact app pause times	Oyun süresi tam uygulama duraklatma zamanlarını kullanır
+Play time's up	Oyun süren doldu
+Play trailers	Fragmanları oynat
+Play with	Şununla oyna
+Play with…	Şununla oyna…
+Play your PC games here	PC oyunlarını burada oyna
+Playable	Oynanabilir
+Played last	Son oynanan
+Played this week	Bu hafta oynanan
+Player	Oyuncu
+Player 1	Oyuncu 1
+Players	Oyuncular
+Playing	Oynanıyor
+Plays well	İyi çalışıyor
+Playtime	Oyun süresi
+Playtime 45 h   ·   Last played Today	Oyun süresi 45 sa   ·   Son oynama Bugün
+Playtime, last played and platform.	Oyun süresi, son oynama ve platform.
+Plugged in, it runs from the charger and leaves the battery alone.	Prizdeyken şarj aletinden çalışır ve pile dokunmaz.
+Pocket handheld	Cep konsolu
+Points	Puan
+Polish złoty	Polonya zlotisi
+Power saving	Güç tasarrufu
+Press A again to restart	Yeniden başlatmak için tekrar A'ya bas
+Press A again to restart Lumen	Lumen'i yeniden başlatmak için tekrar A'ya bas
+Press A again to shut down	Kapatmak için tekrar A'ya bas
+Press Home twice to go home	Ana ekrana gitmek için Home'a iki kez bas
+Press Y on a game and choose Add to collection.	Bir oyunda Y'ye bas ve Koleksiyona ekle'yi seç.
+Press Y on a game and turn Favourite on.	Bir oyunda Y'ye bas ve Favori'yi aç.
+Press Y on a game and turn Hidden on.	Bir oyunda Y'ye bas ve Gizli'yi aç.
+Previous	Önceki
+Previous / next	Önceki / sonraki
+Price	Fiyat
+Privileged access	Ayrıcalıklı erişim
+Privileged backend is installed but not running; Tier 0 features only	Ayrıcalıklı arka uç yüklü ama çalışmıyor; yalnızca Tier 0 özellikleri
+Privileged backend needs permission	Ayrıcalıklı arka uç izin istiyor
+Products	Ürünler
+Profile	Profil
+Profiles	Profiller
+Profiles, sign-ins, theme and library stay.	Profiller, girişler, tema ve kütüphane kalır.
+Progress cards	İlerleme kartları
+PULSE and ClusterTune are both installed. Both control CPU/GPU; keep only one active.	PULSE ve ClusterTune ikisi de yüklü. İkisi de CPU/GPU'yu yönetir; yalnızca birini etkin tut.
+Pure black behind the menus instead of the wallpaper.	Menülerin arkasında duvar kağıdı yerine saf siyah.
+Purple	Mor
+Qatari riyal	Katar riyali
+QR code for iiSU Accounts	iiSU Accounts için QR kod
+QR code for the RetroAchievements settings page	RetroAchievements ayarlar sayfası için QR kod
+QR code for the Steam Web API key page	Steam Web API anahtarı sayfası için QR kod
+QR code for the SteamGridDB API page	SteamGridDB API sayfası için QR kod
+QR codes	QR kodlar
+Quiet	Sessiz
+Rarest first	En nadir önce
+Rarest unlocked	En nadir açılan
+Read	Okundu
+Read with the ROMs folder: a folder per system, or one system's own folder.	ROM klasörüyle okunur: sistem başına bir klasör ya da bir sistemin kendi klasörü.
+Reads the games GameNative, DroidDeck and your ROMs folder hold.	GameNative, DroidDeck ve ROM klasörünün tuttuğu oyunları okur.
+Ready	Hazır
+Recently added	Son eklenenler
+Recently Changed	Son Değişenler
+Recently played	Son oynananlar
+Recently unlocked	Son açılanlar
+Recommended	Önerilen
+Recommended. Lets Lumen pause games fully, notice when one closes and keep its loading screen on.	Önerilir. Lumen'in oyunları tamamen duraklatmasını, kapandığını fark etmesini ve yükleme ekranını açık tutmasını sağlar.
+Red	Kırmızı
+Reduce motion	Hareketi azalt
+Refresh	Yenile
+Refresh rate	Yenileme hızı
+Refresh screenshots	Ekran görüntülerini yenile
+Released	Çıkış tarihi
+Remove	Kaldır
+Remove folder	Klasörü kaldır
+Remove from library	Kütüphaneden kaldır
+Remove key	Anahtarı kaldır
+Remove picture	Resmi kaldır
+Remove PIN	PIN'i kaldır
+Remove this picture?	Bu resim kaldırılsın mı?
+Remove Web API key	Web API anahtarını kaldır
+Removed from library	Kütüphaneden kaldırıldı
+Rename	Yeniden adlandır
+Rename collection	Koleksiyonu yeniden adlandır
+Rename platform	Platformu yeniden adlandır
+Report a problem	Sorun bildir
+Report copied	Rapor kopyalandı
+Rescan	Yeniden tara
+Reset	Sıfırla
+Reset Lumen settings	Lumen ayarlarını sıfırla
+Reset Lumen settings?	Lumen ayarları sıfırlansın mı?
+Reset order	Sırayı sıfırla
+Restart	Yeniden başlat
+Restart Lumen	Lumen'i yeniden başlat
+Restart?	Yeniden başlatılsın mı?
+Restore	Geri yükle
+Restore settings	Ayarları geri yükle
+Resume	Devam et
+Resume downloads	İndirmeleri sürdür
+Retake	Yeniden çek
+RetroAchievements didn't accept that username and key.	RetroAchievements bu kullanıcı adını ve anahtarı kabul etmedi.
+RetroAchievements has no achievements for this game.	RetroAchievements'ta bu oyun için başarım yok.
+RetroAchievements is busy. Try again in a minute.	RetroAchievements meşgul. Bir dakika sonra tekrar dene.
+RetroAchievements sent something Lumen can't read.	RetroAchievements, Lumen'in okuyamadığı bir şey gönderdi.
+Return to Android	Android'e dön
+RomM isn't available.	RomM kullanılamıyor.
+RomM server	RomM sunucusu
+ROMs folder	ROM klasörü
+Running	Çalışıyor
+Sale ends 	İndirim bitişi: 
+Saudi riyal	Suudi riyali
+Save	Kaydet
+Saving	Kaydediliyor
+Saving the sign-in	Giriş kaydediliyor
+Scanned. Approve the sign-in on your phone.	Tarandı. Girişi telefonunda onayla.
+Screen off	Ekran kapalı
+Screen PWM	Ekran PWM
+Screen recording	Ekran kaydı
+Screen timeout	Ekran zaman aşımı
+Screenshot	Ekran görüntüsü
+Screenshot saved	Ekran görüntüsü kaydedildi
+Screenshots	Ekran görüntüleri
+Scroll speed	Kaydırma hızı
+Search	Ara
+Search apps	Uygulama ara
+Second screen	İkinci ekran
+See more	Daha fazlasını gör
+Select	Seç
+Selected game	Seçili oyun
+Server	Sunucu
+Session card	Oturum kartı
+Session ended	Oturum bitti
+Set	Ayarlandı
+Set up	Kur
+Set up again	Yeniden kur
+Set up your RomM server in Game sources first.	Önce Oyun kaynakları'nda RomM sunucunu kur.
+Settings	Ayarlar
+Settings backed up	Ayarlar yedeklendi
+Settings restored	Ayarlar geri yüklendi
+Settings, favourites and your theme stay as they are.	Ayarlar, favoriler ve teman olduğu gibi kalır.
+Settings, favourites, hidden games and collections. Sign-ins aren't saved.	Ayarlar, favoriler, gizli oyunlar ve koleksiyonlar. Girişler kaydedilmez.
+Setup	Kurulum
+Setup check	Kurulum kontrolü
+Shared games show once they're installed in GameNative or DroidDeck.	Paylaşılan oyunlar GameNative ya da DroidDeck'te yüklenince görünür.
+Shelf	Raf
+Shizuku off	Shizuku kapalı
+Shizuku on	Shizuku açık
+Short	Kısa
+Shortcuts	Kısayollar
+Show	Göster
+Show another of SteamGridDB's square pictures on its tile.	Karosunda SteamGridDB'nin başka bir kare resmini göster.
+Show on home	Ana ekranda göster
+Show on Spotlight	Spotlight'ta göster
+Shows the selected game's art on the other screen.	Seçili oyunun görselini diğer ekranda gösterir.
+Shows your Steam games, and your Steam Family's installed ones, in the GameNative tab.	Steam oyunlarını ve Steam Ailenin yüklü oyunlarını GameNative sekmesinde gösterir.
+Shuffle	Karıştır
+Shuffle my wallpapers	Duvar kağıtlarımı karıştır
+Shut down	Kapat
+Shut down?	Kapatılsın mı?
+Sign in	Giriş yap
+Sign in again	Tekrar giriş yap
+Sign in and copy your Web API key under Keys.	Giriş yap ve Keys altındaki Web API anahtarını kopyala.
+Sign in by 	Son giriş tarihi: 
+Sign in to RetroAchievements in Settings > Users and Accounts to see them.	Görmek için Ayarlar > Kullanıcılar ve Hesaplar'dan RetroAchievements'a giriş yap.
+Sign in to Steam	Steam'e giriş yap
+Sign in to Steam (Settings > Users and Accounts) to see them.	Görmek için Steam'e giriş yap (Ayarlar > Kullanıcılar ve Hesaplar).
+Sign in to Steam again in Settings.	Ayarlar'dan Steam'e tekrar giriş yap.
+Sign in to Steam again to keep achievements up to date.	Başarımları güncel tutmak için Steam'e tekrar giriş yap.
+Sign in to Steam again to see your family's games.	Ailenin oyunlarını görmek için Steam'e tekrar giriş yap.
+Sign in to Steam in Settings first.	Önce Ayarlar'dan Steam'e giriş yap.
+Sign in to Steam, or allow folder access to use GameNative's Frontend Sync.	Steam'e giriş yap ya da GameNative'in Frontend Sync özelliği için klasör erişimine izin ver.
+Sign in with its Sunshine or Apollo login.	Sunshine ya da Apollo girişiyle oturum aç.
+Sign in with Steam	Steam ile giriş yap
+Sign in with Steam to see which ones you've unlocked.	Hangilerini açtığını görmek için Steam ile giriş yap.
+Sign in with Steam, then generate an API key.	Steam ile giriş yap, sonra bir API anahtarı oluştur.
+Sign in, then copy the iiDB API key from your profile.	Giriş yap, sonra profilindeki iiDB API anahtarını kopyala.
+Sign in, type any domain name, then choose Register.	Giriş yap, herhangi bir alan adı yaz, sonra Register'ı seç.
+Sign out	Çıkış yap
+Sign out of RetroAchievements	RetroAchievements'tan çıkış yap
+Signed in	Giriş yapıldı
+Silver	Gümüş
+Singapore dollar	Singapur doları
+Skip	Atla
+Sleep	Uyku
+Sleep?	Uyutulsun mu?
+Slow	Yavaş
+Slow charging is gentler on the battery.	Yavaş şarj pile daha nazik davranır.
+Small	Küçük
+Smart	Akıllı
+Social	Sosyal
+Something went wrong. Try again later.	Bir şeyler ters gitti. Daha sonra tekrar dene.
+Sort	Sırala
+Sort automatically	Otomatik sırala
+Sort by	Sıralama ölçütü
+Sound	Ses
+Sound effects	Ses efektleri
+Sound volume	Ses seviyesi
+Sounds	Sesler
+Source logos	Kaynak logoları
+South African rand	Güney Afrika randı
+Spin again	Tekrar çevir
+Spotlight cards	Spotlight kartları
+Spotlight order	Spotlight sırası
+Square art	Kare görsel
+Square art needs a key	Kare görsel için anahtar gerekli
+Square tile art and missing covers come from SteamGridDB. Get a free key at steamgriddb.com > Preferences > API.	Kare karo görselleri ve eksik kapaklar SteamGridDB'den gelir. steamgriddb.com > Preferences > API'den ücretsiz anahtar al.
+Square tile art, logos and missing covers.	Kare karo görselleri, logolar ve eksik kapaklar.
+Start Shizuku, then connect.	Shizuku'yu başlat, sonra bağlan.
+Start-up	Açılış
+Start-up animation	Açılış animasyonu
+Start-up sound	Açılış sesi
+Starting filter	Başlangıç filtresi
+Starts with a different one of your own wallpapers each time.	Her seferinde kendi duvar kağıtlarından farklı biriyle başlar.
+Status	Durum
+Steam account	Steam hesabı
+Steam assets	Steam varlıkları
+Steam couldn't be reached.	Steam'e ulaşılamadı.
+Steam didn't list the PC's games	Steam PC'nin oyunlarını listelemedi
+Steam didn't list your Steam clients	Steam, Steam istemcilerini listelemedi
+Steam didn't send the achievements	Steam başarımları göndermedi
+Steam didn't send your achievements	Steam başarımlarını göndermedi
+Steam didn't send your family	Steam aileni göndermedi
+Steam didn't send your family's games	Steam ailenin oyunlarını göndermedi
+Steam didn't send your family's games. A tries again.	Steam ailenin oyunlarını göndermedi. A tekrar dener.
+Steam didn't send your games	Steam oyunlarını göndermedi
+Steam didn't start a sign-in	Steam giriş başlatmadı
+Steam Family	Steam Ailesi
+Steam games	Steam oyunları
+Steam games (Steam must be open on the PC), its Playnite games and games in its folders.	Steam oyunları (PC'de Steam açık olmalı), Playnite oyunları ve klasörlerindeki oyunlar.
+Steam games you haven't installed leave the library.	Yüklemediğin Steam oyunları kütüphaneden çıkar.
+Steam Guard > Scan a QR code	Steam Guard > QR kodu tara
+Steam is limiting sign-in renewals. Lumen tries again later.	Steam giriş yenilemelerini sınırlıyor. Lumen daha sonra tekrar dener.
+Steam library	Steam kütüphanesi
+Steam refused the sign-in	Steam girişi reddetti
+Steam sign-in QR code	Steam giriş QR kodu
+Steam stopped the sign-in	Steam girişi durdurdu
+Steam Web API key	Steam Web API anahtarı
+Steam: your games	Steam: oyunların
+SteamGridDB art without a personal key.	Kişisel anahtar olmadan SteamGridDB görselleri.
+SteamGridDB cover	SteamGridDB kapağı
+SteamGridDB hero	SteamGridDB hero görseli
+SteamGridDB images	SteamGridDB görselleri
+SteamGridDB key	SteamGridDB anahtarı
+SteamGridDB logo	SteamGridDB logosu
+SteamGridDB lookup	SteamGridDB araması
+SteamGridDB search	SteamGridDB araması
+Stick lights	Çubuk ışıkları
+Still downloading	Hâlâ indiriliyor
+Still waiting	Hâlâ bekleniyor
+Stop	Durdur
+Stop charging at 80%	Şarjı %80'de durdur
+Stop downloads?	İndirmeler durdurulsun mu?
+Storage	Depolama
+Store	Mağaza
+Store apps	Mağaza uygulamaları
+Store currency	Mağaza para birimi
+Store opens on	Mağazanın açılış sayfası
+Store trailers	Mağaza fragmanları
+Streamed while you browse · nothing kept	Gezinirken akış olarak oynar · hiçbir şey saklanmaz
+Streaming	Akış
+Streams with	Akış uygulaması
+Surprise me	Beni şaşırt
+Swap A and B	A ve B'yi değiştir
+Swiss franc	İsviçre frangı
+Switch profile	Profil değiştir
+Switch to	Şuna geç
+Switch user	Kullanıcı değiştir
+Sync now	Şimdi eşitle
+Syncing	Eşitleniyor
+Syncing…	Eşitleniyor…
+System	Sistem
+System check failed	Sistem kontrolü başarısız
+System controls	Sistem kontrolleri
+System default	Sistem varsayılanı
+System software	Sistem yazılımı
+System status	Sistem durumu
+Tab order	Sekme sırası
+Tap Scan a QR code and point it here	QR kodu tara'ya dokun ve buraya tut
+Tap the shield (Steam Guard)	Kalkana (Steam Guard) dokun
+Teal	Deniz mavisi
+Text size	Yazı boyutu
+Thai baht	Tayland bahtı
+That download isn't Lumen, so Android kept the one you have.	O indirme Lumen değil, bu yüzden Android mevcut olanı tuttu.
+The app and its data are deleted.	Uygulama ve verileri silinir.
+The background art shifts a little as you tilt the device.	Cihazı eğdikçe arka plan görseli biraz kayar.
+The capability probe returned nothing.	Yetenek yoklaması bir şey döndürmedi.
+The clipboard is empty.	Pano boş.
+The clipboard is empty. Copy the key on iiSU Accounts first.	Pano boş. Önce iiSU Accounts'ta anahtarı kopyala.
+The clipboard is empty. Copy the key on retroachievements.org first.	Pano boş. Önce retroachievements.org'da anahtarı kopyala.
+The clipboard is empty. Copy the key on steamcommunity.com first.	Pano boş. Önce steamcommunity.com'da anahtarı kopyala.
+The clipboard is empty. Copy the key on steamgriddb.com first.	Pano boş. Önce steamgriddb.com'da anahtarı kopyala.
+The code expired.	Kodun süresi doldu.
+The code expired. Switch tabs and back for a new one.	Kodun süresi doldu. Yenisi için sekme değiştirip geri dön.
+The connection to GitHub failed. Try again later.	GitHub bağlantısı başarısız oldu. Daha sonra tekrar dene.
+The download stopped.	İndirme durdu.
+The emulator	Emülatör
+The emulator closed it	Emülatör kapattı
+The game's name	Oyunun adı
+The games stay in your library.	Oyunlar kütüphanende kalır.
+The install was cancelled.	Yükleme iptal edildi.
+The intent carries no pin request	İstek sabitleme içermiyor
+The latest release has no version number.	Son sürümün sürüm numarası yok.
+The loading screen over games, B to cancel a launch, and Close game. Turns on by itself with Shizuku.	Oyunların üstünde yükleme ekranı, başlatmayı iptal etmek için B ve oyunu kapatma. Shizuku ile kendiliğinden açılır.
+The Moonlight shortcut is not a game shortcut	Moonlight kısayolu bir oyun kısayolu değil
+The PC's certificate couldn't be read.	PC'nin sertifikası okunamadı.
+The pin request is no longer valid	Sabitleme isteği artık geçerli değil
+The PINs didn't match	PIN'ler eşleşmedi
+The sign-in stays encrypted on this device and is used only to list your games.	Giriş bu cihazda şifreli kalır ve yalnızca oyunlarını listelemek için kullanılır.
+The username and password of Sunshine or Apollo's web page.	Sunshine ya da Apollo web sayfasının kullanıcı adı ve parolası.
+Their favourites and playtime are deleted.	Favorileri ve oyun süreleri silinir.
+Theme	Tema
+Theme and Display	Tema ve Ekran
+Theme and wallpaper	Tema ve duvar kağıdı
+Theme art	Tema görseli
+Theme's own	Temanın kendi
+There isn't enough space for it.	Bunun için yeterli alan yok.
+This clip can't be played here.	Bu klip burada oynatılamıyor.
+This device	Bu cihaz
+This device does not offer a home app role	Bu cihaz ana ekran uygulaması rolü sunmuyor
+This device has no audio service	Bu cihazda ses hizmeti yok
+This device has no clipboard	Bu cihazda pano yok
+This game is no longer in your library	Bu oyun artık kütüphanende değil
+This game isn't on your RomM server.	Bu oyun RomM sunucunda yok.
+This game only	Yalnızca bu oyun
+This profile goes back to the account the others use.	Bu profil diğerlerinin kullandığı hesaba geri döner.
+This release has no app to download. Get it from GitHub instead.	Bu sürümde indirilecek uygulama yok. GitHub'dan al.
+This session	Bu oturum
+Thumbnail	Küçük resim
+Tile	Karo
+Tile size	Karo boyutu
+Tilt parallax	Eğme paralaksı
+Title	Başlık
+Today	Bugün
+Tools	Araçlar
+Top bar	Üst çubuk
+Top sellers	En çok satanlar
+Total	Toplam
+Touch vibration	Dokunma titreşimi
+Trailer	Fragman
+Trailer audio	Fragman sesi
+Trailer cache	Fragman önbelleği
+Trailer delay	Fragman gecikmesi
+Trailer poster	Fragman kapağı
+Trailer sound	Fragman sesi
+Trailer sound off	Fragman sesi kapalı
+Trailers	Fragmanlar
+Triggers	Tetikler
+Trophies	Kupalar
+Try again	Tekrar dene
+Try again in an hour	Bir saat sonra tekrar dene
+Try the other if the screen whines or flickers.	Ekran vızıldarsa ya da titrerse diğerini dene.
+Turn it on, then sync.	Aç, sonra eşitle.
+Turn off	Kapat
+Turn on	Aç
+Turn on or off	Aç ya da kapat
+Type a game's name	Bir oyunun adını yaz
+Type a setting's name	Bir ayarın adını yaz
+UAE dirham	BAE dirhemi
+UI size	Arayüz boyutu
+Ukrainian hryvnia	Ukrayna grivnası
+Unavailable	Kullanılamıyor
+Under 1 min	1 dk'dan az
+Under a minute	Bir dakikadan az
+Unhide	Göster
+Uninstall	Kaldır
+Unknown	Bilinmiyor
+Unlocked	Açıldı
+Unlocked 	Açıldı: 
+Unlocked in hardcore 	Hardcore'da açıldı: 
+Unmute	Sesi aç
+Unpin from home	Ana ekrandan kaldır
+Unpinned from home	Ana ekrandan kaldırıldı
+Unsaved progress is lost.	Kaydedilmemiş ilerleme kaybolur.
+Up to date	Güncel
+Update available	Güncelleme var
+Update check	Güncelleme denetimi
+Update games automatically	Oyunları otomatik güncelle
+Update Lumen	Lumen'i güncelle
+Update notifications	Güncelleme bildirimleri
+Update now	Şimdi güncelle
+US dollar	ABD doları
+US dollar, Middle East prices	ABD doları, Orta Doğu fiyatları
+Usage access	Kullanım erişimi
+Use automatic art	Otomatik görseli kullan
+Use it	Kullan
+Use Lumen as home	Lumen'i ana ekran yap
+Use ROMs folder	ROM klasörünü kullan
+Use this currency	Bu para birimini kullan
+Use this folder	Bu klasörü kullan
+User	Kullanıcı
+Username	Kullanıcı adı
+Username (empty with a token)	Kullanıcı adı (jetonla boş)
+Users	Kullanıcılar
+Users and Accounts	Kullanıcılar ve Hesaplar
+Vibration	Titreşim
+Vietnamese dong	Vietnam dongu
+View	Görünüm
+Visual design	Görsel tasarım
+Volume	Ses
+Waiting for Shizuku.	Shizuku bekleniyor.
+Waiting for your phone	Telefonun bekleniyor
+Wallpaper	Duvar kağıdı
+Wallpaper set	Duvar kağıdı ayarlandı
+Wallpapers folder	Duvar kağıtları klasörü
+Web API key	Web API anahtarı
+Web page	Web sayfası
+What should we call you?	Sana nasıl hitap edelim?
+What's new	Yenilikler
+When low	Azalınca
+Which app?	Hangi uygulama?
+Which system?	Hangi sistem?
+White	Beyaz
+Who's playing?	Kim oynuyor?
+Wi-Fi · Connected	Wi-Fi · Bağlı
+With the name	Adıyla
+With Vibepollo on the PC, Lumen also links its Playnite library and finds games in its folders, 	PC'de Vibepollo varken Lumen, Playnite kütüphanesini de bağlar ve klasörlerindeki oyunları bulur, 
+Wrong folder	Yanlış klasör
+Wrong PIN	Yanlış PIN
+Yes	Evet
+Yesterday	Dün
+You can come back to this in Settings > System > Setup check.	Buna daha sonra Ayarlar > Sistem > Kurulum kontrolü'nden dönebilirsin.
+You've played them all	Hepsini oynadın
+Your activity	Etkinliğin
+Your captures	Yakalamaların
+Your feeds	Akışların
+Your folder	Klasörün
+Your games	Oyunların
+Your games and the system launcher are untouched.	Oyunların ve sistem başlatıcısı olduğu gibi kalır.
+Your own picture as the background.	Arka plan olarak kendi resmin.
+Your own pictures: choose their folder with View.	Kendi resimlerin: klasörlerini View ile seç.
+Your picture	Senin resmin
+Your profile	Profilin
+Your RomM library: its games show in Emulators and download into the ROMs folder.	RomM kütüphanen: oyunları Emülatörler'de görünür ve ROM klasörüne iner.
+Your RomM server's address and your RomM username and password. A client API token (rmm_…) works in place of the password, with no username.	RomM sunucunun adresi, RomM kullanıcı adın ve parolan. Parola yerine kullanıcı adı olmadan bir istemci API jetonu (rmm_…) da çalışır.
+Your screenshot	Ekran görüntün
+Your Steam game details are private. Make them public in Steam's privacy settings.	Steam oyun ayrıntıların gizli. Steam'in gizlilik ayarlarından herkese açık yap.
+Your Steam games show in the GameNative tab.	Steam oyunların GameNative sekmesinde görünür.
+Your wallpapers	Duvar kağıtların
+Yuzu-based (Eden, Citron)	Yuzu tabanlı (Eden, Citron)
+Zoom in	Yakınlaştır
+Zoom out	Uzaklaştır
+$count games	{0} oyun
+$count systems	{0} sistem
+$days days ago	{0} gün önce
+$found games installed	{0} oyun yüklü
+$installed installed 	{0} yüklü 
+$installed INSTALLED  ·  $never NEVER PLAYED	{0} YÜKLÜ  ·  {1} HİÇ OYNANMADI
+$it players	{0} oyuncu
+$minutes min	{0} dk
+$monthName so far	{0} başından beri
+$n articles	{0} makale
+$n games	{0} oyun
+$points points	{0} puan
+$sources sources	{0} kaynak
+$title isn't on this device's storage, so ${emulatorName(emulator.packageName)} can't open it	{0} bu cihazın depolamasında değil, bu yüzden {1} açamıyor
+$title isn't on this device's storage, so RetroArch can't open it	{0} bu cihazın depolamasında değil, bu yüzden RetroArch açamıyor
+$unlocked of $total unlocked	{1} başarımdan {0} açıldı
+$week games this week	bu hafta {0} oyun
+${account.gameCount} games added to your library	Kütüphanene {0} oyun eklendi
+${account.syncError} A in Settings > Users and Accounts tries again.	{0} Ayarlar > Kullanıcılar ve Hesaplar'da A tekrar dener.
+${best.title} is ${best.price} on ${best.storeName}, down from ${best.oldPrice}.	{0}, {2} mağazasında {1}; önceki fiyat {3}.
+${finished.title} is ready to play	{0} oynamaya hazır
+${free.size} free games this week	Bu hafta {0} ücretsiz oyun
+${game.title} cannot be launched	{0} başlatılamıyor
+${game.title} has no launcher activity	{0} için başlatıcı etkinliği yok
+${game.title} has no valid GameNative app id	{0} için geçerli bir GameNative uygulama kimliği yok
+${game.title} is for a system Lumen doesn't know	{0}, Lumen'in tanımadığı bir sistem için
+${game.title}'s shortcut is gone. Add it again from its app.	{0} kısayolu artık yok. Uygulamasından tekrar ekle.
+${host.name} is offline	{0} çevrimdışı
+${it.unlocked} of ${it.total} trophies	{1} kupadan {0}
+${items.count { it.ready || it.optional }} of ${items.size} ready	{1} adımdan {0} hazır
+${kind.label} from ${source.label}	{1} kaynağından {0}
+${kind.label} from device	Cihazdan {0}
+${kind.label} set	{0} ayarlandı
+${left.size} left	{0} kaldı
+${minutes / (24 * 60)} days ago	{0} gün önce
+${minutes / 60} h ago	{0} sa önce
+${minutes.coerceAtLeast(1)} min	{0} dk
+${ms / 1000.0} seconds	{0} saniye
+${ms / 1000} seconds	{0} saniye
+${playHours(millis)} played	{0} oynandı
+${providerLabel(game)} is not installed or cannot open ${game.title}	{0} yüklü değil ya da {1} oyununu açamıyor
+${rarity(it)}% of players	Oyuncuların %{0}'i
+${rarity(it)}% of players have it	Oyuncuların %{0}'inde var
+${result.gameCount} games	{0} oyun
+${sessions.count} sessions	{0} oturum
+${short(it)} left today	Bugün {0} kaldı
+${signedIn.gameCount} games added	{0} oyun eklendi
+${source.label} has none for that name.	{0} bu ad için bir şey bulamadı.
+${source.label} has none for this game. Press Y to search another name.	{0} bu oyun için bir şey bulamadı. Başka bir ad aramak için Y'ye bas.
+${state.gameCount} games. A reloads them.	{0} oyun. A yeniden yükler.
+${state.syncError} A tries again.	{0} A tekrar dener.
+A Steam Web API key is $KEY_LENGTH characters: digits 0-9 and letters A-F.	Steam Web API anahtarı {0} karakterdir: 0-9 rakamları ve A-F harfleri.
+A SteamGridDB key is $KEY_LENGTH characters: digits 0-9 and letters a-f.	SteamGridDB anahtarı {0} karakterdir: 0-9 rakamları ve a-f harfleri.
+Add installed games to ${host.name}	Yüklü oyunları {0} cihazına ekle
+Added ${steam.added} of ${steam.total}.	{1} oyundan {0} eklendi.
+Added ${steam.added}. ${steam.error}	{0} eklendi. {1}
+Added to ${made.name}	{0} koleksiyonuna eklendi
+Adding ${steam.done + 1} of ${steam.total}…	{1} oyundan {0}. ekleniyor…
+Adding games from ${host.name}	{0} cihazından oyunlar ekleniyor
+Adding installed games to ${host.name}	Yüklü oyunlar {0} cihazına ekleniyor
+Android blocked Lumen from opening ${game.title}	Android, Lumen'in {0} oyununu açmasını engelledi
+Automatic · ${gamesLabel(state.games)}	Otomatik · {0}
+Bluetooth · $it	Bluetooth · {0}
+Buy on ${item.storeName}	{0} mağazasından satın al
+Can't reach ${source.label}.	{0} kaynağına ulaşılamıyor.
+Checking your games… ${state.checked} of ${state.total}	Oyunların kontrol ediliyor… {1} oyundan {0}
+Choose ${kind.label.lowercase()} from iiDB	iiDB'den {0} seç
+Choose ${kind.label.lowercase()} from SteamGridDB	SteamGridDB'den {0} seç
+Close ${last.title}?	{0} kapatılsın mı?
+Close ${open.title}?	{0} kapatılsın mı?
+Connected · ${gamesLabel(state.games)}	Bağlı · {0}
+Couldn't remove ${game.title}	{0} kaldırılamadı
+Couldn't rename ${game.title}	{0} yeniden adlandırılamadı
+Couldn't restore ${game.title}	{0} geri yüklenemedi
+Couldn't start ${game.title}	{0} başlatılamadı
+Couldn't update ${game.title}	{0} güncellenemedi
+Daily limit ${kids.limit.label}	Günlük sınır {0}
+Delete ${collection.name}?	{0} silinsin mi?
+Downloading ${current.title} · ${current.percent}%	{0} indiriliyor · %{1}
+Downloading · ${mediaCount(state.done, state.total)}	İndiriliyor · {0}
+DroidDeck's game files are in the $folder folder inside this one. Choose that folder.	DroidDeck'in oyun dosyaları bunun içindeki {0} klasöründe. O klasörü seç.
+Found ${first.name}	{0} bulundu
+Found ${treeFolderLabel(folders.romsFound)} on this device: $PICKER_STEPS	Bu cihazda {0} bulundu: {1}
+Found ${treeFolderLabel(state.folder)} on this device: ${PICKER_STEPS}	Bu cihazda {0} bulundu: {1}
+Free from $it	Ücretsiz: {0}
+Free until $it	{0} tarihine kadar ücretsiz
+GameNative runs one game at a time. Unsaved progress in ${open.title} is lost.	GameNative aynı anda bir oyun çalıştırır. {0} içindeki kaydedilmemiş ilerleme kaybolur.
+Get ${recovery.name}	{0} edin
+Get it free on ${item.storeName}	{0} mağazasında ücretsiz al
+Getting ${kind.label.lowercase()}	{0} getiriliyor
+GitHub answered with error ${answer.code}.	GitHub {0} hatasıyla yanıt verdi.
+Icon for ${platform.name}	{0} için simge
+In DroidDeck's Games page, press the sync icon at the top right, then Sync all game files to folder, and pick ${treeFolderLabel(folder)}.	DroidDeck'in Games sayfasında sağ üstteki eşitleme simgesine bas, sonra Sync all game files to folder'ı seç ve {0} klasörünü seç.
+In GameNative, open Settings > Interface > Frontend Sync and choose ${treeFolderLabel(folder)}.	GameNative'de Settings > Interface > Frontend Sync'i aç ve {0} klasörünü seç.
+Last played $it	Son oynama {0}
+Lumen can add the Steam games installed on ${host.name}.	Lumen, {0} cihazında yüklü Steam oyunlarını ekleyebilir.
+Lumen copies the title so you can paste it into $app's search.	Lumen başlığı kopyalar, böylece {0} aramasına yapıştırabilirsin.
+Lumen doesn't play $systemId games.	Lumen {0} oyunlarını oynatmaz.
+More from ${item.storeName}	{0} mağazasından daha fazlası
+Most played: ${it.title} (${playHours(it.entry.totalPlayMillis)})	En çok oynanan: {0} ({1})
+New from ${fromGame.game}	{0} oyunundan yeni
+Next ${kind.label.lowercase()} from SteamGridDB	SteamGridDB'den sonraki {0}
+No ${filter.label} games here	Burada {0} oyun yok
+No ${kind.label.lowercase()} found	{0} bulunamadı
+No ${source.label()} games yet	Henüz {0} oyunu yok
+No emulator for ${system.name} is installed. Install $apps.	{0} için yüklü emülatör yok. {1} yükle.
+No games from ${host.name}	{0} cihazından oyun yok
+No games in ${tab.label} yet	Henüz {0} içinde oyun yok
+No games on ${host.name} yet	{0} cihazında henüz oyun yok
+No Sunshine or Apollo PC answered at ${address.text}.	{0} adresinde Sunshine ya da Apollo PC yanıt vermedi.
+Not added: ${result.reason}	Eklenmedi: {0}
+Nothing from ${tab.label}	{0} içinde bir şey yok
+Nothing in ${filter.label} yet	Henüz {0} içinde bir şey yok
+Offline: prices from ${storeAgo(state.loadedAt)} ago	Çevrimdışı: fiyatlar {0} önceki
+Open $app	{0} uygulamasını aç
+Open $name	{0} aç
+Open ${shown.label} once to see it here	Burada görmek için {0} uygulamasını bir kez aç
+Open ${source.label()}	{0} aç
+Open Steam on ${cfg.hostName} to add its games.	Oyunlarını eklemek için {0} cihazında Steam'i aç.
+Opens ${game.source.label()} to install it.	Yüklemek için {0} uygulamasını açar.
+Paste it into a new issue at ${dev.odinportal.lumen.home.report.ISSUES_LABEL}.	{0} adresinde yeni bir issue'ya yapıştır.
+Paused · $count	Duraklatıldı · {0}
+Pauses trailers, songs, effects and downloads, and keeps 60 Hz. When low: ${BatterySaver.LOW_PERCENT}% or less, unplugged.	Fragmanları, şarkıları, efektleri ve indirmeleri duraklatır ve 60 Hz'de tutar. Azalınca: %{0} ya da daha az, prizde değilken.
+Platform: ${it.name}	Platform: {0}
+Player ${book.profiles.size + 1}	Oyuncu {0}
+Player ${maxOf(1, book.profiles.size) + 1}	Oyuncu {0}
+Playing for ${short(it)}	{0} süredir oynuyor
+Put games in a folder per system in ${treeFolderLabel(folders.roms)} (nes, snes, gba, psx, psp...).	Oyunları {0} içinde sistem başına bir klasöre koy (nes, snes, gba, psx, psp...).
+Put games in a folder per system in ${treeFolderLabel(state.folder)} (nes, snes, gba, psx…).	Oyunları {0} içinde sistem başına bir klasöre koy (nes, snes, gba, psx…).
+Remove ${game.title}?	{0} kaldırılsın mı?
+Remove ${profile.name}?	{0} kaldırılsın mı?
+Removes ${amount}art and cached trailers.	{0}görselleri ve önbellekteki fragmanları kaldırır.
+RetroAchievements couldn't be read (HTTP ${e.code}).	RetroAchievements okunamadı (HTTP {0}).
+Sale ends $it	İndirim bitişi: {0}
+Search ${search.source.label}	{0} içinde ara
+Search: $query	Arama: {0}
+See it on ${item.storeName}	{0} mağazasında gör
+Sign in to an account only $name uses. The other profiles keep this one.	Yalnızca {0} profilinin kullandığı bir hesaba giriş yap. Diğer profiller bunu tutar.
+Sign in to Steam again by $text to keep achievements up to date.	Başarımları güncel tutmak için {0} tarihine kadar Steam'e tekrar giriş yap.
+Sign in to Steam and Lumen adds the games installed on ${host.name}.	Steam'e giriş yap, Lumen {0} cihazında yüklü oyunları eklesin.
+Signed in as ${signedIn.displayName}. Finding your games…	{0} olarak giriş yapıldı. Oyunların bulunuyor…
+Sort by: ${sort.label}	Sıralama: {0}
+Steam account for $name	{0} için Steam hesabı
+Steam couldn't be reached: ${state.reason}	Steam'e ulaşılamadı: {0}
+Still to do: ${left.joinToString { it.title }}.	Yapılacaklar: {0}.
+Streamed while you browse · cached up to ${cache.label()}	Gezinirken akış olarak oynar · {0} kadar önbelleğe alınır
+The $folderLabel folder could not be listed.	{0} klasörü listelenemedi.
+The file for ${game.title} isn't there any more. It may have been moved or deleted, or its SD card is out.	{0} dosyası artık orada değil. Taşınmış ya da silinmiş olabilir, ya da SD kartı takılı değil.
+The server didn't answer at ${candidate.address}.	Sunucu {0} adresinde yanıt vermedi.
+Today ${short(todayMillis)}	Bugün {0}
+Try again in $locked s	{0} sn sonra tekrar dene
+Try again in $wait s	{0} sn sonra tekrar dene
+Turn on $host	{0} cihazını aç
+Uninstall ${game.title}?	{0} kaldırılsın mı?
+Up to ${best.discount}% off	%{0}'e varan indirim
+Use for all $systemName games	Tüm {0} oyunları için kullan
+You have ${controller.deps.versionName}.	Sende {0} var.
+Your own pictures come from ${treeFolderLabel(ownFolder)}.	Kendi resimlerin {0} klasöründen gelir.
+Your unlocks couldn't be read: $error	Açtıkların okunamadı: {0}
+Language	Dil
+Change it in Android settings > Apps > Lumen.	Android ayarları > Uygulamalar > Lumen içinden değiştir.

@@ -335,6 +335,7 @@ class HomeAliasController(private val context: Context) : HomeAliasControl {
 }
 
 class AndroidSystemActions(private val context: Context) : SystemActions {
+    override fun nextLanguage(): Boolean = dev.odinportal.lumen.home.ui.AppLanguage.next(context)
     private val usageAccess = UsageAccess.create(context)
 
     override fun hasUsageAccess(): Boolean = usageAccess.isGranted()

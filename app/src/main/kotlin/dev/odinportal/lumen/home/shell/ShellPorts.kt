@@ -462,6 +462,8 @@ object NoDeviceControls : DeviceControls {
 }
 
 interface SystemActions {
+    /** Lumen's language moved on to the next choice ([dev.odinportal.lumen.home.ui.AppLanguage]); false when Android can't. */
+    fun nextLanguage(): Boolean = false
     /** Whether Lumen may read app usage (playtime of games started outside Lumen). */
     fun hasUsageAccess(): Boolean
     fun openUsageAccessSettings(): Boolean

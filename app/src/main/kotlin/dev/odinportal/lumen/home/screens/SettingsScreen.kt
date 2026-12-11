@@ -85,6 +85,7 @@ private fun RefreshPolicy.label(): String = when (this) {
 }
 
 object SettingsKeys {
+    const val LANGUAGE = "language"
     const val GAME_SOURCES = "game_sources"
     const val CLOCK_24_HOUR = "clock_24_hour"
     const val TOP_BAR_CLOCK = "top_bar_clock"
@@ -1087,6 +1088,14 @@ fun SettingsScreen(controller: ShellController, entry: BackStackEntry) {
             key = "setup_check",
             label = "Setup check",
             onActivate = { controller.navigate(Destination.SetupCheck) },
+        ),
+        // A goes through System default, English and Türkçe: Android's own per-app language, so Android's Settings shows it too
+        SettingsItem.Action(
+            key = SettingsKeys.LANGUAGE,
+            label = "Language",
+            onActivate = { controller.nextLanguage() },
+            trailingText = dev.odinportal.lumen.home.ui.AppLanguage.label(dev.odinportal.lumen.home.ui.AppLanguage.current(androidx.compose.ui.platform.LocalContext.current)),
+            chevron = false,
         ),
         SettingsItem.Action(
             key = "usage_access",

@@ -1,0 +1,1290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by tools/l10n/generate.py from tools/l10n/tr.tsv: edit that, not this. -->
+<resources>
+    <string name="ui_1_article" formatted="false">1 makale</string>
+    <string name="ui_1_day_ago" formatted="false">1 gün önce</string>
+    <string name="ui_1_game" formatted="false">1 oyun</string>
+    <string name="ui_1_game_installed" formatted="false">1 oyun yüklü</string>
+    <string name="ui_1_game_this_week" formatted="false">bu hafta 1 oyun</string>
+    <string name="ui_1_player" formatted="false">1 oyuncu</string>
+    <string name="ui_1_point" formatted="false">1 puan</string>
+    <string name="ui_1_second" formatted="false">1 saniye</string>
+    <string name="ui_1_session" formatted="false">1 oturum</string>
+    <string name="ui_1_source" formatted="false">1 kaynak</string>
+    <string name="ui_1_system" formatted="false">1 sistem</string>
+    <string name="ui_10_minutes" formatted="false">10 dakika</string>
+    <string name="ui_100_complete" formatted="false">%100 tamamlandı</string>
+    <string name="ui_2_5_seconds" formatted="false">2,5 saniye</string>
+    <string name="ui_20_minutes" formatted="false">20 dakika</string>
+    <string name="ui_24_hour_clock" formatted="false">24 saat biçimi</string>
+    <string name="ui_30_min" formatted="false">30 dk</string>
+    <string name="ui_5_minutes" formatted="false">5 dakika</string>
+    <string name="ui_5_seconds" formatted="false">5 saniye</string>
+    <string name="ui_a_game_is_running" formatted="false">Bir oyun çalışıyor</string>
+    <string name="ui_a_new_preview_is_taken_next_time_it_s_on" formatted="false">Ekranda bir sonraki görünüşünde yeni önizleme alınır</string>
+    <string name="ui_a_tab_of_its_own_on_the_home" formatted="false">Ana ekranda kendine ait bir sekme.</string>
+    <string name="ui_a_web_api_key_is_letters_and_digits_only" formatted="false">Web API anahtarı yalnızca harf ve rakamdan oluşur.</string>
+    <string name="ui_about_credits" formatted="false">Hakkında ve emeği geçenler</string>
+    <string name="ui_access_lost" formatted="false">Erişim kaybedildi</string>
+    <string name="ui_accessibility" formatted="false">Erişilebilirlik</string>
+    <string name="ui_accessibility_service" formatted="false">Erişilebilirlik hizmeti</string>
+    <string name="ui_achievements" formatted="false">Başarımlar</string>
+    <string name="ui_achievements_for_your_roms_your_web_api_" formatted="false">ROM\'ların için başarımlar. Web API anahtarın retroachievements.org/settings adresinde.</string>
+    <string name="ui_activity" formatted="false">Etkinlik</string>
+    <string name="ui_add_another_folder" formatted="false">Başka klasör ekle</string>
+    <string name="ui_add_emulator" formatted="false">Emülatör ekle</string>
+    <string name="ui_add_games_and_lumen_picks_one_for_you" formatted="false">Oyun ekle, Lumen senin için birini seçsin.</string>
+    <string name="ui_add_iidb_key" formatted="false">iiDB anahtarı ekle</string>
+    <string name="ui_add_installed_games" formatted="false">Yüklü oyunları ekle</string>
+    <string name="ui_add_key" formatted="false">Anahtar ekle</string>
+    <string name="ui_add_steamgriddb_key" formatted="false">SteamGridDB anahtarı ekle</string>
+    <string name="ui_add_to_collection" formatted="false">Koleksiyona ekle</string>
+    <string name="ui_add_to_games" formatted="false">Oyunlara ekle</string>
+    <string name="ui_add_to_home_screen_in_an_app_winlator_ga" formatted="false">Bir uygulamada (Winlator, GameHub…) \"Ana ekrana ekle\" oyunu Android\'e ekler.</string>
+    <string name="ui_add_your_steam_games" formatted="false">Steam oyunlarını ekle</string>
+    <string name="ui_added_automatically" formatted="false">Otomatik eklendi</string>
+    <string name="ui_added_to_games" formatted="false">Oyunlara eklendi</string>
+    <string name="ui_added_to_lumen" formatted="false">Lumen\'e eklendi</string>
+    <string name="ui_adding_games" formatted="false">Oyunlar ekleniyor…</string>
+    <string name="ui_address" formatted="false">Adres</string>
+    <string name="ui_address_such_as_192_168_1_20" formatted="false">Adres, örneğin 192.168.1.20</string>
+    <string name="ui_adds_its_favourites_and_hidden_games_to_" formatted="false">Favorilerini ve gizli oyunlarını ROM\'larına ekler.</string>
+    <string name="ui_airplane_mode" formatted="false">Uçak modu</string>
+    <string name="ui_all" formatted="false">Tümü</string>
+    <string name="ui_all_apps" formatted="false">Tüm uygulamalar</string>
+    <string name="ui_all_games" formatted="false">Tüm oyunlar</string>
+    <string name="ui_all_set" formatted="false">Her şey hazır</string>
+    <string name="ui_allow" formatted="false">İzin ver</string>
+    <string name="ui_allow_folder_access_first" formatted="false">Önce klasör erişimine izin ver.</string>
+    <string name="ui_allow_lumen_in_shizuku_and_it_turns_on_b" formatted="false">Shizuku\'da Lumen\'e izin ver, kendiliğinden açılır. Çift Home için de gerekli.</string>
+    <string name="ui_allow_lumen_in_shizuku" formatted="false">Shizuku\'da Lumen\'e izin ver.</string>
+    <string name="ui_allowed" formatted="false">İzin verildi</string>
+    <string name="ui_allowed_games" formatted="false">İzin verilen oyunlar</string>
+    <string name="ui_also_b_to_cancel_a_launch_and_close_game" formatted="false">Ayrıca B ile başlatmayı iptal eder ve oyunu kapatır. Shizuku ile kendiliğinden açılır, yoksa Erişilebilirlik\'ten.</string>
+    <string name="ui_also_on_when_android_s_remove_animations" formatted="false">Android\'in \"Animasyonları kaldır\" ayarı açıkken de açık.</string>
+    <string name="ui_always" formatted="false">Her zaman</string>
+    <string name="ui_always_120_hz" formatted="false">Her zaman 120 Hz</string>
+    <string name="ui_always_60_hz" formatted="false">Her zaman 60 Hz</string>
+    <string name="ui_always_on" formatted="false">Her zaman açık</string>
+    <string name="ui_among_your_most_played" formatted="false">En çok oynadıkların arasında</string>
+    <string name="ui_an_iidb_key_is_letters_and_digits_with_n" formatted="false">iiDB anahtarı boşluk içermeyen harf ve rakamlardan oluşur.</string>
+    <string name="ui_android_asks_you_to_confirm_lumen_starts" formatted="false">Android onay isteyecek. Yüklenince Lumen yeniden başlar.</string>
+    <string name="ui_android_didn_t_install_it" formatted="false">Android yüklemedi.</string>
+    <string name="ui_android_didn_t_take_the_update_allow_lum" formatted="false">Android güncellemeyi almadı. Lumen\'in uygulama yüklemesine izin ver ve tekrar dene.</string>
+    <string name="ui_android_refused_the_pin_request" formatted="false">Android sabitleme isteğini reddetti</string>
+    <string name="ui_android_settings" formatted="false">Android ayarları</string>
+    <string name="ui_android_wallpaper" formatted="false">Android duvar kağıdı</string>
+    <string name="ui_api_key" formatted="false">API anahtarı</string>
+    <string name="ui_approve_on_your_phone" formatted="false">Telefonunda onayla</string>
+    <string name="ui_approve_the_sign_in_on_your_phone" formatted="false">Girişi telefonunda onayla</string>
+    <string name="ui_apps" formatted="false">Uygulamalar</string>
+    <string name="ui_arcade" formatted="false">Atari salonu</string>
+    <string name="ui_arcade_stick" formatted="false">Atari çubuğu</string>
+    <string name="ui_art" formatted="false">Görseller</string>
+    <string name="ui_art_and_downloads" formatted="false">Görseller ve İndirmeler</string>
+    <string name="ui_art_and_trailers_download_only_for_games" formatted="false">Görseller ve fragmanlar yalnızca yüklü oyunlar için indirilir.</string>
+    <string name="ui_art_it_already_found_stays" formatted="false">Daha önce bulunan görseller kalır.</string>
+    <string name="ui_art_details_and_trailers_from_steam_igdb" formatted="false">Steam, IGDB, RAWG ve SteamGridDB\'den görsel, ayrıntı ve fragman.</string>
+    <string name="ui_artwork" formatted="false">Görseller</string>
+    <string name="ui_artwork_server" formatted="false">Görsel sunucusu</string>
+    <string name="ui_as_android_s_setting" formatted="false">Android\'in ayarı gibi.</string>
+    <string name="ui_ask_each_time" formatted="false">Her seferinde sor</string>
+    <string name="ui_asking_steam_for_a_code" formatted="false">Steam\'den kod isteniyor</string>
+    <string name="ui_at_once" formatted="false">Hemen</string>
+    <string name="ui_audio_device" formatted="false">Ses aygıtı</string>
+    <string name="ui_australian_dollar" formatted="false">Avustralya doları</string>
+    <string name="ui_auto_brightness" formatted="false">Otomatik parlaklık</string>
+    <string name="ui_auto_rotate" formatted="false">Otomatik döndürme</string>
+    <string name="ui_automatic" formatted="false">Otomatik</string>
+    <string name="ui_autoplay_a_game_s_trailer_while_it_s_foc" formatted="false">Odaktaki oyunun fragmanı her düzende otomatik oynar. Kapalıyken görsel sabit kalır.</string>
+    <string name="ui_availabilities" formatted="false">Uygunluk</string>
+    <string name="ui_available" formatted="false">Mevcut</string>
+    <string name="ui_b_held" formatted="false">B basılı</string>
+    <string name="ui_back" formatted="false">Geri</string>
+    <string name="ui_back_up_settings" formatted="false">Ayarları yedekle</string>
+    <string name="ui_background" formatted="false">Arka plan</string>
+    <string name="ui_background_music" formatted="false">Arka plan müziği</string>
+    <string name="ui_background_only" formatted="false">Yalnızca arka plan</string>
+    <string name="ui_background_shade" formatted="false">Arka plan gölgesi</string>
+    <string name="ui_backup_and_restore" formatted="false">Yedekleme ve geri yükleme</string>
+    <string name="ui_base_game" formatted="false">Ana oyun</string>
+    <string name="ui_basic" formatted="false">Temel</string>
+    <string name="ui_basic_2" formatted="false">"Temel "</string>
+    <string name="ui_battery" formatted="false">Pil</string>
+    <string name="ui_battery_percentage" formatted="false">Pil yüzdesi</string>
+    <string name="ui_battery_saver" formatted="false">Pil tasarrufu</string>
+    <string name="ui_best_deals" formatted="false">En iyi fırsatlar</string>
+    <string name="ui_best_deals_in_other_stores" formatted="false">Diğer mağazalardaki en iyi fırsatlar</string>
+    <string name="ui_bestsellers" formatted="false">Çok satanlar</string>
+    <string name="ui_biggest_discount" formatted="false">En büyük indirim</string>
+    <string name="ui_blue" formatted="false">Mavi</string>
+    <string name="ui_both" formatted="false">İkisi de</string>
+    <string name="ui_box_art_backgrounds_and_logos_for_your_r" formatted="false">iiSU\'nun oyun veritabanından ROM\'ların için kutu görseli, arka plan ve logo.</string>
+    <string name="ui_box_art_backgrounds_and_logos_for_your_r_2" formatted="false">ROM\'ların için kutu görseli, arka plan ve logo. accounts.iisu.network adresinde giriş yap ve profilindeki iiDB API anahtarını kopyala.</string>
+    <string name="ui_brazilian_real" formatted="false">Brezilya reali</string>
+    <string name="ui_brightness" formatted="false">Parlaklık</string>
+    <string name="ui_british_pound" formatted="false">İngiliz sterlini</string>
+    <string name="ui_broken" formatted="false">Bozuk</string>
+    <string name="ui_bronze" formatted="false">Bronz</string>
+    <string name="ui_browse" formatted="false">Göz at</string>
+    <string name="ui_button_guide" formatted="false">Tuş rehberi</string>
+    <string name="ui_button_layout" formatted="false">Tuş düzeni</string>
+    <string name="ui_bypass_charging" formatted="false">Bypass şarj</string>
+    <string name="ui_can_t_be_opened" formatted="false">Açılamıyor</string>
+    <string name="ui_can_t_reach_retroachievements" formatted="false">RetroAchievements\'a ulaşılamıyor.</string>
+    <string name="ui_can_t_reach_steam" formatted="false">Steam\'e ulaşılamıyor.</string>
+    <string name="ui_canadian_dollar" formatted="false">Kanada doları</string>
+    <string name="ui_cancel" formatted="false">İptal</string>
+    <string name="ui_captures" formatted="false">Yakalamalar</string>
+    <string name="ui_catalog" formatted="false">Katalog</string>
+    <string name="ui_certificate_changed" formatted="false">Sertifika değişti</string>
+    <string name="ui_change" formatted="false">Değiştir</string>
+    <string name="ui_change_default_home_app" formatted="false">Varsayılan ana ekran uygulamasını değiştir</string>
+    <string name="ui_change_folder" formatted="false">Klasörü değiştir</string>
+    <string name="ui_change_frontend_sync_folder" formatted="false">Frontend Sync klasörünü değiştir</string>
+    <string name="ui_change_its_place_on_spotlight" formatted="false">Spotlight\'taki yerini değiştir.</string>
+    <string name="ui_change_pin" formatted="false">PIN\'i değiştir</string>
+    <string name="ui_charging_speed" formatted="false">Şarj hızı</string>
+    <string name="ui_check_again" formatted="false">Tekrar kontrol et</string>
+    <string name="ui_check_for_updates" formatted="false">Güncellemeleri denetle</string>
+    <string name="ui_check_the_username_and_key" formatted="false">Kullanıcı adını ve anahtarı kontrol et.</string>
+    <string name="ui_checking" formatted="false">Kontrol ediliyor</string>
+    <string name="ui_checking_for_updates" formatted="false">Güncellemeler denetleniyor…</string>
+    <string name="ui_checking_gamenative" formatted="false">GameNative kontrol ediliyor</string>
+    <string name="ui_checking_2" formatted="false">Kontrol ediliyor…</string>
+    <string name="ui_checks_for_a_new_lumen_once_a_day" formatted="false">Günde bir kez yeni Lumen sürümünü denetler.</string>
+    <string name="ui_chilean_peso" formatted="false">Şili pesosu</string>
+    <string name="ui_chinese_yuan" formatted="false">Çin yuanı</string>
+    <string name="ui_choose" formatted="false">Seç</string>
+    <string name="ui_choose_a_4_digit_pin" formatted="false">4 haneli bir PIN seç</string>
+    <string name="ui_choose_a_picture" formatted="false">Bir resim seç</string>
+    <string name="ui_choose_a_roms_folder_in_game_sources_fir" formatted="false">Önce Oyun kaynakları\'nda bir ROM klasörü seç: RomM\'dan gelen oyunlar oraya kaydedilir.</string>
+    <string name="ui_choose_another_folder" formatted="false">Başka klasör seç</string>
+    <string name="ui_choose_folder" formatted="false">Klasör seç</string>
+    <string name="ui_choose_frontend_sync_folder" formatted="false">Frontend Sync klasörünü seç</string>
+    <string name="ui_choose_open_page_or_scan_the_code_with_y" formatted="false">Sayfayı aç\'ı seç ya da kodu telefonunla tara.</string>
+    <string name="ui_choose_paste_or_type_it_below" formatted="false">Yapıştır\'ı seç ya da aşağıya yaz.</string>
+    <string name="ui_choose_roms_folder" formatted="false">ROM klasörünü seç</string>
+    <string name="ui_choose_use_this_folder_then_allow" formatted="false">\"Bu klasörü kullan\"ı, ardından İzin ver\'i seç.</string>
+    <string name="ui_choose_your_avatar" formatted="false">Avatarını seç</string>
+    <string name="ui_choose_your_background" formatted="false">Arka planını seç</string>
+    <string name="ui_choose_your_currency" formatted="false">Para birimini seç</string>
+    <string name="ui_choose_your_theme" formatted="false">Temanı seç</string>
+    <string name="ui_classic_controller" formatted="false">Klasik kontrolcü</string>
+    <string name="ui_clear" formatted="false">Temizle</string>
+    <string name="ui_clear_all" formatted="false">Tümünü temizle</string>
+    <string name="ui_clear_downloaded_media" formatted="false">İndirilen medyayı temizle</string>
+    <string name="ui_clear_downloaded_media_2" formatted="false">İndirilen medya temizlensin mi?</string>
+    <string name="ui_clear_folder" formatted="false">Klasörü temizle</string>
+    <string name="ui_clip" formatted="false">Klip</string>
+    <string name="ui_clips" formatted="false">Klipler</string>
+    <string name="ui_clock" formatted="false">Saat</string>
+    <string name="ui_close" formatted="false">Kapat</string>
+    <string name="ui_close_and_play" formatted="false">Kapat ve oyna</string>
+    <string name="ui_close_game" formatted="false">Oyunu kapat</string>
+    <string name="ui_close_game_2" formatted="false">Oyunu Kapat</string>
+    <string name="ui_close_it_from_recents" formatted="false">Son uygulamalardan kapat</string>
+    <string name="ui_close_the_game_first" formatted="false">Önce oyunu kapat</string>
+    <string name="ui_closed_before_it_started" formatted="false">Başlamadan kapandı</string>
+    <string name="ui_closing_this_game_or_app" formatted="false">Bu oyun ya da uygulama kapatılıyor</string>
+    <string name="ui_code_expired" formatted="false">Kodun süresi doldu</string>
+    <string name="ui_collection" formatted="false">Koleksiyon</string>
+    <string name="ui_collections" formatted="false">Koleksiyonlar</string>
+    <string name="ui_collections_and_platform" formatted="false">Koleksiyonlar ve platform</string>
+    <string name="ui_colombian_peso" formatted="false">Kolombiya pesosu</string>
+    <string name="ui_coming" formatted="false">Yakında</string>
+    <string name="ui_coming_soon" formatted="false">Çok yakında</string>
+    <string name="ui_compact" formatted="false">Kompakt</string>
+    <string name="ui_compatibility" formatted="false">Uyumluluk</string>
+    <string name="ui_connect" formatted="false">Bağlan</string>
+    <string name="ui_connect_shizuku" formatted="false">Shizuku\'yu bağla</string>
+    <string name="ui_connected" formatted="false">Bağlı</string>
+    <string name="ui_connecting" formatted="false">Bağlanıyor</string>
+    <string name="ui_console_panels" formatted="false">Konsol panelleri</string>
+    <string name="ui_continue" formatted="false">Devam</string>
+    <string name="ui_controller" formatted="false">Kontrolcü</string>
+    <string name="ui_controller_as_mouse" formatted="false">Fare olarak kontrolcü</string>
+    <string name="ui_controls" formatted="false">Kontroller</string>
+    <string name="ui_copy_it_again_from_accounts_iisu_network" formatted="false">accounts.iisu.network adresinden tekrar kopyala.</string>
+    <string name="ui_copy_the_key_and_choose_paste_or_type_it" formatted="false">Anahtarı kopyalayıp Yapıştır\'ı seç ya da aşağıya yaz.</string>
+    <string name="ui_couldn_t_add_the_emulator" formatted="false">Emülatör eklenemedi</string>
+    <string name="ui_couldn_t_change_the_emulator" formatted="false">Emülatör değiştirilemedi</string>
+    <string name="ui_couldn_t_change_the_runner" formatted="false">Çalıştırıcı değiştirilemedi</string>
+    <string name="ui_couldn_t_check" formatted="false">Kontrol edilemedi</string>
+    <string name="ui_couldn_t_clear_media" formatted="false">Medya temizlenemedi</string>
+    <string name="ui_couldn_t_clear_the_folder" formatted="false">Klasör temizlenemedi</string>
+    <string name="ui_couldn_t_download" formatted="false">İndirilemedi</string>
+    <string name="ui_couldn_t_measure_media" formatted="false">Medya ölçülemedi</string>
+    <string name="ui_couldn_t_open" formatted="false">Açılamadı</string>
+    <string name="ui_couldn_t_read_the_picture" formatted="false">Resim okunamadı</string>
+    <string name="ui_couldn_t_remove_the_emulator" formatted="false">Emülatör kaldırılamadı</string>
+    <string name="ui_couldn_t_remove_the_folder" formatted="false">Klasör kaldırılamadı</string>
+    <string name="ui_couldn_t_remove_the_key" formatted="false">Anahtar kaldırılamadı</string>
+    <string name="ui_couldn_t_remove_the_picture" formatted="false">Resim kaldırılamadı</string>
+    <string name="ui_couldn_t_resume" formatted="false">Devam ettirilemedi</string>
+    <string name="ui_couldn_t_save_settings" formatted="false">Ayarlar kaydedilemedi</string>
+    <string name="ui_couldn_t_save_the_address" formatted="false">Adres kaydedilemedi</string>
+    <string name="ui_couldn_t_save_the_key" formatted="false">Anahtar kaydedilemedi</string>
+    <string name="ui_couldn_t_save_the_screenshot" formatted="false">Ekran görüntüsü kaydedilemedi</string>
+    <string name="ui_couldn_t_sign_out_of_retroachievements" formatted="false">RetroAchievements\'tan çıkış yapılamadı</string>
+    <string name="ui_couldn_t_sign_out_of_steam" formatted="false">Steam\'den çıkış yapılamadı</string>
+    <string name="ui_couldn_t_start" formatted="false">Başlatılamadı</string>
+    <string name="ui_couldn_t_take_a_screenshot" formatted="false">Ekran görüntüsü alınamadı</string>
+    <string name="ui_couldn_t_turn_off_art_server" formatted="false">Görsel sunucusu kapatılamadı</string>
+    <string name="ui_couldn_t_uninstall" formatted="false">Kaldırılamadı</string>
+    <string name="ui_couldn_t_use_that_folder" formatted="false">Bu klasör kullanılamadı</string>
+    <string name="ui_couldn_t_use_the_picture" formatted="false">Resim kullanılamadı</string>
+    <string name="ui_counts_playtime_for_games_started_outsid" formatted="false">Lumen dışında başlatılan oyunların süresini sayar.</string>
+    <string name="ui_counts_playtime_for_games_started_outsid_2" formatted="false">Lumen dışında başlatılan oyunların süresini sayar. Veriler bu cihazda kalır.</string>
+    <string name="ui_cover" formatted="false">Kapak</string>
+    <string name="ui_covers_backgrounds_logos_and_screenshots" formatted="false">Kapaklar, arka planlar, logolar ve ekran görüntüleri · oyun başına birkaç MB</string>
+    <string name="ui_covers_backgrounds_logos_and_screenshots_2" formatted="false">Kapaklar, arka planlar, logolar ve ekran görüntüleri: oyun başına birkaç MB.</string>
+    <string name="ui_cpu_and_gpu" formatted="false">CPU ve GPU</string>
+    <string name="ui_cpu_gpu_and_fan_profile_for_this_game" formatted="false">Bu oyun için CPU, GPU ve fan profili.</string>
+    <string name="ui_create_profile" formatted="false">Profil oluştur</string>
+    <string name="ui_critics" formatted="false">Eleştirmenler</string>
+    <string name="ui_currency" formatted="false">Para birimi</string>
+    <string name="ui_custom" formatted="false">Özel</string>
+    <string name="ui_custom_emulators" formatted="false">Özel emülatörler</string>
+    <string name="ui_cyan" formatted="false">Camgöbeği</string>
+    <string name="ui_daily_play_time" formatted="false">Günlük oyun süresi</string>
+    <string name="ui_default" formatted="false">Varsayılan</string>
+    <string name="ui_default_home_app" formatted="false">Varsayılan ana ekran uygulaması</string>
+    <string name="ui_default_order" formatted="false">Varsayılan sıra</string>
+    <string name="ui_delete" formatted="false">Sil</string>
+    <string name="ui_description" formatted="false">Açıklama</string>
+    <string name="ui_detailed" formatted="false">Ayrıntılı</string>
+    <string name="ui_details" formatted="false">Ayrıntılar</string>
+    <string name="ui_device" formatted="false">Cihaz</string>
+    <string name="ui_device_features_and_shizuku" formatted="false">Cihaz özellikleri ve Shizuku.</string>
+    <string name="ui_didn_t_open" formatted="false">Açılmadı</string>
+    <string name="ui_digital" formatted="false">Dijital</string>
+    <string name="ui_disc" formatted="false">Disk</string>
+    <string name="ui_disconnect" formatted="false">Bağlantıyı kes</string>
+    <string name="ui_display" formatted="false">Ekran</string>
+    <string name="ui_do_not_disturb" formatted="false">Rahatsız Etmeyin</string>
+    <string name="ui_done" formatted="false">Bitti</string>
+    <string name="ui_double_home_needs_it_too" formatted="false">Çift Home için de gerekli.</string>
+    <string name="ui_download" formatted="false">İndir</string>
+    <string name="ui_download_game_media" formatted="false">Oyun medyasını indir</string>
+    <string name="ui_download_game_media_2" formatted="false">Oyun medyası indirilsin mi?</string>
+    <string name="ui_downloaded" formatted="false">İndirildi</string>
+    <string name="ui_downloaded_files_stay" formatted="false">İndirilen dosyalar kalır.</string>
+    <string name="ui_downloading" formatted="false">İndiriliyor</string>
+    <string name="ui_downloading_game_media" formatted="false">Oyun medyası indiriliyor</string>
+    <string name="ui_downloading_2" formatted="false">İndiriliyor…</string>
+    <string name="ui_downloads" formatted="false">İndirmeler</string>
+    <string name="ui_droiddeck_folder" formatted="false">DroidDeck klasörü</string>
+    <string name="ui_droiddeck_frontend_files" formatted="false">DroidDeck frontend dosyaları</string>
+    <string name="ui_drop" formatted="false">Bırak</string>
+    <string name="ui_dual_screen" formatted="false">Çift ekran</string>
+    <string name="ui_dynamic" formatted="false">Dinamik</string>
+    <string name="ui_dynamic_drops_to_60_hz_while_lumen_is_st" formatted="false">Lumen hareketsizken Dinamik 60 Hz\'e iner; oyunlar etkilenmez.</string>
+    <string name="ui_each_console_s_roms_pc_games_and_android" formatted="false">Her konsolun ROM\'ları, PC oyunları ve Android oyunları kendi sekmesini alır.</string>
+    <string name="ui_each_time_lumen_starts_off_the_last_play" formatted="false">Lumen her başladığında. Kapalı: son oyuncu oturum açar.</string>
+    <string name="ui_edit_profile" formatted="false">Profili düzenle</string>
+    <string name="ui_emulators" formatted="false">Emülatörler</string>
+    <string name="ui_enabled" formatted="false">Etkin</string>
+    <string name="ui_end_search" formatted="false">Aramayı bitir</string>
+    <string name="ui_enter_address" formatted="false">Adres gir</string>
+    <string name="ui_enter_again" formatted="false">Tekrar gir</string>
+    <string name="ui_enter_it_again" formatted="false">Tekrar gir</string>
+    <string name="ui_enter_pin" formatted="false">PIN gir</string>
+    <string name="ui_enter_the_password_or_a_client_api_token" formatted="false">Parolayı ya da bir istemci API jetonunu gir.</string>
+    <string name="ui_enter_the_pc_s_address_such_as_192_168_1" formatted="false">PC\'nin adresini gir, örneğin 192.168.1.20.</string>
+    <string name="ui_enter_the_username_and_password" formatted="false">Kullanıcı adını ve parolayı gir.</string>
+    <string name="ui_enter_your_retroachievements_username" formatted="false">RetroAchievements kullanıcı adını gir.</string>
+    <string name="ui_enter_your_username_then_paste_or_type_t" formatted="false">Kullanıcı adını gir, sonra anahtarı yapıştır ya da yaz.</string>
+    <string name="ui_every_game" formatted="false">Her oyun</string>
+    <string name="ui_every_game_you_own_on_steam_shows_in_the" formatted="false">Steam\'de sahip olduğun her oyun, yüklü olsun olmasın GameNative sekmesinde görünür.</string>
+    <string name="ui_every_installed_steam_game_is_on_the_pc" formatted="false">Yüklü her Steam oyunu PC\'de.</string>
+    <string name="ui_fade_games_not_installed" formatted="false">Yüklü olmayan oyunları soluklaştır</string>
+    <string name="ui_fade_stick_lights" formatted="false">Çubuk ışıklarını söndür</string>
+    <string name="ui_failed" formatted="false">Başarısız</string>
+    <string name="ui_fast" formatted="false">Hızlı</string>
+    <string name="ui_favourite" formatted="false">Favori</string>
+    <string name="ui_favourites" formatted="false">Favoriler</string>
+    <string name="ui_favourites_stay_first" formatted="false">Favoriler başta kalır.</string>
+    <string name="ui_featured" formatted="false">Öne çıkanlar</string>
+    <string name="ui_fetch_this_game_s_screenshots_again" formatted="false">Bu oyunun ekran görüntülerini yeniden getir.</string>
+    <string name="ui_find_a_game" formatted="false">Oyun bul</string>
+    <string name="ui_find_a_setting" formatted="false">Ayar bul</string>
+    <string name="ui_finding_your_games" formatted="false">Oyunların bulunuyor…</string>
+    <string name="ui_fix_pending" formatted="false">Düzeltme bekleniyor</string>
+    <string name="ui_fixes_and_improvements" formatted="false">Düzeltmeler ve iyileştirmeler.</string>
+    <string name="ui_folder_access" formatted="false">Klasör erişimi</string>
+    <string name="ui_follow" formatted="false">Takip et</string>
+    <string name="ui_following" formatted="false">Takip ediliyor</string>
+    <string name="ui_font" formatted="false">Yazı tipi</string>
+    <string name="ui_force_stop" formatted="false">Zorla durdur</string>
+    <string name="ui_forget_this_pc" formatted="false">Bu PC\'yi unut</string>
+    <string name="ui_forgot_the_pin_clearing_lumen_s_storage_" formatted="false">PIN\'i mi unuttun? Android Ayarlar &gt; Uygulamalar\'dan Lumen\'in depolamasını temizlemek onu, Lumen\'in profilleri ve ayarlarıyla birlikte siler.</string>
+    <string name="ui_found" formatted="false">Bulundu</string>
+    <string name="ui_free" formatted="false">Ücretsiz</string>
+    <string name="ui_free_from" formatted="false">"Ücretsiz: "</string>
+    <string name="ui_free_next" formatted="false">Sıradaki ücretsiz</string>
+    <string name="ui_free_now" formatted="false">Şimdi ücretsiz</string>
+    <string name="ui_free_this_week" formatted="false">Bu hafta ücretsiz</string>
+    <string name="ui_free_to_keep" formatted="false">Ücretsiz sahip ol</string>
+    <string name="ui_free_until" formatted="false">"Şu tarihe kadar ücretsiz: "</string>
+    <string name="ui_frost" formatted="false">Buz</string>
+    <string name="ui_frosted_glass" formatted="false">Buzlu cam</string>
+    <string name="ui_full" formatted="false">Tam</string>
+    <string name="ui_game" formatted="false">Oyun</string>
+    <string name="ui_game_art" formatted="false">Oyun görseli</string>
+    <string name="ui_game_art_background" formatted="false">Oyun görseli arka planı</string>
+    <string name="ui_game_details_stay" formatted="false">Oyun ayrıntıları kalır.</string>
+    <string name="ui_game_info" formatted="false">Oyun bilgisi</string>
+    <string name="ui_game_info_from_igdb_via_playnite_s_servi" formatted="false">"IGDB (Playnite\'ın hizmeti üzerinden) ve RAWG\'den oyun bilgisi: ayrıntılar, arka planlar ve ekran görüntüleri: "</string>
+    <string name="ui_game_logos" formatted="false">Oyun logoları</string>
+    <string name="ui_game_media" formatted="false">Oyun medyası</string>
+    <string name="ui_game_media_and_gamenative_downloads" formatted="false">Oyun medyası ve GameNative indirmeleri.</string>
+    <string name="ui_game_media_downloads" formatted="false">Oyun medyası indirmeleri</string>
+    <string name="ui_game_music" formatted="false">Oyun müziği</string>
+    <string name="ui_game_music_is_streamed_from_youtube_neve" formatted="false">Oyun müziği YouTube\'dan akış olarak çalınır, asla kaydedilmez.</string>
+    <string name="ui_game_music_without_trailers" formatted="false">Fragmansız oyun müziği</string>
+    <string name="ui_game_names" formatted="false">Oyun adları</string>
+    <string name="ui_game_options" formatted="false">Oyun seçenekleri</string>
+    <string name="ui_game_source_panels" formatted="false">Oyun kaynağı panelleri</string>
+    <string name="ui_game_sources" formatted="false">Oyun kaynakları</string>
+    <string name="ui_game_stats" formatted="false">Oyun istatistikleri</string>
+    <string name="ui_game_title" formatted="false">Oyun adı</string>
+    <string name="ui_gamenative_closed_it" formatted="false">GameNative kapattı</string>
+    <string name="ui_gamenative_compatibility_from_gamenative" formatted="false">"GameNative uyumluluğu, oyuncuların raporlarıyla oluşturulan GameNative\'in herkese açık uyumluluk listesinden: "</string>
+    <string name="ui_gamenative_didn_t_open" formatted="false">GameNative açılmadı</string>
+    <string name="ui_gamenative_download_alerts" formatted="false">GameNative indirme uyarıları</string>
+    <string name="ui_gamenative_folder" formatted="false">GameNative klasörü</string>
+    <string name="ui_gamenative_left_the_front" formatted="false">GameNative ön plandan çıktı</string>
+    <string name="ui_gamenative_uses_this_folder_choose_anoth" formatted="false">GameNative bu klasörü kullanıyor. DroidDeck için başka bir klasör seç.</string>
+    <string name="ui_games" formatted="false">Oyunlar</string>
+    <string name="ui_games_and_emulators" formatted="false">Oyunlar ve Emülatörler</string>
+    <string name="ui_games_on_your_pc_through_moonlight_from_" formatted="false">Sunshine ya da Apollo\'dan, Moonlight ile PC\'ndeki oyunlar.</string>
+    <string name="ui_games_shown" formatted="false">Gösterilen oyunlar</string>
+    <string name="ui_genres" formatted="false">Türler</string>
+    <string name="ui_get_shizuku" formatted="false">Shizuku\'yu edin</string>
+    <string name="ui_getting_new_screenshots" formatted="false">Yeni ekran görüntüleri getiriliyor</string>
+    <string name="ui_getting_new_square_art" formatted="false">Yeni kare görsel getiriliyor</string>
+    <string name="ui_github_didn_t_answer_in_time_try_again_l" formatted="false">GitHub zamanında yanıt vermedi. Daha sonra tekrar dene.</string>
+    <string name="ui_github_isn_t_answering_right_now_try_aga" formatted="false">GitHub şu an yanıt vermiyor. Daha sonra tekrar dene.</string>
+    <string name="ui_github_s_answer_couldn_t_be_read" formatted="false">GitHub\'ın yanıtı okunamadı.</string>
+    <string name="ui_gives_up_your_pictures_for_this_game" formatted="false">Bu oyun için seçtiğin resimlerden vazgeçer.</string>
+    <string name="ui_gold" formatted="false">Altın</string>
+    <string name="ui_green" formatted="false">Yeşil</string>
+    <string name="ui_handheld" formatted="false">El konsolu</string>
+    <string name="ui_header" formatted="false">Başlık</string>
+    <string name="ui_help" formatted="false">Yardım</string>
+    <string name="ui_hidden" formatted="false">Gizli</string>
+    <string name="ui_hidden_achievement" formatted="false">Gizli başarım</string>
+    <string name="ui_hidden_games" formatted="false">Gizli oyunlar</string>
+    <string name="ui_hidden_games_in_settings_brings_it_back" formatted="false">Ayarlar\'daki Gizli oyunlar onu geri getirir.</string>
+    <string name="ui_hidden_games_stay_out_of_your_lists" formatted="false">Gizli oyunlar listelerinde görünmez.</string>
+    <string name="ui_hide_after_2_5_seconds" formatted="false">2,5 saniye sonra gizle</string>
+    <string name="ui_hide_games_not_installed" formatted="false">Yüklü olmayan oyunları gizle</string>
+    <string name="ui_hide_games_you_own" formatted="false">Sahip olduğun oyunları gizle</string>
+    <string name="ui_hide_keyboard" formatted="false">Klavyeyi gizle</string>
+    <string name="ui_high" formatted="false">Yüksek</string>
+    <string name="ui_high_contrast" formatted="false">Yüksek kontrast</string>
+    <string name="ui_highest_price" formatted="false">En yüksek fiyat</string>
+    <string name="ui_hold_settings" formatted="false">Basılı tut: Ayarlar</string>
+    <string name="ui_hold_surprise_me" formatted="false">Basılı tut: Beni şaşırt</string>
+    <string name="ui_home" formatted="false">Ana ekran</string>
+    <string name="ui_home_layout" formatted="false">Ana ekran düzeni</string>
+    <string name="ui_home_screen" formatted="false">Ana Ekran</string>
+    <string name="ui_hong_kong_dollar" formatted="false">Hong Kong doları</string>
+    <string name="ui_how_does_it_open_games" formatted="false">Oyunları nasıl açıyor?</string>
+    <string name="ui_how_long_you_played_after_a_game_closes" formatted="false">Bir oyun kapandıktan sonra ne kadar oynadığın.</string>
+    <string name="ui_how_much_the_art_darkens_behind_text" formatted="false">Görselin yazının arkasında ne kadar koyulaştığı.</string>
+    <string name="ui_icon" formatted="false">Simge</string>
+    <string name="ui_images" formatted="false">Görseller</string>
+    <string name="ui_import_from_es_de" formatted="false">ES-DE\'den içe aktar</string>
+    <string name="ui_in_your_library" formatted="false">Kütüphanende</string>
+    <string name="ui_indian_rupee" formatted="false">Hindistan rupisi</string>
+    <string name="ui_indonesian_rupiah" formatted="false">Endonezya rupisi</string>
+    <string name="ui_install" formatted="false">Yükle</string>
+    <string name="ui_installed" formatted="false">Yüklü</string>
+    <string name="ui_installed_games_only" formatted="false">Yalnızca yüklü oyunlar</string>
+    <string name="ui_installed_only" formatted="false">Yalnızca yüklü</string>
+    <string name="ui_interface_size" formatted="false">Arayüz boyutu</string>
+    <string name="ui_interface_sounds" formatted="false">Arayüz sesleri</string>
+    <string name="ui_internal_storage" formatted="false">Dahili depolama</string>
+    <string name="ui_israeli_new_shekel" formatted="false">İsrail yeni şekeli</string>
+    <string name="ui_it_isn_t_signed_like_this_lumen_so_andro" formatted="false">Bu Lumen gibi imzalanmamış, bu yüzden Android mevcut olanı tuttu.</string>
+    <string name="ui_it_may_still_be_open_in_the_same_emulato" formatted="false">Aynı emülatörde hâlâ açık olabilir. Kaydedilmemiş ilerleme kaybolur.</string>
+    <string name="ui_it_stays_installed_and_hidden_games_in_s" formatted="false">Yüklü kalır; Ayarlar\'daki Gizli oyunlar onu geri getirir.</string>
+    <string name="ui_its_performance_mode_fan_and_refresh_rat" formatted="false">Performans modu, fanı ve yenileme hızı. Kapanınca seninkiler geri gelir.</string>
+    <string name="ui_japanese_yen" formatted="false">Japon yeni</string>
+    <string name="ui_jump_here" formatted="false">Buraya atla</string>
+    <string name="ui_just_now" formatted="false">Az önce</string>
+    <string name="ui_kazakhstani_tenge" formatted="false">Kazak tengesi</string>
+    <string name="ui_keep" formatted="false">Tut</string>
+    <string name="ui_keep_it" formatted="false">Kalsın</string>
+    <string name="ui_keep_running" formatted="false">Çalışmaya devam et</string>
+    <string name="ui_keep_screen_on" formatted="false">Ekranı açık tut</string>
+    <string name="ui_keep_them" formatted="false">Kalsınlar</string>
+    <string name="ui_keeps_watched_trailers_so_they_start_fas" formatted="false">İzlenen fragmanları saklar, böylece daha hızlı başlar.</string>
+    <string name="ui_keyboard" formatted="false">Klavye</string>
+    <string name="ui_kids_profile" formatted="false">Çocuk profili</string>
+    <string name="ui_korean_won" formatted="false">Kore wonu</string>
+    <string name="ui_kuwaiti_dinar" formatted="false">Kuveyt dinarı</string>
+    <string name="ui_large" formatted="false">Büyük</string>
+    <string name="ui_last_crash" formatted="false">Son çökme</string>
+    <string name="ui_last_played" formatted="false">Son oynanan</string>
+    <string name="ui_last_unlocked" formatted="false">Son açılan</string>
+    <string name="ui_last_used" formatted="false">Son kullanılan</string>
+    <string name="ui_later" formatted="false">Sonra</string>
+    <string name="ui_latest_from" formatted="false">"En yeni: "</string>
+    <string name="ui_launching" formatted="false">Başlatılıyor</string>
+    <string name="ui_layout" formatted="false">Düzen</string>
+    <string name="ui_layouts" formatted="false">Düzenler</string>
+    <string name="ui_least_complete" formatted="false">En az tamamlanan</string>
+    <string name="ui_leave_empty_for_the_original_name" formatted="false">Orijinal ad için boş bırak</string>
+    <string name="ui_leave_off_if_android_already_swaps_them" formatted="false">Android zaten yer değiştiriyorsa kapalı bırak.</string>
+    <string name="ui_leaves_out_games_already_in_your_library" formatted="false">Kütüphanende olan oyunları dışarıda bırakır.</string>
+    <string name="ui_let_s_get_lumen_ready" formatted="false">Lumen\'i hazırlayalım</string>
+    <string name="ui_lets_lumen_change_the_screen_brightness" formatted="false">Lumen\'in ekran parlaklığını değiştirmesine izin verir.</string>
+    <string name="ui_lets_lumen_show_and_clear_your_notificat" formatted="false">Lumen\'in bildirimlerini burada göstermesine ve temizlemesine izin verir.</string>
+    <string name="ui_lets_lumen_turn_auto_rotate_on_and_off" formatted="false">Lumen\'in otomatik döndürmeyi açıp kapatmasına izin verir.</string>
+    <string name="ui_lets_lumen_turn_do_not_disturb_on_and_of" formatted="false">Lumen\'in Rahatsız Etmeyin\'i açıp kapatmasına izin verir.</string>
+    <string name="ui_library" formatted="false">Kütüphane</string>
+    <string name="ui_library_didn_t_open" formatted="false">Kütüphane açılmadı</string>
+    <string name="ui_library_folder" formatted="false">Kütüphane klasörü</string>
+    <string name="ui_library_folder_ready" formatted="false">Kütüphane klasörü hazır</string>
+    <string name="ui_library_refresh_failed" formatted="false">Kütüphane yenilenemedi</string>
+    <string name="ui_library_shelf_and_art_book" formatted="false">Kütüphane, Raf ve Art Book.</string>
+    <string name="ui_light_brightness" formatted="false">Işık parlaklığı</string>
+    <string name="ui_light_colour" formatted="false">Işık rengi</string>
+    <string name="ui_lights_after_wake" formatted="false">Uyanınca ışıklar</string>
+    <string name="ui_likely_broken" formatted="false">Muhtemelen bozuk</string>
+    <string name="ui_limited" formatted="false">Sınırlı</string>
+    <string name="ui_loading_achievements" formatted="false">Başarımlar yükleniyor…</string>
+    <string name="ui_loading_screen" formatted="false">Yükleme ekranı</string>
+    <string name="ui_loading_screen_over_games" formatted="false">Oyunların üstünde yükleme ekranı</string>
+    <string name="ui_loading_the_code" formatted="false">Kod yükleniyor</string>
+    <string name="ui_loading_the_news" formatted="false">Haberler yükleniyor…</string>
+    <string name="ui_loading_the_store" formatted="false">Mağaza yükleniyor…</string>
+    <string name="ui_loading_your_games" formatted="false">Oyunların yükleniyor…</string>
+    <string name="ui_locked" formatted="false">Kilitli</string>
+    <string name="ui_log_out" formatted="false">Çıkış yap</string>
+    <string name="ui_logos" formatted="false">Logolar</string>
+    <string name="ui_long" formatted="false">Uzun</string>
+    <string name="ui_looking_for_pcs" formatted="false">PC\'ler aranıyor…</string>
+    <string name="ui_lowest_price" formatted="false">En düşük fiyat</string>
+    <string name="ui_lumen_can_no_longer_read_your_roms_folde" formatted="false">Lumen artık ROM klasörünü okuyamıyor. Ayarlar &gt; Oyun kaynakları\'ndan tekrar seç.</string>
+    <string name="ui_lumen_can_t_keep_a_web_api_key_here" formatted="false">Lumen burada Web API anahtarı saklayamaz</string>
+    <string name="ui_lumen_can_t_save_in_your_roms_folder_cho" formatted="false">Lumen ROM klasörüne kaydedemiyor. Oyun kaynakları\'ndan tekrar seç.</string>
+    <string name="ui_lumen_couldn_t_keep_the_key_safely_on_th" formatted="false">Lumen anahtarı bu cihazda güvenle saklayamadı.</string>
+    <string name="ui_lumen_couldn_t_read_the_saved_key_enter_" formatted="false">Lumen kayıtlı anahtarı okuyamadı. Tekrar gir.</string>
+    <string name="ui_lumen_couldn_t_read_the_saved_steam_sign" formatted="false">Lumen kayıtlı Steam oturumunu okuyamadı. Tekrar giriş yap.</string>
+    <string name="ui_lumen_finds_the_games_you_install_in_gam" formatted="false">Lumen, GameNative\'de yüklediğin oyunları kendisi bulur.</string>
+    <string name="ui_lumen_finds_your_pc_running_sunshine_or_" formatted="false">Lumen, Sunshine ya da Apollo çalıştıran PC\'ni bulur ve oyunlarını ekler.</string>
+    <string name="ui_lumen_is_not_the_default_home_app_moonli" formatted="false">Lumen varsayılan ana ekran uygulaması değil; Moonlight kısayollarını bulmak için gerekli</string>
+    <string name="ui_lumen_is_the_default_home_app" formatted="false">Lumen varsayılan ana ekran uygulaması</string>
+    <string name="ui_lumen_isn_t_home" formatted="false">Lumen ana ekran değil</string>
+    <string name="ui_lumen_keeps_stopping" formatted="false">Lumen durmaya devam ediyor</string>
+    <string name="ui_lumen_loading_screen_is_off" formatted="false">Lumen yükleme ekranı kapalı</string>
+    <string name="ui_lumen_lost_access_to_it_remove_it_then_a" formatted="false">Lumen erişimini kaybetti. Kaldır, sonra tekrar ekle.</string>
+    <string name="ui_lumen_lost_access_to_the_droiddeck_front" formatted="false">Lumen, DroidDeck frontend dosyaları klasörüne erişimini kaybetti. Klasörü tekrar seç.</string>
+    <string name="ui_lumen_lost_access_to_the_gamenative_fold" formatted="false">Lumen, GameNative klasörüne erişimini kaybetti. Tekrar seç.</string>
+    <string name="ui_lumen_needs_access_to_your_photos_and_vi" formatted="false">Lumen\'in fotoğraflarına ve videolarına erişmesi gerekiyor.</string>
+    <string name="ui_lumen_needs_access_to_your_photos_and_vi_2" formatted="false">Lumen\'in fotoğraflarına ve videolarına erişmesi gerekiyor. Hiçbir şey cihazdan çıkmaz.</string>
+    <string name="ui_lumen_picks_from_your" formatted="false">"Lumen şunlardan seçer: "</string>
+    <string name="ui_lumen_problem_report" formatted="false">Lumen sorun raporu</string>
+    <string name="ui_lumen_reads_only_gamenative_s_notificati" formatted="false">Lumen yalnızca GameNative\'in bildirimlerini okur.</string>
+    <string name="ui_lumen_s_look_recreates_selene_the_playni" formatted="false">"Lumen\'in görünümü, Matthew Silva\'nın (mattxslv) Playnite teması Selene\'yi MIT Lisansı altında yeniden yaratır. "</string>
+    <string name="ui_lumen_s_own_shortcuts_aren_t_games" formatted="false">Lumen\'in kendi kısayolları oyun değil</string>
+    <string name="ui_make_lumen_your_home_app_then_add_the_sh" formatted="false">Lumen\'i ana ekran uygulaman yap, sonra kısayolu uygulamasında (Winlator, GameHub…) tekrar ekle.</string>
+    <string name="ui_malaysian_ringgit" formatted="false">Malezya ringgiti</string>
+    <string name="ui_manage_feeds" formatted="false">Akışları yönet</string>
+    <string name="ui_matched_by_title_unlocks_count_only_with" formatted="false">Ada göre eşleşti. Açılan başarımlar yalnızca RetroAchievements\'ın desteklediği bir sürümle sayılır.</string>
+    <string name="ui_matte_black" formatted="false">Mat Siyah</string>
+    <string name="ui_media" formatted="false">Medya</string>
+    <string name="ui_medium" formatted="false">Orta</string>
+    <string name="ui_menu" formatted="false">Menü</string>
+    <string name="ui_metadata_source" formatted="false">Meta veri kaynağı</string>
+    <string name="ui_mexican_peso" formatted="false">Meksika pesosu</string>
+    <string name="ui_mit_license" formatted="false">MIT Lisansı.</string>
+    <string name="ui_mixed" formatted="false">Karışık</string>
+    <string name="ui_mono_audio" formatted="false">Mono ses</string>
+    <string name="ui_moonlight_closed_it" formatted="false">Moonlight kapattı</string>
+    <string name="ui_more" formatted="false">Daha fazla</string>
+    <string name="ui_more_like_this" formatted="false">Buna benzer</string>
+    <string name="ui_more_stores" formatted="false">Daha fazla mağaza</string>
+    <string name="ui_most_complete" formatted="false">En çok tamamlanan</string>
+    <string name="ui_most_played" formatted="false">En çok oynanan</string>
+    <string name="ui_most_trophies" formatted="false">En çok kupa</string>
+    <string name="ui_motion_remote" formatted="false">Hareket kumandası</string>
+    <string name="ui_move" formatted="false">Taşı</string>
+    <string name="ui_moving" formatted="false">Taşınıyor</string>
+    <string name="ui_music" formatted="false">Müzik</string>
+    <string name="ui_music_volume" formatted="false">Müzik sesi</string>
+    <string name="ui_mute" formatted="false">Sessize al</string>
+    <string name="ui_muted" formatted="false">Sessiz</string>
+    <string name="ui_name" formatted="false">Ad</string>
+    <string name="ui_name_a_z" formatted="false">Ad A–Z</string>
+    <string name="ui_needed" formatted="false">Gerekli</string>
+    <string name="ui_needs_accessibility_service" formatted="false">Erişilebilirlik hizmeti gerekli</string>
+    <string name="ui_needs_folder_access" formatted="false">Klasör erişimi gerekli</string>
+    <string name="ui_needs_permission" formatted="false">İzin gerekli</string>
+    <string name="ui_never" formatted="false">Asla</string>
+    <string name="ui_never_played" formatted="false">Hiç oynanmadı</string>
+    <string name="ui_never_trailers_play_only_when_opened" formatted="false">Asla: fragmanlar yalnızca açılınca oynar.</string>
+    <string name="ui_new" formatted="false">Yeni</string>
+    <string name="ui_new_code" formatted="false">Yeni kod</string>
+    <string name="ui_new_collection" formatted="false">Yeni koleksiyon</string>
+    <string name="ui_new_on_steam" formatted="false">Steam\'de yeni</string>
+    <string name="ui_new_platform" formatted="false">Yeni platform</string>
+    <string name="ui_new_releases" formatted="false">Yeni çıkanlar</string>
+    <string name="ui_new_taiwan_dollar" formatted="false">Yeni Tayvan doları</string>
+    <string name="ui_new_zealand_dollar" formatted="false">Yeni Zelanda doları</string>
+    <string name="ui_newest_unlocked" formatted="false">En yeni açılan</string>
+    <string name="ui_news" formatted="false">Haberler</string>
+    <string name="ui_next" formatted="false">Sonraki</string>
+    <string name="ui_next_square_art" formatted="false">Sonraki kare görsel</string>
+    <string name="ui_night_light" formatted="false">Gece Işığı</string>
+    <string name="ui_no_achievements_for_this_game" formatted="false">Bu oyun için başarım yok.</string>
+    <string name="ui_no_android_games_yet" formatted="false">Henüz Android oyunu yok</string>
+    <string name="ui_no_apps_found" formatted="false">Uygulama bulunamadı</string>
+    <string name="ui_no_apps_match" formatted="false">Eşleşen uygulama yok</string>
+    <string name="ui_no_articles_came_back_y_checks_your_feed" formatted="false">Hiç makale gelmedi. Y akışlarını kontrol eder.</string>
+    <string name="ui_no_browser_installed" formatted="false">Yüklü tarayıcı yok</string>
+    <string name="ui_no_browser_to_open_the_page_scan_the_cod" formatted="false">Sayfayı açacak tarayıcı yok. Kodu telefonunla tara.</string>
+    <string name="ui_no_capabilities_reported" formatted="false">Bildirilen yetenek yok</string>
+    <string name="ui_no_captures_of_this_game_yet" formatted="false">Bu oyunun henüz yakalaması yok</string>
+    <string name="ui_no_captures_yet" formatted="false">Henüz yakalama yok</string>
+    <string name="ui_no_clips_here" formatted="false">Burada klip yok.</string>
+    <string name="ui_no_code" formatted="false">Kod yok</string>
+    <string name="ui_no_description_for_this_game_yet" formatted="false">Bu oyunun henüz açıklaması yok.</string>
+    <string name="ui_no_emulator_games_yet" formatted="false">Henüz emülatör oyunu yok</string>
+    <string name="ui_no_favourites_yet" formatted="false">Henüz favori yok</string>
+    <string name="ui_no_file_picker" formatted="false">Dosya seçici yok</string>
+    <string name="ui_no_folder_picker" formatted="false">Klasör seçici yok</string>
+    <string name="ui_no_game_called_that" formatted="false">Bu adda oyun yok.</string>
+    <string name="ui_no_game_lists_found" formatted="false">Oyun listesi bulunamadı</string>
+    <string name="ui_no_games_here" formatted="false">Burada oyun yok</string>
+    <string name="ui_no_games_in_this_pool" formatted="false">Bu havuzda oyun yok.</string>
+    <string name="ui_no_games_yet" formatted="false">Henüz oyun yok</string>
+    <string name="ui_no_hidden_games" formatted="false">Gizli oyun yok</string>
+    <string name="ui_no_installed_games" formatted="false">Yüklü oyun yok</string>
+    <string name="ui_no_installed_games_here" formatted="false">Burada yüklü oyun yok</string>
+    <string name="ui_no_installed_steam_games_to_add_add_apps" formatted="false">Eklenecek yüklü Steam oyunu yok. Sunshine ya da Apollo\'da uygulama ekle, sonra eşitle.</string>
+    <string name="ui_no_internet_connection" formatted="false">İnternet bağlantısı yok</string>
+    <string name="ui_no_matching_games" formatted="false">Eşleşen oyun yok</string>
+    <string name="ui_no_news_right_now" formatted="false">Şu an haber yok</string>
+    <string name="ui_no_notifications" formatted="false">Bildirim yok</string>
+    <string name="ui_no_picture_picker" formatted="false">Resim seçici yok</string>
+    <string name="ui_no_play_time_left_today" formatted="false">Bugün oyun süresi kalmadı</string>
+    <string name="ui_no_privileged_backend_tier_0_features_on" formatted="false">Ayrıcalıklı arka uç yok; yalnızca Tier 0 özellikleri</string>
+    <string name="ui_no_screenshots_for_this_game" formatted="false">Bu oyun için ekran görüntüsü yok</string>
+    <string name="ui_no_screenshots_here" formatted="false">Burada ekran görüntüsü yok.</string>
+    <string name="ui_no_screenshots_or_clips_yet_press_power_" formatted="false">Henüz ekran görüntüsü ya da klip yok. Bir oyunda Güç + Ses kısma ile al.</string>
+    <string name="ui_no_setting_matches_that" formatted="false">Bununla eşleşen ayar yok.</string>
+    <string name="ui_no_store_apps_found" formatted="false">Mağaza uygulaması bulunamadı.</string>
+    <string name="ui_no_updates_available" formatted="false">Güncelleme yok</string>
+    <string name="ui_no_updates_yet" formatted="false">Henüz güncelleme yok</string>
+    <string name="ui_none" formatted="false">Hiçbiri</string>
+    <string name="ui_none_found_yet" formatted="false">Henüz bulunamadı</string>
+    <string name="ui_none_of_your_steam_games_has_achievement" formatted="false">Steam oyunlarının hiçbirinde henüz başarım yok.</string>
+    <string name="ui_norwegian_krone" formatted="false">Norveç kronu</string>
+    <string name="ui_not_a_lumen_backup" formatted="false">Lumen yedeği değil</string>
+    <string name="ui_not_allowed" formatted="false">İzin verilmedi</string>
+    <string name="ui_not_answering" formatted="false">Yanıt vermiyor</string>
+    <string name="ui_not_available" formatted="false">Kullanılamıyor</string>
+    <string name="ui_not_checked_yet" formatted="false">Henüz kontrol edilmedi</string>
+    <string name="ui_not_connected" formatted="false">Bağlı değil</string>
+    <string name="ui_not_exporting_yet" formatted="false">Henüz dışa aktarmıyor</string>
+    <string name="ui_not_granted_play_time_ends_when_you_retu" formatted="false">İzin verilmedi; oyun süresi Lumen\'e dönünce biter</string>
+    <string name="ui_not_installed" formatted="false">Yüklü değil</string>
+    <string name="ui_not_loaded" formatted="false">Yüklenmedi</string>
+    <string name="ui_not_now" formatted="false">Şimdi değil</string>
+    <string name="ui_not_played" formatted="false">Oynanmadı</string>
+    <string name="ui_not_played_yet" formatted="false">Henüz oynanmadı</string>
+    <string name="ui_not_refreshed_yet" formatted="false">Henüz yenilenmedi</string>
+    <string name="ui_not_running" formatted="false">Çalışmıyor</string>
+    <string name="ui_not_set" formatted="false">Ayarlanmadı</string>
+    <string name="ui_not_signed_in" formatted="false">Giriş yapılmadı</string>
+    <string name="ui_not_sure_what_to_play" formatted="false">Ne oynayacağından emin değil misin?</string>
+    <string name="ui_not_synced" formatted="false">Eşitlenmedi</string>
+    <string name="ui_not_yet" formatted="false">Henüz değil</string>
+    <string name="ui_nothing_changed_yet" formatted="false">Henüz bir şey değişmedi.</string>
+    <string name="ui_nothing_here_right_now" formatted="false">Şu an burada bir şey yok.</string>
+    <string name="ui_nothing_installed_here" formatted="false">Burada yüklü bir şey yok</string>
+    <string name="ui_nothing_is_followed_yet_y_adds_feeds" formatted="false">Henüz hiçbir şey takip edilmiyor. Y akış ekler.</string>
+    <string name="ui_nothing_new_to_import" formatted="false">İçe aktarılacak yeni bir şey yok</string>
+    <string name="ui_nothing_played_this_week" formatted="false">Bu hafta hiçbir şey oynanmadı</string>
+    <string name="ui_nothing_played_yet" formatted="false">Henüz hiçbir şey oynanmadı</string>
+    <string name="ui_nothing_played_yet_2" formatted="false">Henüz hiçbir şey oynanmadı.</string>
+    <string name="ui_nothing_saved" formatted="false">Kaydedilen bir şey yok</string>
+    <string name="ui_nothing_unlocked_yet" formatted="false">Henüz hiçbir şey açılmadı.</string>
+    <string name="ui_nothing_yet" formatted="false">Henüz yok</string>
+    <string name="ui_notification_sound" formatted="false">Bildirim sesi</string>
+    <string name="ui_notification_time" formatted="false">Bildirim süresi</string>
+    <string name="ui_notifications" formatted="false">Bildirimler</string>
+    <string name="ui_off" formatted="false">Kapalı</string>
+    <string name="ui_off_optional_in_game_window_detection_is" formatted="false">Kapalı (isteğe bağlı); oyun içi pencere algılama kullanılamıyor</string>
+    <string name="ui_off_each_panel_shows_its_name" formatted="false">Kapalı: her panel adını gösterir.</string>
+    <string name="ui_off_home_opens_the_system_launcher" formatted="false">Kapalı: Home sistem başlatıcısını açar.</string>
+    <string name="ui_off_out_of_all_still_in_its_own_tab" formatted="false">Kapalı: Tümü\'nde değil, yine de kendi sekmesinde.</string>
+    <string name="ui_off_reload_them_from_steam_account" formatted="false">Kapalı: Steam hesabından yeniden yükle.</string>
+    <string name="ui_off_the_game_s_name" formatted="false">Kapalı: oyunun adı.</string>
+    <string name="ui_offline" formatted="false">Çevrimdışı</string>
+    <string name="ui_oled_black" formatted="false">OLED siyahı</string>
+    <string name="ui_on_sale" formatted="false">İndirimde</string>
+    <string name="ui_one_folder_per_system_inside_nes_snes_gb" formatted="false">İçinde her sistem için bir klasör (nes, snes, gba, psx…), ES-DE\'deki gibi.</string>
+    <string name="ui_online" formatted="false">Çevrimiçi</string>
+    <string name="ui_only_if_you_reinstalled_sunshine_or_apol" formatted="false">Yalnızca PC\'de Sunshine ya da Apollo\'yu yeniden yüklediysen.</string>
+    <string name="ui_only_shortcuts_can_be_pinned" formatted="false">Yalnızca kısayollar sabitlenebilir</string>
+    <string name="ui_only_steam_games_and_roms_have_achieveme" formatted="false">Yalnızca Steam oyunlarının ve ROM\'ların başarımı var.</string>
+    <string name="ui_only_the_games_you_allow_a_daily_play_ti" formatted="false">Yalnızca izin verdiğin oyunlar, günlük oyun süresi ve çıkmak için PIN\'in.</string>
+    <string name="ui_only_this_profile_uses_this_sign_in_it_s" formatted="false">Bu girişi yalnızca bu profil kullanır. Bu cihazda şifreli kalır.</string>
+    <string name="ui_open" formatted="false">Aç</string>
+    <string name="ui_open_first" formatted="false">Önce aç</string>
+    <string name="ui_open_github" formatted="false">GitHub\'ı aç</string>
+    <string name="ui_open_launcher" formatted="false">Başlatıcıyı aç</string>
+    <string name="ui_open_page" formatted="false">Sayfayı aç</string>
+    <string name="ui_open_shizuku" formatted="false">Shizuku\'yu aç</string>
+    <string name="ui_open_steam_on_your_phone" formatted="false">Telefonunda Steam\'i aç</string>
+    <string name="ui_open_system_launcher" formatted="false">Sistem başlatıcısını aç</string>
+    <string name="ui_open_the_rom" formatted="false">ROM\'u aç</string>
+    <string name="ui_open_the_steam_app_on_your_phone" formatted="false">Telefonunda Steam uygulamasını aç</string>
+    <string name="ui_opens_on" formatted="false">Açılış</string>
+    <string name="ui_optional" formatted="false">İsteğe bağlı</string>
+    <string name="ui_optional_lumen_works_without_shizuku" formatted="false">İsteğe bağlı. Lumen, Shizuku olmadan da çalışır.</string>
+    <string name="ui_order" formatted="false">Sıra</string>
+    <string name="ui_origin" formatted="false">Kaynak</string>
+    <string name="ui_other" formatted="false">Diğer</string>
+    <string name="ui_other_pc" formatted="false">Diğer PC</string>
+    <string name="ui_out_when_the_screen_turns_off_in_when_it" formatted="false">Ekran kapanınca söner, uyanınca yanar. Root gerekir.</string>
+    <string name="ui_overlay" formatted="false">Kaplama</string>
+    <string name="ui_owned" formatted="false">Sahip olunan</string>
+    <string name="ui_owned_steam_games_not_on_this_device_lea" formatted="false">Bu cihazda olmayan Steam oyunların ana ekrandan çıkar. Arama\'da kalırlar.</string>
+    <string name="ui_panel_art" formatted="false">Panel görseli</string>
+    <string name="ui_parallax" formatted="false">Paralaks</string>
+    <string name="ui_parallax_strength" formatted="false">Paralaks gücü</string>
+    <string name="ui_parental_pin" formatted="false">Ebeveyn PIN\'i</string>
+    <string name="ui_password" formatted="false">Parola</string>
+    <string name="ui_password_or_token" formatted="false">Parola ya da jeton</string>
+    <string name="ui_paste" formatted="false">Yapıştır</string>
+    <string name="ui_patch_notes_and_news_of_the_games_you_pl" formatted="false">Oynadığın oyunların yama notları ve haberleri</string>
+    <string name="ui_pause_downloads" formatted="false">İndirmeleri duraklat</string>
+    <string name="ui_paused" formatted="false">Duraklatıldı</string>
+    <string name="ui_pc_is_off" formatted="false">PC kapalı</string>
+    <string name="ui_pc_offline" formatted="false">PC çevrimdışı</string>
+    <string name="ui_pc_streaming" formatted="false">PC akışı</string>
+    <string name="ui_performance" formatted="false">Performans</string>
+    <string name="ui_performance_in_pulse" formatted="false">PULSE\'ta performans</string>
+    <string name="ui_performance_mode" formatted="false">Performans modu</string>
+    <string name="ui_performance_tuner_conflict" formatted="false">Performans ayarlayıcı çakışması</string>
+    <string name="ui_peruvian_sol" formatted="false">Peru solü</string>
+    <string name="ui_philippine_peso" formatted="false">Filipin pesosu</string>
+    <string name="ui_photos_and_videos_access_is_off_turn_it_" formatted="false">Fotoğraf ve video erişimi kapalı. Lumen\'in uygulama bilgisinde İzinler\'den aç.</string>
+    <string name="ui_pick_up_again" formatted="false">Kaldığın yerden devam et</string>
+    <string name="ui_picture_in_use" formatted="false">Kullanılan resim</string>
+    <string name="ui_pictures_under_cards" formatted="false">Kartların altındaki resimler</string>
+    <string name="ui_pin_removed" formatted="false">PIN kaldırıldı</string>
+    <string name="ui_pin_set" formatted="false">PIN ayarlandı</string>
+    <string name="ui_pin_to_home" formatted="false">Ana ekrana sabitle</string>
+    <string name="ui_pinned_to_home" formatted="false">Ana ekrana sabitlendi</string>
+    <string name="ui_platform_a_tab_of_its_own_a_game_is_in_o" formatted="false">Platform: kendine ait bir sekme. Bir oyun en fazla birinde olur.</string>
+    <string name="ui_platforms" formatted="false">Platformlar</string>
+    <string name="ui_platinum" formatted="false">Platin</string>
+    <string name="ui_play" formatted="false">Oyna</string>
+    <string name="ui_play_on" formatted="false">Şurada oyna</string>
+    <string name="ui_play_on_2" formatted="false">Şurada oyna…</string>
+    <string name="ui_play_time_uses_exact_app_pause_times" formatted="false">Oyun süresi tam uygulama duraklatma zamanlarını kullanır</string>
+    <string name="ui_play_time_s_up" formatted="false">Oyun süren doldu</string>
+    <string name="ui_play_trailers" formatted="false">Fragmanları oynat</string>
+    <string name="ui_play_with" formatted="false">Şununla oyna</string>
+    <string name="ui_play_with_2" formatted="false">Şununla oyna…</string>
+    <string name="ui_play_your_pc_games_here" formatted="false">PC oyunlarını burada oyna</string>
+    <string name="ui_playable" formatted="false">Oynanabilir</string>
+    <string name="ui_played_last" formatted="false">Son oynanan</string>
+    <string name="ui_played_this_week" formatted="false">Bu hafta oynanan</string>
+    <string name="ui_player" formatted="false">Oyuncu</string>
+    <string name="ui_player_1" formatted="false">Oyuncu 1</string>
+    <string name="ui_players" formatted="false">Oyuncular</string>
+    <string name="ui_playing" formatted="false">Oynanıyor</string>
+    <string name="ui_plays_well" formatted="false">İyi çalışıyor</string>
+    <string name="ui_playtime" formatted="false">Oyun süresi</string>
+    <string name="ui_playtime_45_h_last_played_today" formatted="false">"Oyun süresi 45 sa   ·   Son oynama Bugün"</string>
+    <string name="ui_playtime_last_played_and_platform" formatted="false">Oyun süresi, son oynama ve platform.</string>
+    <string name="ui_plugged_in_it_runs_from_the_charger_and_" formatted="false">Prizdeyken şarj aletinden çalışır ve pile dokunmaz.</string>
+    <string name="ui_pocket_handheld" formatted="false">Cep konsolu</string>
+    <string name="ui_points" formatted="false">Puan</string>
+    <string name="ui_polish_z_oty" formatted="false">Polonya zlotisi</string>
+    <string name="ui_power_saving" formatted="false">Güç tasarrufu</string>
+    <string name="ui_press_a_again_to_restart" formatted="false">Yeniden başlatmak için tekrar A\'ya bas</string>
+    <string name="ui_press_a_again_to_restart_lumen" formatted="false">Lumen\'i yeniden başlatmak için tekrar A\'ya bas</string>
+    <string name="ui_press_a_again_to_shut_down" formatted="false">Kapatmak için tekrar A\'ya bas</string>
+    <string name="ui_press_home_twice_to_go_home" formatted="false">Ana ekrana gitmek için Home\'a iki kez bas</string>
+    <string name="ui_press_y_on_a_game_and_choose_add_to_coll" formatted="false">Bir oyunda Y\'ye bas ve Koleksiyona ekle\'yi seç.</string>
+    <string name="ui_press_y_on_a_game_and_turn_favourite_on" formatted="false">Bir oyunda Y\'ye bas ve Favori\'yi aç.</string>
+    <string name="ui_press_y_on_a_game_and_turn_hidden_on" formatted="false">Bir oyunda Y\'ye bas ve Gizli\'yi aç.</string>
+    <string name="ui_previous" formatted="false">Önceki</string>
+    <string name="ui_previous_next" formatted="false">Önceki / sonraki</string>
+    <string name="ui_price" formatted="false">Fiyat</string>
+    <string name="ui_privileged_access" formatted="false">Ayrıcalıklı erişim</string>
+    <string name="ui_privileged_backend_is_installed_but_not_" formatted="false">Ayrıcalıklı arka uç yüklü ama çalışmıyor; yalnızca Tier 0 özellikleri</string>
+    <string name="ui_privileged_backend_needs_permission" formatted="false">Ayrıcalıklı arka uç izin istiyor</string>
+    <string name="ui_products" formatted="false">Ürünler</string>
+    <string name="ui_profile" formatted="false">Profil</string>
+    <string name="ui_profiles" formatted="false">Profiller</string>
+    <string name="ui_profiles_sign_ins_theme_and_library_stay" formatted="false">Profiller, girişler, tema ve kütüphane kalır.</string>
+    <string name="ui_progress_cards" formatted="false">İlerleme kartları</string>
+    <string name="ui_pulse_and_clustertune_are_both_installed" formatted="false">PULSE ve ClusterTune ikisi de yüklü. İkisi de CPU/GPU\'yu yönetir; yalnızca birini etkin tut.</string>
+    <string name="ui_pure_black_behind_the_menus_instead_of_t" formatted="false">Menülerin arkasında duvar kağıdı yerine saf siyah.</string>
+    <string name="ui_purple" formatted="false">Mor</string>
+    <string name="ui_qatari_riyal" formatted="false">Katar riyali</string>
+    <string name="ui_qr_code_for_iisu_accounts" formatted="false">iiSU Accounts için QR kod</string>
+    <string name="ui_qr_code_for_the_retroachievements_settin" formatted="false">RetroAchievements ayarlar sayfası için QR kod</string>
+    <string name="ui_qr_code_for_the_steam_web_api_key_page" formatted="false">Steam Web API anahtarı sayfası için QR kod</string>
+    <string name="ui_qr_code_for_the_steamgriddb_api_page" formatted="false">SteamGridDB API sayfası için QR kod</string>
+    <string name="ui_qr_codes" formatted="false">QR kodlar</string>
+    <string name="ui_quiet" formatted="false">Sessiz</string>
+    <string name="ui_rarest_first" formatted="false">En nadir önce</string>
+    <string name="ui_rarest_unlocked" formatted="false">En nadir açılan</string>
+    <string name="ui_read" formatted="false">Okundu</string>
+    <string name="ui_read_with_the_roms_folder_a_folder_per_s" formatted="false">ROM klasörüyle okunur: sistem başına bir klasör ya da bir sistemin kendi klasörü.</string>
+    <string name="ui_reads_the_games_gamenative_droiddeck_and" formatted="false">GameNative, DroidDeck ve ROM klasörünün tuttuğu oyunları okur.</string>
+    <string name="ui_ready" formatted="false">Hazır</string>
+    <string name="ui_recently_added" formatted="false">Son eklenenler</string>
+    <string name="ui_recently_changed" formatted="false">Son Değişenler</string>
+    <string name="ui_recently_played" formatted="false">Son oynananlar</string>
+    <string name="ui_recently_unlocked" formatted="false">Son açılanlar</string>
+    <string name="ui_recommended" formatted="false">Önerilen</string>
+    <string name="ui_recommended_lets_lumen_pause_games_fully" formatted="false">Önerilir. Lumen\'in oyunları tamamen duraklatmasını, kapandığını fark etmesini ve yükleme ekranını açık tutmasını sağlar.</string>
+    <string name="ui_red" formatted="false">Kırmızı</string>
+    <string name="ui_reduce_motion" formatted="false">Hareketi azalt</string>
+    <string name="ui_refresh" formatted="false">Yenile</string>
+    <string name="ui_refresh_rate" formatted="false">Yenileme hızı</string>
+    <string name="ui_refresh_screenshots" formatted="false">Ekran görüntülerini yenile</string>
+    <string name="ui_released" formatted="false">Çıkış tarihi</string>
+    <string name="ui_remove" formatted="false">Kaldır</string>
+    <string name="ui_remove_folder" formatted="false">Klasörü kaldır</string>
+    <string name="ui_remove_from_library" formatted="false">Kütüphaneden kaldır</string>
+    <string name="ui_remove_key" formatted="false">Anahtarı kaldır</string>
+    <string name="ui_remove_picture" formatted="false">Resmi kaldır</string>
+    <string name="ui_remove_pin" formatted="false">PIN\'i kaldır</string>
+    <string name="ui_remove_this_picture" formatted="false">Bu resim kaldırılsın mı?</string>
+    <string name="ui_remove_web_api_key" formatted="false">Web API anahtarını kaldır</string>
+    <string name="ui_removed_from_library" formatted="false">Kütüphaneden kaldırıldı</string>
+    <string name="ui_rename" formatted="false">Yeniden adlandır</string>
+    <string name="ui_rename_collection" formatted="false">Koleksiyonu yeniden adlandır</string>
+    <string name="ui_rename_platform" formatted="false">Platformu yeniden adlandır</string>
+    <string name="ui_report_a_problem" formatted="false">Sorun bildir</string>
+    <string name="ui_report_copied" formatted="false">Rapor kopyalandı</string>
+    <string name="ui_rescan" formatted="false">Yeniden tara</string>
+    <string name="ui_reset" formatted="false">Sıfırla</string>
+    <string name="ui_reset_lumen_settings" formatted="false">Lumen ayarlarını sıfırla</string>
+    <string name="ui_reset_lumen_settings_2" formatted="false">Lumen ayarları sıfırlansın mı?</string>
+    <string name="ui_reset_order" formatted="false">Sırayı sıfırla</string>
+    <string name="ui_restart" formatted="false">Yeniden başlat</string>
+    <string name="ui_restart_lumen" formatted="false">Lumen\'i yeniden başlat</string>
+    <string name="ui_restart_2" formatted="false">Yeniden başlatılsın mı?</string>
+    <string name="ui_restore" formatted="false">Geri yükle</string>
+    <string name="ui_restore_settings" formatted="false">Ayarları geri yükle</string>
+    <string name="ui_resume" formatted="false">Devam et</string>
+    <string name="ui_resume_downloads" formatted="false">İndirmeleri sürdür</string>
+    <string name="ui_retake" formatted="false">Yeniden çek</string>
+    <string name="ui_retroachievements_didn_t_accept_that_use" formatted="false">RetroAchievements bu kullanıcı adını ve anahtarı kabul etmedi.</string>
+    <string name="ui_retroachievements_has_no_achievements_fo" formatted="false">RetroAchievements\'ta bu oyun için başarım yok.</string>
+    <string name="ui_retroachievements_is_busy_try_again_in_a" formatted="false">RetroAchievements meşgul. Bir dakika sonra tekrar dene.</string>
+    <string name="ui_retroachievements_sent_something_lumen_c" formatted="false">RetroAchievements, Lumen\'in okuyamadığı bir şey gönderdi.</string>
+    <string name="ui_return_to_android" formatted="false">Android\'e dön</string>
+    <string name="ui_romm_isn_t_available" formatted="false">RomM kullanılamıyor.</string>
+    <string name="ui_romm_server" formatted="false">RomM sunucusu</string>
+    <string name="ui_roms_folder" formatted="false">ROM klasörü</string>
+    <string name="ui_running" formatted="false">Çalışıyor</string>
+    <string name="ui_sale_ends" formatted="false">"İndirim bitişi: "</string>
+    <string name="ui_saudi_riyal" formatted="false">Suudi riyali</string>
+    <string name="ui_save" formatted="false">Kaydet</string>
+    <string name="ui_saving" formatted="false">Kaydediliyor</string>
+    <string name="ui_saving_the_sign_in" formatted="false">Giriş kaydediliyor</string>
+    <string name="ui_scanned_approve_the_sign_in_on_your_phon" formatted="false">Tarandı. Girişi telefonunda onayla.</string>
+    <string name="ui_screen_off" formatted="false">Ekran kapalı</string>
+    <string name="ui_screen_pwm" formatted="false">Ekran PWM</string>
+    <string name="ui_screen_recording" formatted="false">Ekran kaydı</string>
+    <string name="ui_screen_timeout" formatted="false">Ekran zaman aşımı</string>
+    <string name="ui_screenshot" formatted="false">Ekran görüntüsü</string>
+    <string name="ui_screenshot_saved" formatted="false">Ekran görüntüsü kaydedildi</string>
+    <string name="ui_screenshots" formatted="false">Ekran görüntüleri</string>
+    <string name="ui_scroll_speed" formatted="false">Kaydırma hızı</string>
+    <string name="ui_search" formatted="false">Ara</string>
+    <string name="ui_search_apps" formatted="false">Uygulama ara</string>
+    <string name="ui_second_screen" formatted="false">İkinci ekran</string>
+    <string name="ui_see_more" formatted="false">Daha fazlasını gör</string>
+    <string name="ui_select" formatted="false">Seç</string>
+    <string name="ui_selected_game" formatted="false">Seçili oyun</string>
+    <string name="ui_server" formatted="false">Sunucu</string>
+    <string name="ui_session_card" formatted="false">Oturum kartı</string>
+    <string name="ui_session_ended" formatted="false">Oturum bitti</string>
+    <string name="ui_set" formatted="false">Ayarlandı</string>
+    <string name="ui_set_up" formatted="false">Kur</string>
+    <string name="ui_set_up_again" formatted="false">Yeniden kur</string>
+    <string name="ui_set_up_your_romm_server_in_game_sources_" formatted="false">Önce Oyun kaynakları\'nda RomM sunucunu kur.</string>
+    <string name="ui_settings" formatted="false">Ayarlar</string>
+    <string name="ui_settings_backed_up" formatted="false">Ayarlar yedeklendi</string>
+    <string name="ui_settings_restored" formatted="false">Ayarlar geri yüklendi</string>
+    <string name="ui_settings_favourites_and_your_theme_stay_" formatted="false">Ayarlar, favoriler ve teman olduğu gibi kalır.</string>
+    <string name="ui_settings_favourites_hidden_games_and_col" formatted="false">Ayarlar, favoriler, gizli oyunlar ve koleksiyonlar. Girişler kaydedilmez.</string>
+    <string name="ui_setup" formatted="false">Kurulum</string>
+    <string name="ui_setup_check" formatted="false">Kurulum kontrolü</string>
+    <string name="ui_shared_games_show_once_they_re_installed" formatted="false">Paylaşılan oyunlar GameNative ya da DroidDeck\'te yüklenince görünür.</string>
+    <string name="ui_shelf" formatted="false">Raf</string>
+    <string name="ui_shizuku_off" formatted="false">Shizuku kapalı</string>
+    <string name="ui_shizuku_on" formatted="false">Shizuku açık</string>
+    <string name="ui_short" formatted="false">Kısa</string>
+    <string name="ui_shortcuts" formatted="false">Kısayollar</string>
+    <string name="ui_show" formatted="false">Göster</string>
+    <string name="ui_show_another_of_steamgriddb_s_square_pic" formatted="false">Karosunda SteamGridDB\'nin başka bir kare resmini göster.</string>
+    <string name="ui_show_on_home" formatted="false">Ana ekranda göster</string>
+    <string name="ui_show_on_spotlight" formatted="false">Spotlight\'ta göster</string>
+    <string name="ui_shows_the_selected_game_s_art_on_the_oth" formatted="false">Seçili oyunun görselini diğer ekranda gösterir.</string>
+    <string name="ui_shows_your_steam_games_and_your_steam_fa" formatted="false">Steam oyunlarını ve Steam Ailenin yüklü oyunlarını GameNative sekmesinde gösterir.</string>
+    <string name="ui_shuffle" formatted="false">Karıştır</string>
+    <string name="ui_shuffle_my_wallpapers" formatted="false">Duvar kağıtlarımı karıştır</string>
+    <string name="ui_shut_down" formatted="false">Kapat</string>
+    <string name="ui_shut_down_2" formatted="false">Kapatılsın mı?</string>
+    <string name="ui_sign_in" formatted="false">Giriş yap</string>
+    <string name="ui_sign_in_again" formatted="false">Tekrar giriş yap</string>
+    <string name="ui_sign_in_and_copy_your_web_api_key_under_" formatted="false">Giriş yap ve Keys altındaki Web API anahtarını kopyala.</string>
+    <string name="ui_sign_in_by" formatted="false">"Son giriş tarihi: "</string>
+    <string name="ui_sign_in_to_retroachievements_in_settings" formatted="false">Görmek için Ayarlar &gt; Kullanıcılar ve Hesaplar\'dan RetroAchievements\'a giriş yap.</string>
+    <string name="ui_sign_in_to_steam" formatted="false">Steam\'e giriş yap</string>
+    <string name="ui_sign_in_to_steam_settings_users_and_acco" formatted="false">Görmek için Steam\'e giriş yap (Ayarlar &gt; Kullanıcılar ve Hesaplar).</string>
+    <string name="ui_sign_in_to_steam_again_in_settings" formatted="false">Ayarlar\'dan Steam\'e tekrar giriş yap.</string>
+    <string name="ui_sign_in_to_steam_again_to_keep_achieveme" formatted="false">Başarımları güncel tutmak için Steam\'e tekrar giriş yap.</string>
+    <string name="ui_sign_in_to_steam_again_to_see_your_famil" formatted="false">Ailenin oyunlarını görmek için Steam\'e tekrar giriş yap.</string>
+    <string name="ui_sign_in_to_steam_in_settings_first" formatted="false">Önce Ayarlar\'dan Steam\'e giriş yap.</string>
+    <string name="ui_sign_in_to_steam_or_allow_folder_access_" formatted="false">Steam\'e giriş yap ya da GameNative\'in Frontend Sync özelliği için klasör erişimine izin ver.</string>
+    <string name="ui_sign_in_with_its_sunshine_or_apollo_logi" formatted="false">Sunshine ya da Apollo girişiyle oturum aç.</string>
+    <string name="ui_sign_in_with_steam" formatted="false">Steam ile giriş yap</string>
+    <string name="ui_sign_in_with_steam_to_see_which_ones_you" formatted="false">Hangilerini açtığını görmek için Steam ile giriş yap.</string>
+    <string name="ui_sign_in_with_steam_then_generate_an_api_" formatted="false">Steam ile giriş yap, sonra bir API anahtarı oluştur.</string>
+    <string name="ui_sign_in_then_copy_the_iidb_api_key_from_" formatted="false">Giriş yap, sonra profilindeki iiDB API anahtarını kopyala.</string>
+    <string name="ui_sign_in_type_any_domain_name_then_choose" formatted="false">Giriş yap, herhangi bir alan adı yaz, sonra Register\'ı seç.</string>
+    <string name="ui_sign_out" formatted="false">Çıkış yap</string>
+    <string name="ui_sign_out_of_retroachievements" formatted="false">RetroAchievements\'tan çıkış yap</string>
+    <string name="ui_signed_in" formatted="false">Giriş yapıldı</string>
+    <string name="ui_silver" formatted="false">Gümüş</string>
+    <string name="ui_singapore_dollar" formatted="false">Singapur doları</string>
+    <string name="ui_skip" formatted="false">Atla</string>
+    <string name="ui_sleep" formatted="false">Uyku</string>
+    <string name="ui_sleep_2" formatted="false">Uyutulsun mu?</string>
+    <string name="ui_slow" formatted="false">Yavaş</string>
+    <string name="ui_slow_charging_is_gentler_on_the_battery" formatted="false">Yavaş şarj pile daha nazik davranır.</string>
+    <string name="ui_small" formatted="false">Küçük</string>
+    <string name="ui_smart" formatted="false">Akıllı</string>
+    <string name="ui_social" formatted="false">Sosyal</string>
+    <string name="ui_something_went_wrong_try_again_later" formatted="false">Bir şeyler ters gitti. Daha sonra tekrar dene.</string>
+    <string name="ui_sort" formatted="false">Sırala</string>
+    <string name="ui_sort_automatically" formatted="false">Otomatik sırala</string>
+    <string name="ui_sort_by" formatted="false">Sıralama ölçütü</string>
+    <string name="ui_sound" formatted="false">Ses</string>
+    <string name="ui_sound_effects" formatted="false">Ses efektleri</string>
+    <string name="ui_sound_volume" formatted="false">Ses seviyesi</string>
+    <string name="ui_sounds" formatted="false">Sesler</string>
+    <string name="ui_source_logos" formatted="false">Kaynak logoları</string>
+    <string name="ui_south_african_rand" formatted="false">Güney Afrika randı</string>
+    <string name="ui_spin_again" formatted="false">Tekrar çevir</string>
+    <string name="ui_spotlight_cards" formatted="false">Spotlight kartları</string>
+    <string name="ui_spotlight_order" formatted="false">Spotlight sırası</string>
+    <string name="ui_square_art" formatted="false">Kare görsel</string>
+    <string name="ui_square_art_needs_a_key" formatted="false">Kare görsel için anahtar gerekli</string>
+    <string name="ui_square_tile_art_and_missing_covers_come_" formatted="false">Kare karo görselleri ve eksik kapaklar SteamGridDB\'den gelir. steamgriddb.com &gt; Preferences &gt; API\'den ücretsiz anahtar al.</string>
+    <string name="ui_square_tile_art_logos_and_missing_covers" formatted="false">Kare karo görselleri, logolar ve eksik kapaklar.</string>
+    <string name="ui_start_shizuku_then_connect" formatted="false">Shizuku\'yu başlat, sonra bağlan.</string>
+    <string name="ui_start_up" formatted="false">Açılış</string>
+    <string name="ui_start_up_animation" formatted="false">Açılış animasyonu</string>
+    <string name="ui_start_up_sound" formatted="false">Açılış sesi</string>
+    <string name="ui_starting_filter" formatted="false">Başlangıç filtresi</string>
+    <string name="ui_starts_with_a_different_one_of_your_own_" formatted="false">Her seferinde kendi duvar kağıtlarından farklı biriyle başlar.</string>
+    <string name="ui_status" formatted="false">Durum</string>
+    <string name="ui_steam_account" formatted="false">Steam hesabı</string>
+    <string name="ui_steam_assets" formatted="false">Steam varlıkları</string>
+    <string name="ui_steam_couldn_t_be_reached" formatted="false">Steam\'e ulaşılamadı.</string>
+    <string name="ui_steam_didn_t_list_the_pc_s_games" formatted="false">Steam PC\'nin oyunlarını listelemedi</string>
+    <string name="ui_steam_didn_t_list_your_steam_clients" formatted="false">Steam, Steam istemcilerini listelemedi</string>
+    <string name="ui_steam_didn_t_send_the_achievements" formatted="false">Steam başarımları göndermedi</string>
+    <string name="ui_steam_didn_t_send_your_achievements" formatted="false">Steam başarımlarını göndermedi</string>
+    <string name="ui_steam_didn_t_send_your_family" formatted="false">Steam aileni göndermedi</string>
+    <string name="ui_steam_didn_t_send_your_family_s_games" formatted="false">Steam ailenin oyunlarını göndermedi</string>
+    <string name="ui_steam_didn_t_send_your_family_s_games_a_" formatted="false">Steam ailenin oyunlarını göndermedi. A tekrar dener.</string>
+    <string name="ui_steam_didn_t_send_your_games" formatted="false">Steam oyunlarını göndermedi</string>
+    <string name="ui_steam_didn_t_start_a_sign_in" formatted="false">Steam giriş başlatmadı</string>
+    <string name="ui_steam_family" formatted="false">Steam Ailesi</string>
+    <string name="ui_steam_games" formatted="false">Steam oyunları</string>
+    <string name="ui_steam_games_steam_must_be_open_on_the_pc" formatted="false">Steam oyunları (PC\'de Steam açık olmalı), Playnite oyunları ve klasörlerindeki oyunlar.</string>
+    <string name="ui_steam_games_you_haven_t_installed_leave_" formatted="false">Yüklemediğin Steam oyunları kütüphaneden çıkar.</string>
+    <string name="ui_steam_guard_scan_a_qr_code" formatted="false">Steam Guard &gt; QR kodu tara</string>
+    <string name="ui_steam_is_limiting_sign_in_renewals_lumen" formatted="false">Steam giriş yenilemelerini sınırlıyor. Lumen daha sonra tekrar dener.</string>
+    <string name="ui_steam_library" formatted="false">Steam kütüphanesi</string>
+    <string name="ui_steam_refused_the_sign_in" formatted="false">Steam girişi reddetti</string>
+    <string name="ui_steam_sign_in_qr_code" formatted="false">Steam giriş QR kodu</string>
+    <string name="ui_steam_stopped_the_sign_in" formatted="false">Steam girişi durdurdu</string>
+    <string name="ui_steam_web_api_key" formatted="false">Steam Web API anahtarı</string>
+    <string name="ui_steam_your_games" formatted="false">Steam: oyunların</string>
+    <string name="ui_steamgriddb_art_without_a_personal_key" formatted="false">Kişisel anahtar olmadan SteamGridDB görselleri.</string>
+    <string name="ui_steamgriddb_cover" formatted="false">SteamGridDB kapağı</string>
+    <string name="ui_steamgriddb_hero" formatted="false">SteamGridDB hero görseli</string>
+    <string name="ui_steamgriddb_images" formatted="false">SteamGridDB görselleri</string>
+    <string name="ui_steamgriddb_key" formatted="false">SteamGridDB anahtarı</string>
+    <string name="ui_steamgriddb_logo" formatted="false">SteamGridDB logosu</string>
+    <string name="ui_steamgriddb_lookup" formatted="false">SteamGridDB araması</string>
+    <string name="ui_steamgriddb_search" formatted="false">SteamGridDB araması</string>
+    <string name="ui_stick_lights" formatted="false">Çubuk ışıkları</string>
+    <string name="ui_still_downloading" formatted="false">Hâlâ indiriliyor</string>
+    <string name="ui_still_waiting" formatted="false">Hâlâ bekleniyor</string>
+    <string name="ui_stop" formatted="false">Durdur</string>
+    <string name="ui_stop_charging_at_80" formatted="false">Şarjı %80\'de durdur</string>
+    <string name="ui_stop_downloads" formatted="false">İndirmeler durdurulsun mu?</string>
+    <string name="ui_storage" formatted="false">Depolama</string>
+    <string name="ui_store" formatted="false">Mağaza</string>
+    <string name="ui_store_apps" formatted="false">Mağaza uygulamaları</string>
+    <string name="ui_store_currency" formatted="false">Mağaza para birimi</string>
+    <string name="ui_store_opens_on" formatted="false">Mağazanın açılış sayfası</string>
+    <string name="ui_store_trailers" formatted="false">Mağaza fragmanları</string>
+    <string name="ui_streamed_while_you_browse_nothing_kept" formatted="false">Gezinirken akış olarak oynar · hiçbir şey saklanmaz</string>
+    <string name="ui_streaming" formatted="false">Akış</string>
+    <string name="ui_streams_with" formatted="false">Akış uygulaması</string>
+    <string name="ui_surprise_me" formatted="false">Beni şaşırt</string>
+    <string name="ui_swap_a_and_b" formatted="false">A ve B\'yi değiştir</string>
+    <string name="ui_swiss_franc" formatted="false">İsviçre frangı</string>
+    <string name="ui_switch_profile" formatted="false">Profil değiştir</string>
+    <string name="ui_switch_to" formatted="false">Şuna geç</string>
+    <string name="ui_switch_user" formatted="false">Kullanıcı değiştir</string>
+    <string name="ui_sync_now" formatted="false">Şimdi eşitle</string>
+    <string name="ui_syncing" formatted="false">Eşitleniyor</string>
+    <string name="ui_syncing_2" formatted="false">Eşitleniyor…</string>
+    <string name="ui_system" formatted="false">Sistem</string>
+    <string name="ui_system_check_failed" formatted="false">Sistem kontrolü başarısız</string>
+    <string name="ui_system_controls" formatted="false">Sistem kontrolleri</string>
+    <string name="ui_system_default" formatted="false">Sistem varsayılanı</string>
+    <string name="ui_system_software" formatted="false">Sistem yazılımı</string>
+    <string name="ui_system_status" formatted="false">Sistem durumu</string>
+    <string name="ui_tab_order" formatted="false">Sekme sırası</string>
+    <string name="ui_tap_scan_a_qr_code_and_point_it_here" formatted="false">QR kodu tara\'ya dokun ve buraya tut</string>
+    <string name="ui_tap_the_shield_steam_guard" formatted="false">Kalkana (Steam Guard) dokun</string>
+    <string name="ui_teal" formatted="false">Deniz mavisi</string>
+    <string name="ui_text_size" formatted="false">Yazı boyutu</string>
+    <string name="ui_thai_baht" formatted="false">Tayland bahtı</string>
+    <string name="ui_that_download_isn_t_lumen_so_android_kep" formatted="false">O indirme Lumen değil, bu yüzden Android mevcut olanı tuttu.</string>
+    <string name="ui_the_app_and_its_data_are_deleted" formatted="false">Uygulama ve verileri silinir.</string>
+    <string name="ui_the_background_art_shifts_a_little_as_yo" formatted="false">Cihazı eğdikçe arka plan görseli biraz kayar.</string>
+    <string name="ui_the_capability_probe_returned_nothing" formatted="false">Yetenek yoklaması bir şey döndürmedi.</string>
+    <string name="ui_the_clipboard_is_empty" formatted="false">Pano boş.</string>
+    <string name="ui_the_clipboard_is_empty_copy_the_key_on_i" formatted="false">Pano boş. Önce iiSU Accounts\'ta anahtarı kopyala.</string>
+    <string name="ui_the_clipboard_is_empty_copy_the_key_on_r" formatted="false">Pano boş. Önce retroachievements.org\'da anahtarı kopyala.</string>
+    <string name="ui_the_clipboard_is_empty_copy_the_key_on_s" formatted="false">Pano boş. Önce steamcommunity.com\'da anahtarı kopyala.</string>
+    <string name="ui_the_clipboard_is_empty_copy_the_key_on_s_2" formatted="false">Pano boş. Önce steamgriddb.com\'da anahtarı kopyala.</string>
+    <string name="ui_the_code_expired" formatted="false">Kodun süresi doldu.</string>
+    <string name="ui_the_code_expired_switch_tabs_and_back_fo" formatted="false">Kodun süresi doldu. Yenisi için sekme değiştirip geri dön.</string>
+    <string name="ui_the_connection_to_github_failed_try_agai" formatted="false">GitHub bağlantısı başarısız oldu. Daha sonra tekrar dene.</string>
+    <string name="ui_the_download_stopped" formatted="false">İndirme durdu.</string>
+    <string name="ui_the_emulator" formatted="false">Emülatör</string>
+    <string name="ui_the_emulator_closed_it" formatted="false">Emülatör kapattı</string>
+    <string name="ui_the_game_s_name" formatted="false">Oyunun adı</string>
+    <string name="ui_the_games_stay_in_your_library" formatted="false">Oyunlar kütüphanende kalır.</string>
+    <string name="ui_the_install_was_cancelled" formatted="false">Yükleme iptal edildi.</string>
+    <string name="ui_the_intent_carries_no_pin_request" formatted="false">İstek sabitleme içermiyor</string>
+    <string name="ui_the_latest_release_has_no_version_number" formatted="false">Son sürümün sürüm numarası yok.</string>
+    <string name="ui_the_loading_screen_over_games_b_to_cance" formatted="false">Oyunların üstünde yükleme ekranı, başlatmayı iptal etmek için B ve oyunu kapatma. Shizuku ile kendiliğinden açılır.</string>
+    <string name="ui_the_moonlight_shortcut_is_not_a_game_sho" formatted="false">Moonlight kısayolu bir oyun kısayolu değil</string>
+    <string name="ui_the_pc_s_certificate_couldn_t_be_read" formatted="false">PC\'nin sertifikası okunamadı.</string>
+    <string name="ui_the_pin_request_is_no_longer_valid" formatted="false">Sabitleme isteği artık geçerli değil</string>
+    <string name="ui_the_pins_didn_t_match" formatted="false">PIN\'ler eşleşmedi</string>
+    <string name="ui_the_sign_in_stays_encrypted_on_this_devi" formatted="false">Giriş bu cihazda şifreli kalır ve yalnızca oyunlarını listelemek için kullanılır.</string>
+    <string name="ui_the_username_and_password_of_sunshine_or" formatted="false">Sunshine ya da Apollo web sayfasının kullanıcı adı ve parolası.</string>
+    <string name="ui_their_favourites_and_playtime_are_delete" formatted="false">Favorileri ve oyun süreleri silinir.</string>
+    <string name="ui_theme" formatted="false">Tema</string>
+    <string name="ui_theme_and_display" formatted="false">Tema ve Ekran</string>
+    <string name="ui_theme_and_wallpaper" formatted="false">Tema ve duvar kağıdı</string>
+    <string name="ui_theme_art" formatted="false">Tema görseli</string>
+    <string name="ui_theme_s_own" formatted="false">Temanın kendi</string>
+    <string name="ui_there_isn_t_enough_space_for_it" formatted="false">Bunun için yeterli alan yok.</string>
+    <string name="ui_this_clip_can_t_be_played_here" formatted="false">Bu klip burada oynatılamıyor.</string>
+    <string name="ui_this_device" formatted="false">Bu cihaz</string>
+    <string name="ui_this_device_does_not_offer_a_home_app_ro" formatted="false">Bu cihaz ana ekran uygulaması rolü sunmuyor</string>
+    <string name="ui_this_device_has_no_audio_service" formatted="false">Bu cihazda ses hizmeti yok</string>
+    <string name="ui_this_device_has_no_clipboard" formatted="false">Bu cihazda pano yok</string>
+    <string name="ui_this_game_is_no_longer_in_your_library" formatted="false">Bu oyun artık kütüphanende değil</string>
+    <string name="ui_this_game_isn_t_on_your_romm_server" formatted="false">Bu oyun RomM sunucunda yok.</string>
+    <string name="ui_this_game_only" formatted="false">Yalnızca bu oyun</string>
+    <string name="ui_this_profile_goes_back_to_the_account_th" formatted="false">Bu profil diğerlerinin kullandığı hesaba geri döner.</string>
+    <string name="ui_this_release_has_no_app_to_download_get_" formatted="false">Bu sürümde indirilecek uygulama yok. GitHub\'dan al.</string>
+    <string name="ui_this_session" formatted="false">Bu oturum</string>
+    <string name="ui_thumbnail" formatted="false">Küçük resim</string>
+    <string name="ui_tile" formatted="false">Karo</string>
+    <string name="ui_tile_size" formatted="false">Karo boyutu</string>
+    <string name="ui_tilt_parallax" formatted="false">Eğme paralaksı</string>
+    <string name="ui_title" formatted="false">Başlık</string>
+    <string name="ui_today" formatted="false">Bugün</string>
+    <string name="ui_tools" formatted="false">Araçlar</string>
+    <string name="ui_top_bar" formatted="false">Üst çubuk</string>
+    <string name="ui_top_sellers" formatted="false">En çok satanlar</string>
+    <string name="ui_total" formatted="false">Toplam</string>
+    <string name="ui_touch_vibration" formatted="false">Dokunma titreşimi</string>
+    <string name="ui_trailer" formatted="false">Fragman</string>
+    <string name="ui_trailer_audio" formatted="false">Fragman sesi</string>
+    <string name="ui_trailer_cache" formatted="false">Fragman önbelleği</string>
+    <string name="ui_trailer_delay" formatted="false">Fragman gecikmesi</string>
+    <string name="ui_trailer_poster" formatted="false">Fragman kapağı</string>
+    <string name="ui_trailer_sound" formatted="false">Fragman sesi</string>
+    <string name="ui_trailer_sound_off" formatted="false">Fragman sesi kapalı</string>
+    <string name="ui_trailers" formatted="false">Fragmanlar</string>
+    <string name="ui_triggers" formatted="false">Tetikler</string>
+    <string name="ui_trophies" formatted="false">Kupalar</string>
+    <string name="ui_try_again" formatted="false">Tekrar dene</string>
+    <string name="ui_try_again_in_an_hour" formatted="false">Bir saat sonra tekrar dene</string>
+    <string name="ui_try_the_other_if_the_screen_whines_or_fl" formatted="false">Ekran vızıldarsa ya da titrerse diğerini dene.</string>
+    <string name="ui_turn_it_on_then_sync" formatted="false">Aç, sonra eşitle.</string>
+    <string name="ui_turn_off" formatted="false">Kapat</string>
+    <string name="ui_turn_on" formatted="false">Aç</string>
+    <string name="ui_turn_on_or_off" formatted="false">Aç ya da kapat</string>
+    <string name="ui_type_a_game_s_name" formatted="false">Bir oyunun adını yaz</string>
+    <string name="ui_type_a_setting_s_name" formatted="false">Bir ayarın adını yaz</string>
+    <string name="ui_uae_dirham" formatted="false">BAE dirhemi</string>
+    <string name="ui_ui_size" formatted="false">Arayüz boyutu</string>
+    <string name="ui_ukrainian_hryvnia" formatted="false">Ukrayna grivnası</string>
+    <string name="ui_unavailable" formatted="false">Kullanılamıyor</string>
+    <string name="ui_under_1_min" formatted="false">1 dk\'dan az</string>
+    <string name="ui_under_a_minute" formatted="false">Bir dakikadan az</string>
+    <string name="ui_unhide" formatted="false">Göster</string>
+    <string name="ui_uninstall" formatted="false">Kaldır</string>
+    <string name="ui_unknown" formatted="false">Bilinmiyor</string>
+    <string name="ui_unlocked" formatted="false">Açıldı</string>
+    <string name="ui_unlocked_2" formatted="false">"Açıldı: "</string>
+    <string name="ui_unlocked_in_hardcore" formatted="false">"Hardcore\'da açıldı: "</string>
+    <string name="ui_unmute" formatted="false">Sesi aç</string>
+    <string name="ui_unpin_from_home" formatted="false">Ana ekrandan kaldır</string>
+    <string name="ui_unpinned_from_home" formatted="false">Ana ekrandan kaldırıldı</string>
+    <string name="ui_unsaved_progress_is_lost" formatted="false">Kaydedilmemiş ilerleme kaybolur.</string>
+    <string name="ui_up_to_date" formatted="false">Güncel</string>
+    <string name="ui_update_available" formatted="false">Güncelleme var</string>
+    <string name="ui_update_check" formatted="false">Güncelleme denetimi</string>
+    <string name="ui_update_games_automatically" formatted="false">Oyunları otomatik güncelle</string>
+    <string name="ui_update_lumen" formatted="false">Lumen\'i güncelle</string>
+    <string name="ui_update_notifications" formatted="false">Güncelleme bildirimleri</string>
+    <string name="ui_update_now" formatted="false">Şimdi güncelle</string>
+    <string name="ui_us_dollar" formatted="false">ABD doları</string>
+    <string name="ui_us_dollar_middle_east_prices" formatted="false">ABD doları, Orta Doğu fiyatları</string>
+    <string name="ui_usage_access" formatted="false">Kullanım erişimi</string>
+    <string name="ui_use_automatic_art" formatted="false">Otomatik görseli kullan</string>
+    <string name="ui_use_it" formatted="false">Kullan</string>
+    <string name="ui_use_lumen_as_home" formatted="false">Lumen\'i ana ekran yap</string>
+    <string name="ui_use_roms_folder" formatted="false">ROM klasörünü kullan</string>
+    <string name="ui_use_this_currency" formatted="false">Bu para birimini kullan</string>
+    <string name="ui_use_this_folder" formatted="false">Bu klasörü kullan</string>
+    <string name="ui_user" formatted="false">Kullanıcı</string>
+    <string name="ui_username" formatted="false">Kullanıcı adı</string>
+    <string name="ui_username_empty_with_a_token" formatted="false">Kullanıcı adı (jetonla boş)</string>
+    <string name="ui_users" formatted="false">Kullanıcılar</string>
+    <string name="ui_users_and_accounts" formatted="false">Kullanıcılar ve Hesaplar</string>
+    <string name="ui_vibration" formatted="false">Titreşim</string>
+    <string name="ui_vietnamese_dong" formatted="false">Vietnam dongu</string>
+    <string name="ui_view" formatted="false">Görünüm</string>
+    <string name="ui_visual_design" formatted="false">Görsel tasarım</string>
+    <string name="ui_volume" formatted="false">Ses</string>
+    <string name="ui_waiting_for_shizuku" formatted="false">Shizuku bekleniyor.</string>
+    <string name="ui_waiting_for_your_phone" formatted="false">Telefonun bekleniyor</string>
+    <string name="ui_wallpaper" formatted="false">Duvar kağıdı</string>
+    <string name="ui_wallpaper_set" formatted="false">Duvar kağıdı ayarlandı</string>
+    <string name="ui_wallpapers_folder" formatted="false">Duvar kağıtları klasörü</string>
+    <string name="ui_web_api_key" formatted="false">Web API anahtarı</string>
+    <string name="ui_web_page" formatted="false">Web sayfası</string>
+    <string name="ui_what_should_we_call_you" formatted="false">Sana nasıl hitap edelim?</string>
+    <string name="ui_what_s_new" formatted="false">Yenilikler</string>
+    <string name="ui_when_low" formatted="false">Azalınca</string>
+    <string name="ui_which_app" formatted="false">Hangi uygulama?</string>
+    <string name="ui_which_system" formatted="false">Hangi sistem?</string>
+    <string name="ui_white" formatted="false">Beyaz</string>
+    <string name="ui_who_s_playing" formatted="false">Kim oynuyor?</string>
+    <string name="ui_wi_fi_connected" formatted="false">Wi-Fi · Bağlı</string>
+    <string name="ui_with_the_name" formatted="false">Adıyla</string>
+    <string name="ui_with_vibepollo_on_the_pc_lumen_also_link" formatted="false">"PC\'de Vibepollo varken Lumen, Playnite kütüphanesini de bağlar ve klasörlerindeki oyunları bulur, "</string>
+    <string name="ui_wrong_folder" formatted="false">Yanlış klasör</string>
+    <string name="ui_wrong_pin" formatted="false">Yanlış PIN</string>
+    <string name="ui_yes" formatted="false">Evet</string>
+    <string name="ui_yesterday" formatted="false">Dün</string>
+    <string name="ui_you_can_come_back_to_this_in_settings_sy" formatted="false">Buna daha sonra Ayarlar &gt; Sistem &gt; Kurulum kontrolü\'nden dönebilirsin.</string>
+    <string name="ui_you_ve_played_them_all" formatted="false">Hepsini oynadın</string>
+    <string name="ui_your_activity" formatted="false">Etkinliğin</string>
+    <string name="ui_your_captures" formatted="false">Yakalamaların</string>
+    <string name="ui_your_feeds" formatted="false">Akışların</string>
+    <string name="ui_your_folder" formatted="false">Klasörün</string>
+    <string name="ui_your_games" formatted="false">Oyunların</string>
+    <string name="ui_your_games_and_the_system_launcher_are_u" formatted="false">Oyunların ve sistem başlatıcısı olduğu gibi kalır.</string>
+    <string name="ui_your_own_picture_as_the_background" formatted="false">Arka plan olarak kendi resmin.</string>
+    <string name="ui_your_own_pictures_choose_their_folder_wi" formatted="false">Kendi resimlerin: klasörlerini View ile seç.</string>
+    <string name="ui_your_picture" formatted="false">Senin resmin</string>
+    <string name="ui_your_profile" formatted="false">Profilin</string>
+    <string name="ui_your_romm_library_its_games_show_in_emul" formatted="false">RomM kütüphanen: oyunları Emülatörler\'de görünür ve ROM klasörüne iner.</string>
+    <string name="ui_your_romm_server_s_address_and_your_romm" formatted="false">RomM sunucunun adresi, RomM kullanıcı adın ve parolan. Parola yerine kullanıcı adı olmadan bir istemci API jetonu (rmm_…) da çalışır.</string>
+    <string name="ui_your_screenshot" formatted="false">Ekran görüntün</string>
+    <string name="ui_your_steam_game_details_are_private_make" formatted="false">Steam oyun ayrıntıların gizli. Steam\'in gizlilik ayarlarından herkese açık yap.</string>
+    <string name="ui_your_steam_games_show_in_the_gamenative_" formatted="false">Steam oyunların GameNative sekmesinde görünür.</string>
+    <string name="ui_your_wallpapers" formatted="false">Duvar kağıtların</string>
+    <string name="ui_yuzu_based_eden_citron" formatted="false">Yuzu tabanlı (Eden, Citron)</string>
+    <string name="ui_zoom_in" formatted="false">Yakınlaştır</string>
+    <string name="ui_zoom_out" formatted="false">Uzaklaştır</string>
+    <string name="ui_language" formatted="false">Dil</string>
+    <string name="ui_change_it_in_android_settings_apps_lumen" formatted="false">Android ayarları &gt; Uygulamalar &gt; Lumen içinden değiştir.</string>
+    <string name="ui_count_games">%1$s oyun</string>
+    <string name="ui_count_systems">%1$s sistem</string>
+    <string name="ui_days_days_ago">%1$s gün önce</string>
+    <string name="ui_found_games_installed">%1$s oyun yüklü</string>
+    <string name="ui_installed_installed">"%1$s yüklü "</string>
+    <string name="ui_installed_installed_never_never_played">"%1$s YÜKLÜ  ·  %2$s HİÇ OYNANMADI"</string>
+    <string name="ui_it_players">%1$s oyuncu</string>
+    <string name="ui_minutes_min">%1$s dk</string>
+    <string name="ui_monthname_so_far">%1$s başından beri</string>
+    <string name="ui_n_articles">%1$s makale</string>
+    <string name="ui_n_games">%1$s oyun</string>
+    <string name="ui_points_points">%1$s puan</string>
+    <string name="ui_sources_sources">%1$s kaynak</string>
+    <string name="ui_title_isn_t_on_this_device_s_storage_so_">%1$s bu cihazın depolamasında değil, bu yüzden %2$s açamıyor</string>
+    <string name="ui_title_isn_t_on_this_device_s_storage_so__2">%1$s bu cihazın depolamasında değil, bu yüzden RetroArch açamıyor</string>
+    <string name="ui_unlocked_of_total_unlocked">%2$s başarımdan %1$s açıldı</string>
+    <string name="ui_week_games_this_week">bu hafta %1$s oyun</string>
+    <string name="ui_account_gamecount_games_added_to_your_li">Kütüphanene %1$s oyun eklendi</string>
+    <string name="ui_account_syncerror_a_in_settings_users_an">%1$s Ayarlar &gt; Kullanıcılar ve Hesaplar\'da A tekrar dener.</string>
+    <string name="ui_best_title_is_best_price_on_best_storena">%1$s, %3$s mağazasında %2$s; önceki fiyat %4$s.</string>
+    <string name="ui_finished_title_is_ready_to_play">%1$s oynamaya hazır</string>
+    <string name="ui_free_size_free_games_this_week">Bu hafta %1$s ücretsiz oyun</string>
+    <string name="ui_game_title_cannot_be_launched">%1$s başlatılamıyor</string>
+    <string name="ui_game_title_has_no_launcher_activity">%1$s için başlatıcı etkinliği yok</string>
+    <string name="ui_game_title_has_no_valid_gamenative_app_i">%1$s için geçerli bir GameNative uygulama kimliği yok</string>
+    <string name="ui_game_title_is_for_a_system_lumen_doesn_t">%1$s, Lumen\'in tanımadığı bir sistem için</string>
+    <string name="ui_game_title_s_shortcut_is_gone_add_it_aga">%1$s kısayolu artık yok. Uygulamasından tekrar ekle.</string>
+    <string name="ui_host_name_is_offline">%1$s çevrimdışı</string>
+    <string name="ui_it_unlocked_of_it_total_trophies">%2$s kupadan %1$s</string>
+    <string name="ui_items_count_it_ready_it_optional_of_item">%2$s adımdan %1$s hazır</string>
+    <string name="ui_kind_label_from_source_label">%2$s kaynağından %1$s</string>
+    <string name="ui_kind_label_from_device">Cihazdan %1$s</string>
+    <string name="ui_kind_label_set">%1$s ayarlandı</string>
+    <string name="ui_left_size_left">%1$s kaldı</string>
+    <string name="ui_minutes_24_60_days_ago">%1$s gün önce</string>
+    <string name="ui_minutes_60_h_ago">%1$s sa önce</string>
+    <string name="ui_minutes_coerceatleast_1_min">%1$s dk</string>
+    <string name="ui_ms_1000_0_seconds">%1$s saniye</string>
+    <string name="ui_ms_1000_seconds">%1$s saniye</string>
+    <string name="ui_playhours_millis_played">%1$s oynandı</string>
+    <string name="ui_providerlabel_game_is_not_installed_or_c">%1$s yüklü değil ya da %2$s oyununu açamıyor</string>
+    <string name="ui_rarity_it_of_players">Oyuncuların %%%1$s\'i</string>
+    <string name="ui_rarity_it_of_players_have_it">Oyuncuların %%%1$s\'inde var</string>
+    <string name="ui_result_gamecount_games">%1$s oyun</string>
+    <string name="ui_sessions_count_sessions">%1$s oturum</string>
+    <string name="ui_short_it_left_today">Bugün %1$s kaldı</string>
+    <string name="ui_signedin_gamecount_games_added">%1$s oyun eklendi</string>
+    <string name="ui_source_label_has_none_for_that_name">%1$s bu ad için bir şey bulamadı.</string>
+    <string name="ui_source_label_has_none_for_this_game_pres">%1$s bu oyun için bir şey bulamadı. Başka bir ad aramak için Y\'ye bas.</string>
+    <string name="ui_state_gamecount_games_a_reloads_them">%1$s oyun. A yeniden yükler.</string>
+    <string name="ui_state_syncerror_a_tries_again">%1$s A tekrar dener.</string>
+    <string name="ui_a_steam_web_api_key_is_key_length_charac">Steam Web API anahtarı %1$s karakterdir: 0-9 rakamları ve A-F harfleri.</string>
+    <string name="ui_a_steamgriddb_key_is_key_length_characte">SteamGridDB anahtarı %1$s karakterdir: 0-9 rakamları ve a-f harfleri.</string>
+    <string name="ui_add_installed_games_to_host_name">Yüklü oyunları %1$s cihazına ekle</string>
+    <string name="ui_added_steam_added_of_steam_total">%2$s oyundan %1$s eklendi.</string>
+    <string name="ui_added_steam_added_steam_error">%1$s eklendi. %2$s</string>
+    <string name="ui_added_to_made_name">%1$s koleksiyonuna eklendi</string>
+    <string name="ui_adding_steam_done_1_of_steam_total">%2$s oyundan %1$s. ekleniyor…</string>
+    <string name="ui_adding_games_from_host_name">%1$s cihazından oyunlar ekleniyor</string>
+    <string name="ui_adding_installed_games_to_host_name">Yüklü oyunlar %1$s cihazına ekleniyor</string>
+    <string name="ui_android_blocked_lumen_from_opening_game_">Android, Lumen\'in %1$s oyununu açmasını engelledi</string>
+    <string name="ui_automatic_gameslabel_state_games">Otomatik · %1$s</string>
+    <string name="ui_bluetooth_it">Bluetooth · %1$s</string>
+    <string name="ui_buy_on_item_storename">%1$s mağazasından satın al</string>
+    <string name="ui_can_t_reach_source_label">%1$s kaynağına ulaşılamıyor.</string>
+    <string name="ui_checking_your_games_state_checked_of_sta">Oyunların kontrol ediliyor… %2$s oyundan %1$s</string>
+    <string name="ui_choose_kind_label_lowercase_from_iidb">iiDB\'den %1$s seç</string>
+    <string name="ui_choose_kind_label_lowercase_from_steamgr">SteamGridDB\'den %1$s seç</string>
+    <string name="ui_close_last_title">%1$s kapatılsın mı?</string>
+    <string name="ui_close_open_title">%1$s kapatılsın mı?</string>
+    <string name="ui_connected_gameslabel_state_games">Bağlı · %1$s</string>
+    <string name="ui_couldn_t_remove_game_title">%1$s kaldırılamadı</string>
+    <string name="ui_couldn_t_rename_game_title">%1$s yeniden adlandırılamadı</string>
+    <string name="ui_couldn_t_restore_game_title">%1$s geri yüklenemedi</string>
+    <string name="ui_couldn_t_start_game_title">%1$s başlatılamadı</string>
+    <string name="ui_couldn_t_update_game_title">%1$s güncellenemedi</string>
+    <string name="ui_daily_limit_kids_limit_label">Günlük sınır %1$s</string>
+    <string name="ui_delete_collection_name">%1$s silinsin mi?</string>
+    <string name="ui_downloading_current_title_current_percen">%1$s indiriliyor · %%%2$s</string>
+    <string name="ui_downloading_mediacount_state_done_state_">İndiriliyor · %1$s</string>
+    <string name="ui_droiddeck_s_game_files_are_in_the_folder">DroidDeck\'in oyun dosyaları bunun içindeki %1$s klasöründe. O klasörü seç.</string>
+    <string name="ui_found_first_name">%1$s bulundu</string>
+    <string name="ui_found_treefolderlabel_folders_romsfound_">Bu cihazda %1$s bulundu: %2$s</string>
+    <string name="ui_found_treefolderlabel_state_folder_on_th">Bu cihazda %1$s bulundu: %2$s</string>
+    <string name="ui_free_from_it">Ücretsiz: %1$s</string>
+    <string name="ui_free_until_it">%1$s tarihine kadar ücretsiz</string>
+    <string name="ui_gamenative_runs_one_game_at_a_time_unsav">GameNative aynı anda bir oyun çalıştırır. %1$s içindeki kaydedilmemiş ilerleme kaybolur.</string>
+    <string name="ui_get_recovery_name">%1$s edin</string>
+    <string name="ui_get_it_free_on_item_storename">%1$s mağazasında ücretsiz al</string>
+    <string name="ui_getting_kind_label_lowercase">%1$s getiriliyor</string>
+    <string name="ui_github_answered_with_error_answer_code">GitHub %1$s hatasıyla yanıt verdi.</string>
+    <string name="ui_icon_for_platform_name">%1$s için simge</string>
+    <string name="ui_in_droiddeck_s_games_page_press_the_sync">DroidDeck\'in Games sayfasında sağ üstteki eşitleme simgesine bas, sonra Sync all game files to folder\'ı seç ve %1$s klasörünü seç.</string>
+    <string name="ui_in_gamenative_open_settings_interface_fr">GameNative\'de Settings &gt; Interface &gt; Frontend Sync\'i aç ve %1$s klasörünü seç.</string>
+    <string name="ui_last_played_it">Son oynama %1$s</string>
+    <string name="ui_lumen_can_add_the_steam_games_installed_">Lumen, %1$s cihazında yüklü Steam oyunlarını ekleyebilir.</string>
+    <string name="ui_lumen_copies_the_title_so_you_can_paste_">Lumen başlığı kopyalar, böylece %1$s aramasına yapıştırabilirsin.</string>
+    <string name="ui_lumen_doesn_t_play_systemid_games">Lumen %1$s oyunlarını oynatmaz.</string>
+    <string name="ui_more_from_item_storename">%1$s mağazasından daha fazlası</string>
+    <string name="ui_most_played_it_title_playhours_it_entry_">En çok oynanan: %1$s (%2$s)</string>
+    <string name="ui_new_from_fromgame_game">%1$s oyunundan yeni</string>
+    <string name="ui_next_kind_label_lowercase_from_steamgrid">SteamGridDB\'den sonraki %1$s</string>
+    <string name="ui_no_filter_label_games_here">Burada %1$s oyun yok</string>
+    <string name="ui_no_kind_label_lowercase_found">%1$s bulunamadı</string>
+    <string name="ui_no_source_label_games_yet">Henüz %1$s oyunu yok</string>
+    <string name="ui_no_emulator_for_system_name_is_installed">%1$s için yüklü emülatör yok. %2$s yükle.</string>
+    <string name="ui_no_games_from_host_name">%1$s cihazından oyun yok</string>
+    <string name="ui_no_games_in_tab_label_yet">Henüz %1$s içinde oyun yok</string>
+    <string name="ui_no_games_on_host_name_yet">%1$s cihazında henüz oyun yok</string>
+    <string name="ui_no_sunshine_or_apollo_pc_answered_at_add">%1$s adresinde Sunshine ya da Apollo PC yanıt vermedi.</string>
+    <string name="ui_not_added_result_reason">Eklenmedi: %1$s</string>
+    <string name="ui_nothing_from_tab_label">%1$s içinde bir şey yok</string>
+    <string name="ui_nothing_in_filter_label_yet">Henüz %1$s içinde bir şey yok</string>
+    <string name="ui_offline_prices_from_storeago_state_loade">Çevrimdışı: fiyatlar %1$s önceki</string>
+    <string name="ui_open_app">%1$s uygulamasını aç</string>
+    <string name="ui_open_name">%1$s aç</string>
+    <string name="ui_open_shown_label_once_to_see_it_here">Burada görmek için %1$s uygulamasını bir kez aç</string>
+    <string name="ui_open_source_label">%1$s aç</string>
+    <string name="ui_open_steam_on_cfg_hostname_to_add_its_ga">Oyunlarını eklemek için %1$s cihazında Steam\'i aç.</string>
+    <string name="ui_opens_game_source_label_to_install_it">Yüklemek için %1$s uygulamasını açar.</string>
+    <string name="ui_paste_it_into_a_new_issue_at_dev_odinpor">%1$s adresinde yeni bir issue\'ya yapıştır.</string>
+    <string name="ui_paused_count">Duraklatıldı · %1$s</string>
+    <string name="ui_pauses_trailers_songs_effects_and_downlo">Fragmanları, şarkıları, efektleri ve indirmeleri duraklatır ve 60 Hz\'de tutar. Azalınca: %%%1$s ya da daha az, prizde değilken.</string>
+    <string name="ui_platform_it_name">Platform: %1$s</string>
+    <string name="ui_player_book_profiles_size_1">Oyuncu %1$s</string>
+    <string name="ui_player_maxof_1_book_profiles_size_1">Oyuncu %1$s</string>
+    <string name="ui_playing_for_short_it">%1$s süredir oynuyor</string>
+    <string name="ui_put_games_in_a_folder_per_system_in_tree">Oyunları %1$s içinde sistem başına bir klasöre koy (nes, snes, gba, psx, psp...).</string>
+    <string name="ui_put_games_in_a_folder_per_system_in_tree_2">Oyunları %1$s içinde sistem başına bir klasöre koy (nes, snes, gba, psx…).</string>
+    <string name="ui_remove_game_title">%1$s kaldırılsın mı?</string>
+    <string name="ui_remove_profile_name">%1$s kaldırılsın mı?</string>
+    <string name="ui_removes_amount_art_and_cached_trailers">%1$sgörselleri ve önbellekteki fragmanları kaldırır.</string>
+    <string name="ui_retroachievements_couldn_t_be_read_http_">RetroAchievements okunamadı (HTTP %1$s).</string>
+    <string name="ui_sale_ends_it">İndirim bitişi: %1$s</string>
+    <string name="ui_search_search_source_label">%1$s içinde ara</string>
+    <string name="ui_search_query">Arama: %1$s</string>
+    <string name="ui_see_it_on_item_storename">%1$s mağazasında gör</string>
+    <string name="ui_sign_in_to_an_account_only_name_uses_the">Yalnızca %1$s profilinin kullandığı bir hesaba giriş yap. Diğer profiller bunu tutar.</string>
+    <string name="ui_sign_in_to_steam_again_by_text_to_keep_a">Başarımları güncel tutmak için %1$s tarihine kadar Steam\'e tekrar giriş yap.</string>
+    <string name="ui_sign_in_to_steam_and_lumen_adds_the_game">Steam\'e giriş yap, Lumen %1$s cihazında yüklü oyunları eklesin.</string>
+    <string name="ui_signed_in_as_signedin_displayname_findin">%1$s olarak giriş yapıldı. Oyunların bulunuyor…</string>
+    <string name="ui_sort_by_sort_label">Sıralama: %1$s</string>
+    <string name="ui_steam_account_for_name">%1$s için Steam hesabı</string>
+    <string name="ui_steam_couldn_t_be_reached_state_reason">Steam\'e ulaşılamadı: %1$s</string>
+    <string name="ui_still_to_do_left_jointostring_it_title">Yapılacaklar: %1$s.</string>
+    <string name="ui_streamed_while_you_browse_cached_up_to_c">Gezinirken akış olarak oynar · %1$s kadar önbelleğe alınır</string>
+    <string name="ui_the_folderlabel_folder_could_not_be_list">%1$s klasörü listelenemedi.</string>
+    <string name="ui_the_file_for_game_title_isn_t_there_any_">%1$s dosyası artık orada değil. Taşınmış ya da silinmiş olabilir, ya da SD kartı takılı değil.</string>
+    <string name="ui_the_server_didn_t_answer_at_candidate_ad">Sunucu %1$s adresinde yanıt vermedi.</string>
+    <string name="ui_today_short_todaymillis">Bugün %1$s</string>
+    <string name="ui_try_again_in_locked_s">%1$s sn sonra tekrar dene</string>
+    <string name="ui_try_again_in_wait_s">%1$s sn sonra tekrar dene</string>
+    <string name="ui_turn_on_host">%1$s cihazını aç</string>
+    <string name="ui_uninstall_game_title">%1$s kaldırılsın mı?</string>
+    <string name="ui_up_to_best_discount_off">%%%1$s\'e varan indirim</string>
+    <string name="ui_use_for_all_systemname_games">Tüm %1$s oyunları için kullan</string>
+    <string name="ui_you_have_controller_deps_versionname">Sende %1$s var.</string>
+    <string name="ui_your_own_pictures_come_from_treefolderla">Kendi resimlerin %1$s klasöründen gelir.</string>
+    <string name="ui_your_unlocks_couldn_t_be_read_error">Açtıkların okunamadı: %1$s</string>
+</resources>

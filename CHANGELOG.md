@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Türkçe.** Lumen speaks Turkish: Settings > System > Language goes through System default, English and Türkçe (it is
+  Android's own per-app language, so Settings > Apps > Lumen > Language works too). The translations are Android string
+  resources in `values-tr`, written from `tools/l10n/tr.tsv`.
 - **iiDB.** Add your own iiDB key (on the setup check, or Settings > Art and Downloads > Add iiDB key) and ROMs get box art, backgrounds and
   logos from iiSU's game database first; other games get its art when no other source found any. iiDB checks the key
   when you save it and says so if it doesn't take it.

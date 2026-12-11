@@ -2849,6 +2849,12 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
         }
     }
 
+    /** Settings > System > Language: the next of System default, English and Türkçe; Android shows Lumen again in it. */
+    fun nextLanguage() {
+        sounds.play(UiSound.CONFIRM)
+        if (!deps.systemActions.nextLanguage()) showNotice("Language", "Change it in Android settings > Apps > Lumen.")
+    }
+
     /** Game options > Artwork > Use automatic art. */
     fun useAutomaticArt(game: GameEntry) {
         sounds.play(UiSound.CONFIRM)

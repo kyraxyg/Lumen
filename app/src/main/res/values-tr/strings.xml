@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_screen_service_label">Lumen yükleme ekranı</string>
+    <string name="download_listener_label">Lumen GameNative indirmeleri</string>
+    <string name="game_screen_service_description">Lumen\'den başlattığın bir oyun ekrana gelene kadar Lumen\'in yükleme ekranını açık tutar ve B ile kaldırmanı sağlar. O oyun açıkken iki kez Home ya da Guide Lumen\'i açar, Home\'u basılı tutmak Hızlı ayarları açar. Oyunu kapat, senin yerine oyunun Uygulama bilgisi sayfasındaki Zorla durdur\'a basar. Hangi oyunlarının yüklü olduğunu anlamak için GameNative\'in kendi ekranlarını okur. Oyun kareleri cihazda kontrol edilip atılır; hiçbir şey saklanmaz ya da gönderilmez.</string>
+</resources>

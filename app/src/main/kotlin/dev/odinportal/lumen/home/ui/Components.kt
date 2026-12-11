@@ -131,7 +131,8 @@ fun LText(
     } else {
         null
     }
-    BasicText(text = text, style = resolved, modifier = modifier, maxLines = maxLines, overflow = TextOverflow.Ellipsis, autoSize = autoSize)
+    // in the app's language (UiText): the code writes English
+    BasicText(text = UiText.tr(text), style = resolved, modifier = modifier, maxLines = maxLines, overflow = TextOverflow.Ellipsis, autoSize = autoSize)
 }
 
 /**
