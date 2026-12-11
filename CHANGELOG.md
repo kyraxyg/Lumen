@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.2.0-beta.1
 
 - **Türkçe.** Lumen speaks Turkish: Settings > System > Language goes through System default, English and Türkçe (it is
   Android's own per-app language, so Settings > Apps > Lumen > Language works too). The translations are Android string
