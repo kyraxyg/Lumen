@@ -85,6 +85,7 @@ private fun RefreshPolicy.label(): String = when (this) {
 }
 
 object SettingsKeys {
+    const val LANGUAGE = "language"
     const val GAME_SOURCES = "game_sources"
     const val CLOCK_24_HOUR = "clock_24_hour"
     const val TOP_BAR_CLOCK = "top_bar_clock"
@@ -103,6 +104,8 @@ object SettingsKeys {
     const val BACKGROUND_MUSIC = "background_music"
     const val STEAMGRIDDB_KEY = "steamgriddb_key"
     const val STEAMGRIDDB_REMOVE = "steamgriddb_remove"
+    const val IIDB_KEY = "iidb_key"
+    const val IIDB_REMOVE = "iidb_remove"
     const val ART_SERVER = "art_server"
     const val SYSTEM_STATUS = "system_status"
     const val STEAM_ACCOUNT = "steam_account"
@@ -389,6 +392,7 @@ fun SettingsScreen(controller: ShellController, entry: BackStackEntry) {
     val startUpAnimation by deps.preferences.startUpAnimation.collectAsStateWithLifecycle()
     val loadingScreen by deps.preferences.loadingScreen.collectAsStateWithLifecycle()
     val steamGridDbKey by deps.artworkKeys.steamGridDbKey.collectAsStateWithLifecycle()
+    val iidbKey by deps.artworkKeys.iidbKey.collectAsStateWithLifecycle()
     val artServer by deps.artworkKeys.artServer.collectAsStateWithLifecycle()
     val shizukuState by deps.privileged.state.collectAsStateWithLifecycle()
     val steamAccount by deps.steam.state.collectAsStateWithLifecycle()
@@ -1036,6 +1040,34 @@ fun SettingsScreen(controller: ShellController, entry: BackStackEntry) {
             )
         },
         SettingsItem.Action(
+            key = SettingsKeys.IIDB_KEY,
+            label = if (iidbKey == CredentialState.PRESENT) "iiDB key" else "Add iiDB key",
+            about = IIDB_ABOUT,
+            onActivate = { controller.navigate(Destination.IidbKey) },
+            trailingText = when (iidbKey) {
+                CredentialState.PRESENT -> "Set"
+                CredentialState.NEEDS_REENTRY -> "Enter again"
+                CredentialState.ABSENT -> "Not set"
+                null -> null
+            },
+            trailingColor = when (iidbKey) {
+                CredentialState.PRESENT -> Lumen.colors.success
+                CredentialState.NEEDS_REENTRY -> Lumen.colors.warning
+                else -> Lumen.colors.ink60
+            },
+        ),
+        if (iidbKey == CredentialState.ABSENT || iidbKey == null) {
+            null
+        } else {
+            SettingsItem.Action(
+                key = SettingsKeys.IIDB_REMOVE,
+                label = "Remove key",
+                about = "Art it already found stays.",
+                onActivate = { controller.setIidbKey(null) },
+                chevron = false,
+            )
+        },
+        SettingsItem.Action(
             key = SettingsKeys.ART_SERVER,
             label = "Artwork server",
             about = ART_SERVER_ABOUT,
@@ -1056,6 +1088,14 @@ fun SettingsScreen(controller: ShellController, entry: BackStackEntry) {
             key = "setup_check",
             label = "Setup check",
             onActivate = { controller.navigate(Destination.SetupCheck) },
+        ),
+        // A goes through System default, English and Türkçe: Android's own per-app language, so Android's Settings shows it too
+        SettingsItem.Action(
+            key = SettingsKeys.LANGUAGE,
+            label = "Language",
+            onActivate = { controller.nextLanguage() },
+            trailingText = dev.odinportal.lumen.home.ui.AppLanguage.label(dev.odinportal.lumen.home.ui.AppLanguage.current(androidx.compose.ui.platform.LocalContext.current)),
+            chevron = false,
         ),
         SettingsItem.Action(
             key = "usage_access",
@@ -1337,6 +1377,7 @@ fun SettingsScreen(controller: ShellController, entry: BackStackEntry) {
         val replacement = when (previous) {
             "wallpapers_clear" -> "wallpapers_folder"
             SettingsKeys.STEAMGRIDDB_REMOVE -> SettingsKeys.STEAMGRIDDB_KEY
+            SettingsKeys.IIDB_REMOVE -> SettingsKeys.IIDB_KEY
             SettingsKeys.STEAM_SIGN_OUT -> SettingsKeys.STEAM_ACCOUNT
             SettingsKeys.STEAM_WEB_API_KEY_REMOVE -> SettingsKeys.STEAM_WEB_API_KEY
             SettingsKeys.RA_SIGN_OUT -> SettingsKeys.RA_ACCOUNT

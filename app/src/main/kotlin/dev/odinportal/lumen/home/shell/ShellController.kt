@@ -2849,6 +2849,12 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
         }
     }
 
+    /** Settings > System > Language: the next of System default, English and Türkçe; Android shows Lumen again in it. */
+    fun nextLanguage() {
+        sounds.play(UiSound.CONFIRM)
+        if (!deps.systemActions.nextLanguage()) showNotice("Language", "Change it in Android settings > Apps > Lumen.")
+    }
+
     /** Game options > Artwork > Use automatic art. */
     fun useAutomaticArt(game: GameEntry) {
         sounds.play(UiSound.CONFIRM)
@@ -2949,6 +2955,34 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
             } else {
                 sounds.play(UiSound.CONFIRM)
             }
+            onResult(true)
+        }
+    }
+
+    /**
+     * Saves the player's iiDB key, or removes it with null, then reports success to [onResult]. The metadata repository
+     * fetches every ROM again after a save.
+     */
+    fun setIidbKey(key: String?, onResult: (Boolean) -> Unit = {}) {
+        deps.scope.launch {
+            try {
+                deps.artworkKeys.setIidbKey(key)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                val refused = error is dev.odinportal.lumen.core.metadata.IidbKeyRefused
+                showNotice(
+                    when {
+                        key == null -> "Couldn't remove the key"
+                        refused -> "iiDB didn't accept this key"
+                        else -> "Couldn't save the key"
+                    },
+                    if (refused) "Copy it again from accounts.iisu.network." else "",
+                )
+                onResult(false)
+                return@launch
+            }
+            sounds.play(if (key != null) UiSound.SUCCESS else UiSound.CONFIRM)
             onResult(true)
         }
     }

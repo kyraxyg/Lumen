@@ -13,6 +13,7 @@ class LumenApp : Application(), SingletonImageLoader.Factory {
 
     override fun onCreate() {
         super.onCreate()
+        dev.odinportal.lumen.home.ui.UiText.install(this)
         graph = AppGraph(this)
         graph.crashGuard.installUncaughtHandler()
         dev.odinportal.lumen.home.launch.StickLightFade.register(this, graph.stickLightFade)

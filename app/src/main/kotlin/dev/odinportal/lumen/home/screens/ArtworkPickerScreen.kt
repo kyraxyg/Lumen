@@ -29,6 +29,8 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import dev.odinportal.lumen.core.metadata.ArtChoice
 import dev.odinportal.lumen.core.metadata.ArtKind
+import dev.odinportal.lumen.core.metadata.ArtSource
+import dev.odinportal.lumen.home.shell.Destination
 import dev.odinportal.lumen.home.input.InputAction
 import dev.odinportal.lumen.home.shell.BackStackEntry
 import dev.odinportal.lumen.home.shell.Hint
@@ -55,20 +57,28 @@ private sealed interface ArtChoicesLoad {
 }
 
 /**
- * Game options > Artwork > Choose: SteamGridDB's pictures of [kind] for a game in a grid, best first. The D-pad moves, A
- * keeps the focused one as the game's [kind] (as Next art does) and goes back, B goes back.
+ * Game options > Artwork > Choose: a [source]'s pictures of [kind] for a game in a grid, best first, found by the game's name
+ * or by [query]. The D-pad moves, A keeps the focused one as the game's [kind] (as Next art does) and goes back, Y searches
+ * another name, B goes back.
  */
 @Composable
-fun ArtworkPickerScreen(controller: ShellController, entry: BackStackEntry, gameId: String, kind: ArtKind) {
+fun ArtworkPickerScreen(
+    controller: ShellController,
+    entry: BackStackEntry,
+    gameId: String,
+    kind: ArtKind,
+    source: ArtSource = ArtSource.STEAMGRIDDB,
+    query: String? = null,
+) {
     val game = controller.deps.library.game(gameId)
-    var load by remember(gameId, kind) { mutableStateOf<ArtChoicesLoad>(ArtChoicesLoad.Loading) }
-    LaunchedEffect(gameId, kind) {
+    var load by remember(gameId, kind, source, query) { mutableStateOf<ArtChoicesLoad>(ArtChoicesLoad.Loading) }
+    LaunchedEffect(gameId, kind, source, query) {
         load = try {
-            ArtChoicesLoad.Loaded(controller.deps.metadata.providerArtChoices(gameId, kind))
+            ArtChoicesLoad.Loaded(controller.deps.metadata.providerArtChoices(gameId, kind, source, query))
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (e: java.io.IOException) {
-            dev.odinportal.lumen.core.diagnostics.LumenLog.w("ArtworkPicker", "SteamGridDB couldn't be read", e.message)
+            dev.odinportal.lumen.core.diagnostics.LumenLog.w("ArtworkPicker", "${source.label} couldn't be read", e.message)
             ArtChoicesLoad.Failed
         }
     }
@@ -110,6 +120,11 @@ fun ArtworkPickerScreen(controller: ShellController, entry: BackStackEntry, game
                 true
             }
             InputAction.CONFIRM -> focus.activateFocused()
+            InputAction.ALT -> {
+                controller.sounds.play(UiSound.CONFIRM)
+                controller.navigate(Destination.ArtSearch(gameId, kind, source, query))
+                true
+            }
             else -> false
         }
     }
@@ -118,7 +133,10 @@ fun ArtworkPickerScreen(controller: ShellController, entry: BackStackEntry, game
         entry,
         HintSet(
             left = listOf(Hint(InputAction.BACK, "Back")),
-            right = if (choices.isEmpty()) emptyList() else listOf(Hint(InputAction.CONFIRM, "Select")),
+            right = listOfNotNull(
+                Hint(InputAction.ALT, "Search"),
+                if (choices.isEmpty()) null else Hint(InputAction.CONFIRM, "Select"),
+            ),
         ),
     )
 
@@ -138,13 +156,20 @@ fun ArtworkPickerScreen(controller: ShellController, entry: BackStackEntry, game
             color = colors.inkAt(0.5f),
             maxLines = 1,
         )
-        LText(kind.label, type.screenTitle, Modifier.padding(bottom = 24.su), maxLines = 1)
+        LText("${kind.label} from ${source.label}", type.screenTitle, Modifier.padding(bottom = if (query == null) 24.su else 6.su), maxLines = 1)
+        if (query != null) {
+            LText("Search: $query", type.label, Modifier.padding(start = 2.su, bottom = 18.su), color = colors.inkAt(0.7f), maxLines = 1)
+        }
         Box(Modifier.fillMaxWidth().weight(1f)) {
             when (val state = load) {
                 ArtChoicesLoad.Loading -> SeleneLoadingMark(colors.ink, Modifier.align(Alignment.Center).size(96.su))
-                ArtChoicesLoad.Failed -> LText("Can't reach SteamGridDB.", type.headlineQuiet, Modifier.align(Alignment.Center))
+                ArtChoicesLoad.Failed -> LText("Can't reach ${source.label}.", type.headlineQuiet, Modifier.align(Alignment.Center))
                 is ArtChoicesLoad.Loaded -> if (state.choices.isEmpty()) {
-                    LText("SteamGridDB has none for this game.", type.headlineQuiet, Modifier.align(Alignment.Center))
+                    LText(
+                        if (query == null) "${source.label} has none for this game. Press Y to search another name." else "${source.label} has none for that name.",
+                        type.headlineQuiet,
+                        Modifier.align(Alignment.Center),
+                    )
                 } else {
                     val glide = rememberGlideHighlight()
                     LazyVerticalGrid(

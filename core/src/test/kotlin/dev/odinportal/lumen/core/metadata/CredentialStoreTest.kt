@@ -123,6 +123,29 @@ class CredentialStoreTest {
     }
 
     @Test
+    fun iidbKeyIsValidatedSealedAndRemovable() = runBlocking {
+        val storage = MemoryStorage()
+        val store = CredentialStore(XorCipher(), storage)
+        val iidbKey = "iidb_live_0123456789abcdefXYZ"
+        assertEquals(CredentialState.ABSENT, store.iidbState())
+
+        store.setIidbKey(" $iidbKey\n")
+
+        assertEquals(iidbKey, store.iidbKey())
+        assertEquals(CredentialState.PRESENT, store.iidbState())
+        assertFalse(String(storage.values.getValue("iidb").ciphertext, Charsets.UTF_8).contains(iidbKey))
+        assertNull("separate from the SteamGridDB key", store.steamGridDbKey())
+
+        val refused = assertThrows(IllegalArgumentException::class.java) { runBlocking { store.setIidbKey("has a space in it, oh no") } }
+        assertFalse("the message never echoes the key", refused.message!!.contains("space"))
+        assertEquals("a refused key leaves the old one", iidbKey, store.iidbKey())
+
+        store.setIidbKey(null)
+        assertNull(store.iidbKey())
+        assertEquals(CredentialState.ABSENT, store.iidbState())
+    }
+
+    @Test
     fun undecryptableSteamWebApiKeyNeedsReentry() = runBlocking {
         val cipher = XorCipher()
         val store = CredentialStore(cipher, MemoryStorage())

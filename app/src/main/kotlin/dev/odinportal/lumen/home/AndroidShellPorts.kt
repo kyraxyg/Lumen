@@ -335,6 +335,7 @@ class HomeAliasController(private val context: Context) : HomeAliasControl {
 }
 
 class AndroidSystemActions(private val context: Context) : SystemActions {
+    override fun nextLanguage(): Boolean = dev.odinportal.lumen.home.ui.AppLanguage.next(context)
     private val usageAccess = UsageAccess.create(context)
 
     override fun hasUsageAccess(): Boolean = usageAccess.isGranted()
@@ -702,11 +703,21 @@ class SteamGridDbArtworkKeys(
     private val server = MutableStateFlow<String?>(null)
     override val artServer: StateFlow<String?> = server
     override val artServerDefault: String? = ArtServer.normalize(buildArtServer)
+    private val iidb = MutableStateFlow<CredentialState?>(null)
+    override val iidbKey: StateFlow<CredentialState?> = iidb
 
     init {
         scope.launch(Dispatchers.IO) {
             state.value = metadata.steamGridDbKeyState()
             server.value = metadata.artServerUrl()
+            iidb.value = metadata.iidbKeyState()
+        }
+    }
+
+    override suspend fun setIidbKey(key: String?) {
+        iidb.value = withContext(Dispatchers.IO) {
+            metadata.setIidbKey(key)
+            metadata.iidbKeyState()
         }
     }
 

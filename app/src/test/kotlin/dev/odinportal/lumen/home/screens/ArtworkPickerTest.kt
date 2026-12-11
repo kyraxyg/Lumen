@@ -40,7 +40,11 @@ class ArtworkPickerTest {
     private val game = fakeGame(1)
     private val choices = (0 until 8).map { ArtChoice(it, "https://cdn2.steamgriddb.com/grid/$it.png", "file:///none/$it.png", 600, 900) }
 
-    private fun start(kind: ArtKind, available: List<ArtChoice> = choices) {
+    private fun start(
+        kind: ArtKind,
+        available: List<ArtChoice> = choices,
+        source: dev.odinportal.lumen.core.metadata.ArtSource = dev.odinportal.lumen.core.metadata.ArtSource.STEAMGRIDDB,
+    ) {
         scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
         shell = FakeShell(games = listOf(game), scope = scope)
         shell.metadata.artChoices = available
@@ -50,7 +54,7 @@ class ArtworkPickerTest {
         compose.setContent { LumenShell(controller, systemReducedMotion = true) }
         compose.runOnUiThread {
             controller.navigate(Destination.GameOptions(game.id))
-            controller.navigate(Destination.ArtworkPicker(game.id, kind))
+            controller.navigate(Destination.ArtworkPicker(game.id, kind, source))
         }
         compose.waitForIdle()
         compose.mainClock.advanceTimeBy(500)
@@ -107,8 +111,28 @@ class ArtworkPickerTest {
     @Test
     fun aGameSteamGridDbHasNothingForSaysSo() {
         start(ArtKind.LOGO, available = emptyList())
-        compose.onNodeWithText("SteamGridDB has none for this game.").assertExists()
+        compose.onNodeWithText("SteamGridDB has none for this game.", substring = true).assertExists()
         press(KeyEvent.KEYCODE_BUTTON_A)
         assertTrue(shell.metadata.usedArt.isEmpty())
+    }
+
+    @Test
+    fun iidbsPicturesAreAskedForAndChosenTheSameWay() {
+        val iidb = dev.odinportal.lumen.core.metadata.ArtSource.IIDB
+        start(ArtKind.COVER, available = choices.map { it.copy(source = iidb) }, source = iidb)
+        compose.onNodeWithText("Cover from iiDB").assertExists()
+        assertEquals(listOf(iidb to null), shell.metadata.artQueries)
+        press(KeyEvent.KEYCODE_BUTTON_A)
+        assertEquals(iidb, shell.metadata.usedArt.single().third.source)
+    }
+
+    @Test
+    fun yOpensASearchForAnotherName() {
+        start(ArtKind.COVER, available = emptyList())
+        press(KeyEvent.KEYCODE_BUTTON_Y)
+        assertEquals(
+            Destination.ArtSearch(game.id, ArtKind.COVER, dev.odinportal.lumen.core.metadata.ArtSource.STEAMGRIDDB),
+            controller.navigator.current.destination,
+        )
     }
 }

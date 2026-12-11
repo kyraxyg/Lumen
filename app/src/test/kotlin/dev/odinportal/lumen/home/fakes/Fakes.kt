@@ -482,7 +482,16 @@ class FakeMetadataRepository(initial: Map<String, GameMetadata> = emptyMap()) : 
 
     var artChoices: List<dev.odinportal.lumen.core.metadata.ArtChoice> = emptyList()
     val usedArt = mutableListOf<Triple<String, dev.odinportal.lumen.core.metadata.ArtKind, dev.odinportal.lumen.core.metadata.ArtChoice>>()
-    override suspend fun providerArtChoices(gameId: String, kind: dev.odinportal.lumen.core.metadata.ArtKind) = artChoices
+    val artQueries = mutableListOf<Pair<dev.odinportal.lumen.core.metadata.ArtSource, String?>>()
+    override suspend fun providerArtChoices(
+        gameId: String,
+        kind: dev.odinportal.lumen.core.metadata.ArtKind,
+        source: dev.odinportal.lumen.core.metadata.ArtSource,
+        query: String?,
+    ): List<dev.odinportal.lumen.core.metadata.ArtChoice> {
+        artQueries += source to query
+        return artChoices
+    }
     override suspend fun useProviderArt(
         gameId: String,
         kind: dev.odinportal.lumen.core.metadata.ArtKind,
@@ -509,6 +518,15 @@ class FakeArtworkKeys(initial: CredentialState = CredentialState.ABSENT) : Artwo
 
     override suspend fun setArtServer(url: String?) {
         server.value = if (url.isNullOrBlank()) null else requireNotNull(ArtServer.normalize(url)) { "Use an https:// address." }
+    }
+
+    val iidbState = MutableStateFlow<CredentialState?>(CredentialState.ABSENT)
+    var iidbStored: String? = null
+    override val iidbKey: StateFlow<CredentialState?> = iidbState
+    override suspend fun setIidbKey(key: String?) {
+        require(key == null || dev.odinportal.lumen.core.metadata.Iidb.isValidKey(key)) { "That isn't an iiDB API key" }
+        iidbStored = key
+        iidbState.value = if (key == null) CredentialState.ABSENT else CredentialState.PRESENT
     }
 }
 

@@ -462,6 +462,8 @@ object NoDeviceControls : DeviceControls {
 }
 
 interface SystemActions {
+    /** Lumen's language moved on to the next choice ([dev.odinportal.lumen.home.ui.AppLanguage]); false when Android can't. */
+    fun nextLanguage(): Boolean = false
     /** Whether Lumen may read app usage (playtime of games started outside Lumen). */
     fun hasUsageAccess(): Boolean
     fun openUsageAccessSettings(): Boolean
@@ -518,6 +520,12 @@ interface ArtworkKeys {
 
     /** Stores [url], or removes it with null. An address that isn't https throws [IllegalArgumentException]. */
     suspend fun setArtServer(url: String?)
+
+    /** Whether the player's iiDB key is stored; null until the stored state has been read. */
+    val iidbKey: StateFlow<CredentialState?>
+
+    /** Stores [key], or removes the stored key with null. A malformed key throws [IllegalArgumentException]. */
+    suspend fun setIidbKey(key: String?)
 }
 
 /** The user's game media download choices and the storage the media takes (Settings > Downloads). */

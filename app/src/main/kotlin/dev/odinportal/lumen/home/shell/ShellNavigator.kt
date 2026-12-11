@@ -15,6 +15,9 @@ sealed interface Destination {
     /** Entering the optional SteamGridDB key, from Settings > Artwork. */
     data object SteamGridDbKey : Destination
 
+    /** Entering the player's iiDB key, from Settings > Downloads > Art. */
+    data object IidbKey : Destination
+
     /** Entering the player's own Steam Web API key, from Settings > Games under the Steam account. */
     data object SteamWebApiKey : Destination
 
@@ -135,8 +138,24 @@ sealed interface Destination {
     /** A game's own name on the system keyboard (Game options > Rename). */
     data class GameName(val gameId: String) : Destination
 
-    /** SteamGridDB's pictures of [kind] for a game, to choose one from (Game options > Artwork). */
-    data class ArtworkPicker(val gameId: String, val kind: dev.odinportal.lumen.core.metadata.ArtKind) : Destination
+    /**
+     * A [source]'s pictures of [kind] for a game, to choose one from (Game options > Artwork), found by the game's name or by
+     * [query] when the player typed another.
+     */
+    data class ArtworkPicker(
+        val gameId: String,
+        val kind: dev.odinportal.lumen.core.metadata.ArtKind,
+        val source: dev.odinportal.lumen.core.metadata.ArtSource = dev.odinportal.lumen.core.metadata.ArtSource.STEAMGRIDDB,
+        val query: String? = null,
+    ) : Destination
+
+    /** Another name to find a game's pictures by, typed on the system keyboard (the picker's Search). */
+    data class ArtSearch(
+        val gameId: String,
+        val kind: dev.odinportal.lumen.core.metadata.ArtKind,
+        val source: dev.odinportal.lumen.core.metadata.ArtSource,
+        val query: String? = null,
+    ) : Destination
 }
 
 @Stable

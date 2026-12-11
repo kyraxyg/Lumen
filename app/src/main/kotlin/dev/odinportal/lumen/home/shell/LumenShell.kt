@@ -291,6 +291,7 @@ private fun DestinationHost(controller: ShellController, saveableStateHolder: Sa
                 Destination.Settings -> SettingsScreen(controller, entry)
                 Destination.SteamGridDbKey -> SteamGridDbKeyScreen(controller, entry)
                 Destination.SteamWebApiKey -> dev.odinportal.lumen.home.screens.SteamWebApiKeyScreen(controller, entry)
+                Destination.IidbKey -> dev.odinportal.lumen.home.screens.IidbKeyScreen(controller, entry)
                 Destination.ArtworkServer -> ArtworkServerScreen(controller, entry)
                 Destination.RetroAchievementsSignIn -> dev.odinportal.lumen.home.screens.RetroAchievementsSignInScreen(controller, entry)
                 Destination.SteamSignIn -> SteamSignInScreen(controller, entry)
@@ -331,7 +332,15 @@ private fun DestinationHost(controller: ShellController, saveableStateHolder: Sa
                 Destination.Collections -> dev.odinportal.lumen.home.screens.CollectionsScreen(controller, entry)
                 Destination.Platforms -> dev.odinportal.lumen.home.screens.CollectionsScreen(controller, entry, platforms = true)
                 is Destination.GameName -> dev.odinportal.lumen.home.screens.GameNameScreen(controller, entry, destination.gameId)
-                is Destination.ArtworkPicker -> dev.odinportal.lumen.home.screens.ArtworkPickerScreen(controller, entry, destination.gameId, destination.kind)
+                is Destination.ArtworkPicker -> dev.odinportal.lumen.home.screens.ArtworkPickerScreen(
+                    controller,
+                    entry,
+                    destination.gameId,
+                    destination.kind,
+                    destination.source,
+                    destination.query,
+                )
+                is Destination.ArtSearch -> dev.odinportal.lumen.home.screens.ArtSearchScreen(controller, entry, destination)
                 is Destination.CollectionName ->
                     dev.odinportal.lumen.home.screens.CollectionNameScreen(controller, entry, destination.collectionId, destination.gameId, destination.platform)
             }

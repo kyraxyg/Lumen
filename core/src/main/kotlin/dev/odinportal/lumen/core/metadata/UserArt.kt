@@ -12,8 +12,21 @@ enum class ArtKind(val label: String, val derivative: Derivative, val file: Stri
     LOGO("Logo", Derivative.LOGO, "logo.webp"),
 }
 
-/** One of SteamGridDB's pictures of a kind for a game (Game options > Artwork > Choose): [index] in Next art's order. */
-data class ArtChoice(val index: Int, val url: String, val thumbUrl: String, val width: Int, val height: Int)
+/** Where Game options > Artwork > Choose finds pictures: SteamGridDB, or iiDB with the player's own key. */
+enum class ArtSource(val label: String) {
+    STEAMGRIDDB("SteamGridDB"),
+    IIDB("iiDB"),
+}
+
+/** One of a [source]'s pictures of a kind for a game (Game options > Artwork > Choose): [index] in the source's order. */
+data class ArtChoice(
+    val index: Int,
+    val url: String,
+    val thumbUrl: String,
+    val width: Int,
+    val height: Int,
+    val source: ArtSource = ArtSource.STEAMGRIDDB,
+)
 
 /**
  * The pictures the player chose, kept apart from the downloaded art (`files/art`): clearing the art cache or fetching a game

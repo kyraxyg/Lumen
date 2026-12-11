@@ -24,8 +24,8 @@ android {
         applicationId = "dev.odinportal.lumen.home"
         minSdk = 33
         targetSdk = 35
-        versionCode = 4
-        versionName = "2.1.0"
+        versionCode = 5
+        versionName = "2.2.0-beta.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // the deployed artwork server (server/art-proxy), e.g. -Plumen.artServerUrl=https://lumen-art.<account>.workers.dev;
         // empty = off until the user sets one in Settings
@@ -44,6 +44,14 @@ android {
     }
 
     signingConfigs {
+        // The dev (debug) build's own key, kept in the repo so every CI build is signed alike and installs over the last
+        // one. Not a secret: it signs only the .dev app, never a release (which keeps its key outside the repo).
+        create("lumenDev") {
+            storeFile = file("lumen-dev.keystore")
+            storePassword = "android"
+            keyAlias = "lumendev"
+            keyPassword = "android"
+        }
         if (releaseSigning != null) {
             create("lumenRelease") {
                 storeFile = file(releaseSigning.getProperty("storeFile"))
@@ -58,6 +66,7 @@ android {
         debug {
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
+            signingConfig = signingConfigs.getByName("lumenDev")
         }
         release {
             isMinifyEnabled = true

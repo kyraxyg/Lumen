@@ -1,0 +1,68 @@
+name: Pre-release
+
+# A pre-release of a beta version from a working branch: when app/build.gradle.kts's versionName has a suffix
+# (2.2.0-beta.1) and no release has that tag yet, the debug APK is built and published as a GitHub pre-release
+# v<versionName> on the pushed commit, with that version's CHANGELOG section as its notes. Plain versions (2.2.0)
+# are left to a normal release. Actions > Pre-release > Run workflow runs it by hand too.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['app/build.gradle.kts', '.github/workflows/prerelease.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prerelease-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prerelease:
+    name: Pre-release
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^ *versionName = "\(.*\)"/\1/p' app/build.gradle.kts | head -1)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [[ "$version" != *-* ]]; then
+            echo "$version is not a pre-release version: nothing to do"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          elif gh release view "v$version" >/dev/null 2>&1; then
+            echo "v$version is already released: nothing to do"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-java@v4
+        if: steps.version.outputs.skip == 'false'
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+        if: steps.version.outputs.skip == 'false'
+
+      # the debug build: signed with app/lumen-dev.keystore, so it installs over the test builds as an update
+      - name: Build
+        if: steps.version.outputs.skip == 'false'
+        run: ./gradlew :app:assembleDebug --console=plain
+
+      - name: Publish
+        if: steps.version.outputs.skip == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          awk -v head="## $VERSION" '$0 == head {on=1; next} on && /^## / {exit} on {print}' CHANGELOG.md > notes.md
+          cp app/build/outputs/apk/debug/*.apk "Lumen-$VERSION.apk"
+          gh release create "v$VERSION" "Lumen-$VERSION.apk" \
+            --prerelease --target "$GITHUB_SHA" --title "Lumen $VERSION" --notes-file notes.md
