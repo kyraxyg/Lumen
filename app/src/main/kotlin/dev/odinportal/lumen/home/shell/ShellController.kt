@@ -2827,9 +2827,13 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
         }
     }
 
+    private var artChecked = false
+
     /**
-     * Rescans every source and recovers art whose files are gone; a signed-in Steam account also fetches its owned games
-     * when the list is old (unless Settings > Users and Accounts > Update games automatically is off).
+     * Rescans every source and, once after Lumen starts, recovers art whose files are gone (lost with app data restored
+     * without them; checking every game's files on each return to Lumen kept it busy as a game started); a signed-in
+     * Steam account also fetches its owned games when the list is old (unless Settings > Users and Accounts > Update games
+     * automatically is off).
      */
     fun refreshLibrary() {
         if (deps.uiSettings.value.steamAutoSync) deps.steam.syncOwnedGames(force = false)
@@ -2837,7 +2841,10 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
         refreshJob = deps.scope.launch {
             try {
                 deps.library.refresh()
-                deps.metadata.recoverMissingArt()
+                if (!artChecked) {
+                    deps.metadata.recoverMissingArt()
+                    artChecked = true
+                }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
