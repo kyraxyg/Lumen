@@ -46,6 +46,7 @@ enum class LumenIcon(@DrawableRes val res: Int) {
     FAVOURITE_ON(R.drawable.ic_sym_favorite_fill),
     HIDDEN(R.drawable.ic_sym_visibility_off),
     PERSON(R.drawable.ic_sym_person),
+    LOCK(R.drawable.ic_sym_lock),
     ACCOUNT(R.drawable.ic_sym_account_circle),
     PERFORMANCE(R.drawable.ic_sym_speed),
     EMULATION(R.drawable.ic_sym_sports_esports),

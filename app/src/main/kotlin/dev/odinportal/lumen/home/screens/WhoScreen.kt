@@ -118,18 +118,20 @@ fun WhoScreen(controller: ShellController, entry: BackStackEntry, atStart: Boole
                             controller.navigator.popToRoot()
                         }
                     }
-                    if (kidsSignedIn && profile.id != manager.book.activeId) controller.withParentalPin("Switch profile") { signIn() } else signIn()
+                    // a profile with a PIN (the admin's is the parent's) asks for it, at start too; leaving a kids' profile needs one
+                    controller.withProfilePin(profile, always = atStart) { signIn() }
                 }
             }
-            // the profile's kids' settings, behind the parent's PIN once there is one
+            // the profile's PIN and kids' settings: the admin's to change (their PIN once there is one)
             InputAction.MENU -> profiles.getOrNull(focused)?.let { profile ->
-                controller.withParentalPin("Kids' profile") { controller.navigate(Destination.KidsProfile(profile.id)) }
+                controller.withAdmin("Profile settings") { controller.navigate(Destination.KidsProfile(profile.id)) }
             }
             InputAction.ALT -> profiles.getOrNull(focused)?.takeIf { !kidsSignedIn }?.let {
                 controller.navigate(Destination.ProfileEdit(it.id))
             }
             // Selene's LoginScene: X asks first ("Remove <name>?"), Keep is the safe answer
-            InputAction.INFO -> profiles.getOrNull(focused)?.takeIf { !kidsSignedIn }?.let { profile ->
+            // the admin (the first profile) stays
+            InputAction.INFO -> profiles.getOrNull(focused)?.takeIf { !kidsSignedIn && !manager.book.isAdmin(it.id) }?.let { profile ->
                 controller.openDialog(
                     dev.odinportal.lumen.home.shell.ShellDialog(
                         icon = dev.odinportal.lumen.home.ui.LumenIcon.PERSON,
@@ -159,8 +161,9 @@ fun WhoScreen(controller: ShellController, entry: BackStackEntry, atStart: Boole
             left = (if (atStart) emptyList() else listOf(Hint(InputAction.BACK, "Back"))) +
                 when {
                     focused >= profiles.size -> emptyList()
-                    kidsSignedIn -> listOf(Hint(InputAction.MENU, "Kids' profile"))
-                    else -> listOf(Hint(InputAction.ALT, "Edit profile"), Hint(InputAction.INFO, "Remove"), Hint(InputAction.MENU, "Kids' profile"))
+                    kidsSignedIn -> listOf(Hint(InputAction.MENU, "Profile settings"))
+                    manager.book.isAdmin(profiles[focused].id) -> listOf(Hint(InputAction.ALT, "Edit profile"), Hint(InputAction.MENU, "Profile settings"))
+                    else -> listOf(Hint(InputAction.ALT, "Edit profile"), Hint(InputAction.INFO, "Remove"), Hint(InputAction.MENU, "Profile settings"))
                 },
             right = listOf(Hint(InputAction.CONFIRM, "Select")),
         ),
@@ -176,7 +179,7 @@ fun WhoScreen(controller: ShellController, entry: BackStackEntry, atStart: Boole
             Row(Modifier.padding(top = (70f * k).su)) {
                 profiles.forEachIndexed { i, profile ->
                     Rising(delayMillis = 160 + i * 55, fromSu = 14f * k, millis = 300) {
-                        WhoTile(profile.name, i == focused, profileAccent(profile), k, signingIn, Modifier.tapToFocus(i == focused, onFocus = { if (signingIn == null) index = i })) { ProfileAvatar(profile, 168f * k) }
+                        WhoTile(profile.name, i == focused, profileAccent(profile), k, signingIn, Modifier.tapToFocus(i == focused, onFocus = { if (signingIn == null) index = i }), role = whoRole(manager.book, profile), locked = controller.hasProfilePin(profile)) { ProfileAvatar(profile, 168f * k) }
                     }
                 }
                 if (!kidsSignedIn) Rising(delayMillis = 160 + profiles.size * 55, fromSu = 14f * k, millis = 300) {
@@ -194,8 +197,16 @@ fun WhoScreen(controller: ShellController, entry: BackStackEntry, atStart: Boole
     }
 }
 
+/** Under a profile's name on Who's playing? (with more than one): Admin for the first, Kids for a kids' profile. */
+internal fun whoRole(book: dev.odinportal.lumen.home.shell.ProfileBook, profile: Profile): String? = when {
+    book.profiles.size < 2 -> null
+    book.isAdmin(profile.id) -> "Admin"
+    profile.kids != null -> "Kids"
+    else -> null
+}
+
 @Composable
-private fun WhoTile(name: String, focused: Boolean, accent: Color?, k: Float, signingIn: Int?, modifier: Modifier, face: @Composable () -> Unit) {
+private fun WhoTile(name: String, focused: Boolean, accent: Color?, k: Float, signingIn: Int?, modifier: Modifier, role: String? = null, locked: Boolean = false, face: @Composable () -> Unit) {
     val type = Lumen.typography
     val scale = Lumen.scale
     val leaving = signingIn != null
@@ -207,6 +218,12 @@ private fun WhoTile(name: String, focused: Boolean, accent: Color?, k: Float, si
             SeleneTile(170f * k, 170f * k, 85f * k, focused, gapSu = 9f * k, strokeSu = 3f * k, focusScale = WHO_FOCUS_SCALE, ringColor = accent) { face() }
         }
         LText(name, type.bodyLarge.copy(fontSize = scale.sp(24f * k)), Modifier.padding(top = (22f * k).su))
+        if (role != null || locked) {
+            Row(Modifier.padding(top = (6f * k).su), verticalAlignment = Alignment.CenterVertically) {
+                if (locked) dev.odinportal.lumen.home.ui.LumenIconImage(dev.odinportal.lumen.home.ui.LumenIcon.LOCK, Lumen.colors.ink70, Modifier.size((20f * k).su))
+                if (role != null) LText(role, type.bodyLarge.copy(fontSize = scale.sp(18f * k)), Modifier.padding(start = if (locked) (6f * k).su else 0.su), color = Lumen.colors.ink70)
+            }
+        }
     }
 }
 

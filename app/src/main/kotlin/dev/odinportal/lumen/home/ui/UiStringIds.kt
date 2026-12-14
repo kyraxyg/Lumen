@@ -1147,6 +1147,15 @@ internal val UI_TEXT_IDS = intArrayOf(
     R.string.ui_that_profile_is_gone_from_clustertune,
     R.string.ui_lumen_s_profile,
     R.string.ui_clustertune_profile_while_lumen_is_on_sc,
+    R.string.ui_approved_for_kids,
+    R.string.ui_kids_profiles_show_only_these_games,
+    R.string.ui_profile_settings,
+    R.string.ui_admin,
+    R.string.ui_kids,
+    R.string.ui_set_pin,
+    R.string.ui_admin_pin,
+    R.string.ui_only_games_approved_for_kids_a_daily_pla,
+    R.string.ui_also_allowed,
 )
 
 /** The sentences with parts filled in at run time: each English is a format string, `%1$s` where a part goes. */

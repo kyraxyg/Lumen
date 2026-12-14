@@ -1142,6 +1142,15 @@
     <string name="ui_that_profile_is_gone_from_clustertune" formatted="false">That profile is gone from ClusterTune.</string>
     <string name="ui_lumen_s_profile" formatted="false">Lumen\'s profile</string>
     <string name="ui_clustertune_profile_while_lumen_is_on_sc" formatted="false">ClusterTune profile while Lumen is on screen.</string>
+    <string name="ui_approved_for_kids" formatted="false">Approved for kids</string>
+    <string name="ui_kids_profiles_show_only_these_games" formatted="false">Kids\' profiles show only these games.</string>
+    <string name="ui_profile_settings" formatted="false">Profile settings</string>
+    <string name="ui_admin" formatted="false">Admin</string>
+    <string name="ui_kids" formatted="false">Kids</string>
+    <string name="ui_set_pin" formatted="false">Set PIN</string>
+    <string name="ui_admin_pin" formatted="false">Admin PIN</string>
+    <string name="ui_only_games_approved_for_kids_a_daily_pla" formatted="false">Only games approved for kids, a daily play time, and the admin\'s PIN to leave.</string>
+    <string name="ui_also_allowed" formatted="false">Also allowed</string>
     <string name="ui_count_games">%1$s games</string>
     <string name="ui_count_systems">%1$s systems</string>
     <string name="ui_days_days_ago">%1$s days ago</string>

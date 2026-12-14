@@ -1142,6 +1142,15 @@
     <string name="ui_that_profile_is_gone_from_clustertune" formatted="false">Bu profil artık ClusterTune\'da yok.</string>
     <string name="ui_lumen_s_profile" formatted="false">Lumen profili</string>
     <string name="ui_clustertune_profile_while_lumen_is_on_sc" formatted="false">Lumen ekrandayken geçerli ClusterTune profili.</string>
+    <string name="ui_approved_for_kids" formatted="false">Çocuk için onaylı</string>
+    <string name="ui_kids_profiles_show_only_these_games" formatted="false">Çocuk profilleri yalnızca bu oyunları görür.</string>
+    <string name="ui_profile_settings" formatted="false">Profil ayarları</string>
+    <string name="ui_admin" formatted="false">Yönetici</string>
+    <string name="ui_kids" formatted="false">Çocuk</string>
+    <string name="ui_set_pin" formatted="false">PIN belirle</string>
+    <string name="ui_admin_pin" formatted="false">Yönetici PIN\'i</string>
+    <string name="ui_only_games_approved_for_kids_a_daily_pla" formatted="false">Yalnızca çocuk için onaylı oyunlar, günlük oyun süresi ve çıkmak için yöneticinin PIN\'i.</string>
+    <string name="ui_also_allowed" formatted="false">Ayrıca izin verilenler</string>
     <string name="ui_count_games">%1$s oyun</string>
     <string name="ui_count_systems">%1$s sistem</string>
     <string name="ui_days_days_ago">%1$s gün önce</string>

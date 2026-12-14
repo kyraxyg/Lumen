@@ -1060,7 +1060,7 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
     /** A new parent's PIN, entered twice; kept hashed. [then] runs once it is set. */
     fun chooseParentalPin(then: () -> Unit = {}) {
         openPinPad(
-            PinPad("Parental PIN", PinPad.Mode.CREATE, pinTries, onCreated = { pin ->
+            PinPad("Admin PIN", PinPad.Mode.CREATE, pinTries, onCreated = { pin ->
                 deps.parentalPin.write(ParentalPin.hash(pin))
                 pinChanges++
                 showNotice("PIN set", "", NoticeKind.DONE)
@@ -1081,6 +1081,69 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
             pinChanges++
             showNotice("PIN removed", "", NoticeKind.DONE)
         }
+    }
+
+    /**
+     * [then] for the admin's eyes only (making someone a kids' profile, approving games for kids): at once while the admin
+     * is signed in, else once the admin's PIN (the parent's PIN) is entered. With no PIN set there is nothing to ask.
+     */
+    fun withAdmin(title: String, then: () -> Unit) {
+        if (profiles.adminSignedIn) then() else withParentalPin(title, then)
+    }
+
+    /**
+     * [then] once [profile] may be signed in: the admin with their PIN (the parent's), anyone else with their own PIN or
+     * the admin's. Leaving a kids' profile always needs one of them. [always] asks even to stay signed in (at start).
+     */
+    fun withProfilePin(profile: Profile, always: Boolean = false, then: () -> Unit) {
+        val book = profiles.book
+        val staying = profile.id == book.activeId && !always
+        val parent = deps.parentalPin.read()
+        val accepted = when {
+            staying -> emptyList()
+            book.isAdmin(profile.id) -> listOfNotNull(parent)
+            profile.pinHash != null -> listOfNotNull(profile.pinHash, parent)
+            profiles.activeKids != null && profile.id != book.activeId -> listOfNotNull(parent)
+            else -> emptyList()
+        }
+        if (accepted.isEmpty()) {
+            then()
+            return
+        }
+        openPinPad(PinPad(profile.name, PinPad.Mode.VERIFY, pinTries, check = { pin -> accepted.any { ParentalPin.verify(pin, it) } }, onVerified = then))
+    }
+
+    /** A new PIN for [profile], entered twice (the admin's is the parent's PIN). */
+    fun chooseProfilePin(profile: Profile) {
+        if (profiles.book.isAdmin(profile.id)) {
+            chooseParentalPin()
+            return
+        }
+        openPinPad(
+            PinPad("Profile PIN", PinPad.Mode.CREATE, pinTries, onCreated = { pin ->
+                profiles.setPin(profile.id, ParentalPin.hash(pin))
+                showNotice("PIN set", "", NoticeKind.DONE)
+            }),
+        )
+    }
+
+    /** Takes [profile]'s PIN away (the admin's only while no kids' profile needs it). */
+    fun removeProfilePin(profile: Profile) {
+        if (profiles.book.isAdmin(profile.id)) {
+            removeParentalPin()
+            return
+        }
+        profiles.setPin(profile.id, null)
+        showNotice("PIN removed", "", NoticeKind.DONE)
+    }
+
+    /** Whether [profile] has a PIN (the admin's is the parent's PIN). */
+    fun hasProfilePin(profile: Profile): Boolean =
+        if (profiles.book.isAdmin(profile.id)) hasParentalPin else profile.pinHash != null
+
+    /** [game] approved for kids or not (Game options), by the admin. */
+    fun setKidsApproved(game: GameEntry, approved: Boolean) {
+        withAdmin("Approved for kids") { profiles.setKidsApproved(game.id, approved) }
     }
 
     private fun openPinPad(pad: PinPad) {

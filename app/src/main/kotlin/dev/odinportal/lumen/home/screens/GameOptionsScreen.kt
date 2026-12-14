@@ -477,6 +477,11 @@ private fun gameOptions(
     add(GameOption("Hidden", "Hidden games stay out of your lists.", LumenIcon.HIDDEN, toggle = game.isHidden) {
         controller.setHidden(game, !game.isHidden, sound = null)
     })
+    // like Hidden, for the kids' profiles: only the games approved here show there (the admin's to change)
+    val approved = controller.profiles.book.approvesForKids(game.id)
+    add(GameOption("Approved for kids", "Kids' profiles show only these games.", LumenIcon.PERSON, toggle = approved) {
+        controller.setKidsApproved(game, !approved)
+    })
     if (game.id in controller.deps.preferences.pinnedApps.value) {
         // an app pinned from Apps: on the home only for that, so it comes off it here too
         add(GameOption(UNPIN_FROM_HOME, null, LumenIcon.HOME) { back(); controller.unpinAppFromHome(game.id, game.title, game.packageName) })

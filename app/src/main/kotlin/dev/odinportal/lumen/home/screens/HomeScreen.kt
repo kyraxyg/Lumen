@@ -449,16 +449,18 @@ fun HomeScreen(controller: ShellController, entry: BackStackEntry) {
     // apps pinned to Home (Apps > Pin to home): tiles in All, but not games
     val pinnedAppList by deps.preferences.pinnedApps.collectAsStateWithLifecycle()
     val pinnedApps = remember(pinnedAppList) { pinnedAppList.toSet() }
-    val tabs: List<HomeTab> = remember(library, installed, platforms, tabOrder, autoPlatforms, pinnedApps) {
-        orderedTabs(homeTabs(library, installed, platforms, autoPlatforms, pinnedApps), tabOrder)
+    // a kids' profile sees only the sources and platforms that hold one of its games (no empty GameCube tab)
+    val tabs: List<HomeTab> = remember(library, installed, platforms, tabOrder, autoPlatforms, pinnedApps, kids) {
+        orderedTabs(homeTabs(library, if (kids != null) emptySet() else installed, platforms, autoPlatforms, pinnedApps), tabOrder)
     }
     // Settings > Start-up > Opens on: the chosen source, or the last one (a source not shown falls back to All)
     var tabName by rememberSaveable { mutableStateOf(startTabName(deps.preferences.homeStartTab.value, deps.preferences.lastHomeTab.value)) }
     val tab: HomeTab = tabs.firstOrNull { it.name == tabName } ?: SourceTab.ALL
     val collections by controller.collections.all.collectAsStateWithLifecycle()
     // the Emulators tab adds a filter per console after the built-in ones, before the collections
-    val filters = remember(collections, tab, library) {
-        val base = homeFilters(collections)
+    val filters = remember(collections, tab, library, kids) {
+        // a kids' profile's strip leaves out the collections with none of its games
+        val base = homeFilters(if (kids != null) collections.filter { c -> library.any { c.holds(it.id) } } else collections)
         if (tab == SourceTab.EMULATION) base.take(HomeFilter.entries.size) + systemFilters(library) + base.drop(HomeFilter.entries.size) else base
     }
     // Settings > Start-up > Starting filter

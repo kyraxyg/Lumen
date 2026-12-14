@@ -140,6 +140,8 @@ object SettingsKeys {
     const val STORE_ART_BACKGROUND = "store_art_background"
     const val PROFILES = "profiles"
     const val PROFILE_EDIT = "profile_edit"
+    const val PROFILE_PIN = "profile_pin"
+    const val PROFILE_PIN_REMOVE = "profile_pin_remove"
     fun emulator(systemId: String) = "emulator:$systemId"
 }
 
@@ -961,6 +963,19 @@ fun SettingsScreen(controller: ShellController, entry: BackStackEntry) {
                 trailingText = active.name,
                 trailingColor = Lumen.colors.ink85,
             )
+        },
+        // the signed-in person's own PIN, asked when someone signs them in (the admin's guards the kids' profiles)
+        controller.profiles.active?.let { active ->
+            SettingsItem.Action(
+                key = SettingsKeys.PROFILE_PIN,
+                label = if (controller.hasProfilePin(active)) "Change PIN" else "Set PIN",
+                onActivate = { controller.chooseProfilePin(active) },
+            )
+        },
+        controller.profiles.active?.takeIf { active ->
+            controller.hasProfilePin(active) && (!controller.profiles.book.isAdmin(active.id) || controller.profiles.book.profiles.none { it.kids != null })
+        }?.let { active ->
+            SettingsItem.Action(key = SettingsKeys.PROFILE_PIN_REMOVE, label = "Remove PIN", onActivate = { controller.removeProfilePin(active) })
         },
         SettingsItem.Action(
             key = SettingsKeys.GAME_SOURCES,
