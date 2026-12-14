@@ -3,6 +3,7 @@ package dev.odinportal.lumen.home.ui
 import android.content.Context
 import android.content.res.Configuration
 import android.content.res.Resources
+import androidx.compose.runtime.mutableStateOf
 import java.util.Locale
 
 /**
@@ -19,29 +20,57 @@ object UiText {
     @Volatile
     private var table: Table? = null
 
+    /**
+     * The language Lumen is shown in, from Android's own record of Lumen's language ([AppLanguage.chosen]) or else the
+     * system's: never from the app's resources, whose configuration Android can put back to the system's language when
+     * a game or another app changes the screen's size, density or mode (user, 2026-12-14: Turkish in Settings, English on
+     * screen after a game). A state, so the texts drawn change with it.
+     */
+    private val shown = mutableStateOf<Locale?>(null)
+
     /** Called once at start: the app's resources follow its language (Android's per-app language, Settings > System > Language). */
     fun install(context: Context) {
         this.context = context.applicationContext
         table = null
+        refresh()
     }
+
+    /** Reads Lumen's language again (the screen starting or coming back, the configuration changing, Language changed). */
+    fun refresh() {
+        val context = context ?: return
+        val locale = AppLanguage.chosen(context)?.let(Locale::forLanguageTag) ?: systemLocale(context)
+        if (shown.value != locale) shown.value = locale
+    }
+
+    /** The language the texts are shown in now; null before [install]. */
+    val locale: Locale? get() = shown.value
 
     /** Back to no translations (tests): every text as the code writes it. */
     internal fun reset() {
         context = null
         table = null
+        shown.value = null
     }
 
     /** [text] in the app's language; itself in English or without a translation. */
     fun tr(text: String): String {
-        val resources = context?.resources ?: return text
-        val locale = resources.configuration.locales[0]
+        val context = context ?: return text
+        val locale = shown.value ?: return text
         if (locale.language == "en" || text.isBlank()) return text
-        val current = table?.takeIf { it.tag == locale.toLanguageTag() } ?: build(resources, locale).also { table = it }
+        val current = table?.takeIf { it.tag == locale.toLanguageTag() } ?: build(context, locale).also { table = it }
         return current.translate(text)
     }
 
-    private fun build(resources: Resources, locale: Locale): Table {
-        val english = context!!.createConfigurationContext(Configuration(resources.configuration).apply { setLocale(Locale.ENGLISH) }).resources
+    private fun systemLocale(context: Context): Locale =
+        Resources.getSystem().configuration.locales.takeIf { !it.isEmpty }?.get(0) ?: context.resources.configuration.locales[0]
+
+    /** [context]'s resources in [locale], whatever the app's own configuration says now. */
+    private fun resourcesIn(context: Context, locale: Locale): Resources =
+        context.createConfigurationContext(Configuration(context.resources.configuration).apply { setLocale(locale) }).resources
+
+    private fun build(context: Context, locale: Locale): Table {
+        val resources = resourcesIn(context, locale)
+        val english = resourcesIn(context, Locale.ENGLISH)
         val plain = HashMap<String, String>(UI_TEXT_IDS.size * 2)
         val upper = HashMap<String, String>(UI_TEXT_IDS.size * 2)
         for (id in UI_TEXT_IDS) {

@@ -1,5 +1,6 @@
 package dev.odinportal.lumen.home.screens
 
+import dev.odinportal.lumen.home.thermal.ThermalTool
 import android.net.Uri
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Modifier
@@ -86,6 +87,7 @@ private fun RefreshPolicy.label(): String = when (this) {
 
 object SettingsKeys {
     const val LANGUAGE = "language"
+    const val THERMAL_TOOL = "thermal_tool"
     const val GAME_SOURCES = "game_sources"
     const val CLOCK_24_HOUR = "clock_24_hour"
     const val TOP_BAR_CLOCK = "top_bar_clock"
@@ -386,6 +388,7 @@ fun SettingsScreen(controller: ShellController, entry: BackStackEntry) {
     val platforms by controller.platforms.all.collectAsStateWithLifecycle()
     val batterySaver by deps.preferences.batterySaver.collectAsStateWithLifecycle()
     val refreshPolicy by deps.preferences.refreshPolicy.collectAsStateWithLifecycle()
+    val thermalTool by deps.preferences.thermalTool.collectAsStateWithLifecycle()
     val homeMode by deps.preferences.homeMode.collectAsStateWithLifecycle()
     val homeStartTab by deps.preferences.homeStartTab.collectAsStateWithLifecycle()
     val homeStartFilter by deps.preferences.homeStartFilter.collectAsStateWithLifecycle()
@@ -1088,6 +1091,15 @@ fun SettingsScreen(controller: ShellController, entry: BackStackEntry) {
             key = "setup_check",
             label = "Setup check",
             onActivate = { controller.navigate(Destination.SetupCheck) },
+        ),
+        // the app that owns CPU and GPU limits and governors per game (user, 2026-12-14): PULSE or ClusterTune
+        SettingsItem.Choice(
+            key = SettingsKeys.THERMAL_TOOL,
+            label = "Thermal management tool",
+            about = "Where Game options sets a game's CPU and GPU profile.",
+            options = ThermalTool.entries.map { tool -> if (deps.systemActions.hasApp(tool.packageName)) tool.label else "${tool.label} (not installed)" },
+            selected = thermalTool.ordinal,
+            onSelect = { i -> deps.preferences.setThermalTool(ThermalTool.entries[i]) },
         ),
         // A goes through System default, English and Türkçe: Android's own per-app language, so Android's Settings shows it too
         SettingsItem.Action(

@@ -1128,6 +1128,21 @@
     <string name="ui_zoom_out" formatted="false">Uzaklaştır</string>
     <string name="ui_language" formatted="false">Dil</string>
     <string name="ui_change_it_in_android_settings_apps_lumen" formatted="false">Android ayarları &gt; Uygulamalar &gt; Lumen içinden değiştir.</string>
+    <string name="ui_thermal_management_tool" formatted="false">Termal yönetim aracı</string>
+    <string name="ui_where_game_options_sets_a_game_s_cpu_and" formatted="false">Oyun seçeneklerinde oyunun CPU ve GPU profilini ayarlayan uygulama.</string>
+    <string name="ui_performance_in_clustertune" formatted="false">ClusterTune\'da performans</string>
+    <string name="ui_set_in_clustertune_for_the_app_the_game_" formatted="false">Oyunun çalıştığı uygulama için ClusterTune\'da ayarlanır.</string>
+    <string name="ui_open_clustertune" formatted="false">ClusterTune\'u aç</string>
+    <string name="ui_asking_clustertune" formatted="false">ClusterTune\'a soruluyor…</string>
+    <string name="ui_clustertune_s_own" formatted="false">ClusterTune\'un kendi ayarı</string>
+    <string name="ui_custom_values" formatted="false">Özel değerler</string>
+    <string name="ui_set_in_clustertune" formatted="false">ClusterTune\'da ayarlandı.</string>
+    <string name="ui_couldn_t_reach_clustertune" formatted="false">ClusterTune\'a ulaşılamadı.</string>
+    <string name="ui_couldn_t_set_the_profile" formatted="false">Profil ayarlanamadı.</string>
+    <string name="ui_allow_lumen_in_clustertune_s_notificatio" formatted="false">ClusterTune bildiriminden Lumen\'e izin ver, sonra tekrar dene.</string>
+    <string name="ui_allow_lumen_in_clustertune_settings_app_" formatted="false">ClusterTune &gt; Settings &gt; App access bölümünden Lumen\'e izin ver.</string>
+    <string name="ui_open_clustertune_and_finish_its_setup" formatted="false">ClusterTune\'u aç ve kurulumunu tamamla.</string>
+    <string name="ui_that_profile_is_gone_from_clustertune" formatted="false">Bu profil artık ClusterTune\'da yok.</string>
     <string name="ui_count_games">%1$s oyun</string>
     <string name="ui_count_systems">%1$s sistem</string>
     <string name="ui_days_days_ago">%1$s gün önce</string>
@@ -1287,4 +1302,6 @@
     <string name="ui_you_have_controller_deps_versionname">Sende %1$s var.</string>
     <string name="ui_your_own_pictures_come_from_treefolderla">Kendi resimlerin %1$s klasöründen gelir.</string>
     <string name="ui_your_unlocks_couldn_t_be_read_error">Açtıkların okunamadı: %1$s</string>
+    <string name="ui_tool_label_not_installed">%1$s (yüklü değil)</string>
+    <string name="ui_game_title_clustertune_s_own">%1$s: ClusterTune\'un kendi ayarı</string>
 </resources>

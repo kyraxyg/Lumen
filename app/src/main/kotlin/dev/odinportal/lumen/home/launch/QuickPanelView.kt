@@ -1018,7 +1018,7 @@ internal fun rowLook(state: QuickPanelState, item: QuickItem): RowLook = when (i
     QuickItem.BATTERY_SAVER -> RowLook(LumenIcon.BATTERY, "Battery saver", switchOn = state.batterySaver == true)
     QuickItem.SCREEN_TIMEOUT -> RowLook(LumenIcon.TIMER, "Screen timeout", SCREEN_TIMEOUTS.labelOf(state.screenTimeoutMs?.let(::nearestTimeout)))
     QuickItem.HAPTICS -> RowLook(LumenIcon.VIBRATION, "Touch vibration", switchOn = state.haptics == true)
-    QuickItem.OPEN_PULSE -> RowLook(LumenIcon.PERFORMANCE, "CPU and GPU", "PULSE")
+    QuickItem.OPEN_PULSE -> RowLook(LumenIcon.PERFORMANCE, "CPU and GPU", state.thermalToolName)
     QuickItem.HOME_LAYOUT -> RowLook(LumenIcon.HOME, "Home layout", state.homeLayout?.label)
     QuickItem.HOME_BACKGROUND -> RowLook(LumenIcon.CAPTURES, "Background", HOME_BACKGROUNDS.labelOf(state.homeBackground?.ordinal))
     QuickItem.THEME -> RowLook(LumenIcon.THEME, "Theme", state.themes.firstOrNull { it.first == state.themeId }?.second)

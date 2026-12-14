@@ -1,6 +1,8 @@
 package dev.odinportal.lumen.home.ui
 
 import android.app.Application
+import android.app.LocaleManager
+import android.os.LocaleList
 import androidx.test.core.app.ApplicationProvider
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -35,6 +37,24 @@ class UiTextTest {
         UiText.install(ApplicationProvider.getApplicationContext())
         assertEquals("Game options", UiText.tr("Game options"))
         assertEquals("Cover set", UiText.tr("Cover set"))
+    }
+
+    /**
+     * User, 2026-12-14: after a game, Settings said Türkçe and the screen was English. Android had put the app's resources
+     * back to the system's language; the texts follow the language Android keeps for Lumen, not those resources.
+     */
+    @Test
+    @Config(qualifiers = "en")
+    fun turkishChosenForLumenWinsOverResourcesInEnglish() {
+        val context = ApplicationProvider.getApplicationContext<Application>()
+        context.getSystemService(LocaleManager::class.java).applicationLocales = LocaleList.forLanguageTags("tr")
+        UiText.install(context)
+        assertEquals("en", context.resources.configuration.locales[0].language)
+        assertEquals("Oyun seçenekleri", UiText.tr("Game options"))
+
+        context.getSystemService(LocaleManager::class.java).applicationLocales = LocaleList.getEmptyLocaleList()
+        UiText.refresh()
+        assertEquals("Game options", UiText.tr("Game options"))
     }
 
     @Test

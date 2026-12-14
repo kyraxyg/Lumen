@@ -71,6 +71,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import dev.odinportal.lumen.home.thermal.ClusterTuneReply
 import dev.odinportal.lumen.home.theme.SeleneWallpapers
 import dev.odinportal.lumen.home.update.UpdateStatus
 import dev.odinportal.lumen.core.library.SafLocation
@@ -133,6 +134,8 @@ class ShellDependencies(
     /** Selene's Store: free games, sales and new releases from the stores (keyless feeds); null in tests. */
     val store: dev.odinportal.lumen.core.store.StoreCatalog? = null,
     val deviceControls: DeviceControls = NoDeviceControls,
+    /** ClusterTune's API, when it is the thermal management tool: a game's CPU and GPU profile. */
+    val clusterTune: dev.odinportal.lumen.home.thermal.ClusterTunePort = dev.odinportal.lumen.home.thermal.NoClusterTune,
     /** Selene's News: the headlines from the followed feeds; null in tests. */
     val news: dev.odinportal.lumen.core.news.NewsCatalog? = null,
     /** GameNative's compatibility verdicts (its public list), shown with a GameNative game's stats. */
@@ -236,6 +239,15 @@ data class SuspendedSlot(
 )
 
 @Stable
+/** ClusterTune as Game options shows it for one game's package. */
+data class ClusterTuneView(
+    val packageName: String,
+    val loading: Boolean = true,
+    val profiles: List<dev.odinportal.lumen.home.thermal.ClusterTuneProfile> = emptyList(),
+    val assignment: dev.odinportal.lumen.home.thermal.ClusterTuneAssignment? = null,
+    val error: String? = null,
+)
+
 class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean) : InputSink {
     val navigator = ShellNavigator(Destination.Home)
 
@@ -2447,11 +2459,52 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
         }
     }
 
-    /** PULSE, which owns per-game CPU, GPU and fan profiles on the device. */
-    fun openPulse() {
+    /** The thermal management tool (PULSE or ClusterTune, Settings > System), which keeps per-game CPU and GPU profiles. */
+    fun openThermalTool() {
         sounds.play(UiSound.CONFIRM)
-        if (!deps.systemActions.openApp(dev.odinportal.lumen.core.library.Integrations.PULSE_PACKAGE)) {
-            showNotice("PULSE", "Couldn't open")
+        val tool = deps.preferences.thermalTool.value
+        if (!deps.systemActions.openApp(tool.packageName)) showNotice(tool.label, "Couldn't open")
+    }
+
+    /** ClusterTune's profiles and [packageName]'s one, for Game options > Performance (null until read; read again on open). */
+    var clusterTune: ClusterTuneView? by mutableStateOf(null)
+        private set
+
+    /** Reads ClusterTune's profiles and the one [game] has. The first time, ClusterTune asks the player to allow Lumen. */
+    fun loadClusterTune(game: GameEntry) {
+        val pkg = game.packageName
+        if (clusterTune?.packageName != pkg) clusterTune = ClusterTuneView(pkg)
+        deps.scope.launch {
+            val profiles = deps.clusterTune.profiles()
+            val assignment = deps.clusterTune.assignment(pkg)
+            if (clusterTune?.packageName != pkg) return@launch
+            val failed = (profiles as? ClusterTuneReply.Failed) ?: (assignment as? ClusterTuneReply.Failed)
+            clusterTune = ClusterTuneView(
+                packageName = pkg,
+                loading = false,
+                profiles = (profiles as? ClusterTuneReply.Ok)?.value.orEmpty(),
+                assignment = (assignment as? ClusterTuneReply.Ok)?.value,
+                error = failed?.let { dev.odinportal.lumen.home.thermal.ClusterTuneJson.advice(it.code) ?: it.message.ifEmpty { "Couldn't reach ClusterTune." } },
+            )
+        }
+    }
+
+    /** Game options > Performance in ClusterTune: [profile] while [game] is on screen; null leaves it to ClusterTune's own. */
+    fun setClusterTuneProfile(game: GameEntry, profile: dev.odinportal.lumen.home.thermal.ClusterTuneProfile?) {
+        val pkg = game.packageName
+        deps.scope.launch {
+            when (val reply = deps.clusterTune.assign(pkg, profile?.id)) {
+                is ClusterTuneReply.Ok -> {
+                    clusterTune?.takeIf { it.packageName == pkg }?.let { view ->
+                        clusterTune = view.copy(assignment = profile?.let { dev.odinportal.lumen.home.thermal.ClusterTuneAssignment("profile", it) })
+                    }
+                    showNotice("ClusterTune", profile?.let { "${game.title}: ${it.name}" } ?: "${game.title}: ClusterTune's own", NoticeKind.DONE)
+                }
+                is ClusterTuneReply.Failed -> showNotice(
+                    "ClusterTune",
+                    dev.odinportal.lumen.home.thermal.ClusterTuneJson.advice(reply.code) ?: reply.message.ifEmpty { "Couldn't set the profile." },
+                )
+            }
         }
     }
 

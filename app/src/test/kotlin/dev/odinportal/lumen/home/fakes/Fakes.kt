@@ -432,6 +432,11 @@ class FakeShellPreferences(swap: Boolean = false, onboardingDone: Boolean = true
     override fun setRefreshPolicy(policy: RefreshPolicy) {
         refresh.value = policy
     }
+    val thermal = MutableStateFlow(dev.odinportal.lumen.home.thermal.ThermalTool.PULSE)
+    override val thermalTool: StateFlow<dev.odinportal.lumen.home.thermal.ThermalTool> = thermal
+    override fun setThermalTool(tool: dev.odinportal.lumen.home.thermal.ThermalTool) {
+        thermal.value = tool
+    }
     val startTab = MutableStateFlow(dev.odinportal.lumen.home.shell.ShellPreferenceDefaults.HOME_START_TAB)
     val lastTab = MutableStateFlow(dev.odinportal.lumen.home.shell.ShellPreferenceDefaults.HOME_START_TAB)
     val startFilter = MutableStateFlow(dev.odinportal.lumen.home.shell.ShellPreferenceDefaults.HOME_START_FILTER)

@@ -1128,6 +1128,21 @@
     <string name="ui_zoom_out" formatted="false">Zoom out</string>
     <string name="ui_language" formatted="false">Language</string>
     <string name="ui_change_it_in_android_settings_apps_lumen" formatted="false">Change it in Android settings &gt; Apps &gt; Lumen.</string>
+    <string name="ui_thermal_management_tool" formatted="false">Thermal management tool</string>
+    <string name="ui_where_game_options_sets_a_game_s_cpu_and" formatted="false">Where Game options sets a game\'s CPU and GPU profile.</string>
+    <string name="ui_performance_in_clustertune" formatted="false">Performance in ClusterTune</string>
+    <string name="ui_set_in_clustertune_for_the_app_the_game_" formatted="false">Set in ClusterTune for the app the game runs in.</string>
+    <string name="ui_open_clustertune" formatted="false">Open ClusterTune</string>
+    <string name="ui_asking_clustertune" formatted="false">Asking ClusterTune…</string>
+    <string name="ui_clustertune_s_own" formatted="false">ClusterTune\'s own</string>
+    <string name="ui_custom_values" formatted="false">Custom values</string>
+    <string name="ui_set_in_clustertune" formatted="false">Set in ClusterTune.</string>
+    <string name="ui_couldn_t_reach_clustertune" formatted="false">Couldn\'t reach ClusterTune.</string>
+    <string name="ui_couldn_t_set_the_profile" formatted="false">Couldn\'t set the profile.</string>
+    <string name="ui_allow_lumen_in_clustertune_s_notificatio" formatted="false">Allow Lumen in ClusterTune\'s notification, then try again.</string>
+    <string name="ui_allow_lumen_in_clustertune_settings_app_" formatted="false">Allow Lumen in ClusterTune &gt; Settings &gt; App access.</string>
+    <string name="ui_open_clustertune_and_finish_its_setup" formatted="false">Open ClusterTune and finish its setup.</string>
+    <string name="ui_that_profile_is_gone_from_clustertune" formatted="false">That profile is gone from ClusterTune.</string>
     <string name="ui_count_games">%1$s games</string>
     <string name="ui_count_systems">%1$s systems</string>
     <string name="ui_days_days_ago">%1$s days ago</string>
@@ -1287,4 +1302,6 @@
     <string name="ui_you_have_controller_deps_versionname">You have %1$s.</string>
     <string name="ui_your_own_pictures_come_from_treefolderla">Your own pictures come from %1$s.</string>
     <string name="ui_your_unlocks_couldn_t_be_read_error">Your unlocks couldn\'t be read: %1$s</string>
+    <string name="ui_tool_label_not_installed">%1$s (not installed)</string>
+    <string name="ui_game_title_clustertune_s_own">%1$s: ClusterTune\'s own</string>
 </resources>

@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- **Thermal management tool.** Settings > System > Thermal management tool: PULSE or ClusterTune. With ClusterTune,
+  Game options > Performance in ClusterTune lists ClusterTune's profiles and gives an Android game the one you pick
+  while it is on screen (ClusterTune's API; it asks you once to allow Lumen). The quick panel's CPU and GPU row opens
+  the tool chosen.
+- **Fixed:** after a game or another app changed the screen, Lumen could show English while Settings said Türkçe. The
+  texts now follow the language Android keeps for Lumen, not the app's resources.
+
 ## 2.2.0-beta.1
 
 - **Türkçe.** Lumen speaks Turkish: Settings > System > Language goes through System default, English and Türkçe (it is

@@ -45,6 +45,9 @@ downloads altogether, in Settings > Art and Downloads.
   when the art cache is cleared. Choosing "Next ... from SteamGridDB" asks SteamGridDB (or Lumen's artwork server) for
   that game's pictures as the automatic art does. Emulator apps you add (Settings > Games > Custom emulators) are kept
   as the app's name and package name, on the device and in your backups.
+- **ClusterTune** (Settings > System > Thermal management tool): when you open a game's Performance in ClusterTune, Lumen
+  asks ClusterTune, an app on the same device, for its profiles and gives it that game's package name and the profile
+  you pick. Nothing goes online.
 - **Backups** you make in Settings > System are files you choose where to save. They hold your settings, favourites,
   hidden games, collections, chosen emulators and PC runners, the kids' PIN as a salted hash, your RetroAchievements username and
   your play history (each session's game, app, start and end time). Restoring adds the sessions the device doesn't

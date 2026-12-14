@@ -236,9 +236,12 @@ interface QuickLumen {
     fun perfOverlay(): Int? = null
     fun setPerfOverlay(level: Int) = Unit
 
-    /** PULSE (the device's performance app) is installed: its CPU and GPU controls are one row away. */
+    /** The thermal management tool (PULSE or ClusterTune, Settings > System) is installed: its CPU and GPU controls are one row away. */
     fun hasPulse(): Boolean = false
     fun openPulse(): Boolean = false
+
+    /** That tool's name, for its row. */
+    fun thermalToolName(): String = "PULSE"
 }
 
 /** A connected external display as Android describes it. */
@@ -362,6 +365,8 @@ class QuickPanelState(
     var canRestart: Boolean by mutableStateOf(false)
         private set
     var hasPulse: Boolean by mutableStateOf(false)
+        private set
+    var thermalToolName: String by mutableStateOf("PULSE")
         private set
     var perfOverlay: Int? by mutableStateOf(null)
         private set
@@ -499,6 +504,7 @@ class QuickPanelState(
         notices = if (notificationAccess == true) lumen.notifications() else emptyList()
         canRestart = lumen.canRestart()
         hasPulse = lumen.hasPulse()
+        thermalToolName = lumen.thermalToolName()
         perfOverlay = lumen.perfOverlay()
         gameProfile = lumen.gameProfile()
     }

@@ -1285,3 +1285,20 @@ Your own pictures come from ${treeFolderLabel(ownFolder)}.	Kendi resimlerin {0} 
 Your unlocks couldn't be read: $error	Açtıkların okunamadı: {0}
 Language	Dil
 Change it in Android settings > Apps > Lumen.	Android ayarları > Uygulamalar > Lumen içinden değiştir.
+Thermal management tool	Termal yönetim aracı
+Where Game options sets a game's CPU and GPU profile.	Oyun seçeneklerinde oyunun CPU ve GPU profilini ayarlayan uygulama.
+${tool.label} (not installed)	{0} (yüklü değil)
+Performance in ClusterTune	ClusterTune'da performans
+Set in ClusterTune for the app the game runs in.	Oyunun çalıştığı uygulama için ClusterTune'da ayarlanır.
+Open ClusterTune	ClusterTune'u aç
+Asking ClusterTune…	ClusterTune'a soruluyor…
+ClusterTune's own	ClusterTune'un kendi ayarı
+Custom values	Özel değerler
+Set in ClusterTune.	ClusterTune'da ayarlandı.
+${game.title}: ClusterTune's own	{0}: ClusterTune'un kendi ayarı
+Couldn't reach ClusterTune.	ClusterTune'a ulaşılamadı.
+Couldn't set the profile.	Profil ayarlanamadı.
+Allow Lumen in ClusterTune's notification, then try again.	ClusterTune bildiriminden Lumen'e izin ver, sonra tekrar dene.
+Allow Lumen in ClusterTune > Settings > App access.	ClusterTune > Settings > App access bölümünden Lumen'e izin ver.
+Open ClusterTune and finish its setup.	ClusterTune'u aç ve kurulumunu tamamla.
+That profile is gone from ClusterTune.	Bu profil artık ClusterTune'da yok.

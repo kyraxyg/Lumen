@@ -63,6 +63,7 @@ object ShellPreferenceDefaults {
     val COLLECTION_ORDER = CollectionOrder.NAME
     val BATTERY_SAVER = BatterySaver.WHEN_LOW
     val REFRESH_POLICY = RefreshPolicy.DYNAMIC
+    val THERMAL_TOOL = dev.odinportal.lumen.home.thermal.ThermalTool.PULSE
     /** The home starts on All, as it always has. */
     const val HOME_START_TAB = "ALL"
     const val HOME_START_FILTER = "ALL"
@@ -114,6 +115,9 @@ interface ShellPreferences {
     val batterySaver: StateFlow<BatterySaver>
     val refreshPolicy: StateFlow<RefreshPolicy>
 
+    /** Settings > System > Thermal management tool: the app Game options sends a game's CPU and GPU profile to. */
+    val thermalTool: StateFlow<dev.odinportal.lumen.home.thermal.ThermalTool>
+
     /** Spotlight's cards in the order the player moved them to (Selene's `selene-card-order.txt`), by card key; empty: as shipped. */
     val cardOrder: StateFlow<List<String>>
 
@@ -158,6 +162,7 @@ interface ShellPreferences {
     fun setCollectionOrder(order: CollectionOrder)
     fun setBatterySaver(saver: BatterySaver)
     fun setRefreshPolicy(policy: RefreshPolicy)
+    fun setThermalTool(tool: dev.odinportal.lumen.home.thermal.ThermalTool)
     fun setCardOrder(keys: List<String>)
     fun setGamePins(ids: List<String>)
 

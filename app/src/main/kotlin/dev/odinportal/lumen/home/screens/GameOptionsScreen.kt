@@ -85,7 +85,6 @@ import dev.odinportal.lumen.home.ui.GameView
 import dev.odinportal.lumen.home.ui.ArtImage
 import androidx.compose.ui.graphics.StrokeJoin
 import dev.odinportal.lumen.core.library.InstallState
-import dev.odinportal.lumen.core.library.Integrations
 import dev.odinportal.lumen.home.input.InputAction
 import dev.odinportal.lumen.home.shell.BackStackEntry
 import dev.odinportal.lumen.home.shell.Destination
@@ -100,6 +99,9 @@ import dev.odinportal.lumen.home.theme.LumenEasing
 import dev.odinportal.lumen.home.theme.su
 import dev.odinportal.lumen.home.ui.LText
 import dev.odinportal.lumen.home.ui.PlayGlyph
+import dev.odinportal.lumen.home.shell.ClusterTuneView
+import dev.odinportal.lumen.home.thermal.ClusterTuneAssignment
+import dev.odinportal.lumen.home.thermal.ThermalTool
 
 private class GameOption(
     val label: String,
@@ -126,6 +128,7 @@ internal enum class OptionLevel(val title: String) {
     COLLECTIONS("Collections and platform"),
     PLATFORM("Platform"),
     PLATFORM_ICON("Icon"),
+    PERFORMANCE("Performance"),
 }
 
 /**
@@ -154,6 +157,7 @@ fun GameOptionsScreen(controller: ShellController, entry: BackStackEntry, gameId
     val emulatorChoices by deps.libraryActions.emulatorChoices.collectAsStateWithLifecycle()
     val offHome by deps.preferences.offHomeGames.collectAsStateWithLifecycle()
     val userArt by deps.metadata.userArt.collectAsStateWithLifecycle()
+    val thermalTool by deps.preferences.thermalTool.collectAsStateWithLifecycle()
 
     LaunchedEffect(game == null) {
         if (game == null && controller.navigator.current == entry) controller.navigator.back()
@@ -180,7 +184,7 @@ fun GameOptionsScreen(controller: ShellController, entry: BackStackEntry, gameId
     val level = levels.last()
     val options = when (level) {
         OptionLevel.MAIN -> GameCopies.copiesOf(game, games).let { copies ->
-            gameOptions(controller, game, emulatorChoices.games[game.id], copies.any { it.id in offHome }, copies.size) { levels.add(it) }
+            gameOptions(controller, game, emulatorChoices.games[game.id], copies.any { it.id in offHome }, copies.size, thermalTool) { levels.add(it) }
         }
         OptionLevel.ARTWORK -> artworkOptions(controller, game, userArt[game.id].orEmpty())
         OptionLevel.METADATA -> metadataOptions(controller, game)
@@ -190,8 +194,13 @@ fun GameOptionsScreen(controller: ShellController, entry: BackStackEntry, gameId
         OptionLevel.COLLECTIONS -> collectionOptions(controller, game, collections) + platformOptions(controller, game, platforms) { levels.add(it) }
         OptionLevel.PLATFORM -> platformOptions(controller, game, platforms) { levels.add(it) }
         OptionLevel.PLATFORM_ICON -> platformIconOptions(controller, game, platforms)
+        OptionLevel.PERFORMANCE -> clusterTuneOptions(controller, game, controller.clusterTune)
     }
     val index = (indices[level] ?: 0).coerceIn(0, options.lastIndex)
+    // back on Performance after Lumen was away (its list kept, ClusterTune's answer not): ask again
+    LaunchedEffect(level) {
+        if (level == OptionLevel.PERFORMANCE && controller.clusterTune?.packageName != game.packageName) controller.loadClusterTune(game)
+    }
 
     ScreenInput(controller, entry) { action, _ ->
         when (action) {
@@ -401,7 +410,15 @@ private fun emulatorsFor(controller: ShellController, game: GameEntry): List<Str
     return controller.deps.libraryActions.installedEmulators(system, Emulation.fileNameOf(game.launchExtras[Emulation.EXTRA_DOCUMENT_ID]))
 }
 
-private fun gameOptions(controller: ShellController, game: GameEntry, emulatorChoice: String?, offHome: Boolean, copies: Int, open: (OptionLevel) -> Unit): List<GameOption> = buildList {
+private fun gameOptions(
+    controller: ShellController,
+    game: GameEntry,
+    emulatorChoice: String?,
+    offHome: Boolean,
+    copies: Int,
+    thermalTool: ThermalTool,
+    open: (OptionLevel) -> Unit,
+): List<GameOption> = buildList {
     val back = { if (controller.navigator.current.destination is Destination.GameOptions) controller.navigator.back() }
     if (controller.isRunning(game)) {
         add(GameOption("Resume", null, LumenIcon.PLAY) { back(); controller.launch(game, askSource = false) })
@@ -411,12 +428,26 @@ private fun gameOptions(controller: ShellController, game: GameEntry, emulatorCh
     } else {
         add(GameOption("Play", null, LumenIcon.PLAY) { back(); controller.launch(game, askSource = false) })
     }
-    // PULSE owns CPU, GPU and fan on the device (Lumen only observes it): per-game performance is set there
-    if (controller.deps.systemActions.hasApp(Integrations.PULSE_PACKAGE)) {
-        add(GameOption("Performance in PULSE", "CPU, GPU and fan profile for this game.", LumenIcon.PERFORMANCE) {
-            back()
-            controller.openPulse()
-        })
+    // the thermal management tool (Settings > System) owns CPU, GPU and governors: PULSE keeps per-game profiles in its
+    // own app; ClusterTune takes an Android game's profile from here (its API), anything else is set in ClusterTune
+    if (controller.deps.systemActions.hasApp(thermalTool.packageName)) {
+        when {
+            thermalTool == ThermalTool.PULSE -> add(GameOption("Performance in PULSE", "CPU, GPU and fan profile for this game.", LumenIcon.PERFORMANCE) {
+                back()
+                controller.openThermalTool()
+            })
+            game.source == GameSource.ANDROID_NATIVE -> {
+                val known = controller.clusterTune?.takeIf { it.packageName == game.packageName && !it.loading && it.error == null }
+                add(GameOption("Performance in ClusterTune", known?.let { clusterTuneLabel(it.assignment) }, LumenIcon.PERFORMANCE, opens = true) {
+                    controller.loadClusterTune(game)
+                    open(OptionLevel.PERFORMANCE)
+                })
+            }
+            else -> add(GameOption("Performance in ClusterTune", "Set in ClusterTune for the app the game runs in.", LumenIcon.PERFORMANCE) {
+                back()
+                controller.openThermalTool()
+            })
+        }
     }
     if (achievementAppIdOf(game.id, controller.deps.metadata.all.value[game.id]) != null) {
         add(GameOption("Achievements", null, LumenIcon.ACHIEVEMENTS, opens = true) {
@@ -531,6 +562,46 @@ private fun emulatorOptions(controller: ShellController, game: GameEntry, emulat
         }
     } + forAll
 }
+/** What ClusterTune applies while the game is on screen, in a row's words. */
+private fun clusterTuneLabel(assignment: ClusterTuneAssignment?): String = when {
+    assignment == null -> CLUSTERTUNE_OWN
+    assignment.isProfile -> assignment.profile!!.name
+    assignment.type == "auto_tune" -> "Auto Tune"
+    else -> "Custom values"
+}
+
+/**
+ * Game options > Performance in ClusterTune: ClusterTune's profiles as radio buttons, the one picked applied while the game
+ * is on screen (ClusterTune's `app.set`), or none (ClusterTune's own tuning). Values set in ClusterTune itself show as theirs.
+ */
+private fun clusterTuneOptions(controller: ShellController, game: GameEntry, view: ClusterTuneView?): List<GameOption> {
+    val open = GameOption("Open ClusterTune", null, LumenIcon.PERFORMANCE) { controller.openThermalTool() }
+    val current = view?.takeIf { it.packageName == game.packageName }
+    if (current == null || current.loading) return listOf(GameOption("Asking ClusterTune…", null, LumenIcon.PERFORMANCE) {}, open)
+    if (current.error != null) {
+        return listOf(GameOption("Try again", current.error, LumenIcon.REFRESH) { controller.loadClusterTune(game) }, open)
+    }
+    val assignment = current.assignment
+    return buildList {
+        add(GameOption(CLUSTERTUNE_OWN, null, LumenIcon.PERFORMANCE, radio = assignment == null) {
+            if (assignment != null) controller.setClusterTuneProfile(game, null)
+        })
+        if (assignment != null && !assignment.isProfile) {
+            add(GameOption(clusterTuneLabel(assignment), "Set in ClusterTune.", LumenIcon.PERFORMANCE, radio = true) {})
+        }
+        current.profiles.forEach { profile ->
+            val chosen = assignment?.isProfile == true && assignment.profile?.id == profile.id
+            add(GameOption(profile.name, null, LumenIcon.PERFORMANCE, radio = chosen) {
+                if (!chosen) controller.setClusterTuneProfile(game, profile)
+            })
+        }
+        add(open)
+    }
+}
+
+/** No assignment: ClusterTune's own tuning applies to the game too. */
+private const val CLUSTERTUNE_OWN = "ClusterTune's own"
+
 /** A checklist of the player's collections (A puts the game in or takes it out), then New collection. */
 private fun collectionOptions(controller: ShellController, game: GameEntry, collections: List<dev.odinportal.lumen.home.shell.GameCollection>): List<GameOption> =
     collections.byName().map { collection ->
