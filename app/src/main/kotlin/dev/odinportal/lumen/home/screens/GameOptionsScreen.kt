@@ -100,7 +100,6 @@ import dev.odinportal.lumen.home.theme.su
 import dev.odinportal.lumen.home.ui.LText
 import dev.odinportal.lumen.home.ui.PlayGlyph
 import dev.odinportal.lumen.home.shell.ClusterTuneView
-import dev.odinportal.lumen.home.thermal.ClusterTuneAssignment
 import dev.odinportal.lumen.home.thermal.ThermalTool
 
 private class GameOption(
@@ -199,7 +198,7 @@ fun GameOptionsScreen(controller: ShellController, entry: BackStackEntry, gameId
     val index = (indices[level] ?: 0).coerceIn(0, options.lastIndex)
     // back on Performance after Lumen was away (its list kept, ClusterTune's answer not): ask again
     LaunchedEffect(level) {
-        if (level == OptionLevel.PERFORMANCE && controller.clusterTune?.packageName != game.packageName) controller.loadClusterTune(game)
+        if (level == OptionLevel.PERFORMANCE && controller.clusterTune == null) controller.loadClusterTune()
     }
 
     ScreenInput(controller, entry) { action, _ ->
@@ -429,23 +428,18 @@ private fun gameOptions(
         add(GameOption("Play", null, LumenIcon.PLAY) { back(); controller.launch(game, askSource = false) })
     }
     // the thermal management tool (Settings > System) owns CPU, GPU and governors: PULSE keeps per-game profiles in its
-    // own app; ClusterTune takes an Android game's profile from here (its API), anything else is set in ClusterTune
+    // own app; with ClusterTune (its API) Lumen keeps each game's profile and sets it on the app the game runs in as it starts
     if (controller.deps.systemActions.hasApp(thermalTool.packageName)) {
-        when {
-            thermalTool == ThermalTool.PULSE -> add(GameOption("Performance in PULSE", "CPU, GPU and fan profile for this game.", LumenIcon.PERFORMANCE) {
+        if (thermalTool == ThermalTool.PULSE) {
+            add(GameOption("Performance in PULSE", "CPU, GPU and fan profile for this game.", LumenIcon.PERFORMANCE) {
                 back()
                 controller.openThermalTool()
             })
-            game.source == GameSource.ANDROID_NATIVE -> {
-                val known = controller.clusterTune?.takeIf { it.packageName == game.packageName && !it.loading && it.error == null }
-                add(GameOption("Performance in ClusterTune", known?.let { clusterTuneLabel(it.assignment) }, LumenIcon.PERFORMANCE, opens = true) {
-                    controller.loadClusterTune(game)
-                    open(OptionLevel.PERFORMANCE)
-                })
-            }
-            else -> add(GameOption("Performance in ClusterTune", "Set in ClusterTune for the app the game runs in.", LumenIcon.PERFORMANCE) {
-                back()
-                controller.openThermalTool()
+        } else {
+            controller.clusterTuneChoices // read: the row follows a change
+            add(GameOption("Performance in ClusterTune", controller.clusterTuneProfileOf(game)?.name ?: CLUSTERTUNE_OWN, LumenIcon.PERFORMANCE, opens = true) {
+                controller.loadClusterTune()
+                open(OptionLevel.PERFORMANCE)
             })
         }
     }
@@ -562,45 +556,35 @@ private fun emulatorOptions(controller: ShellController, game: GameEntry, emulat
         }
     } + forAll
 }
-/** What ClusterTune applies while the game is on screen, in a row's words. */
-private fun clusterTuneLabel(assignment: ClusterTuneAssignment?): String = when {
-    assignment == null -> CLUSTERTUNE_OWN
-    assignment.isProfile -> assignment.profile!!.name
-    assignment.type == "auto_tune" -> "Auto Tune"
-    else -> "Custom values"
-}
-
 /**
- * Game options > Performance in ClusterTune: ClusterTune's profiles as radio buttons, the one picked applied while the game
- * is on screen (ClusterTune's `app.set`), or none (ClusterTune's own tuning). Values set in ClusterTune itself show as theirs.
+ * Game options > Performance in ClusterTune: ClusterTune's profiles as radio buttons. Lumen keeps the one picked and gives
+ * it to the app the game runs in (the game, its emulator or PC runner) each time Lumen starts it; none: that app keeps
+ * ClusterTune's own. So games in one emulator each have theirs.
  */
 private fun clusterTuneOptions(controller: ShellController, game: GameEntry, view: ClusterTuneView?): List<GameOption> {
     val open = GameOption("Open ClusterTune", null, LumenIcon.PERFORMANCE) { controller.openThermalTool() }
-    val current = view?.takeIf { it.packageName == game.packageName }
-    if (current == null || current.loading) return listOf(GameOption("Asking ClusterTune…", null, LumenIcon.PERFORMANCE) {}, open)
-    if (current.error != null) {
-        return listOf(GameOption("Try again", current.error, LumenIcon.REFRESH) { controller.loadClusterTune(game) }, open)
-    }
-    val assignment = current.assignment
+    if (view == null || view.loading) return listOf(GameOption("Asking ClusterTune…", null, LumenIcon.PERFORMANCE) {}, open)
+    if (view.error != null) return listOf(GameOption("Try again", view.error, LumenIcon.REFRESH) { controller.loadClusterTune() }, open)
+    controller.clusterTuneChoices // read: the radio buttons follow a pick
+    val chosen = controller.clusterTuneProfileOf(game)
     return buildList {
-        add(GameOption(CLUSTERTUNE_OWN, null, LumenIcon.PERFORMANCE, radio = assignment == null) {
-            if (assignment != null) controller.setClusterTuneProfile(game, null)
+        add(GameOption(CLUSTERTUNE_OWN, null, LumenIcon.PERFORMANCE, radio = chosen == null) {
+            if (chosen != null) controller.setClusterTuneProfile(game, null)
         })
-        if (assignment != null && !assignment.isProfile) {
-            add(GameOption(clusterTuneLabel(assignment), "Set in ClusterTune.", LumenIcon.PERFORMANCE, radio = true) {})
-        }
-        current.profiles.forEach { profile ->
-            val chosen = assignment?.isProfile == true && assignment.profile?.id == profile.id
-            add(GameOption(profile.name, null, LumenIcon.PERFORMANCE, radio = chosen) {
-                if (!chosen) controller.setClusterTuneProfile(game, profile)
+        // a profile picked before and since removed from ClusterTune: still shown, so it can be changed
+        val profiles = view.profiles + listOfNotNull(chosen?.takeIf { c -> view.profiles.none { it.id == c.id } })
+        profiles.forEach { profile ->
+            val on = chosen?.id == profile.id
+            add(GameOption(profile.name, null, LumenIcon.PERFORMANCE, radio = on) {
+                if (!on) controller.setClusterTuneProfile(game, profile)
             })
         }
         add(open)
     }
 }
 
-/** No assignment: ClusterTune's own tuning applies to the game too. */
-private const val CLUSTERTUNE_OWN = "ClusterTune's own"
+/** No profile from Lumen: the app keeps ClusterTune's own. */
+internal const val CLUSTERTUNE_OWN = "ClusterTune's own"
 
 /** A checklist of the player's collections (A puts the game in or takes it out), then New collection. */
 private fun collectionOptions(controller: ShellController, game: GameEntry, collections: List<dev.odinportal.lumen.home.shell.GameCollection>): List<GameOption> =

@@ -43,6 +43,21 @@ class ClusterTuneJsonTest {
         assertNull(ClusterTuneJson.assignment(data, "com.example.other"))
     }
 
+    /** User, 2026-12-14: an emulator lends its assignment to a game's profile and gets it back as it was. */
+    @Test
+    fun anAssignmentIsWrittenBackAsItWas() {
+        val data = JSONObject(
+            """{"assignments": [
+                {"package": "a.profile", "type": "profile", "profile": {"id": "p1", "name": "Medium"}},
+                {"package": "a.fps", "type": "auto_tune", "auto_tune": {"target_fps": 60}},
+                {"package": "a.custom", "type": "custom", "custom": {"cpu": [{"id": 6, "min_khz": null, "max_khz": 2246400, "governor": null}], "gpu": null}}
+            ]}""",
+        )
+        assertEquals("""{"package":"a.profile","profile_id":"p1"}""", ClusterTuneJson.assignment(data, "a.profile")!!.restore)
+        assertEquals("a.fps autotune=60", ClusterTuneJson.assignment(data, "a.fps")!!.restore)
+        assertEquals("""{"package":"a.custom","custom":{"cpu":[{"id":6,"max_khz":2246400}]}}""", ClusterTuneJson.assignment(data, "a.custom")!!.restore)
+    }
+
     @Test
     fun aFailedReplyKeepsItsCodeAndAccessGetsAdvice() {
         val reply = ClusterTuneJson.reply(false, "access_pending", "waiting", "{}")

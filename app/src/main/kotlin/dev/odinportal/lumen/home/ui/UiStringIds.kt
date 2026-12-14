@@ -1136,18 +1136,17 @@ internal val UI_TEXT_IDS = intArrayOf(
     R.string.ui_thermal_management_tool,
     R.string.ui_where_game_options_sets_a_game_s_cpu_and,
     R.string.ui_performance_in_clustertune,
-    R.string.ui_set_in_clustertune_for_the_app_the_game_,
     R.string.ui_open_clustertune,
     R.string.ui_asking_clustertune,
     R.string.ui_clustertune_s_own,
-    R.string.ui_custom_values,
-    R.string.ui_set_in_clustertune,
     R.string.ui_couldn_t_reach_clustertune,
     R.string.ui_couldn_t_set_the_profile,
     R.string.ui_allow_lumen_in_clustertune_s_notificatio,
     R.string.ui_allow_lumen_in_clustertune_settings_app_,
     R.string.ui_open_clustertune_and_finish_its_setup,
     R.string.ui_that_profile_is_gone_from_clustertune,
+    R.string.ui_lumen_s_profile,
+    R.string.ui_clustertune_profile_while_lumen_is_on_sc,
 )
 
 /** The sentences with parts filled in at run time: each English is a format string, `%1$s` where a part goes. */

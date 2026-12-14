@@ -71,6 +71,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.withLock
 import dev.odinportal.lumen.home.thermal.ClusterTuneReply
 import dev.odinportal.lumen.home.theme.SeleneWallpapers
 import dev.odinportal.lumen.home.update.UpdateStatus
@@ -136,6 +137,8 @@ class ShellDependencies(
     val deviceControls: DeviceControls = NoDeviceControls,
     /** ClusterTune's API, when it is the thermal management tool: a game's CPU and GPU profile. */
     val clusterTune: dev.odinportal.lumen.home.thermal.ClusterTunePort = dev.odinportal.lumen.home.thermal.NoClusterTune,
+    /** The ClusterTune profile each game starts with, and the assignments Lumen took over meanwhile. */
+    val clusterTuneGames: dev.odinportal.lumen.home.thermal.ClusterTuneGames = dev.odinportal.lumen.home.thermal.InMemoryClusterTuneGames(),
     /** Selene's News: the headlines from the followed feeds; null in tests. */
     val news: dev.odinportal.lumen.core.news.NewsCatalog? = null,
     /** GameNative's compatibility verdicts (its public list), shown with a GameNative game's stats. */
@@ -239,12 +242,11 @@ data class SuspendedSlot(
 )
 
 @Stable
-/** ClusterTune as Game options shows it for one game's package. */
+/** ClusterTune's profiles, and what it applies while Lumen is on screen ([lumen]; null: ClusterTune's own). */
 data class ClusterTuneView(
-    val packageName: String,
     val loading: Boolean = true,
     val profiles: List<dev.odinportal.lumen.home.thermal.ClusterTuneProfile> = emptyList(),
-    val assignment: dev.odinportal.lumen.home.thermal.ClusterTuneAssignment? = null,
+    val lumen: dev.odinportal.lumen.home.thermal.ClusterTuneAssignment? = null,
     val error: String? = null,
 )
 
@@ -1732,7 +1734,13 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
     }
 
     /** [resume] brings the running game's task forward as it was left instead of starting it (no reload, no cover). */
-    private fun startGame(game: GameEntry, resume: Boolean = false, taskId: Int? = null, quiet: Boolean = false): Boolean =
+    private fun startGame(game: GameEntry, resume: Boolean = false, taskId: Int? = null, quiet: Boolean = false): Boolean {
+        // the game's ClusterTune profile, set on the app it runs in as it comes up (Lumen gives it back on return)
+        applyClusterTune(game)
+        return startGameNow(game, resume, taskId, quiet)
+    }
+
+    private fun startGameNow(game: GameEntry, resume: Boolean, taskId: Int?, quiet: Boolean): Boolean =
         when (
             val result = when {
                 resume && quiet -> deps.launcher.resume(game, taskId, quiet = true)
@@ -1973,6 +1981,7 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
         deps.launchCover.dismissNow()
         trailers.setResumed(true)
         applyMetadataPause()
+        giveBackClusterTune()
         serviceChance++
         if (firstFrameDrawn) keepServiceOn()
         scanGameNativeWhenDue()
@@ -2466,46 +2475,108 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
         if (!deps.systemActions.openApp(tool.packageName)) showNotice(tool.label, "Couldn't open")
     }
 
-    /** ClusterTune's profiles and [packageName]'s one, for Game options > Performance (null until read; read again on open). */
+    /** ClusterTune's profiles, for Game options > Performance and Settings > Lumen's profile (null until read; read again on open). */
     var clusterTune: ClusterTuneView? by mutableStateOf(null)
         private set
 
-    /** Reads ClusterTune's profiles and the one [game] has. The first time, ClusterTune asks the player to allow Lumen. */
-    fun loadClusterTune(game: GameEntry) {
-        val pkg = game.packageName
-        if (clusterTune?.packageName != pkg) clusterTune = ClusterTuneView(pkg)
+    /** Bumped when a game's ClusterTune profile changes, so the rows that show it read it again. */
+    var clusterTuneChoices: Int by mutableStateOf(0)
+        private set
+
+    /** Reads ClusterTune's profiles, and Lumen's own assignment. The first time, ClusterTune asks the player to allow Lumen. */
+    fun loadClusterTune() {
+        if (clusterTune?.loading != true) clusterTune = (clusterTune ?: ClusterTuneView()).copy(loading = true, error = null)
         deps.scope.launch {
             val profiles = deps.clusterTune.profiles()
-            val assignment = deps.clusterTune.assignment(pkg)
-            if (clusterTune?.packageName != pkg) return@launch
-            val failed = (profiles as? ClusterTuneReply.Failed) ?: (assignment as? ClusterTuneReply.Failed)
+            val lumen = deps.clusterTune.assignment(deps.clusterTune.lumenPackage)
+            val failed = (profiles as? ClusterTuneReply.Failed) ?: (lumen as? ClusterTuneReply.Failed)
             clusterTune = ClusterTuneView(
-                packageName = pkg,
                 loading = false,
                 profiles = (profiles as? ClusterTuneReply.Ok)?.value.orEmpty(),
-                assignment = (assignment as? ClusterTuneReply.Ok)?.value,
-                error = failed?.let { dev.odinportal.lumen.home.thermal.ClusterTuneJson.advice(it.code) ?: it.message.ifEmpty { "Couldn't reach ClusterTune." } },
+                lumen = (lumen as? ClusterTuneReply.Ok)?.value,
+                error = failed?.let { clusterTuneAdvice(it, "Couldn't reach ClusterTune.") },
             )
         }
     }
 
-    /** Game options > Performance in ClusterTune: [profile] while [game] is on screen; null leaves it to ClusterTune's own. */
+    /** The ClusterTune profile [game] starts with; null: the app it runs in keeps its own. */
+    fun clusterTuneProfileOf(game: GameEntry): dev.odinportal.lumen.home.thermal.ClusterTuneProfile? = deps.clusterTuneGames.profileOf(game.id)
+
+    /** Game options > Performance in ClusterTune: [profile] whenever Lumen starts [game]; null leaves it to ClusterTune. */
     fun setClusterTuneProfile(game: GameEntry, profile: dev.odinportal.lumen.home.thermal.ClusterTuneProfile?) {
-        val pkg = game.packageName
+        deps.clusterTuneGames.setProfile(game.id, profile)
+        clusterTuneChoices++
+        showNotice("ClusterTune", profile?.let { "${game.title}: ${it.name}" } ?: "${game.title}: ClusterTune's own", NoticeKind.DONE)
+    }
+
+    /** Settings > System > Lumen's profile: what ClusterTune applies while Lumen is on screen; null: ClusterTune's own. */
+    fun setLumenClusterTuneProfile(profile: dev.odinportal.lumen.home.thermal.ClusterTuneProfile?) {
+        sounds.play(UiSound.KEY)
         deps.scope.launch {
-            when (val reply = deps.clusterTune.assign(pkg, profile?.id)) {
-                is ClusterTuneReply.Ok -> {
-                    clusterTune?.takeIf { it.packageName == pkg }?.let { view ->
-                        clusterTune = view.copy(assignment = profile?.let { dev.odinportal.lumen.home.thermal.ClusterTuneAssignment("profile", it) })
-                    }
-                    showNotice("ClusterTune", profile?.let { "${game.title}: ${it.name}" } ?: "${game.title}: ClusterTune's own", NoticeKind.DONE)
+            when (val reply = deps.clusterTune.assign(deps.clusterTune.lumenPackage, profile?.id)) {
+                is ClusterTuneReply.Ok -> clusterTune?.let { view ->
+                    clusterTune = view.copy(lumen = profile?.let { dev.odinportal.lumen.home.thermal.ClusterTuneAssignment("profile", it) })
                 }
-                is ClusterTuneReply.Failed -> showNotice(
-                    "ClusterTune",
-                    dev.odinportal.lumen.home.thermal.ClusterTuneJson.advice(reply.code) ?: reply.message.ifEmpty { "Couldn't set the profile." },
-                )
+                is ClusterTuneReply.Failed -> showNotice("ClusterTune", clusterTuneAdvice(reply, "Couldn't set the profile."))
             }
         }
+    }
+
+    private fun clusterTuneAdvice(failed: ClusterTuneReply.Failed, otherwise: String): String =
+        dev.odinportal.lumen.home.thermal.ClusterTuneJson.advice(failed.code) ?: failed.message.ifEmpty { otherwise }
+
+    /** One ClusterTune change at a time, in the order asked: a game's profile, then Lumen giving the apps theirs back. */
+    private val clusterTuneTurns = kotlinx.coroutines.sync.Mutex()
+
+    private fun usesClusterTune(): Boolean =
+        deps.preferences.thermalTool.value == dev.odinportal.lumen.home.thermal.ThermalTool.CLUSTERTUNE &&
+            deps.systemActions.hasApp(dev.odinportal.lumen.home.thermal.ThermalTool.CLUSTERTUNE.packageName)
+
+    /**
+     * [game] is starting: the app it runs in gets the game's profile (ClusterTune applies it while that app is on screen and
+     * goes back to its own tuning when it leaves). Its own assignment is noted first and put back when Lumen is in front.
+     */
+    private fun applyClusterTune(game: GameEntry) {
+        val pkg = game.packageName
+        if (pkg.isEmpty() || !usesClusterTune()) return
+        val profile = deps.clusterTuneGames.profileOf(game.id)
+        deps.scope.launch {
+            clusterTuneTurns.withLock {
+                if (profile == null) {
+                    giveBackClusterTune(pkg)
+                    return@withLock
+                }
+                if (pkg !in deps.clusterTuneGames.taken()) {
+                    when (val own = deps.clusterTune.assignment(pkg)) {
+                        is ClusterTuneReply.Ok -> deps.clusterTuneGames.take(
+                            pkg,
+                            own.value?.let { it.restore ?: return@withLock } ?: dev.odinportal.lumen.home.thermal.ClusterTuneGames.CLEAR,
+                        )
+                        is ClusterTuneReply.Failed -> {
+                            showNotice("ClusterTune", clusterTuneAdvice(own, "Couldn't set the profile."))
+                            return@withLock
+                        }
+                    }
+                }
+                val reply = deps.clusterTune.assign(pkg, profile.id)
+                if (reply is ClusterTuneReply.Failed) showNotice("ClusterTune", clusterTuneAdvice(reply, "Couldn't set the profile."))
+            }
+        }
+    }
+
+    /** Lumen is in front: every app that had a game's profile gets its own assignment back. */
+    private fun giveBackClusterTune() {
+        if (deps.clusterTuneGames.taken().isEmpty()) return
+        deps.scope.launch {
+            clusterTuneTurns.withLock { deps.clusterTuneGames.taken().keys.forEach { giveBackClusterTune(it) } }
+        }
+    }
+
+    private suspend fun giveBackClusterTune(pkg: String) {
+        val restore = deps.clusterTuneGames.taken()[pkg] ?: return
+        val reply = if (restore == dev.odinportal.lumen.home.thermal.ClusterTuneGames.CLEAR) deps.clusterTune.assign(pkg, null) else deps.clusterTune.restore(restore)
+        // ClusterTune gone or the app uninstalled: nothing left to give back
+        if (reply is ClusterTuneReply.Ok || (reply as ClusterTuneReply.Failed).code == "invalid_argument") deps.clusterTuneGames.giveBack(pkg)
     }
 
     fun signOutOfSteam() {

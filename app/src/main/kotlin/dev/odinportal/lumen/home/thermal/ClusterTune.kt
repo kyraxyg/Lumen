@@ -26,8 +26,11 @@ enum class ThermalTool(val label: String, val packageName: String) {
 /** A ClusterTune profile, as `profile.list` names it: Lumen stores its ID, since the player can rename it. */
 data class ClusterTuneProfile(val id: String, val name: String)
 
-/** What ClusterTune applies while a game is on screen: a profile, or values set in ClusterTune itself (custom, Auto Tune). */
-data class ClusterTuneAssignment(val type: String, val profile: ClusterTuneProfile?) {
+/**
+ * What ClusterTune applies while an app is on screen: a profile, or values set in ClusterTune itself (custom, Auto Tune).
+ * [restore]: the `app.set` argument that puts it back as it was, after Lumen gave the app a game's profile for a while.
+ */
+data class ClusterTuneAssignment(val type: String, val profile: ClusterTuneProfile?, val restore: String? = null) {
     val isProfile: Boolean get() = type == "profile" && profile != null
 }
 
@@ -46,6 +49,12 @@ interface ClusterTunePort {
 
     /** Gives [packageName] the profile [profileId] while it is on screen; null takes its assignment away. */
     suspend fun assign(packageName: String, profileId: String?): ClusterTuneReply<Unit> = ClusterTuneReply.Failed("unavailable", "")
+
+    /** Puts an assignment back from its [ClusterTuneAssignment.restore] argument. */
+    suspend fun restore(argument: String): ClusterTuneReply<Unit> = ClusterTuneReply.Failed("unavailable", "")
+
+    /** Lumen's own package: its assignment is the profile ClusterTune applies while Lumen is on screen. */
+    val lumenPackage: String get() = ""
 }
 
 object NoClusterTune : ClusterTunePort
@@ -67,6 +76,10 @@ class AndroidClusterTune(private val context: Context) : ClusterTunePort {
         val args = if (profileId == null) packageName else JSONObject().put("package", packageName).put("profile_id", profileId).toString()
         return call(if (profileId == null) "app.clear" else "app.set", args).map { }
     }
+
+    override suspend fun restore(argument: String): ClusterTuneReply<Unit> = call("app.set", argument).map { }
+
+    override val lumenPackage: String get() = context.packageName
 
     private suspend fun call(method: String, arg: String?): ClusterTuneReply<JSONObject> = withContext(Dispatchers.IO) {
         val reply = runCatching {
@@ -114,9 +127,30 @@ internal object ClusterTuneJson {
             val profile = item.optJSONObject("profile")?.let { p ->
                 p.optString("id").takeIf { it.isNotEmpty() }?.let { ClusterTuneProfile(it, p.optString("name").ifEmpty { it }) }
             }
-            return ClusterTuneAssignment(item.optString("type"), profile)
+            val type = item.optString("type")
+            return ClusterTuneAssignment(type, profile, restoreArgument(packageName, type, profile, item))
         }
         return null
+    }
+
+    /** The `app.set` argument that gives [packageName] this assignment again; null when it can't be written back. */
+    private fun restoreArgument(packageName: String, type: String, profile: ClusterTuneProfile?, item: JSONObject): String? = when (type) {
+        "profile" -> profile?.let { JSONObject().put("package", packageName).put("profile_id", it.id).toString() }
+        "auto_tune" -> item.optJSONObject("auto_tune")?.optInt("target_fps", 0)?.takeIf { it > 0 }?.let { "$packageName autotune=$it" }
+        // app.set takes no nulls: a setting left out keeps the saved tuning, as a null does in app.list
+        "custom" -> item.optJSONObject("custom")?.let { custom -> JSONObject().put("package", packageName).put("custom", withoutNulls(custom)).toString() }
+        else -> null
+    }
+
+    private fun withoutNulls(value: Any?): Any? = when (value) {
+        is JSONObject -> JSONObject().also { out ->
+            value.keys().forEach { key -> withoutNulls(value.opt(key))?.let { out.put(key, it) } }
+        }
+        is org.json.JSONArray -> org.json.JSONArray().also { out ->
+            for (i in 0 until value.length()) withoutNulls(value.opt(i))?.let { out.put(it) }
+        }
+        JSONObject.NULL, null -> null
+        else -> value
     }
 
     /** What to tell the player when a call failed; null when there is nothing to add to "Couldn't …". */
@@ -126,5 +160,73 @@ internal object ClusterTuneJson {
         "unavailable" -> "Open ClusterTune and finish its setup."
         "profile_not_found" -> "That profile is gone from ClusterTune."
         else -> null
+    }
+}
+
+/**
+ * The ClusterTune profile the player gave each game in Lumen (Game options > Performance in ClusterTune), and the
+ * assignments Lumen took over for a while: when a game starts, the app it runs in (its emulator, PC runner, or itself)
+ * gets the game's profile, and when Lumen is back the app's own assignment is put back (user, 2026-12-14: different
+ * profiles for games in the same emulator).
+ */
+interface ClusterTuneGames {
+    fun profileOf(gameId: String): ClusterTuneProfile?
+    fun setProfile(gameId: String, profile: ClusterTuneProfile?)
+
+    /** The packages Lumen gave a game's profile, each with its [ClusterTuneAssignment.restore] or [CLEAR]. */
+    fun taken(): Map<String, String>
+    fun take(packageName: String, restore: String)
+    fun giveBack(packageName: String)
+
+    companion object {
+        /** The app had no assignment: giving it back clears it. */
+        const val CLEAR = "clear"
+    }
+}
+
+class InMemoryClusterTuneGames : ClusterTuneGames {
+    private val profiles = HashMap<String, ClusterTuneProfile>()
+    private val takenOver = LinkedHashMap<String, String>()
+    override fun profileOf(gameId: String) = profiles[gameId]
+    override fun setProfile(gameId: String, profile: ClusterTuneProfile?) {
+        if (profile == null) profiles.remove(gameId) else profiles[gameId] = profile
+    }
+    override fun taken(): Map<String, String> = LinkedHashMap(takenOver)
+    override fun take(packageName: String, restore: String) {
+        takenOver[packageName] = restore
+    }
+    override fun giveBack(packageName: String) {
+        takenOver.remove(packageName)
+    }
+}
+
+/** [ClusterTuneGames] kept in Lumen's own preferences (`clustertune.xml`), so it outlives Lumen's process. */
+class SharedPrefsClusterTuneGames(context: Context) : ClusterTuneGames {
+    private val prefs = context.getSharedPreferences("clustertune", Context.MODE_PRIVATE)
+
+    override fun profileOf(gameId: String): ClusterTuneProfile? = runCatching {
+        prefs.getString(GAME + gameId, null)?.let { JSONObject(it) }?.let { ClusterTuneProfile(it.getString("id"), it.optString("name")) }
+    }.getOrNull()
+
+    override fun setProfile(gameId: String, profile: ClusterTuneProfile?) {
+        prefs.edit().apply {
+            if (profile == null) remove(GAME + gameId) else putString(GAME + gameId, JSONObject().put("id", profile.id).put("name", profile.name).toString())
+        }.apply()
+    }
+
+    override fun taken(): Map<String, String> =
+        prefs.all.entries.filter { it.key.startsWith(TAKEN) }.associate { it.key.removePrefix(TAKEN) to it.value.toString() }
+
+    override fun take(packageName: String, restore: String) {
+        prefs.edit().putString(TAKEN + packageName, restore).apply()
+    }
+
+    override fun giveBack(packageName: String) {
+        prefs.edit().remove(TAKEN + packageName).apply()
+    }
+
+    private companion object {
+        const val GAME = "game:"
+        const val TAKEN = "taken:"
     }
 }

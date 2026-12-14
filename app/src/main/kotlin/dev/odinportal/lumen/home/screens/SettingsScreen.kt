@@ -88,6 +88,7 @@ private fun RefreshPolicy.label(): String = when (this) {
 object SettingsKeys {
     const val LANGUAGE = "language"
     const val THERMAL_TOOL = "thermal_tool"
+    const val LUMEN_PROFILE = "lumen_profile"
     const val GAME_SOURCES = "game_sources"
     const val CLOCK_24_HOUR = "clock_24_hour"
     const val TOP_BAR_CLOCK = "top_bar_clock"
@@ -389,6 +390,12 @@ fun SettingsScreen(controller: ShellController, entry: BackStackEntry) {
     val batterySaver by deps.preferences.batterySaver.collectAsStateWithLifecycle()
     val refreshPolicy by deps.preferences.refreshPolicy.collectAsStateWithLifecycle()
     val thermalTool by deps.preferences.thermalTool.collectAsStateWithLifecycle()
+    val clusterTune = controller.clusterTune
+    androidx.compose.runtime.LaunchedEffect(thermalTool) {
+        if (thermalTool == ThermalTool.CLUSTERTUNE && controller.clusterTune == null && deps.systemActions.hasApp(ThermalTool.CLUSTERTUNE.packageName)) {
+            controller.loadClusterTune()
+        }
+    }
     val homeMode by deps.preferences.homeMode.collectAsStateWithLifecycle()
     val homeStartTab by deps.preferences.homeStartTab.collectAsStateWithLifecycle()
     val homeStartFilter by deps.preferences.homeStartFilter.collectAsStateWithLifecycle()
@@ -1101,6 +1108,30 @@ fun SettingsScreen(controller: ShellController, entry: BackStackEntry) {
             selected = thermalTool.ordinal,
             onSelect = { i -> deps.preferences.setThermalTool(ThermalTool.entries[i]) },
         ),
+        // ClusterTune's profile while Lumen is on screen: a game's goes back to it when Lumen is in front again
+        if (thermalTool != ThermalTool.CLUSTERTUNE || !deps.systemActions.hasApp(ThermalTool.CLUSTERTUNE.packageName)) {
+            null
+        } else if (clusterTune == null || clusterTune.loading || clusterTune.error != null) {
+            SettingsItem.Action(
+                key = SettingsKeys.LUMEN_PROFILE,
+                label = "Lumen's profile",
+                about = clusterTune?.error,
+                onActivate = { controller.loadClusterTune() },
+                trailingText = if (clusterTune?.error != null) "Try again" else "…",
+                chevron = false,
+            )
+        } else {
+            val profiles = clusterTune.profiles
+            val current = clusterTune.lumen?.takeIf { it.isProfile }?.profile
+            SettingsItem.Choice(
+                key = SettingsKeys.LUMEN_PROFILE,
+                label = "Lumen's profile",
+                about = "ClusterTune profile while Lumen is on screen.",
+                options = listOf(CLUSTERTUNE_OWN) + profiles.map { it.name },
+                selected = current?.let { c -> profiles.indexOfFirst { it.id == c.id } + 1 }?.coerceAtLeast(0) ?: 0,
+                onSelect = { i -> controller.setLumenClusterTuneProfile(profiles.getOrNull(i - 1)) },
+            )
+        },
         // A goes through System default, English and Türkçe: Android's own per-app language, so Android's Settings shows it too
         SettingsItem.Action(
             key = SettingsKeys.LANGUAGE,

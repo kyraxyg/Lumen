@@ -1131,18 +1131,17 @@
     <string name="ui_thermal_management_tool" formatted="false">Termal yönetim aracı</string>
     <string name="ui_where_game_options_sets_a_game_s_cpu_and" formatted="false">Oyun seçeneklerinde oyunun CPU ve GPU profilini ayarlayan uygulama.</string>
     <string name="ui_performance_in_clustertune" formatted="false">ClusterTune\'da performans</string>
-    <string name="ui_set_in_clustertune_for_the_app_the_game_" formatted="false">Oyunun çalıştığı uygulama için ClusterTune\'da ayarlanır.</string>
     <string name="ui_open_clustertune" formatted="false">ClusterTune\'u aç</string>
     <string name="ui_asking_clustertune" formatted="false">ClusterTune\'a soruluyor…</string>
     <string name="ui_clustertune_s_own" formatted="false">ClusterTune\'un kendi ayarı</string>
-    <string name="ui_custom_values" formatted="false">Özel değerler</string>
-    <string name="ui_set_in_clustertune" formatted="false">ClusterTune\'da ayarlandı.</string>
     <string name="ui_couldn_t_reach_clustertune" formatted="false">ClusterTune\'a ulaşılamadı.</string>
     <string name="ui_couldn_t_set_the_profile" formatted="false">Profil ayarlanamadı.</string>
     <string name="ui_allow_lumen_in_clustertune_s_notificatio" formatted="false">ClusterTune bildiriminden Lumen\'e izin ver, sonra tekrar dene.</string>
     <string name="ui_allow_lumen_in_clustertune_settings_app_" formatted="false">ClusterTune &gt; Settings &gt; App access bölümünden Lumen\'e izin ver.</string>
     <string name="ui_open_clustertune_and_finish_its_setup" formatted="false">ClusterTune\'u aç ve kurulumunu tamamla.</string>
     <string name="ui_that_profile_is_gone_from_clustertune" formatted="false">Bu profil artık ClusterTune\'da yok.</string>
+    <string name="ui_lumen_s_profile" formatted="false">Lumen profili</string>
+    <string name="ui_clustertune_profile_while_lumen_is_on_sc" formatted="false">Lumen ekrandayken geçerli ClusterTune profili.</string>
     <string name="ui_count_games">%1$s oyun</string>
     <string name="ui_count_systems">%1$s sistem</string>
     <string name="ui_days_days_ago">%1$s gün önce</string>
