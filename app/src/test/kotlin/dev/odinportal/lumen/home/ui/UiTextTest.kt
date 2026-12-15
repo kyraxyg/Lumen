@@ -31,6 +31,24 @@ class UiTextTest {
         assertEquals("Yakuza 0", UiText.tr("Yakuza 0"))
     }
 
+    /** User, 2026-12-15: Italian, Spanish, French and German too; German keeps a noun's capital inside a sentence. */
+    @Test
+    @Config(qualifiers = "it")
+    fun italianShowsItsTranslations() {
+        UiText.install(ApplicationProvider.getApplicationContext())
+        assertEquals("Opzioni gioco", UiText.tr("Game options"))
+        assertEquals("Scegli copertina da iiDB", UiText.tr("Choose cover from iiDB"))
+        assertEquals("Rimuovere Yakuza 0?", UiText.tr("Remove Yakuza 0?"))
+    }
+
+    @Test
+    @Config(qualifiers = "de")
+    fun germanKeepsTheNounsCapital() {
+        UiText.install(ApplicationProvider.getApplicationContext())
+        assertEquals("Spieloptionen", UiText.tr("Game options"))
+        assertEquals("Cover aus iiDB wählen", UiText.tr("Choose cover from iiDB"))
+    }
+
     @Test
     @Config(qualifiers = "en")
     fun englishIsTheCodesOwnText() {
