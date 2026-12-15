@@ -3,7 +3,7 @@
 <h1 align="center">Lumen</h1>
 
 <p align="center">
-  <a href="https://github.com/mattxslv/Lumen/releases/latest"><img src="https://img.shields.io/github/v/release/mattxslv/Lumen?style=for-the-badge&amp;label=Get%20Lumen&amp;labelColor=202938&amp;color=9CCBFF" height="28" alt="Get the latest Lumen release"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-9CCBFF?style=for-the-badge&amp;labelColor=202938" height="28" alt="Code license: MIT"></a> <a href="https://github.com/mattxslv/Lumen/releases"><img src="https://img.shields.io/github/downloads/mattxslv/Lumen/total?style=for-the-badge&amp;label=Total%20downloads&amp;labelColor=202938&amp;color=9CCBFF" height="28" alt="Total file downloads across currently available releases; excludes removed files"></a> <a href="https://github.com/mattxslv/Lumen/releases/latest"><img src="https://img.shields.io/github/downloads/mattxslv/Lumen/latest/total?style=for-the-badge&amp;label=Latest%20release%20downloads&amp;labelColor=202938&amp;color=9CCBFF" height="28" alt="File downloads from the latest version only"></a>
+  <a href="https://github.com/kyraxyg/Lumen/releases/latest"><img src="https://img.shields.io/github/v/release/kyraxyg/Lumen?style=for-the-badge&amp;label=Get%20Lumen&amp;labelColor=202938&amp;color=9CCBFF" height="28" alt="Get the latest Lumen release"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-9CCBFF?style=for-the-badge&amp;labelColor=202938" height="28" alt="Code license: MIT"></a> <a href="https://github.com/kyraxyg/Lumen/releases"><img src="https://img.shields.io/github/downloads/kyraxyg/Lumen/total?style=for-the-badge&amp;label=Total%20downloads&amp;labelColor=202938&amp;color=9CCBFF" height="28" alt="Total file downloads across currently available releases; excludes removed files"></a> <a href="https://github.com/kyraxyg/Lumen/releases/latest"><img src="https://img.shields.io/github/downloads/kyraxyg/Lumen/latest/total?style=for-the-badge&amp;label=Latest%20release%20downloads&amp;labelColor=202938&amp;color=9CCBFF" height="28" alt="File downloads from the latest version only"></a>
 </p>
 
 <p align="center">
@@ -23,6 +23,32 @@
 <p align="center">
   <img src="docs/readme/layouts.gif" alt="Lumen's four home layouts: Spotlight, Library, Shelf and Art Book" width="100%">
 </p>
+
+## Lumen, Odin edition
+
+This is a community edition of [Lumen by mattxslv](https://github.com/mattxslv/Lumen), tuned on the AYN Odin 3 and
+kept in step with every upstream release. It's the Lumen you know, plus:
+
+- **Speaks your language.** Lumen now comes in English, Türkçe, Italiano, Español, Français and Deutsch. Pick one in
+  Settings → System → Language, or let Lumen follow your device. Your choice sticks, even after a game changes the screen.
+- **Your games, your performance.** Choose your thermal companion in Settings → System: PULSE or ClusterTune.
+- **The right profile for every game, automatically.** With ClusterTune, give any game its own CPU, GPU and fan profile,
+  ROMs and PC games included. The moment you press Play, your game gets its profile; come back to Lumen and everything
+  returns to how it was. Lumen even has a calm profile of its own while you browse.
+- **A home for the whole family.** Every player gets a profile, with an optional PIN. The first profile is the admin,
+  and kids' profiles see only the games the admin approved, with a daily play time and the admin's PIN to leave.
+- **Beautiful art for your ROMs.** Add your iiDB key and your collection fills with box art, backgrounds and logos from
+  iiSU's game database. Not the right picture? Choose another, or search a different name, right from Game options.
+- **More Switch choices.** Lemon and Lemon Nightly join Eden and Eden Nightly, and picking an emulator is a simple
+  one-tap list.
+- **Closing a game means closed.** Close game now makes sure the game is really gone, and Now Playing clears itself the
+  moment a game ends.
+- **Smoother with a controller.** Focus never gets lost when you move fast, held buttons don't leak into the next menu,
+  and L1 / R1 skip past empty tabs.
+- **Always up to date with upstream.** Includes Lumen 2.1.1 and upstream's latest fixes for long artwork names and
+  Shizuku pause and resume.
+
+Builds come as pre-releases on this repository's [Releases](../../releases) page and install as updates over each other.
 
 ## Install
 
