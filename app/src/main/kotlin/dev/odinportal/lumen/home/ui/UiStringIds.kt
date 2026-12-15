@@ -2,7 +2,7 @@ package dev.odinportal.lumen.home.ui
 
 import dev.odinportal.lumen.home.R
 
-// Written by tools/l10n/generate.py from tools/l10n/tr.tsv: edit that, not this.
+// Written by tools/l10n/generate.py from tools/l10n/*.tsv: edit those, not this.
 
 /** The fixed texts [UiText] translates: each one's English is the text as Lumen's code writes it. */
 internal val UI_TEXT_IDS = intArrayOf(

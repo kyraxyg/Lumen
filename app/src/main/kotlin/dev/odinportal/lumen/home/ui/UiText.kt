@@ -7,7 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import java.util.Locale
 
 /**
- * Lumen in the player's language (user, 2026-12-10: Turkish). The code writes its texts in English; the translations are
+ * Lumen in the player's language (user, 2026-12-10: Turkish; 2026-12-15: Italian, Spanish, French and German too). The code writes its texts in English; the translations are
  * Android string resources (`res/values-<language>/ui_strings.xml`, written by tools/l10n/generate.py), looked up here by
  * that English, so every text drawn through [LText] is shown in the app's language. A sentence with parts filled in at run
  * time ("Yakuza 0 set") is matched against its English format and rebuilt from the translated one, its parts translated
@@ -134,7 +134,8 @@ object UiText {
             val first = text.firstOrNull() ?: return text
             if (first.isLowerCase()) {
                 plain[first.titlecase(Locale.ENGLISH) + text.drop(1)]?.let { found ->
-                    return found.replaceFirstChar { it.lowercase(locale) }
+                    // German writes its nouns with a capital ("Cover aus iiDB wählen")
+                    return if (locale.language == "de") found else found.replaceFirstChar { it.lowercase(locale) }
                 }
             }
             return text

@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Writes Lumen's Turkish strings from tools/l10n/tr.tsv.
+"""Writes Lumen's translated strings from tools/l10n/<language>.tsv.
 
-Each line is the English text as the Kotlin source writes it, a tab, and its Turkish. A line whose English has
-Kotlin templates ($name, ${...}) is a sentence: its Turkish says where each part goes with {0}, {1}... in the English
-order. Output: res/values/ui_strings.xml (English), res/values-tr/ui_strings.xml and UiStringIds.kt, the ids UiText
-looks the strings up by. Run it after editing tr.tsv: python3 tools/l10n/generate.py
+Each line is the English text as the Kotlin source writes it, a tab, and its translation. A line whose English has
+Kotlin templates ($name, ${...}) is a sentence: its translation says where each part goes with {0}, {1}... in the
+English order. tr.tsv is the list of texts: a text in it gets an id, and each other language (it, es, fr, de) gives
+its translation by the same English; a text a language doesn't have stays English there. Output:
+res/values/ui_strings.xml (English), res/values-<language>/ui_strings.xml and UiStringIds.kt, the ids UiText looks the
+strings up by. Run it after editing a .tsv: python3 tools/l10n/generate.py
 """
 import os, re, sys
 
@@ -67,53 +69,88 @@ def slug(text, used):
     return name
 
 
-def main():
-    plain, sentences, used = [], [], set()
-    for line in open(os.path.join(ROOT, "tools/l10n/tr.tsv"), encoding="utf-8"):
+# The languages besides Turkish, each from tools/l10n/<language>.tsv; tr.tsv says which texts there are.
+OTHERS = ["it", "es", "fr", "de"]
+
+
+def read(language):
+    """[language]'s lines as (English, translation), in the file's order."""
+    rows = []
+    for line in open(os.path.join(ROOT, f"tools/l10n/{language}.tsv"), encoding="utf-8"):
         if line.startswith("#") or not line.strip():
             continue
-        english, turkish = line.rstrip("\n").split("\t", 1)
-        if re.search(r"\{\d\}", turkish):
-            parts = placeholders(english)
-            slots = sum(1 for p in parts or [] if p is None)
-            wanted = len(set(re.findall(r"\{(\d)\}", turkish)))
-            if parts is None or slots != wanted:
-                print(f"skipped (parts don't match): {english}", file=sys.stderr)
-                continue
-            n, fmt = 0, ""
-            for p in parts:
-                if p is None:
-                    n += 1
-                    fmt += f"%{n}$s"
-                else:
-                    fmt += p.replace("%", "%%")
-            tr = re.sub(r"\{(\d)\}", lambda m: f"%{int(m.group(1)) + 1}$s", turkish.replace("%", "%%"))
-            sentences.append((slug(english, used), fmt, tr))
-        else:
-            plain.append((slug(english, used), english, turkish))
+        english, translated = line.rstrip("\n").split("\t", 1)
+        rows.append((english, translated))
+    return rows
 
-    def write(path, pick):
+
+def sentence(english, translated, language):
+    """[english]'s format and [translated]'s, `%1$s` where each part goes; None when their parts don't match."""
+    parts = placeholders(english)
+    slots = sum(1 for p in parts or [] if p is None)
+    wanted = set(re.findall(r"\{(\d)\}", translated))
+    if parts is None or slots != len(wanted) or any(int(n) >= slots for n in wanted):
+        print(f"skipped in {language} (parts don't match): {english}", file=sys.stderr)
+        return None
+    n, fmt = 0, ""
+    for p in parts:
+        if p is None:
+            n += 1
+            fmt += f"%{n}$s"
+        else:
+            fmt += p.replace("%", "%%")
+    return fmt, re.sub(r"\{(\d)\}", lambda m: f"%{int(m.group(1)) + 1}$s", translated.replace("%", "%%"))
+
+
+def main():
+    # each text: (id, English as Android keeps it, {language: translation}); a sentence's are formats
+    plain, sentences, used = [], [], set()
+    for english, turkish in read("tr"):
+        if re.search(r"\{\d\}", turkish):
+            made = sentence(english, turkish, "tr")
+            if made is None:
+                continue
+            sentences.append((slug(english, used), english, made[0], {"tr": made[1]}))
+        else:
+            plain.append((slug(english, used), english, english, {"tr": turkish}))
+    for language in OTHERS:
+        given = dict(read(language))
+        for _, english, _, out in plain:
+            if english in given:
+                out[language] = given[english]
+        for _, english, _, out in sentences:
+            if english in given:
+                made = sentence(english, given[english], language)
+                if made is not None:
+                    out[language] = made[1]
+        missing = sum(1 for items in (plain, sentences) for _, english, _, out in items if language not in out)
+        if missing:
+            print(f"{language}: {missing} texts stay English", file=sys.stderr)
+
+    def write(path, language):
         os.makedirs(os.path.dirname(path), exist_ok=True)
+        source = "tr.tsv" if language in (None, "tr") else f"{language}.tsv and tr.tsv"
         with open(path, "w", encoding="utf-8") as f:
-            f.write('<?xml version="1.0" encoding="utf-8"?>\n<!-- Written by tools/l10n/generate.py from tools/l10n/tr.tsv: edit that, not this. -->\n<resources>\n')
-            for name, en, tr in plain:
-                f.write(f'    <string name="{name}" formatted="false">{xml(pick(en, tr))}</string>\n')
-            for name, en, tr in sentences:
-                f.write(f'    <string name="{name}">{xml(pick(en, tr))}</string>\n')
+            f.write(f'<?xml version="1.0" encoding="utf-8"?>\n<!-- Written by tools/l10n/generate.py from tools/l10n/{source}: edit that, not this. -->\n<resources>\n')
+            for name, _, en, out in plain:
+                f.write(f'    <string name="{name}" formatted="false">{xml(out.get(language, en))}</string>\n')
+            for name, _, en, out in sentences:
+                f.write(f'    <string name="{name}">{xml(out.get(language, en))}</string>\n')
             f.write("</resources>\n")
 
-    write(os.path.join(RES, "values/ui_strings.xml"), lambda en, tr: en)
-    write(os.path.join(RES, "values-tr/ui_strings.xml"), lambda en, tr: tr)
+    write(os.path.join(RES, "values/ui_strings.xml"), None)
+    for language in ["tr"] + OTHERS:
+        write(os.path.join(RES, f"values-{language}/ui_strings.xml"), language)
 
     def ids(items):
-        return ",\n".join(f"    R.string.{name}" for name, _, _ in items)
+        return ",\n".join(f"    R.string.{name}" for name, _, _, _ in items)
 
     with open(KT, "w", encoding="utf-8") as f:
         f.write(f"""package dev.odinportal.lumen.home.ui
 
 import dev.odinportal.lumen.home.R
 
-// Written by tools/l10n/generate.py from tools/l10n/tr.tsv: edit that, not this.
+// Written by tools/l10n/generate.py from tools/l10n/*.tsv: edit those, not this.
 
 /** The fixed texts [UiText] translates: each one's English is the text as Lumen's code writes it. */
 internal val UI_TEXT_IDS = intArrayOf(

@@ -1,0 +1,1315 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by tools/l10n/generate.py from tools/l10n/es.tsv and tr.tsv: edit that, not this. -->
+<resources>
+    <string name="ui_1_article" formatted="false">1 artículo</string>
+    <string name="ui_1_day_ago" formatted="false">hace 1 día</string>
+    <string name="ui_1_game" formatted="false">1 juego</string>
+    <string name="ui_1_game_installed" formatted="false">1 juego instalado</string>
+    <string name="ui_1_game_this_week" formatted="false">1 juego esta semana</string>
+    <string name="ui_1_player" formatted="false">1 jugador</string>
+    <string name="ui_1_point" formatted="false">1 punto</string>
+    <string name="ui_1_second" formatted="false">1 segundo</string>
+    <string name="ui_1_session" formatted="false">1 sesión</string>
+    <string name="ui_1_source" formatted="false">1 fuente</string>
+    <string name="ui_1_system" formatted="false">1 sistema</string>
+    <string name="ui_10_minutes" formatted="false">10 minutos</string>
+    <string name="ui_100_complete" formatted="false">100% completado</string>
+    <string name="ui_2_5_seconds" formatted="false">2,5 segundos</string>
+    <string name="ui_20_minutes" formatted="false">20 minutos</string>
+    <string name="ui_24_hour_clock" formatted="false">Reloj de 24 horas</string>
+    <string name="ui_30_min" formatted="false">30 min</string>
+    <string name="ui_5_minutes" formatted="false">5 minutos</string>
+    <string name="ui_5_seconds" formatted="false">5 segundos</string>
+    <string name="ui_a_game_is_running" formatted="false">Hay un juego en ejecución</string>
+    <string name="ui_a_new_preview_is_taken_next_time_it_s_on" formatted="false">Se tomará una nueva vista previa la próxima vez que esté en pantalla</string>
+    <string name="ui_a_tab_of_its_own_on_the_home" formatted="false">Una pestaña propia en el inicio.</string>
+    <string name="ui_a_web_api_key_is_letters_and_digits_only" formatted="false">Una clave Web API solo tiene letras y números.</string>
+    <string name="ui_about_credits" formatted="false">Acerca de y créditos</string>
+    <string name="ui_access_lost" formatted="false">Acceso perdido</string>
+    <string name="ui_accessibility" formatted="false">Accesibilidad</string>
+    <string name="ui_accessibility_service" formatted="false">Servicio de accesibilidad</string>
+    <string name="ui_achievements" formatted="false">Logros</string>
+    <string name="ui_achievements_for_your_roms_your_web_api_" formatted="false">Logros para tus ROM. Tu clave Web API está en retroachievements.org/settings.</string>
+    <string name="ui_activity" formatted="false">Actividad</string>
+    <string name="ui_add_another_folder" formatted="false">Añadir otra carpeta</string>
+    <string name="ui_add_emulator" formatted="false">Añadir emulador</string>
+    <string name="ui_add_games_and_lumen_picks_one_for_you" formatted="false">Añade juegos y Lumen elegirá uno por ti.</string>
+    <string name="ui_add_iidb_key" formatted="false">Añadir clave de iiDB</string>
+    <string name="ui_add_installed_games" formatted="false">Añadir juegos instalados</string>
+    <string name="ui_add_key" formatted="false">Añadir clave</string>
+    <string name="ui_add_steamgriddb_key" formatted="false">Añadir clave de SteamGridDB</string>
+    <string name="ui_add_to_collection" formatted="false">Añadir a colección</string>
+    <string name="ui_add_to_games" formatted="false">Añadir a juegos</string>
+    <string name="ui_add_to_home_screen_in_an_app_winlator_ga" formatted="false">\"Añadir a pantalla de inicio\" en una app (Winlator, GameHub…) añade el juego a Android.</string>
+    <string name="ui_add_your_steam_games" formatted="false">Añade tus juegos de Steam</string>
+    <string name="ui_added_automatically" formatted="false">Añadido automáticamente</string>
+    <string name="ui_added_to_games" formatted="false">Añadido a juegos</string>
+    <string name="ui_added_to_lumen" formatted="false">Añadido a Lumen</string>
+    <string name="ui_adding_games" formatted="false">Añadiendo juegos…</string>
+    <string name="ui_address" formatted="false">Dirección</string>
+    <string name="ui_address_such_as_192_168_1_20" formatted="false">Dirección, por ejemplo 192.168.1.20</string>
+    <string name="ui_adds_its_favourites_and_hidden_games_to_" formatted="false">Añade sus favoritos y juegos ocultos a tus ROM.</string>
+    <string name="ui_airplane_mode" formatted="false">Modo avión</string>
+    <string name="ui_all" formatted="false">Todos</string>
+    <string name="ui_all_apps" formatted="false">Todas las apps</string>
+    <string name="ui_all_games" formatted="false">Todos los juegos</string>
+    <string name="ui_all_set" formatted="false">Todo listo</string>
+    <string name="ui_allow" formatted="false">Permitir</string>
+    <string name="ui_allow_folder_access_first" formatted="false">Permite primero el acceso a la carpeta.</string>
+    <string name="ui_allow_lumen_in_shizuku_and_it_turns_on_b" formatted="false">Permite Lumen en Shizuku y se activará solo. El doble Inicio también lo necesita.</string>
+    <string name="ui_allow_lumen_in_shizuku" formatted="false">Permite Lumen en Shizuku.</string>
+    <string name="ui_allowed" formatted="false">Permitido</string>
+    <string name="ui_allowed_games" formatted="false">Juegos permitidos</string>
+    <string name="ui_also_b_to_cancel_a_launch_and_close_game" formatted="false">También B para cancelar un inicio, y Cerrar juego. Se activa solo con Shizuku; si no, en Accesibilidad.</string>
+    <string name="ui_also_on_when_android_s_remove_animations" formatted="false">También activo cuando \"Quitar animaciones\" de Android está activado.</string>
+    <string name="ui_always" formatted="false">Siempre</string>
+    <string name="ui_always_120_hz" formatted="false">Siempre 120 Hz</string>
+    <string name="ui_always_60_hz" formatted="false">Siempre 60 Hz</string>
+    <string name="ui_always_on" formatted="false">Siempre activo</string>
+    <string name="ui_among_your_most_played" formatted="false">Entre tus más jugados</string>
+    <string name="ui_an_iidb_key_is_letters_and_digits_with_n" formatted="false">Una clave de iiDB tiene letras y números, sin espacios.</string>
+    <string name="ui_android_asks_you_to_confirm_lumen_starts" formatted="false">Android te pide confirmar. Lumen se reinicia una vez dentro.</string>
+    <string name="ui_android_didn_t_install_it" formatted="false">Android no lo instaló.</string>
+    <string name="ui_android_didn_t_take_the_update_allow_lum" formatted="false">Android no aceptó la actualización. Permite que Lumen instale apps y vuelve a intentarlo.</string>
+    <string name="ui_android_refused_the_pin_request" formatted="false">Android rechazó la solicitud de anclaje</string>
+    <string name="ui_android_settings" formatted="false">Ajustes de Android</string>
+    <string name="ui_android_wallpaper" formatted="false">Fondo de pantalla de Android</string>
+    <string name="ui_api_key" formatted="false">Clave API</string>
+    <string name="ui_approve_on_your_phone" formatted="false">Aprueba en tu teléfono</string>
+    <string name="ui_approve_the_sign_in_on_your_phone" formatted="false">Aprueba el inicio de sesión en tu teléfono</string>
+    <string name="ui_apps" formatted="false">Apps</string>
+    <string name="ui_arcade" formatted="false">Arcade</string>
+    <string name="ui_arcade_stick" formatted="false">Arcade stick</string>
+    <string name="ui_art" formatted="false">Arte</string>
+    <string name="ui_art_and_downloads" formatted="false">Arte y descargas</string>
+    <string name="ui_art_and_trailers_download_only_for_games" formatted="false">El arte y los tráileres solo se descargan para los juegos instalados.</string>
+    <string name="ui_art_it_already_found_stays" formatted="false">El arte ya encontrado se queda.</string>
+    <string name="ui_art_details_and_trailers_from_steam_igdb" formatted="false">Arte, detalles y tráileres de Steam, IGDB, RAWG y SteamGridDB.</string>
+    <string name="ui_artwork" formatted="false">Ilustraciones</string>
+    <string name="ui_artwork_server" formatted="false">Servidor de arte</string>
+    <string name="ui_as_android_s_setting" formatted="false">Como el ajuste de Android.</string>
+    <string name="ui_ask_each_time" formatted="false">Preguntar cada vez</string>
+    <string name="ui_asking_steam_for_a_code" formatted="false">Pidiendo un código a Steam</string>
+    <string name="ui_at_once" formatted="false">Al instante</string>
+    <string name="ui_audio_device" formatted="false">Dispositivo de audio</string>
+    <string name="ui_australian_dollar" formatted="false">Dólar australiano</string>
+    <string name="ui_auto_brightness" formatted="false">Brillo automático</string>
+    <string name="ui_auto_rotate" formatted="false">Giro automático</string>
+    <string name="ui_automatic" formatted="false">Automático</string>
+    <string name="ui_autoplay_a_game_s_trailer_while_it_s_foc" formatted="false">Reproduce el tráiler de un juego cuando está seleccionado, en cualquier diseño. Desactivado deja el arte quieto.</string>
+    <string name="ui_availabilities" formatted="false">Disponibilidad</string>
+    <string name="ui_available" formatted="false">Disponible</string>
+    <string name="ui_b_held" formatted="false">B mantenido</string>
+    <string name="ui_back" formatted="false">Atrás</string>
+    <string name="ui_back_up_settings" formatted="false">Copia de seguridad de ajustes</string>
+    <string name="ui_background" formatted="false">Fondo</string>
+    <string name="ui_background_music" formatted="false">Música de fondo</string>
+    <string name="ui_background_only" formatted="false">Solo fondo</string>
+    <string name="ui_background_shade" formatted="false">Sombra del fondo</string>
+    <string name="ui_backup_and_restore" formatted="false">Copia de seguridad y restauración</string>
+    <string name="ui_base_game" formatted="false">Juego base</string>
+    <string name="ui_basic" formatted="false">Básico</string>
+    <string name="ui_basic_2" formatted="false">"Básico "</string>
+    <string name="ui_battery" formatted="false">Batería</string>
+    <string name="ui_battery_percentage" formatted="false">Porcentaje de batería</string>
+    <string name="ui_battery_saver" formatted="false">Ahorro de batería</string>
+    <string name="ui_best_deals" formatted="false">Mejores ofertas</string>
+    <string name="ui_best_deals_in_other_stores" formatted="false">Mejores ofertas en otras tiendas</string>
+    <string name="ui_bestsellers" formatted="false">Más vendidos</string>
+    <string name="ui_biggest_discount" formatted="false">Mayor descuento</string>
+    <string name="ui_blue" formatted="false">Azul</string>
+    <string name="ui_both" formatted="false">Ambos</string>
+    <string name="ui_box_art_backgrounds_and_logos_for_your_r" formatted="false">Carátulas, fondos y logos para tus ROM de la base de datos de juegos de iiSU.</string>
+    <string name="ui_box_art_backgrounds_and_logos_for_your_r_2" formatted="false">Carátulas, fondos y logos para tus ROM. Inicia sesión en accounts.iisu.network y copia la clave API de iiDB de tu perfil.</string>
+    <string name="ui_brazilian_real" formatted="false">Real brasileño</string>
+    <string name="ui_brightness" formatted="false">Brillo</string>
+    <string name="ui_british_pound" formatted="false">Libra esterlina</string>
+    <string name="ui_broken" formatted="false">No funciona</string>
+    <string name="ui_bronze" formatted="false">Bronce</string>
+    <string name="ui_browse" formatted="false">Explorar</string>
+    <string name="ui_button_guide" formatted="false">Guía de botones</string>
+    <string name="ui_button_layout" formatted="false">Distribución de botones</string>
+    <string name="ui_bypass_charging" formatted="false">Carga bypass</string>
+    <string name="ui_can_t_be_opened" formatted="false">No se puede abrir</string>
+    <string name="ui_can_t_reach_retroachievements" formatted="false">No se puede conectar con RetroAchievements.</string>
+    <string name="ui_can_t_reach_steam" formatted="false">No se puede conectar con Steam.</string>
+    <string name="ui_canadian_dollar" formatted="false">Dólar canadiense</string>
+    <string name="ui_cancel" formatted="false">Cancelar</string>
+    <string name="ui_captures" formatted="false">Capturas</string>
+    <string name="ui_catalog" formatted="false">Catálogo</string>
+    <string name="ui_certificate_changed" formatted="false">Certificado cambiado</string>
+    <string name="ui_change" formatted="false">Cambiar</string>
+    <string name="ui_change_default_home_app" formatted="false">Cambiar app de inicio predeterminada</string>
+    <string name="ui_change_folder" formatted="false">Cambiar carpeta</string>
+    <string name="ui_change_frontend_sync_folder" formatted="false">Cambiar carpeta de Frontend Sync</string>
+    <string name="ui_change_its_place_on_spotlight" formatted="false">Cambia su posición en Spotlight.</string>
+    <string name="ui_change_pin" formatted="false">Cambiar PIN</string>
+    <string name="ui_charging_speed" formatted="false">Velocidad de carga</string>
+    <string name="ui_check_again" formatted="false">Comprobar de nuevo</string>
+    <string name="ui_check_for_updates" formatted="false">Buscar actualizaciones</string>
+    <string name="ui_check_the_username_and_key" formatted="false">Comprueba el usuario y la clave.</string>
+    <string name="ui_checking" formatted="false">Comprobando</string>
+    <string name="ui_checking_for_updates" formatted="false">Buscando actualizaciones…</string>
+    <string name="ui_checking_gamenative" formatted="false">Comprobando GameNative</string>
+    <string name="ui_checking_2" formatted="false">Comprobando…</string>
+    <string name="ui_checks_for_a_new_lumen_once_a_day" formatted="false">Busca una nueva versión de Lumen una vez al día.</string>
+    <string name="ui_chilean_peso" formatted="false">Peso chileno</string>
+    <string name="ui_chinese_yuan" formatted="false">Yuan chino</string>
+    <string name="ui_choose" formatted="false">Elegir</string>
+    <string name="ui_choose_a_4_digit_pin" formatted="false">Elige un PIN de 4 dígitos</string>
+    <string name="ui_choose_a_picture" formatted="false">Elige una imagen</string>
+    <string name="ui_choose_a_roms_folder_in_game_sources_fir" formatted="false">Elige primero una carpeta de ROM en Fuentes de juegos: los juegos de RomM se guardan allí.</string>
+    <string name="ui_choose_another_folder" formatted="false">Elegir otra carpeta</string>
+    <string name="ui_choose_folder" formatted="false">Elegir carpeta</string>
+    <string name="ui_choose_frontend_sync_folder" formatted="false">Elegir carpeta de Frontend Sync</string>
+    <string name="ui_choose_open_page_or_scan_the_code_with_y" formatted="false">Elige Abrir página o escanea el código con tu teléfono.</string>
+    <string name="ui_choose_paste_or_type_it_below" formatted="false">Elige Pegar o escríbela abajo.</string>
+    <string name="ui_choose_roms_folder" formatted="false">Elegir carpeta de ROM</string>
+    <string name="ui_choose_use_this_folder_then_allow" formatted="false">Elige Usar esta carpeta y luego Permitir.</string>
+    <string name="ui_choose_your_avatar" formatted="false">Elige tu avatar</string>
+    <string name="ui_choose_your_background" formatted="false">Elige tu fondo</string>
+    <string name="ui_choose_your_currency" formatted="false">Elige tu moneda</string>
+    <string name="ui_choose_your_theme" formatted="false">Elige tu tema</string>
+    <string name="ui_classic_controller" formatted="false">Mando clásico</string>
+    <string name="ui_clear" formatted="false">Borrar</string>
+    <string name="ui_clear_all" formatted="false">Borrar todo</string>
+    <string name="ui_clear_downloaded_media" formatted="false">Borrar contenido descargado</string>
+    <string name="ui_clear_downloaded_media_2" formatted="false">¿Borrar el contenido descargado?</string>
+    <string name="ui_clear_folder" formatted="false">Vaciar carpeta</string>
+    <string name="ui_clip" formatted="false">Clip</string>
+    <string name="ui_clips" formatted="false">Clips</string>
+    <string name="ui_clock" formatted="false">Reloj</string>
+    <string name="ui_close" formatted="false">Cerrar</string>
+    <string name="ui_close_and_play" formatted="false">Cerrar y jugar</string>
+    <string name="ui_close_game" formatted="false">Cerrar juego</string>
+    <string name="ui_close_game_2" formatted="false">Cerrar juego</string>
+    <string name="ui_close_it_from_recents" formatted="false">Ciérralo desde Recientes</string>
+    <string name="ui_close_the_game_first" formatted="false">Cierra primero el juego</string>
+    <string name="ui_closed_before_it_started" formatted="false">Se cerró antes de empezar</string>
+    <string name="ui_closing_this_game_or_app" formatted="false">Cerrando este juego o app</string>
+    <string name="ui_code_expired" formatted="false">Código caducado</string>
+    <string name="ui_collection" formatted="false">Colección</string>
+    <string name="ui_collections" formatted="false">Colecciones</string>
+    <string name="ui_collections_and_platform" formatted="false">Colecciones y plataforma</string>
+    <string name="ui_colombian_peso" formatted="false">Peso colombiano</string>
+    <string name="ui_coming" formatted="false">Próximamente</string>
+    <string name="ui_coming_soon" formatted="false">Próximamente</string>
+    <string name="ui_compact" formatted="false">Compacto</string>
+    <string name="ui_compatibility" formatted="false">Compatibilidad</string>
+    <string name="ui_connect" formatted="false">Conectar</string>
+    <string name="ui_connect_shizuku" formatted="false">Conectar Shizuku</string>
+    <string name="ui_connected" formatted="false">Conectado</string>
+    <string name="ui_connecting" formatted="false">Conectando</string>
+    <string name="ui_console_panels" formatted="false">Paneles de consola</string>
+    <string name="ui_continue" formatted="false">Continuar</string>
+    <string name="ui_controller" formatted="false">Mando</string>
+    <string name="ui_controller_as_mouse" formatted="false">Mando como ratón</string>
+    <string name="ui_controls" formatted="false">Controles</string>
+    <string name="ui_copy_it_again_from_accounts_iisu_network" formatted="false">Cópiala de nuevo desde accounts.iisu.network.</string>
+    <string name="ui_copy_the_key_and_choose_paste_or_type_it" formatted="false">Copia la clave y elige Pegar, o escríbela abajo.</string>
+    <string name="ui_couldn_t_add_the_emulator" formatted="false">No se pudo añadir el emulador</string>
+    <string name="ui_couldn_t_change_the_emulator" formatted="false">No se pudo cambiar el emulador</string>
+    <string name="ui_couldn_t_change_the_runner" formatted="false">No se pudo cambiar el runner</string>
+    <string name="ui_couldn_t_check" formatted="false">No se pudo comprobar</string>
+    <string name="ui_couldn_t_clear_media" formatted="false">No se pudo borrar el contenido</string>
+    <string name="ui_couldn_t_clear_the_folder" formatted="false">No se pudo vaciar la carpeta</string>
+    <string name="ui_couldn_t_download" formatted="false">No se pudo descargar</string>
+    <string name="ui_couldn_t_measure_media" formatted="false">No se pudo medir el contenido</string>
+    <string name="ui_couldn_t_open" formatted="false">No se pudo abrir</string>
+    <string name="ui_couldn_t_read_the_picture" formatted="false">No se pudo leer la imagen</string>
+    <string name="ui_couldn_t_remove_the_emulator" formatted="false">No se pudo quitar el emulador</string>
+    <string name="ui_couldn_t_remove_the_folder" formatted="false">No se pudo quitar la carpeta</string>
+    <string name="ui_couldn_t_remove_the_key" formatted="false">No se pudo quitar la clave</string>
+    <string name="ui_couldn_t_remove_the_picture" formatted="false">No se pudo quitar la imagen</string>
+    <string name="ui_couldn_t_resume" formatted="false">No se pudo reanudar</string>
+    <string name="ui_couldn_t_save_settings" formatted="false">No se pudieron guardar los ajustes</string>
+    <string name="ui_couldn_t_save_the_address" formatted="false">No se pudo guardar la dirección</string>
+    <string name="ui_couldn_t_save_the_key" formatted="false">No se pudo guardar la clave</string>
+    <string name="ui_couldn_t_save_the_screenshot" formatted="false">No se pudo guardar la captura</string>
+    <string name="ui_couldn_t_sign_out_of_retroachievements" formatted="false">No se pudo cerrar sesión en RetroAchievements</string>
+    <string name="ui_couldn_t_sign_out_of_steam" formatted="false">No se pudo cerrar sesión en Steam</string>
+    <string name="ui_couldn_t_start" formatted="false">No se pudo iniciar</string>
+    <string name="ui_couldn_t_take_a_screenshot" formatted="false">No se pudo hacer una captura</string>
+    <string name="ui_couldn_t_turn_off_art_server" formatted="false">No se pudo desactivar el servidor de arte</string>
+    <string name="ui_couldn_t_uninstall" formatted="false">No se pudo desinstalar</string>
+    <string name="ui_couldn_t_use_that_folder" formatted="false">No se pudo usar esa carpeta</string>
+    <string name="ui_couldn_t_use_the_picture" formatted="false">No se pudo usar la imagen</string>
+    <string name="ui_counts_playtime_for_games_started_outsid" formatted="false">Cuenta el tiempo de juego de los juegos iniciados fuera de Lumen.</string>
+    <string name="ui_counts_playtime_for_games_started_outsid_2" formatted="false">Cuenta el tiempo de juego de los juegos iniciados fuera de Lumen. Los datos se quedan en este dispositivo.</string>
+    <string name="ui_cover" formatted="false">Portada</string>
+    <string name="ui_covers_backgrounds_logos_and_screenshots" formatted="false">Portadas, fondos, logos y capturas · unos MB por juego</string>
+    <string name="ui_covers_backgrounds_logos_and_screenshots_2" formatted="false">Portadas, fondos, logos y capturas: unos MB por juego.</string>
+    <string name="ui_cpu_and_gpu" formatted="false">CPU y GPU</string>
+    <string name="ui_cpu_gpu_and_fan_profile_for_this_game" formatted="false">Perfil de CPU, GPU y ventilador para este juego.</string>
+    <string name="ui_create_profile" formatted="false">Crear perfil</string>
+    <string name="ui_critics" formatted="false">Crítica</string>
+    <string name="ui_currency" formatted="false">Moneda</string>
+    <string name="ui_custom" formatted="false">Personalizado</string>
+    <string name="ui_custom_emulators" formatted="false">Emuladores personalizados</string>
+    <string name="ui_cyan" formatted="false">Cian</string>
+    <string name="ui_daily_play_time" formatted="false">Tiempo de juego diario</string>
+    <string name="ui_default" formatted="false">Predeterminado</string>
+    <string name="ui_default_home_app" formatted="false">App de inicio predeterminada</string>
+    <string name="ui_default_order" formatted="false">Orden predeterminado</string>
+    <string name="ui_delete" formatted="false">Eliminar</string>
+    <string name="ui_description" formatted="false">Descripción</string>
+    <string name="ui_detailed" formatted="false">Detallado</string>
+    <string name="ui_details" formatted="false">Detalles</string>
+    <string name="ui_device" formatted="false">Dispositivo</string>
+    <string name="ui_device_features_and_shizuku" formatted="false">Funciones del dispositivo y Shizuku.</string>
+    <string name="ui_didn_t_open" formatted="false">No se abrió</string>
+    <string name="ui_digital" formatted="false">Digital</string>
+    <string name="ui_disc" formatted="false">Disco</string>
+    <string name="ui_disconnect" formatted="false">Desconectar</string>
+    <string name="ui_display" formatted="false">Pantalla</string>
+    <string name="ui_do_not_disturb" formatted="false">No molestar</string>
+    <string name="ui_done" formatted="false">Hecho</string>
+    <string name="ui_double_home_needs_it_too" formatted="false">El doble Inicio también lo necesita.</string>
+    <string name="ui_download" formatted="false">Descargar</string>
+    <string name="ui_download_game_media" formatted="false">Descargar contenido de juegos</string>
+    <string name="ui_download_game_media_2" formatted="false">¿Descargar contenido de juegos?</string>
+    <string name="ui_downloaded" formatted="false">Descargado</string>
+    <string name="ui_downloaded_files_stay" formatted="false">Los archivos descargados se quedan.</string>
+    <string name="ui_downloading" formatted="false">Descargando</string>
+    <string name="ui_downloading_game_media" formatted="false">Descargando contenido de juegos</string>
+    <string name="ui_downloading_2" formatted="false">Descargando…</string>
+    <string name="ui_downloads" formatted="false">Descargas</string>
+    <string name="ui_droiddeck_folder" formatted="false">Carpeta de DroidDeck</string>
+    <string name="ui_droiddeck_frontend_files" formatted="false">Archivos de frontend de DroidDeck</string>
+    <string name="ui_drop" formatted="false">Lanzamiento</string>
+    <string name="ui_dual_screen" formatted="false">Pantalla doble</string>
+    <string name="ui_dynamic" formatted="false">Dinámico</string>
+    <string name="ui_dynamic_drops_to_60_hz_while_lumen_is_st" formatted="false">Dinámico baja a 60 Hz cuando Lumen está quieto; los juegos no se ven afectados.</string>
+    <string name="ui_each_console_s_roms_pc_games_and_android" formatted="false">Las ROM de cada consola, los juegos de PC y los de Android tienen su propia pestaña.</string>
+    <string name="ui_each_time_lumen_starts_off_the_last_play" formatted="false">Cada vez que Lumen se inicia. Desactivado: entra el último jugador.</string>
+    <string name="ui_edit_profile" formatted="false">Editar perfil</string>
+    <string name="ui_emulators" formatted="false">Emuladores</string>
+    <string name="ui_enabled" formatted="false">Activado</string>
+    <string name="ui_end_search" formatted="false">Terminar búsqueda</string>
+    <string name="ui_enter_address" formatted="false">Introducir dirección</string>
+    <string name="ui_enter_again" formatted="false">Introdúcelo de nuevo</string>
+    <string name="ui_enter_it_again" formatted="false">Vuelve a introducirlo</string>
+    <string name="ui_enter_pin" formatted="false">Introduce el PIN</string>
+    <string name="ui_enter_the_password_or_a_client_api_token" formatted="false">Introduce la contraseña o un token de API de cliente.</string>
+    <string name="ui_enter_the_pc_s_address_such_as_192_168_1" formatted="false">Introduce la dirección del PC, por ejemplo 192.168.1.20.</string>
+    <string name="ui_enter_the_username_and_password" formatted="false">Introduce el usuario y la contraseña.</string>
+    <string name="ui_enter_your_retroachievements_username" formatted="false">Introduce tu usuario de RetroAchievements.</string>
+    <string name="ui_enter_your_username_then_paste_or_type_t" formatted="false">Introduce tu usuario y luego pega o escribe la clave.</string>
+    <string name="ui_every_game" formatted="false">Cada juego</string>
+    <string name="ui_every_game_you_own_on_steam_shows_in_the" formatted="false">Todos los juegos que tienes en Steam aparecen en la pestaña GameNative, instalados o no.</string>
+    <string name="ui_every_installed_steam_game_is_on_the_pc" formatted="false">Todos los juegos de Steam instalados están en el PC.</string>
+    <string name="ui_fade_games_not_installed" formatted="false">Atenuar juegos no instalados</string>
+    <string name="ui_fade_stick_lights" formatted="false">Atenuar luces de los sticks</string>
+    <string name="ui_failed" formatted="false">Error</string>
+    <string name="ui_fast" formatted="false">Rápida</string>
+    <string name="ui_favourite" formatted="false">Favorito</string>
+    <string name="ui_favourites" formatted="false">Favoritos</string>
+    <string name="ui_favourites_stay_first" formatted="false">Los favoritos van primero.</string>
+    <string name="ui_featured" formatted="false">Destacados</string>
+    <string name="ui_fetch_this_game_s_screenshots_again" formatted="false">Vuelve a obtener las capturas de este juego.</string>
+    <string name="ui_find_a_game" formatted="false">Buscar un juego</string>
+    <string name="ui_find_a_setting" formatted="false">Buscar un ajuste</string>
+    <string name="ui_finding_your_games" formatted="false">Buscando tus juegos…</string>
+    <string name="ui_fix_pending" formatted="false">Corrección pendiente</string>
+    <string name="ui_fixes_and_improvements" formatted="false">Correcciones y mejoras.</string>
+    <string name="ui_folder_access" formatted="false">Acceso a la carpeta</string>
+    <string name="ui_follow" formatted="false">Seguir</string>
+    <string name="ui_following" formatted="false">Siguiendo</string>
+    <string name="ui_font" formatted="false">Fuente</string>
+    <string name="ui_force_stop" formatted="false">Forzar detención</string>
+    <string name="ui_forget_this_pc" formatted="false">Olvidar este PC</string>
+    <string name="ui_forgot_the_pin_clearing_lumen_s_storage_" formatted="false">¿Olvidaste el PIN? Borrar el almacenamiento de Lumen en Ajustes de Android &gt; Aplicaciones lo elimina, junto con los perfiles y ajustes de Lumen.</string>
+    <string name="ui_found" formatted="false">Encontrado</string>
+    <string name="ui_free" formatted="false">Gratis</string>
+    <string name="ui_free_from" formatted="false">"Gratis desde "</string>
+    <string name="ui_free_next" formatted="false">Gratis próximamente</string>
+    <string name="ui_free_now" formatted="false">Gratis ahora</string>
+    <string name="ui_free_this_week" formatted="false">Gratis esta semana</string>
+    <string name="ui_free_to_keep" formatted="false">Gratis para siempre</string>
+    <string name="ui_free_until" formatted="false">"Gratis hasta el "</string>
+    <string name="ui_frost" formatted="false">Escarcha</string>
+    <string name="ui_frosted_glass" formatted="false">Cristal esmerilado</string>
+    <string name="ui_full" formatted="false">Completo</string>
+    <string name="ui_game" formatted="false">Juego</string>
+    <string name="ui_game_art" formatted="false">Arte del juego</string>
+    <string name="ui_game_art_background" formatted="false">Fondo con arte del juego</string>
+    <string name="ui_game_details_stay" formatted="false">Los detalles del juego se quedan.</string>
+    <string name="ui_game_info" formatted="false">Info del juego</string>
+    <string name="ui_game_info_from_igdb_via_playnite_s_servi" formatted="false">"Info de juegos de IGDB (a través del servicio de Playnite) y RAWG: detalles, fondos y capturas para "</string>
+    <string name="ui_game_logos" formatted="false">Logos de juegos</string>
+    <string name="ui_game_media" formatted="false">Contenido de juegos</string>
+    <string name="ui_game_media_and_gamenative_downloads" formatted="false">Contenido de juegos y descargas de GameNative.</string>
+    <string name="ui_game_media_downloads" formatted="false">Descargas de contenido de juegos</string>
+    <string name="ui_game_music" formatted="false">Música del juego</string>
+    <string name="ui_game_music_is_streamed_from_youtube_neve" formatted="false">La música de los juegos se reproduce desde YouTube, nunca se guarda.</string>
+    <string name="ui_game_music_without_trailers" formatted="false">Música del juego sin tráileres</string>
+    <string name="ui_game_names" formatted="false">Nombres de juegos</string>
+    <string name="ui_game_options" formatted="false">Opciones del juego</string>
+    <string name="ui_game_source_panels" formatted="false">Paneles de fuentes de juegos</string>
+    <string name="ui_game_sources" formatted="false">Fuentes de juegos</string>
+    <string name="ui_game_stats" formatted="false">Estadísticas de juego</string>
+    <string name="ui_game_title" formatted="false">Título del juego</string>
+    <string name="ui_gamenative_closed_it" formatted="false">GameNative lo cerró</string>
+    <string name="ui_gamenative_compatibility_from_gamenative" formatted="false">"Compatibilidad de GameNative según su lista pública de compatibilidad, creada con los informes de los jugadores "</string>
+    <string name="ui_gamenative_didn_t_open" formatted="false">GameNative no se abrió</string>
+    <string name="ui_gamenative_download_alerts" formatted="false">Avisos de descarga de GameNative</string>
+    <string name="ui_gamenative_folder" formatted="false">Carpeta de GameNative</string>
+    <string name="ui_gamenative_left_the_front" formatted="false">GameNative pasó a segundo plano</string>
+    <string name="ui_gamenative_uses_this_folder_choose_anoth" formatted="false">GameNative usa esta carpeta. Elige otra para DroidDeck.</string>
+    <string name="ui_games" formatted="false">Juegos</string>
+    <string name="ui_games_and_emulators" formatted="false">Juegos y emuladores</string>
+    <string name="ui_games_on_your_pc_through_moonlight_from_" formatted="false">Juegos de tu PC mediante Moonlight, desde Sunshine o Apollo.</string>
+    <string name="ui_games_shown" formatted="false">Juegos mostrados</string>
+    <string name="ui_genres" formatted="false">Géneros</string>
+    <string name="ui_get_shizuku" formatted="false">Obtener Shizuku</string>
+    <string name="ui_getting_new_screenshots" formatted="false">Obteniendo nuevas capturas</string>
+    <string name="ui_getting_new_square_art" formatted="false">Obteniendo nuevo arte cuadrado</string>
+    <string name="ui_github_didn_t_answer_in_time_try_again_l" formatted="false">GitHub no respondió a tiempo. Inténtalo más tarde.</string>
+    <string name="ui_github_isn_t_answering_right_now_try_aga" formatted="false">GitHub no responde ahora mismo. Inténtalo más tarde.</string>
+    <string name="ui_github_s_answer_couldn_t_be_read" formatted="false">No se pudo leer la respuesta de GitHub.</string>
+    <string name="ui_gives_up_your_pictures_for_this_game" formatted="false">Descarta tus imágenes para este juego.</string>
+    <string name="ui_gold" formatted="false">Oro</string>
+    <string name="ui_green" formatted="false">Verde</string>
+    <string name="ui_handheld" formatted="false">Portátil</string>
+    <string name="ui_header" formatted="false">Encabezado</string>
+    <string name="ui_help" formatted="false">Ayuda</string>
+    <string name="ui_hidden" formatted="false">Oculto</string>
+    <string name="ui_hidden_achievement" formatted="false">Logro oculto</string>
+    <string name="ui_hidden_games" formatted="false">Juegos ocultos</string>
+    <string name="ui_hidden_games_in_settings_brings_it_back" formatted="false">Juegos ocultos en Ajustes lo recupera.</string>
+    <string name="ui_hidden_games_stay_out_of_your_lists" formatted="false">Los juegos ocultos quedan fuera de tus listas.</string>
+    <string name="ui_hide_after_2_5_seconds" formatted="false">Ocultar tras 2,5 segundos</string>
+    <string name="ui_hide_games_not_installed" formatted="false">Ocultar juegos no instalados</string>
+    <string name="ui_hide_games_you_own" formatted="false">Ocultar juegos que tienes</string>
+    <string name="ui_hide_keyboard" formatted="false">Ocultar teclado</string>
+    <string name="ui_high" formatted="false">Alta</string>
+    <string name="ui_high_contrast" formatted="false">Alto contraste</string>
+    <string name="ui_highest_price" formatted="false">Precio más alto</string>
+    <string name="ui_hold_settings" formatted="false">Mantener: Ajustes</string>
+    <string name="ui_hold_surprise_me" formatted="false">Mantener: Sorpréndeme</string>
+    <string name="ui_home" formatted="false">Inicio</string>
+    <string name="ui_home_layout" formatted="false">Diseño del inicio</string>
+    <string name="ui_home_screen" formatted="false">Pantalla de inicio</string>
+    <string name="ui_hong_kong_dollar" formatted="false">Dólar de Hong Kong</string>
+    <string name="ui_how_does_it_open_games" formatted="false">¿Cómo abre los juegos?</string>
+    <string name="ui_how_long_you_played_after_a_game_closes" formatted="false">Cuánto jugaste, al cerrar un juego.</string>
+    <string name="ui_how_much_the_art_darkens_behind_text" formatted="false">Cuánto se oscurece el arte detrás del texto.</string>
+    <string name="ui_icon" formatted="false">Icono</string>
+    <string name="ui_images" formatted="false">Imágenes</string>
+    <string name="ui_import_from_es_de" formatted="false">Importar de ES-DE</string>
+    <string name="ui_in_your_library" formatted="false">En tu biblioteca</string>
+    <string name="ui_indian_rupee" formatted="false">Rupia india</string>
+    <string name="ui_indonesian_rupiah" formatted="false">Rupia indonesia</string>
+    <string name="ui_install" formatted="false">Instalar</string>
+    <string name="ui_installed" formatted="false">Instalado</string>
+    <string name="ui_installed_games_only" formatted="false">Solo juegos instalados</string>
+    <string name="ui_installed_only" formatted="false">Solo instalados</string>
+    <string name="ui_interface_size" formatted="false">Tamaño de la interfaz</string>
+    <string name="ui_interface_sounds" formatted="false">Sonidos de la interfaz</string>
+    <string name="ui_internal_storage" formatted="false">Almacenamiento interno</string>
+    <string name="ui_israeli_new_shekel" formatted="false">Nuevo séquel israelí</string>
+    <string name="ui_it_isn_t_signed_like_this_lumen_so_andro" formatted="false">No está firmado como este Lumen, así que Android mantuvo el que tienes.</string>
+    <string name="ui_it_may_still_be_open_in_the_same_emulato" formatted="false">Puede que siga abierto en el mismo emulador. Se perderá el progreso no guardado.</string>
+    <string name="ui_it_stays_installed_and_hidden_games_in_s" formatted="false">Sigue instalado, y Juegos ocultos en Ajustes lo recupera.</string>
+    <string name="ui_its_performance_mode_fan_and_refresh_rat" formatted="false">Su modo de rendimiento, ventilador y frecuencia de actualización. Los tuyos vuelven al cerrarlo.</string>
+    <string name="ui_japanese_yen" formatted="false">Yen japonés</string>
+    <string name="ui_jump_here" formatted="false">Saltar aquí</string>
+    <string name="ui_just_now" formatted="false">Justo ahora</string>
+    <string name="ui_kazakhstani_tenge" formatted="false">Tenge kazajo</string>
+    <string name="ui_keep" formatted="false">Conservar</string>
+    <string name="ui_keep_it" formatted="false">Conservarlo</string>
+    <string name="ui_keep_running" formatted="false">Seguir ejecutando</string>
+    <string name="ui_keep_screen_on" formatted="false">Mantener pantalla encendida</string>
+    <string name="ui_keep_them" formatted="false">Conservarlos</string>
+    <string name="ui_keeps_watched_trailers_so_they_start_fas" formatted="false">Guarda los tráileres vistos para que empiecen antes.</string>
+    <string name="ui_keyboard" formatted="false">Teclado</string>
+    <string name="ui_kids_profile" formatted="false">Perfil infantil</string>
+    <string name="ui_korean_won" formatted="false">Won surcoreano</string>
+    <string name="ui_kuwaiti_dinar" formatted="false">Dinar kuwaití</string>
+    <string name="ui_large" formatted="false">Grande</string>
+    <string name="ui_last_crash" formatted="false">Último fallo</string>
+    <string name="ui_last_played" formatted="false">Última partida</string>
+    <string name="ui_last_unlocked" formatted="false">Último desbloqueado</string>
+    <string name="ui_last_used" formatted="false">Último uso</string>
+    <string name="ui_later" formatted="false">Más tarde</string>
+    <string name="ui_latest_from" formatted="false">"Lo último de "</string>
+    <string name="ui_launching" formatted="false">Iniciando</string>
+    <string name="ui_layout" formatted="false">Diseño</string>
+    <string name="ui_layouts" formatted="false">Diseños</string>
+    <string name="ui_least_complete" formatted="false">Menos completados</string>
+    <string name="ui_leave_empty_for_the_original_name" formatted="false">Déjalo vacío para el nombre original</string>
+    <string name="ui_leave_off_if_android_already_swaps_them" formatted="false">Déjalo desactivado si Android ya los intercambia.</string>
+    <string name="ui_leaves_out_games_already_in_your_library" formatted="false">Excluye los juegos que ya están en tu biblioteca.</string>
+    <string name="ui_let_s_get_lumen_ready" formatted="false">Preparemos Lumen</string>
+    <string name="ui_lets_lumen_change_the_screen_brightness" formatted="false">Permite que Lumen cambie el brillo de la pantalla.</string>
+    <string name="ui_lets_lumen_show_and_clear_your_notificat" formatted="false">Permite que Lumen muestre y borre aquí tus notificaciones.</string>
+    <string name="ui_lets_lumen_turn_auto_rotate_on_and_off" formatted="false">Permite que Lumen active y desactive el giro automático.</string>
+    <string name="ui_lets_lumen_turn_do_not_disturb_on_and_of" formatted="false">Permite que Lumen active y desactive No molestar.</string>
+    <string name="ui_library" formatted="false">Biblioteca</string>
+    <string name="ui_library_didn_t_open" formatted="false">La biblioteca no se abrió</string>
+    <string name="ui_library_folder" formatted="false">Carpeta de biblioteca</string>
+    <string name="ui_library_folder_ready" formatted="false">Carpeta de biblioteca lista</string>
+    <string name="ui_library_refresh_failed" formatted="false">Error al actualizar la biblioteca</string>
+    <string name="ui_library_shelf_and_art_book" formatted="false">Biblioteca, Estante y Art Book.</string>
+    <string name="ui_light_brightness" formatted="false">Brillo de las luces</string>
+    <string name="ui_light_colour" formatted="false">Color de las luces</string>
+    <string name="ui_lights_after_wake" formatted="false">Luces al despertar</string>
+    <string name="ui_likely_broken" formatted="false">Probablemente no funcione</string>
+    <string name="ui_limited" formatted="false">Limitado</string>
+    <string name="ui_loading_achievements" formatted="false">Cargando logros…</string>
+    <string name="ui_loading_screen" formatted="false">Pantalla de carga</string>
+    <string name="ui_loading_screen_over_games" formatted="false">Pantalla de carga sobre los juegos</string>
+    <string name="ui_loading_the_code" formatted="false">Cargando el código</string>
+    <string name="ui_loading_the_news" formatted="false">Cargando noticias…</string>
+    <string name="ui_loading_the_store" formatted="false">Cargando la tienda…</string>
+    <string name="ui_loading_your_games" formatted="false">Cargando tus juegos…</string>
+    <string name="ui_locked" formatted="false">Bloqueado</string>
+    <string name="ui_log_out" formatted="false">Cerrar sesión</string>
+    <string name="ui_logos" formatted="false">Logos</string>
+    <string name="ui_long" formatted="false">Larga</string>
+    <string name="ui_looking_for_pcs" formatted="false">Buscando PC…</string>
+    <string name="ui_lowest_price" formatted="false">Precio más bajo</string>
+    <string name="ui_lumen_can_no_longer_read_your_roms_folde" formatted="false">Lumen ya no puede leer tu carpeta de ROM. Vuelve a elegirla en Ajustes &gt; Fuentes de juegos.</string>
+    <string name="ui_lumen_can_t_keep_a_web_api_key_here" formatted="false">Lumen no puede guardar aquí una clave Web API</string>
+    <string name="ui_lumen_can_t_save_in_your_roms_folder_cho" formatted="false">Lumen no puede guardar en tu carpeta de ROM. Vuelve a elegirla en Fuentes de juegos.</string>
+    <string name="ui_lumen_couldn_t_keep_the_key_safely_on_th" formatted="false">Lumen no pudo guardar la clave de forma segura en este dispositivo.</string>
+    <string name="ui_lumen_couldn_t_read_the_saved_key_enter_" formatted="false">Lumen no pudo leer la clave guardada. Introdúcela de nuevo.</string>
+    <string name="ui_lumen_couldn_t_read_the_saved_steam_sign" formatted="false">Lumen no pudo leer el inicio de sesión de Steam guardado. Vuelve a iniciar sesión.</string>
+    <string name="ui_lumen_finds_the_games_you_install_in_gam" formatted="false">Lumen encuentra solo los juegos que instalas en GameNative.</string>
+    <string name="ui_lumen_finds_your_pc_running_sunshine_or_" formatted="false">Lumen encuentra tu PC con Sunshine o Apollo y añade sus juegos.</string>
+    <string name="ui_lumen_is_not_the_default_home_app_moonli" formatted="false">Lumen no es la app de inicio predeterminada; la detección de accesos directos de Moonlight lo necesita</string>
+    <string name="ui_lumen_is_the_default_home_app" formatted="false">Lumen es la app de inicio predeterminada</string>
+    <string name="ui_lumen_isn_t_home" formatted="false">Lumen no es el inicio</string>
+    <string name="ui_lumen_keeps_stopping" formatted="false">Lumen se sigue cerrando</string>
+    <string name="ui_lumen_loading_screen_is_off" formatted="false">La pantalla de carga de Lumen está desactivada</string>
+    <string name="ui_lumen_lost_access_to_it_remove_it_then_a" formatted="false">Lumen perdió el acceso. Quítala y vuelve a añadirla.</string>
+    <string name="ui_lumen_lost_access_to_the_droiddeck_front" formatted="false">Lumen perdió el acceso a la carpeta de archivos de frontend de DroidDeck. Elige la carpeta de nuevo.</string>
+    <string name="ui_lumen_lost_access_to_the_gamenative_fold" formatted="false">Lumen perdió el acceso a la carpeta de GameNative. Elígela de nuevo.</string>
+    <string name="ui_lumen_needs_access_to_your_photos_and_vi" formatted="false">Lumen necesita acceso a tus fotos y vídeos.</string>
+    <string name="ui_lumen_needs_access_to_your_photos_and_vi_2" formatted="false">Lumen necesita acceso a tus fotos y vídeos. Nada sale del dispositivo.</string>
+    <string name="ui_lumen_picks_from_your" formatted="false">"Lumen elige entre tus "</string>
+    <string name="ui_lumen_problem_report" formatted="false">Informe de problema de Lumen</string>
+    <string name="ui_lumen_reads_only_gamenative_s_notificati" formatted="false">Lumen solo lee las notificaciones de GameNative.</string>
+    <string name="ui_lumen_s_look_recreates_selene_the_playni" formatted="false">"El aspecto de Lumen recrea Selene, el tema de Playnite de Matthew Silva (mattxslv), usado bajo la licencia MIT. "</string>
+    <string name="ui_lumen_s_own_shortcuts_aren_t_games" formatted="false">Los accesos directos de Lumen no son juegos</string>
+    <string name="ui_make_lumen_your_home_app_then_add_the_sh" formatted="false">Haz de Lumen tu app de inicio y vuelve a añadir el acceso directo en su app (Winlator, GameHub…).</string>
+    <string name="ui_malaysian_ringgit" formatted="false">Ringgit malayo</string>
+    <string name="ui_manage_feeds" formatted="false">Gestionar fuentes</string>
+    <string name="ui_matched_by_title_unlocks_count_only_with" formatted="false">Emparejado por título. Los desbloqueos solo cuentan con una versión compatible con RetroAchievements.</string>
+    <string name="ui_matte_black" formatted="false">Negro mate</string>
+    <string name="ui_media" formatted="false">Contenido</string>
+    <string name="ui_medium" formatted="false">Medio</string>
+    <string name="ui_menu" formatted="false">Menú</string>
+    <string name="ui_metadata_source" formatted="false">Fuente de metadatos</string>
+    <string name="ui_mexican_peso" formatted="false">Peso mexicano</string>
+    <string name="ui_mit_license" formatted="false">Licencia MIT.</string>
+    <string name="ui_mixed" formatted="false">Variado</string>
+    <string name="ui_mono_audio" formatted="false">Audio mono</string>
+    <string name="ui_moonlight_closed_it" formatted="false">Moonlight lo cerró</string>
+    <string name="ui_more" formatted="false">Más</string>
+    <string name="ui_more_like_this" formatted="false">Más como este</string>
+    <string name="ui_more_stores" formatted="false">Más tiendas</string>
+    <string name="ui_most_complete" formatted="false">Más completados</string>
+    <string name="ui_most_played" formatted="false">Más jugados</string>
+    <string name="ui_most_trophies" formatted="false">Más trofeos</string>
+    <string name="ui_motion_remote" formatted="false">Mando de movimiento</string>
+    <string name="ui_move" formatted="false">Mover</string>
+    <string name="ui_moving" formatted="false">Moviendo</string>
+    <string name="ui_music" formatted="false">Música</string>
+    <string name="ui_music_volume" formatted="false">Volumen de la música</string>
+    <string name="ui_mute" formatted="false">Silenciar</string>
+    <string name="ui_muted" formatted="false">Silenciado</string>
+    <string name="ui_name" formatted="false">Nombre</string>
+    <string name="ui_name_a_z" formatted="false">Nombre A–Z</string>
+    <string name="ui_needed" formatted="false">Necesario</string>
+    <string name="ui_needs_accessibility_service" formatted="false">Requiere el servicio de accesibilidad</string>
+    <string name="ui_needs_folder_access" formatted="false">Requiere acceso a la carpeta</string>
+    <string name="ui_needs_permission" formatted="false">Requiere permiso</string>
+    <string name="ui_never" formatted="false">Nunca</string>
+    <string name="ui_never_played" formatted="false">Nunca jugado</string>
+    <string name="ui_never_trailers_play_only_when_opened" formatted="false">Nunca: los tráileres solo se reproducen al abrirlos.</string>
+    <string name="ui_new" formatted="false">Nuevo</string>
+    <string name="ui_new_code" formatted="false">Nuevo código</string>
+    <string name="ui_new_collection" formatted="false">Nueva colección</string>
+    <string name="ui_new_on_steam" formatted="false">Novedades en Steam</string>
+    <string name="ui_new_platform" formatted="false">Nueva plataforma</string>
+    <string name="ui_new_releases" formatted="false">Novedades</string>
+    <string name="ui_new_taiwan_dollar" formatted="false">Nuevo dólar taiwanés</string>
+    <string name="ui_new_zealand_dollar" formatted="false">Dólar neozelandés</string>
+    <string name="ui_newest_unlocked" formatted="false">Últimos desbloqueados</string>
+    <string name="ui_news" formatted="false">Noticias</string>
+    <string name="ui_next" formatted="false">Siguiente</string>
+    <string name="ui_next_square_art" formatted="false">Siguiente arte cuadrado</string>
+    <string name="ui_night_light" formatted="false">Luz nocturna</string>
+    <string name="ui_no_achievements_for_this_game" formatted="false">No hay logros para este juego.</string>
+    <string name="ui_no_android_games_yet" formatted="false">Aún no hay juegos de Android</string>
+    <string name="ui_no_apps_found" formatted="false">No se encontraron apps</string>
+    <string name="ui_no_apps_match" formatted="false">Ninguna app coincide</string>
+    <string name="ui_no_articles_came_back_y_checks_your_feed" formatted="false">No llegó ningún artículo. Y revisa tus fuentes.</string>
+    <string name="ui_no_browser_installed" formatted="false">No hay ningún navegador instalado</string>
+    <string name="ui_no_browser_to_open_the_page_scan_the_cod" formatted="false">No hay navegador para abrir la página. Escanea el código con tu teléfono.</string>
+    <string name="ui_no_capabilities_reported" formatted="false">No se informaron capacidades</string>
+    <string name="ui_no_captures_of_this_game_yet" formatted="false">Aún no hay capturas de este juego</string>
+    <string name="ui_no_captures_yet" formatted="false">Aún no hay capturas</string>
+    <string name="ui_no_clips_here" formatted="false">No hay clips aquí.</string>
+    <string name="ui_no_code" formatted="false">Sin código</string>
+    <string name="ui_no_description_for_this_game_yet" formatted="false">Aún no hay descripción para este juego.</string>
+    <string name="ui_no_emulator_games_yet" formatted="false">Aún no hay juegos de emulador</string>
+    <string name="ui_no_favourites_yet" formatted="false">Aún no hay favoritos</string>
+    <string name="ui_no_file_picker" formatted="false">No hay selector de archivos</string>
+    <string name="ui_no_folder_picker" formatted="false">No hay selector de carpetas</string>
+    <string name="ui_no_game_called_that" formatted="false">Ningún juego se llama así.</string>
+    <string name="ui_no_game_lists_found" formatted="false">No se encontraron listas de juegos</string>
+    <string name="ui_no_games_here" formatted="false">No hay juegos aquí</string>
+    <string name="ui_no_games_in_this_pool" formatted="false">No hay juegos en este grupo.</string>
+    <string name="ui_no_games_yet" formatted="false">Aún no hay juegos</string>
+    <string name="ui_no_hidden_games" formatted="false">No hay juegos ocultos</string>
+    <string name="ui_no_installed_games" formatted="false">No hay juegos instalados</string>
+    <string name="ui_no_installed_games_here" formatted="false">No hay juegos instalados aquí</string>
+    <string name="ui_no_installed_steam_games_to_add_add_apps" formatted="false">No hay juegos de Steam instalados para añadir. Añade apps en Sunshine o Apollo y sincroniza.</string>
+    <string name="ui_no_internet_connection" formatted="false">Sin conexión a Internet</string>
+    <string name="ui_no_matching_games" formatted="false">No hay juegos que coincidan</string>
+    <string name="ui_no_news_right_now" formatted="false">No hay noticias ahora mismo</string>
+    <string name="ui_no_notifications" formatted="false">No hay notificaciones</string>
+    <string name="ui_no_picture_picker" formatted="false">No hay selector de imágenes</string>
+    <string name="ui_no_play_time_left_today" formatted="false">No queda tiempo de juego hoy</string>
+    <string name="ui_no_privileged_backend_tier_0_features_on" formatted="false">Sin backend privilegiado; solo funciones de nivel 0</string>
+    <string name="ui_no_screenshots_for_this_game" formatted="false">No hay capturas para este juego</string>
+    <string name="ui_no_screenshots_here" formatted="false">No hay capturas aquí.</string>
+    <string name="ui_no_screenshots_or_clips_yet_press_power_" formatted="false">Aún no hay capturas ni clips. Pulsa Encendido + Bajar volumen en un juego para hacer una.</string>
+    <string name="ui_no_setting_matches_that" formatted="false">Ningún ajuste coincide.</string>
+    <string name="ui_no_store_apps_found" formatted="false">No se encontraron apps de tienda.</string>
+    <string name="ui_no_updates_available" formatted="false">No hay actualizaciones</string>
+    <string name="ui_no_updates_yet" formatted="false">Aún no hay actualizaciones</string>
+    <string name="ui_none" formatted="false">Ninguno</string>
+    <string name="ui_none_found_yet" formatted="false">Aún no se encontró ninguno</string>
+    <string name="ui_none_of_your_steam_games_has_achievement" formatted="false">Ninguno de tus juegos de Steam tiene logros aún.</string>
+    <string name="ui_norwegian_krone" formatted="false">Corona noruega</string>
+    <string name="ui_not_a_lumen_backup" formatted="false">No es una copia de seguridad de Lumen</string>
+    <string name="ui_not_allowed" formatted="false">No permitido</string>
+    <string name="ui_not_answering" formatted="false">No responde</string>
+    <string name="ui_not_available" formatted="false">No disponible</string>
+    <string name="ui_not_checked_yet" formatted="false">Aún no comprobado</string>
+    <string name="ui_not_connected" formatted="false">No conectado</string>
+    <string name="ui_not_exporting_yet" formatted="false">Aún no se exporta</string>
+    <string name="ui_not_granted_play_time_ends_when_you_retu" formatted="false">No concedido; el tiempo de juego termina al volver a Lumen</string>
+    <string name="ui_not_installed" formatted="false">No instalado</string>
+    <string name="ui_not_loaded" formatted="false">No cargado</string>
+    <string name="ui_not_now" formatted="false">Ahora no</string>
+    <string name="ui_not_played" formatted="false">No jugado</string>
+    <string name="ui_not_played_yet" formatted="false">Aún no jugado</string>
+    <string name="ui_not_refreshed_yet" formatted="false">Aún no actualizado</string>
+    <string name="ui_not_running" formatted="false">No se está ejecutando</string>
+    <string name="ui_not_set" formatted="false">Sin configurar</string>
+    <string name="ui_not_signed_in" formatted="false">Sin iniciar sesión</string>
+    <string name="ui_not_sure_what_to_play" formatted="false">¿No sabes a qué jugar?</string>
+    <string name="ui_not_synced" formatted="false">No sincronizado</string>
+    <string name="ui_not_yet" formatted="false">Aún no</string>
+    <string name="ui_nothing_changed_yet" formatted="false">Aún no ha cambiado nada.</string>
+    <string name="ui_nothing_here_right_now" formatted="false">No hay nada aquí ahora mismo.</string>
+    <string name="ui_nothing_installed_here" formatted="false">No hay nada instalado aquí</string>
+    <string name="ui_nothing_is_followed_yet_y_adds_feeds" formatted="false">Aún no sigues nada. Y añade fuentes.</string>
+    <string name="ui_nothing_new_to_import" formatted="false">Nada nuevo que importar</string>
+    <string name="ui_nothing_played_this_week" formatted="false">Nada jugado esta semana</string>
+    <string name="ui_nothing_played_yet" formatted="false">Aún no has jugado nada</string>
+    <string name="ui_nothing_played_yet_2" formatted="false">Aún no has jugado nada.</string>
+    <string name="ui_nothing_saved" formatted="false">Nada guardado</string>
+    <string name="ui_nothing_unlocked_yet" formatted="false">Aún no has desbloqueado nada.</string>
+    <string name="ui_nothing_yet" formatted="false">Aún nada</string>
+    <string name="ui_notification_sound" formatted="false">Sonido de notificación</string>
+    <string name="ui_notification_time" formatted="false">Duración de las notificaciones</string>
+    <string name="ui_notifications" formatted="false">Notificaciones</string>
+    <string name="ui_off" formatted="false">Desactivado</string>
+    <string name="ui_off_optional_in_game_window_detection_is" formatted="false">Desactivado (opcional); la detección de ventana de juego no está disponible</string>
+    <string name="ui_off_each_panel_shows_its_name" formatted="false">Desactivado: cada panel muestra su nombre.</string>
+    <string name="ui_off_home_opens_the_system_launcher" formatted="false">Desactivado: Inicio abre el launcher del sistema.</string>
+    <string name="ui_off_out_of_all_still_in_its_own_tab" formatted="false">Desactivado: fuera de Todos, sigue en su propia pestaña.</string>
+    <string name="ui_off_reload_them_from_steam_account" formatted="false">Desactivado: vuelve a cargarlos desde la cuenta de Steam.</string>
+    <string name="ui_off_the_game_s_name" formatted="false">Desactivado: el nombre del juego.</string>
+    <string name="ui_offline" formatted="false">Sin conexión</string>
+    <string name="ui_oled_black" formatted="false">Negro OLED</string>
+    <string name="ui_on_sale" formatted="false">En oferta</string>
+    <string name="ui_one_folder_per_system_inside_nes_snes_gb" formatted="false">Una carpeta por sistema dentro (nes, snes, gba, psx…), como en ES-DE.</string>
+    <string name="ui_online" formatted="false">En línea</string>
+    <string name="ui_only_if_you_reinstalled_sunshine_or_apol" formatted="false">Solo si reinstalaste Sunshine o Apollo en el PC.</string>
+    <string name="ui_only_shortcuts_can_be_pinned" formatted="false">Solo se pueden anclar accesos directos</string>
+    <string name="ui_only_steam_games_and_roms_have_achieveme" formatted="false">Solo los juegos de Steam y las ROM tienen logros.</string>
+    <string name="ui_only_the_games_you_allow_a_daily_play_ti" formatted="false">Solo los juegos que permitas, un tiempo de juego diario y tu PIN para salir.</string>
+    <string name="ui_only_this_profile_uses_this_sign_in_it_s" formatted="false">Solo este perfil usa este inicio de sesión. Se guarda cifrado en este dispositivo.</string>
+    <string name="ui_open" formatted="false">Abrir</string>
+    <string name="ui_open_first" formatted="false">Abrir primero</string>
+    <string name="ui_open_github" formatted="false">Abrir GitHub</string>
+    <string name="ui_open_launcher" formatted="false">Abrir launcher</string>
+    <string name="ui_open_page" formatted="false">Abrir página</string>
+    <string name="ui_open_shizuku" formatted="false">Abrir Shizuku</string>
+    <string name="ui_open_steam_on_your_phone" formatted="false">Abre Steam en tu teléfono</string>
+    <string name="ui_open_system_launcher" formatted="false">Abrir launcher del sistema</string>
+    <string name="ui_open_the_rom" formatted="false">Abrir la ROM</string>
+    <string name="ui_open_the_steam_app_on_your_phone" formatted="false">Abre la app de Steam en tu teléfono</string>
+    <string name="ui_opens_on" formatted="false">Se abre en</string>
+    <string name="ui_optional" formatted="false">Opcional</string>
+    <string name="ui_optional_lumen_works_without_shizuku" formatted="false">Opcional. Lumen funciona sin Shizuku.</string>
+    <string name="ui_order" formatted="false">Orden</string>
+    <string name="ui_origin" formatted="false">Origen</string>
+    <string name="ui_other" formatted="false">Otro</string>
+    <string name="ui_other_pc" formatted="false">Otro PC</string>
+    <string name="ui_out_when_the_screen_turns_off_in_when_it" formatted="false">Se apagan al apagarse la pantalla y se encienden al despertar. Requiere root.</string>
+    <string name="ui_overlay" formatted="false">Superposición</string>
+    <string name="ui_owned" formatted="false">En propiedad</string>
+    <string name="ui_owned_steam_games_not_on_this_device_lea" formatted="false">Los juegos de Steam que tienes pero no están en este dispositivo salen del inicio. Siguen en Buscar.</string>
+    <string name="ui_panel_art" formatted="false">Arte de los paneles</string>
+    <string name="ui_parallax" formatted="false">Paralaje</string>
+    <string name="ui_parallax_strength" formatted="false">Intensidad del paralaje</string>
+    <string name="ui_parental_pin" formatted="false">PIN parental</string>
+    <string name="ui_password" formatted="false">Contraseña</string>
+    <string name="ui_password_or_token" formatted="false">Contraseña o token</string>
+    <string name="ui_paste" formatted="false">Pegar</string>
+    <string name="ui_patch_notes_and_news_of_the_games_you_pl" formatted="false">Notas de parche y noticias de los juegos a los que juegas</string>
+    <string name="ui_pause_downloads" formatted="false">Pausar descargas</string>
+    <string name="ui_paused" formatted="false">En pausa</string>
+    <string name="ui_pc_is_off" formatted="false">El PC está apagado</string>
+    <string name="ui_pc_offline" formatted="false">PC sin conexión</string>
+    <string name="ui_pc_streaming" formatted="false">Streaming desde el PC</string>
+    <string name="ui_performance" formatted="false">Rendimiento</string>
+    <string name="ui_performance_in_pulse" formatted="false">Rendimiento en PULSE</string>
+    <string name="ui_performance_mode" formatted="false">Modo de rendimiento</string>
+    <string name="ui_performance_tuner_conflict" formatted="false">Conflicto de optimizadores de rendimiento</string>
+    <string name="ui_peruvian_sol" formatted="false">Sol peruano</string>
+    <string name="ui_philippine_peso" formatted="false">Peso filipino</string>
+    <string name="ui_photos_and_videos_access_is_off_turn_it_" formatted="false">El acceso a fotos y vídeos está desactivado. Actívalo en la info de la app Lumen, en Permisos.</string>
+    <string name="ui_pick_up_again" formatted="false">Retomar</string>
+    <string name="ui_picture_in_use" formatted="false">Imagen en uso</string>
+    <string name="ui_pictures_under_cards" formatted="false">Imágenes bajo las tarjetas</string>
+    <string name="ui_pin_removed" formatted="false">PIN eliminado</string>
+    <string name="ui_pin_set" formatted="false">PIN establecido</string>
+    <string name="ui_pin_to_home" formatted="false">Anclar al inicio</string>
+    <string name="ui_pinned_to_home" formatted="false">Anclado al inicio</string>
+    <string name="ui_platform_a_tab_of_its_own_a_game_is_in_o" formatted="false">Plataforma: una pestaña propia. Un juego está en una como máximo.</string>
+    <string name="ui_platforms" formatted="false">Plataformas</string>
+    <string name="ui_platinum" formatted="false">Platino</string>
+    <string name="ui_play" formatted="false">Jugar</string>
+    <string name="ui_play_on" formatted="false">Jugar en</string>
+    <string name="ui_play_on_2" formatted="false">Jugar en…</string>
+    <string name="ui_play_time_uses_exact_app_pause_times" formatted="false">El tiempo de juego usa los momentos exactos de pausa de las apps</string>
+    <string name="ui_play_time_s_up" formatted="false">Se acabó el tiempo de juego</string>
+    <string name="ui_play_trailers" formatted="false">Reproducir tráileres</string>
+    <string name="ui_play_with" formatted="false">Jugar con</string>
+    <string name="ui_play_with_2" formatted="false">Jugar con…</string>
+    <string name="ui_play_your_pc_games_here" formatted="false">Juega aquí a tus juegos de PC</string>
+    <string name="ui_playable" formatted="false">Jugable</string>
+    <string name="ui_played_last" formatted="false">Jugado por última vez</string>
+    <string name="ui_played_this_week" formatted="false">Jugados esta semana</string>
+    <string name="ui_player" formatted="false">Jugador</string>
+    <string name="ui_player_1" formatted="false">Jugador 1</string>
+    <string name="ui_players" formatted="false">Jugadores</string>
+    <string name="ui_playing" formatted="false">Jugando</string>
+    <string name="ui_plays_well" formatted="false">Funciona bien</string>
+    <string name="ui_playtime" formatted="false">Tiempo de juego</string>
+    <string name="ui_playtime_45_h_last_played_today" formatted="false">"Tiempo de juego 45 h   ·   Última partida Hoy"</string>
+    <string name="ui_playtime_last_played_and_platform" formatted="false">Tiempo de juego, última partida y plataforma.</string>
+    <string name="ui_plugged_in_it_runs_from_the_charger_and_" formatted="false">Enchufado, funciona con el cargador y deja la batería en paz.</string>
+    <string name="ui_pocket_handheld" formatted="false">Portátil de bolsillo</string>
+    <string name="ui_points" formatted="false">Puntos</string>
+    <string name="ui_polish_z_oty" formatted="false">Esloti polaco</string>
+    <string name="ui_power_saving" formatted="false">Ahorro de energía</string>
+    <string name="ui_press_a_again_to_restart" formatted="false">Pulsa A otra vez para reiniciar</string>
+    <string name="ui_press_a_again_to_restart_lumen" formatted="false">Pulsa A otra vez para reiniciar Lumen</string>
+    <string name="ui_press_a_again_to_shut_down" formatted="false">Pulsa A otra vez para apagar</string>
+    <string name="ui_press_home_twice_to_go_home" formatted="false">Pulsa Inicio dos veces para ir al inicio</string>
+    <string name="ui_press_y_on_a_game_and_choose_add_to_coll" formatted="false">Pulsa Y en un juego y elige Añadir a colección.</string>
+    <string name="ui_press_y_on_a_game_and_turn_favourite_on" formatted="false">Pulsa Y en un juego y activa Favorito.</string>
+    <string name="ui_press_y_on_a_game_and_turn_hidden_on" formatted="false">Pulsa Y en un juego y activa Oculto.</string>
+    <string name="ui_previous" formatted="false">Anterior</string>
+    <string name="ui_previous_next" formatted="false">Anterior / siguiente</string>
+    <string name="ui_price" formatted="false">Precio</string>
+    <string name="ui_privileged_access" formatted="false">Acceso privilegiado</string>
+    <string name="ui_privileged_backend_is_installed_but_not_" formatted="false">El backend privilegiado está instalado pero no se ejecuta; solo funciones de nivel 0</string>
+    <string name="ui_privileged_backend_needs_permission" formatted="false">El backend privilegiado necesita permiso</string>
+    <string name="ui_products" formatted="false">Productos</string>
+    <string name="ui_profile" formatted="false">Perfil</string>
+    <string name="ui_profiles" formatted="false">Perfiles</string>
+    <string name="ui_profiles_sign_ins_theme_and_library_stay" formatted="false">Los perfiles, inicios de sesión, tema y biblioteca se quedan.</string>
+    <string name="ui_progress_cards" formatted="false">Tarjetas de progreso</string>
+    <string name="ui_pulse_and_clustertune_are_both_installed" formatted="false">PULSE y ClusterTune están instalados. Ambos controlan CPU/GPU; deja solo uno activo.</string>
+    <string name="ui_pure_black_behind_the_menus_instead_of_t" formatted="false">Negro puro detrás de los menús en vez del fondo de pantalla.</string>
+    <string name="ui_purple" formatted="false">Morado</string>
+    <string name="ui_qatari_riyal" formatted="false">Riyal catarí</string>
+    <string name="ui_qr_code_for_iisu_accounts" formatted="false">Código QR para iiSU Accounts</string>
+    <string name="ui_qr_code_for_the_retroachievements_settin" formatted="false">Código QR para la página de ajustes de RetroAchievements</string>
+    <string name="ui_qr_code_for_the_steam_web_api_key_page" formatted="false">Código QR para la página de la clave Steam Web API</string>
+    <string name="ui_qr_code_for_the_steamgriddb_api_page" formatted="false">Código QR para la página de API de SteamGridDB</string>
+    <string name="ui_qr_codes" formatted="false">Códigos QR</string>
+    <string name="ui_quiet" formatted="false">Silenciosa</string>
+    <string name="ui_rarest_first" formatted="false">Primero los más raros</string>
+    <string name="ui_rarest_unlocked" formatted="false">Más raros desbloqueados</string>
+    <string name="ui_read" formatted="false">Leído</string>
+    <string name="ui_read_with_the_roms_folder_a_folder_per_s" formatted="false">Se lee con la carpeta de ROM: una carpeta por sistema, o la carpeta de un solo sistema.</string>
+    <string name="ui_reads_the_games_gamenative_droiddeck_and" formatted="false">Lee los juegos de GameNative, DroidDeck y tu carpeta de ROM.</string>
+    <string name="ui_ready" formatted="false">Listo</string>
+    <string name="ui_recently_added" formatted="false">Añadidos recientemente</string>
+    <string name="ui_recently_changed" formatted="false">Cambiados recientemente</string>
+    <string name="ui_recently_played" formatted="false">Jugados recientemente</string>
+    <string name="ui_recently_unlocked" formatted="false">Desbloqueados recientemente</string>
+    <string name="ui_recommended" formatted="false">Recomendado</string>
+    <string name="ui_recommended_lets_lumen_pause_games_fully" formatted="false">Recomendado. Permite que Lumen pause los juegos por completo, detecte cuándo se cierra uno y mantenga su pantalla de carga.</string>
+    <string name="ui_red" formatted="false">Rojo</string>
+    <string name="ui_reduce_motion" formatted="false">Reducir movimiento</string>
+    <string name="ui_refresh" formatted="false">Actualizar</string>
+    <string name="ui_refresh_rate" formatted="false">Frecuencia de actualización</string>
+    <string name="ui_refresh_screenshots" formatted="false">Actualizar capturas</string>
+    <string name="ui_released" formatted="false">Lanzamiento</string>
+    <string name="ui_remove" formatted="false">Quitar</string>
+    <string name="ui_remove_folder" formatted="false">Quitar carpeta</string>
+    <string name="ui_remove_from_library" formatted="false">Quitar de la biblioteca</string>
+    <string name="ui_remove_key" formatted="false">Quitar clave</string>
+    <string name="ui_remove_picture" formatted="false">Quitar imagen</string>
+    <string name="ui_remove_pin" formatted="false">Quitar PIN</string>
+    <string name="ui_remove_this_picture" formatted="false">¿Quitar esta imagen?</string>
+    <string name="ui_remove_web_api_key" formatted="false">Quitar clave Web API</string>
+    <string name="ui_removed_from_library" formatted="false">Quitado de la biblioteca</string>
+    <string name="ui_rename" formatted="false">Renombrar</string>
+    <string name="ui_rename_collection" formatted="false">Renombrar colección</string>
+    <string name="ui_rename_platform" formatted="false">Renombrar plataforma</string>
+    <string name="ui_report_a_problem" formatted="false">Informar de un problema</string>
+    <string name="ui_report_copied" formatted="false">Informe copiado</string>
+    <string name="ui_rescan" formatted="false">Volver a escanear</string>
+    <string name="ui_reset" formatted="false">Restablecer</string>
+    <string name="ui_reset_lumen_settings" formatted="false">Restablecer ajustes de Lumen</string>
+    <string name="ui_reset_lumen_settings_2" formatted="false">¿Restablecer los ajustes de Lumen?</string>
+    <string name="ui_reset_order" formatted="false">Restablecer orden</string>
+    <string name="ui_restart" formatted="false">Reiniciar</string>
+    <string name="ui_restart_lumen" formatted="false">Reiniciar Lumen</string>
+    <string name="ui_restart_2" formatted="false">¿Reiniciar?</string>
+    <string name="ui_restore" formatted="false">Restaurar</string>
+    <string name="ui_restore_settings" formatted="false">Restaurar ajustes</string>
+    <string name="ui_resume" formatted="false">Reanudar</string>
+    <string name="ui_resume_downloads" formatted="false">Reanudar descargas</string>
+    <string name="ui_retake" formatted="false">Repetir</string>
+    <string name="ui_retroachievements_didn_t_accept_that_use" formatted="false">RetroAchievements no aceptó ese usuario y clave.</string>
+    <string name="ui_retroachievements_has_no_achievements_fo" formatted="false">RetroAchievements no tiene logros para este juego.</string>
+    <string name="ui_retroachievements_is_busy_try_again_in_a" formatted="false">RetroAchievements está ocupado. Inténtalo dentro de un minuto.</string>
+    <string name="ui_retroachievements_sent_something_lumen_c" formatted="false">RetroAchievements envió algo que Lumen no puede leer.</string>
+    <string name="ui_return_to_android" formatted="false">Volver a Android</string>
+    <string name="ui_romm_isn_t_available" formatted="false">RomM no está disponible.</string>
+    <string name="ui_romm_server" formatted="false">Servidor RomM</string>
+    <string name="ui_roms_folder" formatted="false">Carpeta de ROM</string>
+    <string name="ui_running" formatted="false">En ejecución</string>
+    <string name="ui_sale_ends" formatted="false">"La oferta termina el "</string>
+    <string name="ui_saudi_riyal" formatted="false">Riyal saudí</string>
+    <string name="ui_save" formatted="false">Guardar</string>
+    <string name="ui_saving" formatted="false">Guardando</string>
+    <string name="ui_saving_the_sign_in" formatted="false">Guardando el inicio de sesión</string>
+    <string name="ui_scanned_approve_the_sign_in_on_your_phon" formatted="false">Escaneado. Aprueba el inicio de sesión en tu teléfono.</string>
+    <string name="ui_screen_off" formatted="false">Pantalla apagada</string>
+    <string name="ui_screen_pwm" formatted="false">PWM de pantalla</string>
+    <string name="ui_screen_recording" formatted="false">Grabación de pantalla</string>
+    <string name="ui_screen_timeout" formatted="false">Tiempo de espera de pantalla</string>
+    <string name="ui_screenshot" formatted="false">Captura</string>
+    <string name="ui_screenshot_saved" formatted="false">Captura guardada</string>
+    <string name="ui_screenshots" formatted="false">Capturas</string>
+    <string name="ui_scroll_speed" formatted="false">Velocidad de desplazamiento</string>
+    <string name="ui_search" formatted="false">Buscar</string>
+    <string name="ui_search_apps" formatted="false">Buscar apps</string>
+    <string name="ui_second_screen" formatted="false">Segunda pantalla</string>
+    <string name="ui_see_more" formatted="false">Ver más</string>
+    <string name="ui_select" formatted="false">Seleccionar</string>
+    <string name="ui_selected_game" formatted="false">Juego seleccionado</string>
+    <string name="ui_server" formatted="false">Servidor</string>
+    <string name="ui_session_card" formatted="false">Tarjeta de sesión</string>
+    <string name="ui_session_ended" formatted="false">Sesión terminada</string>
+    <string name="ui_set" formatted="false">Establecer</string>
+    <string name="ui_set_up" formatted="false">Configurar</string>
+    <string name="ui_set_up_again" formatted="false">Volver a configurar</string>
+    <string name="ui_set_up_your_romm_server_in_game_sources_" formatted="false">Configura primero tu servidor RomM en Fuentes de juegos.</string>
+    <string name="ui_settings" formatted="false">Ajustes</string>
+    <string name="ui_settings_backed_up" formatted="false">Copia de seguridad de ajustes hecha</string>
+    <string name="ui_settings_restored" formatted="false">Ajustes restaurados</string>
+    <string name="ui_settings_favourites_and_your_theme_stay_" formatted="false">Los ajustes, favoritos y tu tema se quedan como están.</string>
+    <string name="ui_settings_favourites_hidden_games_and_col" formatted="false">Ajustes, favoritos, juegos ocultos y colecciones. Los inicios de sesión no se guardan.</string>
+    <string name="ui_setup" formatted="false">Configuración</string>
+    <string name="ui_setup_check" formatted="false">Comprobación de configuración</string>
+    <string name="ui_shared_games_show_once_they_re_installed" formatted="false">Los juegos compartidos aparecen cuando están instalados en GameNative o DroidDeck.</string>
+    <string name="ui_shelf" formatted="false">Estante</string>
+    <string name="ui_shizuku_off" formatted="false">Shizuku desactivado</string>
+    <string name="ui_shizuku_on" formatted="false">Shizuku activado</string>
+    <string name="ui_short" formatted="false">Corta</string>
+    <string name="ui_shortcuts" formatted="false">Accesos directos</string>
+    <string name="ui_show" formatted="false">Mostrar</string>
+    <string name="ui_show_another_of_steamgriddb_s_square_pic" formatted="false">Muestra otra de las imágenes cuadradas de SteamGridDB en su mosaico.</string>
+    <string name="ui_show_on_home" formatted="false">Mostrar en el inicio</string>
+    <string name="ui_show_on_spotlight" formatted="false">Mostrar en Spotlight</string>
+    <string name="ui_shows_the_selected_game_s_art_on_the_oth" formatted="false">Muestra el arte del juego seleccionado en la otra pantalla.</string>
+    <string name="ui_shows_your_steam_games_and_your_steam_fa" formatted="false">Muestra tus juegos de Steam, y los instalados de tu Familia Steam, en la pestaña GameNative.</string>
+    <string name="ui_shuffle" formatted="false">Aleatorio</string>
+    <string name="ui_shuffle_my_wallpapers" formatted="false">Alternar mis fondos</string>
+    <string name="ui_shut_down" formatted="false">Apagar</string>
+    <string name="ui_shut_down_2" formatted="false">¿Apagar?</string>
+    <string name="ui_sign_in" formatted="false">Iniciar sesión</string>
+    <string name="ui_sign_in_again" formatted="false">Volver a iniciar sesión</string>
+    <string name="ui_sign_in_and_copy_your_web_api_key_under_" formatted="false">Inicia sesión y copia tu clave Web API en Keys.</string>
+    <string name="ui_sign_in_by" formatted="false">"Inicia sesión antes del "</string>
+    <string name="ui_sign_in_to_retroachievements_in_settings" formatted="false">Inicia sesión en RetroAchievements en Ajustes &gt; Usuarios y cuentas para verlos.</string>
+    <string name="ui_sign_in_to_steam" formatted="false">Iniciar sesión en Steam</string>
+    <string name="ui_sign_in_to_steam_settings_users_and_acco" formatted="false">Inicia sesión en Steam (Ajustes &gt; Usuarios y cuentas) para verlos.</string>
+    <string name="ui_sign_in_to_steam_again_in_settings" formatted="false">Vuelve a iniciar sesión en Steam en Ajustes.</string>
+    <string name="ui_sign_in_to_steam_again_to_keep_achieveme" formatted="false">Vuelve a iniciar sesión en Steam para mantener los logros al día.</string>
+    <string name="ui_sign_in_to_steam_again_to_see_your_famil" formatted="false">Vuelve a iniciar sesión en Steam para ver los juegos de tu familia.</string>
+    <string name="ui_sign_in_to_steam_in_settings_first" formatted="false">Inicia sesión primero en Steam en Ajustes.</string>
+    <string name="ui_sign_in_to_steam_or_allow_folder_access_" formatted="false">Inicia sesión en Steam o permite el acceso a la carpeta para usar el Frontend Sync de GameNative.</string>
+    <string name="ui_sign_in_with_its_sunshine_or_apollo_logi" formatted="false">Inicia sesión con el usuario de Sunshine o Apollo.</string>
+    <string name="ui_sign_in_with_steam" formatted="false">Iniciar sesión con Steam</string>
+    <string name="ui_sign_in_with_steam_to_see_which_ones_you" formatted="false">Inicia sesión con Steam para ver cuáles has desbloqueado.</string>
+    <string name="ui_sign_in_with_steam_then_generate_an_api_" formatted="false">Inicia sesión con Steam y luego genera una clave API.</string>
+    <string name="ui_sign_in_then_copy_the_iidb_api_key_from_" formatted="false">Inicia sesión y copia la clave API de iiDB de tu perfil.</string>
+    <string name="ui_sign_in_type_any_domain_name_then_choose" formatted="false">Inicia sesión, escribe cualquier nombre de dominio y elige Register.</string>
+    <string name="ui_sign_out" formatted="false">Cerrar sesión</string>
+    <string name="ui_sign_out_of_retroachievements" formatted="false">Cerrar sesión en RetroAchievements</string>
+    <string name="ui_signed_in" formatted="false">Sesión iniciada</string>
+    <string name="ui_silver" formatted="false">Plata</string>
+    <string name="ui_singapore_dollar" formatted="false">Dólar de Singapur</string>
+    <string name="ui_skip" formatted="false">Omitir</string>
+    <string name="ui_sleep" formatted="false">Suspender</string>
+    <string name="ui_sleep_2" formatted="false">¿Suspender?</string>
+    <string name="ui_slow" formatted="false">Lenta</string>
+    <string name="ui_slow_charging_is_gentler_on_the_battery" formatted="false">La carga lenta es más suave con la batería.</string>
+    <string name="ui_small" formatted="false">Pequeño</string>
+    <string name="ui_smart" formatted="false">Inteligente</string>
+    <string name="ui_social" formatted="false">Social</string>
+    <string name="ui_something_went_wrong_try_again_later" formatted="false">Algo salió mal. Inténtalo más tarde.</string>
+    <string name="ui_sort" formatted="false">Ordenar</string>
+    <string name="ui_sort_automatically" formatted="false">Ordenar automáticamente</string>
+    <string name="ui_sort_by" formatted="false">Ordenar por</string>
+    <string name="ui_sound" formatted="false">Sonido</string>
+    <string name="ui_sound_effects" formatted="false">Efectos de sonido</string>
+    <string name="ui_sound_volume" formatted="false">Volumen de sonido</string>
+    <string name="ui_sounds" formatted="false">Sonidos</string>
+    <string name="ui_source_logos" formatted="false">Logos de las fuentes</string>
+    <string name="ui_south_african_rand" formatted="false">Rand sudafricano</string>
+    <string name="ui_spin_again" formatted="false">Girar de nuevo</string>
+    <string name="ui_spotlight_cards" formatted="false">Tarjetas de Spotlight</string>
+    <string name="ui_spotlight_order" formatted="false">Orden de Spotlight</string>
+    <string name="ui_square_art" formatted="false">Arte cuadrado</string>
+    <string name="ui_square_art_needs_a_key" formatted="false">El arte cuadrado necesita una clave</string>
+    <string name="ui_square_tile_art_and_missing_covers_come_" formatted="false">El arte cuadrado de los mosaicos y las portadas que faltan vienen de SteamGridDB. Consigue una clave gratis en steamgriddb.com &gt; Preferences &gt; API.</string>
+    <string name="ui_square_tile_art_logos_and_missing_covers" formatted="false">Arte cuadrado de mosaicos, logos y portadas que faltan.</string>
+    <string name="ui_start_shizuku_then_connect" formatted="false">Inicia Shizuku y luego conecta.</string>
+    <string name="ui_start_up" formatted="false">Inicio</string>
+    <string name="ui_start_up_animation" formatted="false">Animación de inicio</string>
+    <string name="ui_start_up_sound" formatted="false">Sonido de inicio</string>
+    <string name="ui_starting_filter" formatted="false">Filtro inicial</string>
+    <string name="ui_starts_with_a_different_one_of_your_own_" formatted="false">Empieza cada vez con uno distinto de tus fondos.</string>
+    <string name="ui_status" formatted="false">Estado</string>
+    <string name="ui_steam_account" formatted="false">Cuenta de Steam</string>
+    <string name="ui_steam_assets" formatted="false">Recursos de Steam</string>
+    <string name="ui_steam_couldn_t_be_reached" formatted="false">No se pudo conectar con Steam.</string>
+    <string name="ui_steam_didn_t_list_the_pc_s_games" formatted="false">Steam no listó los juegos del PC</string>
+    <string name="ui_steam_didn_t_list_your_steam_clients" formatted="false">Steam no listó tus clientes de Steam</string>
+    <string name="ui_steam_didn_t_send_the_achievements" formatted="false">Steam no envió los logros</string>
+    <string name="ui_steam_didn_t_send_your_achievements" formatted="false">Steam no envió tus logros</string>
+    <string name="ui_steam_didn_t_send_your_family" formatted="false">Steam no envió tu familia</string>
+    <string name="ui_steam_didn_t_send_your_family_s_games" formatted="false">Steam no envió los juegos de tu familia</string>
+    <string name="ui_steam_didn_t_send_your_family_s_games_a_" formatted="false">Steam no envió los juegos de tu familia. A lo vuelve a intentar.</string>
+    <string name="ui_steam_didn_t_send_your_games" formatted="false">Steam no envió tus juegos</string>
+    <string name="ui_steam_didn_t_start_a_sign_in" formatted="false">Steam no inició un inicio de sesión</string>
+    <string name="ui_steam_family" formatted="false">Familia Steam</string>
+    <string name="ui_steam_games" formatted="false">Juegos de Steam</string>
+    <string name="ui_steam_games_steam_must_be_open_on_the_pc" formatted="false">Juegos de Steam (Steam debe estar abierto en el PC), sus juegos de Playnite y los juegos de sus carpetas.</string>
+    <string name="ui_steam_games_you_haven_t_installed_leave_" formatted="false">Los juegos de Steam no instalados salen de la biblioteca.</string>
+    <string name="ui_steam_guard_scan_a_qr_code" formatted="false">Steam Guard &gt; Escanear un código QR</string>
+    <string name="ui_steam_is_limiting_sign_in_renewals_lumen" formatted="false">Steam está limitando las renovaciones de sesión. Lumen lo volverá a intentar más tarde.</string>
+    <string name="ui_steam_library" formatted="false">Biblioteca de Steam</string>
+    <string name="ui_steam_refused_the_sign_in" formatted="false">Steam rechazó el inicio de sesión</string>
+    <string name="ui_steam_sign_in_qr_code" formatted="false">Código QR de inicio de sesión de Steam</string>
+    <string name="ui_steam_stopped_the_sign_in" formatted="false">Steam detuvo el inicio de sesión</string>
+    <string name="ui_steam_web_api_key" formatted="false">Clave Steam Web API</string>
+    <string name="ui_steam_your_games" formatted="false">Steam: tus juegos</string>
+    <string name="ui_steamgriddb_art_without_a_personal_key" formatted="false">Arte de SteamGridDB sin clave personal.</string>
+    <string name="ui_steamgriddb_cover" formatted="false">Portada de SteamGridDB</string>
+    <string name="ui_steamgriddb_hero" formatted="false">Hero de SteamGridDB</string>
+    <string name="ui_steamgriddb_images" formatted="false">Imágenes de SteamGridDB</string>
+    <string name="ui_steamgriddb_key" formatted="false">Clave de SteamGridDB</string>
+    <string name="ui_steamgriddb_logo" formatted="false">Logo de SteamGridDB</string>
+    <string name="ui_steamgriddb_lookup" formatted="false">Consulta en SteamGridDB</string>
+    <string name="ui_steamgriddb_search" formatted="false">Búsqueda en SteamGridDB</string>
+    <string name="ui_stick_lights" formatted="false">Luces de los sticks</string>
+    <string name="ui_still_downloading" formatted="false">Aún descargando</string>
+    <string name="ui_still_waiting" formatted="false">Aún esperando</string>
+    <string name="ui_stop" formatted="false">Detener</string>
+    <string name="ui_stop_charging_at_80" formatted="false">Detener la carga al 80%</string>
+    <string name="ui_stop_downloads" formatted="false">¿Detener las descargas?</string>
+    <string name="ui_storage" formatted="false">Almacenamiento</string>
+    <string name="ui_store" formatted="false">Tienda</string>
+    <string name="ui_store_apps" formatted="false">Apps de tienda</string>
+    <string name="ui_store_currency" formatted="false">Moneda de la tienda</string>
+    <string name="ui_store_opens_on" formatted="false">La tienda se abre en</string>
+    <string name="ui_store_trailers" formatted="false">Tráileres de la tienda</string>
+    <string name="ui_streamed_while_you_browse_nothing_kept" formatted="false">Se reproduce mientras navegas · no se guarda nada</string>
+    <string name="ui_streaming" formatted="false">Streaming</string>
+    <string name="ui_streams_with" formatted="false">Streaming con</string>
+    <string name="ui_surprise_me" formatted="false">Sorpréndeme</string>
+    <string name="ui_swap_a_and_b" formatted="false">Intercambiar A y B</string>
+    <string name="ui_swiss_franc" formatted="false">Franco suizo</string>
+    <string name="ui_switch_profile" formatted="false">Cambiar perfil</string>
+    <string name="ui_switch_to" formatted="false">Cambiar a</string>
+    <string name="ui_switch_user" formatted="false">Cambiar usuario</string>
+    <string name="ui_sync_now" formatted="false">Sincronizar ahora</string>
+    <string name="ui_syncing" formatted="false">Sincronizando</string>
+    <string name="ui_syncing_2" formatted="false">Sincronizando…</string>
+    <string name="ui_system" formatted="false">Sistema</string>
+    <string name="ui_system_check_failed" formatted="false">Error en la comprobación del sistema</string>
+    <string name="ui_system_controls" formatted="false">Controles del sistema</string>
+    <string name="ui_system_default" formatted="false">Predeterminado del sistema</string>
+    <string name="ui_system_software" formatted="false">Software del sistema</string>
+    <string name="ui_system_status" formatted="false">Estado del sistema</string>
+    <string name="ui_tab_order" formatted="false">Orden de las pestañas</string>
+    <string name="ui_tap_scan_a_qr_code_and_point_it_here" formatted="false">Toca Escanear un código QR y apunta aquí</string>
+    <string name="ui_tap_the_shield_steam_guard" formatted="false">Toca el escudo (Steam Guard)</string>
+    <string name="ui_teal" formatted="false">Verde azulado</string>
+    <string name="ui_text_size" formatted="false">Tamaño del texto</string>
+    <string name="ui_thai_baht" formatted="false">Baht tailandés</string>
+    <string name="ui_that_download_isn_t_lumen_so_android_kep" formatted="false">Esa descarga no es Lumen, así que Android mantuvo el que tienes.</string>
+    <string name="ui_the_app_and_its_data_are_deleted" formatted="false">La app y sus datos se eliminan.</string>
+    <string name="ui_the_background_art_shifts_a_little_as_yo" formatted="false">El arte de fondo se mueve un poco al inclinar el dispositivo.</string>
+    <string name="ui_the_capability_probe_returned_nothing" formatted="false">La comprobación de capacidades no devolvió nada.</string>
+    <string name="ui_the_clipboard_is_empty" formatted="false">El portapapeles está vacío.</string>
+    <string name="ui_the_clipboard_is_empty_copy_the_key_on_i" formatted="false">El portapapeles está vacío. Copia primero la clave en iiSU Accounts.</string>
+    <string name="ui_the_clipboard_is_empty_copy_the_key_on_r" formatted="false">El portapapeles está vacío. Copia primero la clave en retroachievements.org.</string>
+    <string name="ui_the_clipboard_is_empty_copy_the_key_on_s" formatted="false">El portapapeles está vacío. Copia primero la clave en steamcommunity.com.</string>
+    <string name="ui_the_clipboard_is_empty_copy_the_key_on_s_2" formatted="false">El portapapeles está vacío. Copia primero la clave en steamgriddb.com.</string>
+    <string name="ui_the_code_expired" formatted="false">El código caducó.</string>
+    <string name="ui_the_code_expired_switch_tabs_and_back_fo" formatted="false">El código caducó. Cambia de pestaña y vuelve para obtener uno nuevo.</string>
+    <string name="ui_the_connection_to_github_failed_try_agai" formatted="false">Falló la conexión con GitHub. Inténtalo más tarde.</string>
+    <string name="ui_the_download_stopped" formatted="false">La descarga se detuvo.</string>
+    <string name="ui_the_emulator" formatted="false">El emulador</string>
+    <string name="ui_the_emulator_closed_it" formatted="false">El emulador lo cerró</string>
+    <string name="ui_the_game_s_name" formatted="false">El nombre del juego</string>
+    <string name="ui_the_games_stay_in_your_library" formatted="false">Los juegos se quedan en tu biblioteca.</string>
+    <string name="ui_the_install_was_cancelled" formatted="false">La instalación se canceló.</string>
+    <string name="ui_the_intent_carries_no_pin_request" formatted="false">El intent no contiene una solicitud de anclaje</string>
+    <string name="ui_the_latest_release_has_no_version_number" formatted="false">La última versión no tiene número de versión.</string>
+    <string name="ui_the_loading_screen_over_games_b_to_cance" formatted="false">La pantalla de carga sobre los juegos, B para cancelar un inicio, y Cerrar juego. Se activa solo con Shizuku.</string>
+    <string name="ui_the_moonlight_shortcut_is_not_a_game_sho" formatted="false">El acceso directo de Moonlight no es un acceso directo de juego</string>
+    <string name="ui_the_pc_s_certificate_couldn_t_be_read" formatted="false">No se pudo leer el certificado del PC.</string>
+    <string name="ui_the_pin_request_is_no_longer_valid" formatted="false">La solicitud de anclaje ya no es válida</string>
+    <string name="ui_the_pins_didn_t_match" formatted="false">Los PIN no coinciden</string>
+    <string name="ui_the_sign_in_stays_encrypted_on_this_devi" formatted="false">El inicio de sesión se guarda cifrado en este dispositivo y solo se usa para listar tus juegos.</string>
+    <string name="ui_the_username_and_password_of_sunshine_or" formatted="false">El usuario y la contraseña de la página web de Sunshine o Apollo.</string>
+    <string name="ui_their_favourites_and_playtime_are_delete" formatted="false">Sus favoritos y tiempo de juego se eliminan.</string>
+    <string name="ui_theme" formatted="false">Tema</string>
+    <string name="ui_theme_and_display" formatted="false">Tema y pantalla</string>
+    <string name="ui_theme_and_wallpaper" formatted="false">Tema y fondo de pantalla</string>
+    <string name="ui_theme_art" formatted="false">Arte del tema</string>
+    <string name="ui_theme_s_own" formatted="false">El del tema</string>
+    <string name="ui_there_isn_t_enough_space_for_it" formatted="false">No hay suficiente espacio.</string>
+    <string name="ui_this_clip_can_t_be_played_here" formatted="false">Este clip no se puede reproducir aquí.</string>
+    <string name="ui_this_device" formatted="false">Este dispositivo</string>
+    <string name="ui_this_device_does_not_offer_a_home_app_ro" formatted="false">Este dispositivo no ofrece el rol de app de inicio</string>
+    <string name="ui_this_device_has_no_audio_service" formatted="false">Este dispositivo no tiene servicio de audio</string>
+    <string name="ui_this_device_has_no_clipboard" formatted="false">Este dispositivo no tiene portapapeles</string>
+    <string name="ui_this_game_is_no_longer_in_your_library" formatted="false">Este juego ya no está en tu biblioteca</string>
+    <string name="ui_this_game_isn_t_on_your_romm_server" formatted="false">Este juego no está en tu servidor RomM.</string>
+    <string name="ui_this_game_only" formatted="false">Solo este juego</string>
+    <string name="ui_this_profile_goes_back_to_the_account_th" formatted="false">Este perfil vuelve a la cuenta que usan los demás.</string>
+    <string name="ui_this_release_has_no_app_to_download_get_" formatted="false">Esta versión no tiene app para descargar. Consíguela en GitHub.</string>
+    <string name="ui_this_session" formatted="false">Esta sesión</string>
+    <string name="ui_thumbnail" formatted="false">Miniatura</string>
+    <string name="ui_tile" formatted="false">Mosaico</string>
+    <string name="ui_tile_size" formatted="false">Tamaño de los mosaicos</string>
+    <string name="ui_tilt_parallax" formatted="false">Paralaje por inclinación</string>
+    <string name="ui_title" formatted="false">Título</string>
+    <string name="ui_today" formatted="false">Hoy</string>
+    <string name="ui_tools" formatted="false">Herramientas</string>
+    <string name="ui_top_bar" formatted="false">Barra superior</string>
+    <string name="ui_top_sellers" formatted="false">Más vendidos</string>
+    <string name="ui_total" formatted="false">Total</string>
+    <string name="ui_touch_vibration" formatted="false">Vibración al tocar</string>
+    <string name="ui_trailer" formatted="false">Tráiler</string>
+    <string name="ui_trailer_audio" formatted="false">Audio del tráiler</string>
+    <string name="ui_trailer_cache" formatted="false">Caché de tráileres</string>
+    <string name="ui_trailer_delay" formatted="false">Retraso del tráiler</string>
+    <string name="ui_trailer_poster" formatted="false">Póster del tráiler</string>
+    <string name="ui_trailer_sound" formatted="false">Sonido del tráiler</string>
+    <string name="ui_trailer_sound_off" formatted="false">Sonido del tráiler desactivado</string>
+    <string name="ui_trailers" formatted="false">Tráileres</string>
+    <string name="ui_triggers" formatted="false">Gatillos</string>
+    <string name="ui_trophies" formatted="false">Trofeos</string>
+    <string name="ui_try_again" formatted="false">Reintentar</string>
+    <string name="ui_try_again_in_an_hour" formatted="false">Inténtalo dentro de una hora</string>
+    <string name="ui_try_the_other_if_the_screen_whines_or_fl" formatted="false">Prueba el otro si la pantalla zumba o parpadea.</string>
+    <string name="ui_turn_it_on_then_sync" formatted="false">Actívalo y luego sincroniza.</string>
+    <string name="ui_turn_off" formatted="false">Desactivar</string>
+    <string name="ui_turn_on" formatted="false">Activar</string>
+    <string name="ui_turn_on_or_off" formatted="false">Activar o desactivar</string>
+    <string name="ui_type_a_game_s_name" formatted="false">Escribe el nombre de un juego</string>
+    <string name="ui_type_a_setting_s_name" formatted="false">Escribe el nombre de un ajuste</string>
+    <string name="ui_uae_dirham" formatted="false">Dírham de los EAU</string>
+    <string name="ui_ui_size" formatted="false">Tamaño de la interfaz</string>
+    <string name="ui_ukrainian_hryvnia" formatted="false">Grivna ucraniana</string>
+    <string name="ui_unavailable" formatted="false">No disponible</string>
+    <string name="ui_under_1_min" formatted="false">Menos de 1 min</string>
+    <string name="ui_under_a_minute" formatted="false">Menos de un minuto</string>
+    <string name="ui_unhide" formatted="false">Volver a mostrar</string>
+    <string name="ui_uninstall" formatted="false">Desinstalar</string>
+    <string name="ui_unknown" formatted="false">Desconocido</string>
+    <string name="ui_unlocked" formatted="false">Desbloqueado</string>
+    <string name="ui_unlocked_2" formatted="false">"Desbloqueado el "</string>
+    <string name="ui_unlocked_in_hardcore" formatted="false">"Desbloqueado en hardcore el "</string>
+    <string name="ui_unmute" formatted="false">Activar sonido</string>
+    <string name="ui_unpin_from_home" formatted="false">Desanclar del inicio</string>
+    <string name="ui_unpinned_from_home" formatted="false">Desanclado del inicio</string>
+    <string name="ui_unsaved_progress_is_lost" formatted="false">Se perderá el progreso no guardado.</string>
+    <string name="ui_up_to_date" formatted="false">Actualizado</string>
+    <string name="ui_update_available" formatted="false">Actualización disponible</string>
+    <string name="ui_update_check" formatted="false">Comprobación de actualizaciones</string>
+    <string name="ui_update_games_automatically" formatted="false">Actualizar juegos automáticamente</string>
+    <string name="ui_update_lumen" formatted="false">Actualizar Lumen</string>
+    <string name="ui_update_notifications" formatted="false">Notificaciones de actualización</string>
+    <string name="ui_update_now" formatted="false">Actualizar ahora</string>
+    <string name="ui_us_dollar" formatted="false">Dólar estadounidense</string>
+    <string name="ui_us_dollar_middle_east_prices" formatted="false">Dólar estadounidense, precios de Oriente Medio</string>
+    <string name="ui_usage_access" formatted="false">Acceso a datos de uso</string>
+    <string name="ui_use_automatic_art" formatted="false">Usar arte automático</string>
+    <string name="ui_use_it" formatted="false">Usarlo</string>
+    <string name="ui_use_lumen_as_home" formatted="false">Usar Lumen como inicio</string>
+    <string name="ui_use_roms_folder" formatted="false">Usar carpeta de ROM</string>
+    <string name="ui_use_this_currency" formatted="false">Usar esta moneda</string>
+    <string name="ui_use_this_folder" formatted="false">Usar esta carpeta</string>
+    <string name="ui_user" formatted="false">Usuario</string>
+    <string name="ui_username" formatted="false">Nombre de usuario</string>
+    <string name="ui_username_empty_with_a_token" formatted="false">Usuario (vacío con un token)</string>
+    <string name="ui_users" formatted="false">Usuarios</string>
+    <string name="ui_users_and_accounts" formatted="false">Usuarios y cuentas</string>
+    <string name="ui_vibration" formatted="false">Vibración</string>
+    <string name="ui_vietnamese_dong" formatted="false">Dong vietnamita</string>
+    <string name="ui_view" formatted="false">Ver</string>
+    <string name="ui_visual_design" formatted="false">Diseño visual</string>
+    <string name="ui_volume" formatted="false">Volumen</string>
+    <string name="ui_waiting_for_shizuku" formatted="false">Esperando a Shizuku.</string>
+    <string name="ui_waiting_for_your_phone" formatted="false">Esperando a tu teléfono</string>
+    <string name="ui_wallpaper" formatted="false">Fondo de pantalla</string>
+    <string name="ui_wallpaper_set" formatted="false">Fondo de pantalla establecido</string>
+    <string name="ui_wallpapers_folder" formatted="false">Carpeta de fondos</string>
+    <string name="ui_web_api_key" formatted="false">Clave Web API</string>
+    <string name="ui_web_page" formatted="false">Página web</string>
+    <string name="ui_what_should_we_call_you" formatted="false">¿Cómo te llamamos?</string>
+    <string name="ui_what_s_new" formatted="false">Novedades</string>
+    <string name="ui_when_low" formatted="false">Cuando esté baja</string>
+    <string name="ui_which_app" formatted="false">¿Qué app?</string>
+    <string name="ui_which_system" formatted="false">¿Qué sistema?</string>
+    <string name="ui_white" formatted="false">Blanco</string>
+    <string name="ui_who_s_playing" formatted="false">¿Quién juega?</string>
+    <string name="ui_wi_fi_connected" formatted="false">Wi-Fi · Conectado</string>
+    <string name="ui_with_the_name" formatted="false">Con el nombre</string>
+    <string name="ui_with_vibepollo_on_the_pc_lumen_also_link" formatted="false">"Con Vibepollo en el PC, Lumen también vincula su biblioteca de Playnite y encuentra juegos en sus carpetas, "</string>
+    <string name="ui_wrong_folder" formatted="false">Carpeta incorrecta</string>
+    <string name="ui_wrong_pin" formatted="false">PIN incorrecto</string>
+    <string name="ui_yes" formatted="false">Sí</string>
+    <string name="ui_yesterday" formatted="false">Ayer</string>
+    <string name="ui_you_can_come_back_to_this_in_settings_sy" formatted="false">Puedes volver a esto en Ajustes &gt; Sistema &gt; Comprobación de configuración.</string>
+    <string name="ui_you_ve_played_them_all" formatted="false">Los has jugado todos</string>
+    <string name="ui_your_activity" formatted="false">Tu actividad</string>
+    <string name="ui_your_captures" formatted="false">Tus capturas</string>
+    <string name="ui_your_feeds" formatted="false">Tus fuentes</string>
+    <string name="ui_your_folder" formatted="false">Tu carpeta</string>
+    <string name="ui_your_games" formatted="false">Tus juegos</string>
+    <string name="ui_your_games_and_the_system_launcher_are_u" formatted="false">Tus juegos y el launcher del sistema no se tocan.</string>
+    <string name="ui_your_own_picture_as_the_background" formatted="false">Tu propia imagen como fondo.</string>
+    <string name="ui_your_own_pictures_choose_their_folder_wi" formatted="false">Tus propias imágenes: elige su carpeta con View.</string>
+    <string name="ui_your_picture" formatted="false">Tu imagen</string>
+    <string name="ui_your_profile" formatted="false">Tu perfil</string>
+    <string name="ui_your_romm_library_its_games_show_in_emul" formatted="false">Tu biblioteca de RomM: sus juegos aparecen en Emuladores y se descargan en la carpeta de ROM.</string>
+    <string name="ui_your_romm_server_s_address_and_your_romm" formatted="false">La dirección de tu servidor RomM y tu usuario y contraseña de RomM. Un token de API de cliente (rmm_…) sirve en lugar de la contraseña, sin usuario.</string>
+    <string name="ui_your_screenshot" formatted="false">Tu captura</string>
+    <string name="ui_your_steam_game_details_are_private_make" formatted="false">Los detalles de tus juegos de Steam son privados. Hazlos públicos en los ajustes de privacidad de Steam.</string>
+    <string name="ui_your_steam_games_show_in_the_gamenative_" formatted="false">Tus juegos de Steam aparecen en la pestaña GameNative.</string>
+    <string name="ui_your_wallpapers" formatted="false">Tus fondos de pantalla</string>
+    <string name="ui_yuzu_based_eden_citron" formatted="false">Basados en Yuzu (Eden, Citron)</string>
+    <string name="ui_zoom_in" formatted="false">Acercar</string>
+    <string name="ui_zoom_out" formatted="false">Alejar</string>
+    <string name="ui_language" formatted="false">Idioma</string>
+    <string name="ui_change_it_in_android_settings_apps_lumen" formatted="false">Cámbialo en Ajustes de Android &gt; Aplicaciones &gt; Lumen.</string>
+    <string name="ui_thermal_management_tool" formatted="false">Herramienta de gestión térmica</string>
+    <string name="ui_where_game_options_sets_a_game_s_cpu_and" formatted="false">Donde Opciones del juego establece el perfil de CPU y GPU de un juego.</string>
+    <string name="ui_performance_in_clustertune" formatted="false">Rendimiento en ClusterTune</string>
+    <string name="ui_open_clustertune" formatted="false">Abrir ClusterTune</string>
+    <string name="ui_asking_clustertune" formatted="false">Consultando a ClusterTune…</string>
+    <string name="ui_clustertune_s_own" formatted="false">El de ClusterTune</string>
+    <string name="ui_couldn_t_reach_clustertune" formatted="false">No se pudo conectar con ClusterTune.</string>
+    <string name="ui_couldn_t_set_the_profile" formatted="false">No se pudo establecer el perfil.</string>
+    <string name="ui_allow_lumen_in_clustertune_s_notificatio" formatted="false">Permite Lumen en la notificación de ClusterTune y vuelve a intentarlo.</string>
+    <string name="ui_allow_lumen_in_clustertune_settings_app_" formatted="false">Permite Lumen en ClusterTune &gt; Settings &gt; App access.</string>
+    <string name="ui_open_clustertune_and_finish_its_setup" formatted="false">Abre ClusterTune y termina su configuración.</string>
+    <string name="ui_that_profile_is_gone_from_clustertune" formatted="false">Ese perfil ya no está en ClusterTune.</string>
+    <string name="ui_lumen_s_profile" formatted="false">Perfil de Lumen</string>
+    <string name="ui_clustertune_profile_while_lumen_is_on_sc" formatted="false">Perfil de ClusterTune mientras Lumen está en pantalla.</string>
+    <string name="ui_approved_for_kids" formatted="false">Aprobado para niños</string>
+    <string name="ui_kids_profiles_show_only_these_games" formatted="false">Los perfiles infantiles solo muestran estos juegos.</string>
+    <string name="ui_profile_settings" formatted="false">Ajustes del perfil</string>
+    <string name="ui_admin" formatted="false">Administrador</string>
+    <string name="ui_kids" formatted="false">Niños</string>
+    <string name="ui_set_pin" formatted="false">Establecer PIN</string>
+    <string name="ui_admin_pin" formatted="false">PIN de administrador</string>
+    <string name="ui_only_games_approved_for_kids_a_daily_pla" formatted="false">Solo juegos aprobados para niños, un tiempo de juego diario y el PIN del administrador para salir.</string>
+    <string name="ui_also_allowed" formatted="false">También permitidos</string>
+    <string name="ui_count_games">%1$s juegos</string>
+    <string name="ui_count_systems">%1$s sistemas</string>
+    <string name="ui_days_days_ago">hace %1$s días</string>
+    <string name="ui_found_games_installed">%1$s juegos instalados</string>
+    <string name="ui_installed_installed">"%1$s instalados "</string>
+    <string name="ui_installed_installed_never_never_played">"%1$s INSTALADOS  ·  %2$s NUNCA JUGADOS"</string>
+    <string name="ui_it_players">%1$s jugadores</string>
+    <string name="ui_minutes_min">%1$s min</string>
+    <string name="ui_monthname_so_far">%1$s hasta ahora</string>
+    <string name="ui_n_articles">%1$s artículos</string>
+    <string name="ui_n_games">%1$s juegos</string>
+    <string name="ui_points_points">%1$s puntos</string>
+    <string name="ui_sources_sources">%1$s fuentes</string>
+    <string name="ui_title_isn_t_on_this_device_s_storage_so_">%1$s no está en el almacenamiento de este dispositivo, así que %2$s no puede abrirlo</string>
+    <string name="ui_title_isn_t_on_this_device_s_storage_so__2">%1$s no está en el almacenamiento de este dispositivo, así que RetroArch no puede abrirlo</string>
+    <string name="ui_unlocked_of_total_unlocked">%1$s de %2$s desbloqueados</string>
+    <string name="ui_week_games_this_week">%1$s juegos esta semana</string>
+    <string name="ui_account_gamecount_games_added_to_your_li">%1$s juegos añadidos a tu biblioteca</string>
+    <string name="ui_account_syncerror_a_in_settings_users_an">%1$s A en Ajustes &gt; Usuarios y cuentas lo vuelve a intentar.</string>
+    <string name="ui_best_title_is_best_price_on_best_storena">%1$s cuesta %2$s en %3$s, antes %4$s.</string>
+    <string name="ui_finished_title_is_ready_to_play">%1$s está listo para jugar</string>
+    <string name="ui_free_size_free_games_this_week">%1$s juegos gratis esta semana</string>
+    <string name="ui_game_title_cannot_be_launched">%1$s no se puede iniciar</string>
+    <string name="ui_game_title_has_no_launcher_activity">%1$s no tiene actividad de inicio</string>
+    <string name="ui_game_title_has_no_valid_gamenative_app_i">%1$s no tiene un ID de app de GameNative válido</string>
+    <string name="ui_game_title_is_for_a_system_lumen_doesn_t">%1$s es para un sistema que Lumen no conoce</string>
+    <string name="ui_game_title_s_shortcut_is_gone_add_it_aga">El acceso directo de %1$s ya no está. Vuelve a añadirlo desde su app.</string>
+    <string name="ui_host_name_is_offline">%1$s está sin conexión</string>
+    <string name="ui_it_unlocked_of_it_total_trophies">%1$s de %2$s trofeos</string>
+    <string name="ui_items_count_it_ready_it_optional_of_item">%1$s de %2$s listos</string>
+    <string name="ui_kind_label_from_source_label">%1$s de %2$s</string>
+    <string name="ui_kind_label_from_device">%1$s del dispositivo</string>
+    <string name="ui_kind_label_set">Imagen establecida: %1$s</string>
+    <string name="ui_left_size_left">Quedan %1$s</string>
+    <string name="ui_minutes_24_60_days_ago">hace %1$s días</string>
+    <string name="ui_minutes_60_h_ago">hace %1$s h</string>
+    <string name="ui_minutes_coerceatleast_1_min">%1$s min</string>
+    <string name="ui_ms_1000_0_seconds">%1$s segundos</string>
+    <string name="ui_ms_1000_seconds">%1$s segundos</string>
+    <string name="ui_playhours_millis_played">%1$s jugado</string>
+    <string name="ui_providerlabel_game_is_not_installed_or_c">%1$s no está instalado o no puede abrir %2$s</string>
+    <string name="ui_rarity_it_of_players">%1$s%% de los jugadores</string>
+    <string name="ui_rarity_it_of_players_have_it">Lo tiene el %1$s%% de los jugadores</string>
+    <string name="ui_result_gamecount_games">%1$s juegos</string>
+    <string name="ui_sessions_count_sessions">%1$s sesiones</string>
+    <string name="ui_short_it_left_today">Quedan %1$s hoy</string>
+    <string name="ui_signedin_gamecount_games_added">%1$s juegos añadidos</string>
+    <string name="ui_source_label_has_none_for_that_name">%1$s no tiene nada con ese nombre.</string>
+    <string name="ui_source_label_has_none_for_this_game_pres">%1$s no tiene nada para este juego. Pulsa Y para buscar otro nombre.</string>
+    <string name="ui_state_gamecount_games_a_reloads_them">%1$s juegos. A los vuelve a cargar.</string>
+    <string name="ui_state_syncerror_a_tries_again">%1$s A lo vuelve a intentar.</string>
+    <string name="ui_a_steam_web_api_key_is_key_length_charac">Una clave Steam Web API tiene %1$s caracteres: dígitos 0-9 y letras A-F.</string>
+    <string name="ui_a_steamgriddb_key_is_key_length_characte">Una clave de SteamGridDB tiene %1$s caracteres: dígitos 0-9 y letras a-f.</string>
+    <string name="ui_add_installed_games_to_host_name">Añadir juegos instalados de %1$s</string>
+    <string name="ui_added_steam_added_of_steam_total">Añadidos %1$s de %2$s.</string>
+    <string name="ui_added_steam_added_steam_error">Añadidos %1$s. %2$s</string>
+    <string name="ui_added_to_made_name">Añadido a %1$s</string>
+    <string name="ui_adding_steam_done_1_of_steam_total">Añadiendo %1$s de %2$s…</string>
+    <string name="ui_adding_games_from_host_name">Añadiendo juegos de %1$s</string>
+    <string name="ui_adding_installed_games_to_host_name">Añadiendo juegos instalados de %1$s</string>
+    <string name="ui_android_blocked_lumen_from_opening_game_">Android impidió que Lumen abriera %1$s</string>
+    <string name="ui_automatic_gameslabel_state_games">Automático · %1$s</string>
+    <string name="ui_bluetooth_it">Bluetooth · %1$s</string>
+    <string name="ui_buy_on_item_storename">Comprar en %1$s</string>
+    <string name="ui_can_t_reach_source_label">No se puede conectar con %1$s.</string>
+    <string name="ui_checking_your_games_state_checked_of_sta">Comprobando tus juegos… %1$s de %2$s</string>
+    <string name="ui_choose_kind_label_lowercase_from_iidb">Elegir %1$s de iiDB</string>
+    <string name="ui_choose_kind_label_lowercase_from_steamgr">Elegir %1$s de SteamGridDB</string>
+    <string name="ui_close_last_title">¿Cerrar %1$s?</string>
+    <string name="ui_close_open_title">¿Cerrar %1$s?</string>
+    <string name="ui_connected_gameslabel_state_games">Conectado · %1$s</string>
+    <string name="ui_couldn_t_remove_game_title">No se pudo quitar %1$s</string>
+    <string name="ui_couldn_t_rename_game_title">No se pudo renombrar %1$s</string>
+    <string name="ui_couldn_t_restore_game_title">No se pudo restaurar %1$s</string>
+    <string name="ui_couldn_t_start_game_title">No se pudo iniciar %1$s</string>
+    <string name="ui_couldn_t_update_game_title">No se pudo actualizar %1$s</string>
+    <string name="ui_daily_limit_kids_limit_label">Límite diario %1$s</string>
+    <string name="ui_delete_collection_name">¿Eliminar %1$s?</string>
+    <string name="ui_downloading_current_title_current_percen">Descargando %1$s · %2$s%%</string>
+    <string name="ui_downloading_mediacount_state_done_state_">Descargando · %1$s</string>
+    <string name="ui_droiddeck_s_game_files_are_in_the_folder">Los archivos de juegos de DroidDeck están en la carpeta %1$s dentro de esta. Elige esa carpeta.</string>
+    <string name="ui_found_first_name">Encontrado %1$s</string>
+    <string name="ui_found_treefolderlabel_folders_romsfound_">Se encontró %1$s en este dispositivo: %2$s</string>
+    <string name="ui_found_treefolderlabel_state_folder_on_th">Se encontró %1$s en este dispositivo: %2$s</string>
+    <string name="ui_free_from_it">Gratis desde %1$s</string>
+    <string name="ui_free_until_it">Gratis hasta el %1$s</string>
+    <string name="ui_gamenative_runs_one_game_at_a_time_unsav">GameNative ejecuta un juego a la vez. Se perderá el progreso no guardado en %1$s.</string>
+    <string name="ui_get_recovery_name">Obtener %1$s</string>
+    <string name="ui_get_it_free_on_item_storename">Consíguelo gratis en %1$s</string>
+    <string name="ui_getting_kind_label_lowercase">Obteniendo %1$s</string>
+    <string name="ui_github_answered_with_error_answer_code">GitHub respondió con el error %1$s.</string>
+    <string name="ui_icon_for_platform_name">Icono para %1$s</string>
+    <string name="ui_in_droiddeck_s_games_page_press_the_sync">En la página Games de DroidDeck, pulsa el icono de sincronización arriba a la derecha, luego Sync all game files to folder, y elige %1$s.</string>
+    <string name="ui_in_gamenative_open_settings_interface_fr">En GameNative, abre Settings &gt; Interface &gt; Frontend Sync y elige %1$s.</string>
+    <string name="ui_last_played_it">Última partida %1$s</string>
+    <string name="ui_lumen_can_add_the_steam_games_installed_">Lumen puede añadir los juegos de Steam instalados en %1$s.</string>
+    <string name="ui_lumen_copies_the_title_so_you_can_paste_">Lumen copia el título para que puedas pegarlo en la búsqueda de %1$s.</string>
+    <string name="ui_lumen_doesn_t_play_systemid_games">Lumen no ejecuta juegos de %1$s.</string>
+    <string name="ui_more_from_item_storename">Más de %1$s</string>
+    <string name="ui_most_played_it_title_playhours_it_entry_">Más jugado: %1$s (%2$s)</string>
+    <string name="ui_new_from_fromgame_game">Novedades de %1$s</string>
+    <string name="ui_next_kind_label_lowercase_from_steamgrid">Siguiente de SteamGridDB: %1$s</string>
+    <string name="ui_no_filter_label_games_here">No hay juegos %1$s aquí</string>
+    <string name="ui_no_kind_label_lowercase_found">No se encontró: %1$s</string>
+    <string name="ui_no_source_label_games_yet">Aún no hay juegos de %1$s</string>
+    <string name="ui_no_emulator_for_system_name_is_installed">No hay ningún emulador de %1$s instalado. Instala %2$s.</string>
+    <string name="ui_no_games_from_host_name">No hay juegos de %1$s</string>
+    <string name="ui_no_games_in_tab_label_yet">Aún no hay juegos en %1$s</string>
+    <string name="ui_no_games_on_host_name_yet">Aún no hay juegos en %1$s</string>
+    <string name="ui_no_sunshine_or_apollo_pc_answered_at_add">Ningún PC con Sunshine o Apollo respondió en %1$s.</string>
+    <string name="ui_not_added_result_reason">No añadido: %1$s</string>
+    <string name="ui_nothing_from_tab_label">Nada de %1$s</string>
+    <string name="ui_nothing_in_filter_label_yet">Aún no hay nada en %1$s</string>
+    <string name="ui_offline_prices_from_storeago_state_loade">Sin conexión: precios de hace %1$s</string>
+    <string name="ui_open_app">Abrir %1$s</string>
+    <string name="ui_open_name">Abrir %1$s</string>
+    <string name="ui_open_shown_label_once_to_see_it_here">Abre %1$s una vez para verlo aquí</string>
+    <string name="ui_open_source_label">Abrir %1$s</string>
+    <string name="ui_open_steam_on_cfg_hostname_to_add_its_ga">Abre Steam en %1$s para añadir sus juegos.</string>
+    <string name="ui_opens_game_source_label_to_install_it">Abre %1$s para instalarlo.</string>
+    <string name="ui_paste_it_into_a_new_issue_at_dev_odinpor">Pégalo en una nueva issue en %1$s.</string>
+    <string name="ui_paused_count">En pausa · %1$s</string>
+    <string name="ui_pauses_trailers_songs_effects_and_downlo">Pausa tráileres, canciones, efectos y descargas, y mantiene 60 Hz. Cuando esté baja: %1$s%% o menos, desenchufado.</string>
+    <string name="ui_platform_it_name">Plataforma: %1$s</string>
+    <string name="ui_player_book_profiles_size_1">Jugador %1$s</string>
+    <string name="ui_player_maxof_1_book_profiles_size_1">Jugador %1$s</string>
+    <string name="ui_playing_for_short_it">Jugando desde hace %1$s</string>
+    <string name="ui_put_games_in_a_folder_per_system_in_tree">Pon los juegos en una carpeta por sistema en %1$s (nes, snes, gba, psx, psp...).</string>
+    <string name="ui_put_games_in_a_folder_per_system_in_tree_2">Pon los juegos en una carpeta por sistema en %1$s (nes, snes, gba, psx…).</string>
+    <string name="ui_remove_game_title">¿Quitar %1$s?</string>
+    <string name="ui_remove_profile_name">¿Quitar %1$s?</string>
+    <string name="ui_removes_amount_art_and_cached_trailers">Elimina %1$sarte y tráileres en caché.</string>
+    <string name="ui_retroachievements_couldn_t_be_read_http_">No se pudo leer RetroAchievements (HTTP %1$s).</string>
+    <string name="ui_sale_ends_it">La oferta termina el %1$s</string>
+    <string name="ui_search_search_source_label">Buscar en %1$s</string>
+    <string name="ui_search_query">Buscar: %1$s</string>
+    <string name="ui_see_it_on_item_storename">Ver en %1$s</string>
+    <string name="ui_sign_in_to_an_account_only_name_uses_the">Inicia sesión en una cuenta que solo usa %1$s. Los demás perfiles mantienen esta.</string>
+    <string name="ui_sign_in_to_steam_again_by_text_to_keep_a">Vuelve a iniciar sesión en Steam antes del %1$s para mantener los logros al día.</string>
+    <string name="ui_sign_in_to_steam_and_lumen_adds_the_game">Inicia sesión en Steam y Lumen añadirá los juegos instalados en %1$s.</string>
+    <string name="ui_signed_in_as_signedin_displayname_findin">Sesión iniciada como %1$s. Buscando tus juegos…</string>
+    <string name="ui_sort_by_sort_label">Ordenar por: %1$s</string>
+    <string name="ui_steam_account_for_name">Cuenta de Steam de %1$s</string>
+    <string name="ui_steam_couldn_t_be_reached_state_reason">No se pudo conectar con Steam: %1$s</string>
+    <string name="ui_still_to_do_left_jointostring_it_title">Pendiente: %1$s.</string>
+    <string name="ui_streamed_while_you_browse_cached_up_to_c">Se reproduce mientras navegas · caché de hasta %1$s</string>
+    <string name="ui_the_folderlabel_folder_could_not_be_list">No se pudo listar la carpeta %1$s.</string>
+    <string name="ui_the_file_for_game_title_isn_t_there_any_">El archivo de %1$s ya no está. Puede que se haya movido o eliminado, o que su tarjeta SD no esté puesta.</string>
+    <string name="ui_the_server_didn_t_answer_at_candidate_ad">El servidor no respondió en %1$s.</string>
+    <string name="ui_today_short_todaymillis">Hoy %1$s</string>
+    <string name="ui_try_again_in_locked_s">Inténtalo dentro de %1$s s</string>
+    <string name="ui_try_again_in_wait_s">Inténtalo dentro de %1$s s</string>
+    <string name="ui_turn_on_host">Enciende %1$s</string>
+    <string name="ui_uninstall_game_title">¿Desinstalar %1$s?</string>
+    <string name="ui_up_to_best_discount_off">Hasta un %1$s%% de descuento</string>
+    <string name="ui_use_for_all_systemname_games">Usar para todos los juegos de %1$s</string>
+    <string name="ui_you_have_controller_deps_versionname">Tienes %1$s.</string>
+    <string name="ui_your_own_pictures_come_from_treefolderla">Tus imágenes vienen de %1$s.</string>
+    <string name="ui_your_unlocks_couldn_t_be_read_error">No se pudieron leer tus desbloqueos: %1$s</string>
+    <string name="ui_tool_label_not_installed">%1$s (no instalado)</string>
+    <string name="ui_game_title_clustertune_s_own">%1$s: el de ClusterTune</string>
+</resources>

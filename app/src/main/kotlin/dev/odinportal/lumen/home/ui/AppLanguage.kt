@@ -10,11 +10,15 @@ import android.os.LocaleList
  */
 object AppLanguage {
     /** The choices in Language's order: the system's, then each language Lumen has (res/xml/locales_config.xml). */
-    val tags = listOf("", "en", "tr")
+    val tags = listOf("", "en", "tr", "it", "es", "fr", "de")
 
     fun label(tag: String): String = when (tag) {
         "en" -> "English"
         "tr" -> "Türkçe"
+        "it" -> "Italiano"
+        "es" -> "Español"
+        "fr" -> "Français"
+        "de" -> "Deutsch"
         else -> "System default"
     }
 
