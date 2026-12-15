@@ -1156,6 +1156,18 @@ internal val UI_TEXT_IDS = intArrayOf(
     R.string.ui_admin_pin,
     R.string.ui_only_games_approved_for_kids_a_daily_pla,
     R.string.ui_also_allowed,
+    R.string.ui_profile_pin,
+    R.string.ui_add,
+    R.string.ui_iidb_key,
+    R.string.ui_on,
+    R.string.ui_game_this_week,
+    R.string.ui_games_this_week,
+    R.string.ui_game_this_month,
+    R.string.ui_games_this_month,
+    R.string.ui_games_played,
+    R.string.ui_your_top_game,
+    R.string.ui_played,
+    R.string.ui_of_your_playtime,
 )
 
 /** The sentences with parts filled in at run time: each English is a format string, `%1$s` where a part goes. */
@@ -1321,4 +1333,10 @@ internal val UI_SENTENCE_IDS = intArrayOf(
     R.string.ui_your_unlocks_couldn_t_be_read_error,
     R.string.ui_tool_label_not_installed,
     R.string.ui_game_title_clustertune_s_own,
+    R.string.ui_card_title_card,
+    R.string.ui_longest_playhours_sessions_longestmillis,
+    R.string.ui_as_much_as_before,
+    R.string.ui_change_more_than_before,
+    R.string.ui_change_less_than_before,
+    R.string.ui_most_in_month_first_title,
 )

@@ -167,8 +167,13 @@ class ForceStopMatchTest {
     @Test
     fun anAlreadyStoppedGameIsDone() {
         val results = mutableListOf<Boolean>()
-        val stop = ForceStop(japanese) { results += it }
+        var now = 0L
+        val stop = ForceStop(japanese, clock = { now }) { results += it }
         val page = appInfo("開く", "アンインストール", "強制停止", forceStopEnabled = false)
+        stop.step(listOf(page))
+        // greyed out for a moment while App info still checks the app: not yet a stopped game
+        assertEquals(emptyList<Boolean>(), results)
+        now += ForceStop.DISABLED_SETTLE_MS
         stop.step(listOf(page))
         assertEquals(listOf(true), results)
         assertEquals(0, (page.children[3] as FakeNode).clicks)

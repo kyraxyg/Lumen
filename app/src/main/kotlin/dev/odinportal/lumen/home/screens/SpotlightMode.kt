@@ -1016,6 +1016,8 @@ private fun FocusedTileTitle(
             // the whole name, as far as the screen goes (user, 2026-12-07: it stopped at 420 with room to its right)
             .graphicsLayer { this.alpha = if (fadedFor.value == shown) fade.value * introTitleAlpha(intro.value) else 0f }
             .testTag(SPOTLIGHT_TITLE_TAG),
+        // a card's own title is Lumen's; a game's name is never translated
+        translate = cardTitle != null,
     )
 }
 
@@ -1126,6 +1128,7 @@ private fun GameBlock(
                     Lumen.typography.heroName.forLogoFallback(shown.entry.source),
                     Modifier.testTag(HomeKeys.SPOTLIGHT_NAME).onSizeChanged { drawnHeightPx.floatValue = it.height.toFloat() },
                     maxLines = 2,
+                    translate = false,
                 )
             }
             if (logo != null) {

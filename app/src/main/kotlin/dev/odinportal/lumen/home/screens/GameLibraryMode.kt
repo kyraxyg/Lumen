@@ -450,7 +450,7 @@ private fun LibraryTile(
                     .background(Brush.verticalGradient(listOf(Color.Transparent, colors.scrimAt(TILE_SHADE))))
                     .padding(start = LumenSpacing.S16.su, end = LumenSpacing.S16.su, top = LABEL_FADE_SU.su, bottom = LumenSpacing.S14.su),
             ) {
-                LText(game.title, type.bodyStrong, maxLines = 2, color = colors.ink)
+                LText(game.title, type.bodyStrong, maxLines = 2, color = colors.ink, translate = false)
                 LText(libraryTileStatus(game, running), type.bodySmall, color = colors.ink70)
             }
         }
@@ -517,7 +517,7 @@ private fun LibraryHeader(game: GameView?, controller: ShellController, focus: S
         if (shown == null) return@Crossfade
         Column {
             Box(Modifier.height(HEADER_LOGO_SU.su), contentAlignment = Alignment.CenterStart) {
-                val name = @Composable { LText(shown.title, type.screenTitle, maxLines = 1) }
+                val name = @Composable { LText(shown.title, type.screenTitle, maxLines = 1, translate = false) }
                 val logo = shown.logoArt
                 if (logo != null) {
                     GameLogo(logo, Modifier.height(HEADER_LOGO_SU.su).width(HEADER_LOGO_WIDTH_SU.su), fallback = name)

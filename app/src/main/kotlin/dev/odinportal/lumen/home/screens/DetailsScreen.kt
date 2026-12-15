@@ -487,6 +487,7 @@ private fun DetailsHeader(game: GameView, logoSlot: Float) {
                 type.detailsTitle.forLogoFallback(game.entry.source),
                 Modifier.testTag(DetailsKeys.TITLE).wrapContentHeight(Alignment.Bottom, unbounded = true),
                 maxLines = 2,
+                translate = false,
             )
         }
         if (logo != null) {
@@ -507,7 +508,7 @@ private fun DetailsHeader(game: GameView, logoSlot: Float) {
         Spacer(Modifier.height(16.su))
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (developer != null) {
-                LText(developer, type.bodySmall, Modifier.padding(end = 18.su), color = Lumen.colors.inkAt(0.9f))
+                LText(developer, type.bodySmall, Modifier.padding(end = 18.su), color = Lumen.colors.inkAt(0.9f), translate = false)
             }
             scores.forEach { (label, score) -> ScoreChip(label, score) }
         }
@@ -596,7 +597,7 @@ private fun DetailsDescription(description: String?, controller: ShellController
             .draggable(rememberDraggableState { scroll.dispatchRawDelta(-it) }, Orientation.Vertical)
             .verticalScroll(scroll, enabled = false),
     ) {
-        LText(text, type.bodySmall, Modifier.fillMaxWidth().padding(end = 26.su), maxLines = Int.MAX_VALUE, color = Lumen.colors.ink82)
+        LText(text, type.bodySmall, Modifier.fillMaxWidth().padding(end = 26.su), maxLines = Int.MAX_VALUE, color = Lumen.colors.ink82, translate = false)
     }
 }
 

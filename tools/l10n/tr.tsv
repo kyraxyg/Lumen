@@ -1310,3 +1310,22 @@ Set PIN	PIN belirle
 Admin PIN	Yönetici PIN'i
 Only games approved for kids, a daily play time, and the admin's PIN to leave.	Yalnızca çocuk için onaylı oyunlar, günlük oyun süresi ve çıkmak için yöneticinin PIN'i.
 Also allowed	Ayrıca izin verilenler
+Profile PIN	Profil PIN'i
+Add	Ekle
+iiDB key	iiDB anahtarı
+On	Açık
+${card.title} card	{0} kartı
+GAME THIS WEEK	BU HAFTA OYNANAN
+GAMES THIS WEEK	BU HAFTA OYNANAN
+GAME THIS MONTH	BU AY OYNANAN
+GAMES THIS MONTH	BU AY OYNANAN
+GAMES PLAYED	OYNANAN OYUN
+YOUR TOP GAME	EN ÇOK OYNADIĞIN OYUN
+#${rank + 1} MOST PLAYED	EN ÇOK OYNANAN {0}.
+PLAYED	OYNANDI
+OF YOUR PLAYTIME	OYUN SÜRENDEN
+longest ${playHours(sessions.longestMillis)}	en uzun {0}
+as much as $before	{0} ile aynı
+$change% more than $before	{1} ayından %{0} fazla
+$change% less than $before	{1} ayından %{0} az
+most in ${month.first().title}	en çok {0}

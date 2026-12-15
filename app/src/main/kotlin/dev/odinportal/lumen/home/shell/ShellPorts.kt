@@ -278,6 +278,12 @@ interface GameProcesses {
     fun close(packageName: String): Boolean
 
     /**
+     * Android's stopped state for [packageName], which a Force stop sets: true once it was force-stopped (and not started
+     * again), false while it was not, null when Lumen can't see the package.
+     */
+    fun isForceStopped(packageName: String): Boolean? = null
+
+    /**
      * What a privileged backend sees of [packageName] now: its task and processes (read-only, ADR-0019 amendment). Null
      * when no backend can look (no Shizuku, not granted, a failed read). See [GameExit.privileged].
      */

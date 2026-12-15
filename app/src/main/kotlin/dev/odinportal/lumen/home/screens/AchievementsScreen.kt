@@ -519,7 +519,7 @@ private fun AchievementsHeader(game: GameView?, set: GameAchievements?, modifier
     val name = @Composable { nameModifier: Modifier ->
         Box(nameModifier) {
             val title = @Composable {
-                LText(game?.title.orEmpty(), type.title.copy(fontWeight = FontWeight.SemiBold), Modifier.align(Alignment.TopStart).widthIn(max = 1100.su), maxLines = 1)
+                LText(game?.title.orEmpty(), type.title.copy(fontWeight = FontWeight.SemiBold), Modifier.align(Alignment.TopStart).widthIn(max = 1100.su), maxLines = 1, translate = false)
             }
             if (logo != null) {
                 // the logo's whole slot kept (120), so the blocks under it don't move when it loads
@@ -727,12 +727,14 @@ private fun AchievementRow(item: GameAchievement, focused: Boolean, revealed: Bo
                 type.bodyStrong,
                 maxLines = 1,
                 color = colors.inkAt(if (item.unlocked) 1f else 0.8f),
+                translate = secret,
             )
             LText(
                 if (secret) " " else item.info.description.ifBlank { " " },
                 type.caption,
                 Modifier.padding(top = 3.su),
                 maxLines = 1,
+                translate = false,
             )
         }
         Column(Modifier.padding(start = 24.su).widthIn(min = 180.su), horizontalAlignment = Alignment.End) {
@@ -807,6 +809,7 @@ private fun AchievementDetail(item: GameAchievement, revealed: List<String>) {
                     Modifier.padding(top = 26.su),
                     maxLines = 3,
                     textAlign = TextAlign.Center,
+                    translate = secret,
                 )
                 if (!secret) LText(
                     item.info.description,
@@ -815,6 +818,7 @@ private fun AchievementDetail(item: GameAchievement, revealed: List<String>) {
                     maxLines = 4,
                     color = colors.inkAt(0.75f),
                     textAlign = TextAlign.Center,
+                    translate = false,
                 )
                 Box(Modifier.padding(top = 18.su)) { GradeLine(item, 20f) }
                 val unlockedLine = if (item.unlocked) {

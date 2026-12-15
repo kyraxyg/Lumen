@@ -170,8 +170,12 @@ object SettingsLabels {
  */
 class ForceStop(
     private val labels: ForceStopLabels,
+    private val clock: () -> Long = { System.nanoTime() / 1_000_000L },
     private val onDone: (Boolean) -> Unit,
 ) {
+    /** When the Force stop button was first seen greyed out; null while it is enabled or not seen yet. */
+    private var disabledSince: Long? = null
+
     var pressedButton = false
         private set
     private var finished = false
@@ -182,10 +186,15 @@ class ForceStop(
         if (!pressedButton) {
             val target = ForceStopMatch.forceStopButton(settingsRoots, labels) ?: return
             if (!target.isEnabled) {
-                // Already stopped: nothing left of the game to end.
-                finish(true)
+                // Already stopped: nothing left of the game to end. App info can draw the button greyed out for a moment
+                // while it still checks the app (device test 2026-12-15: "Session ended" with PPSSPP still running), so
+                // only a button that stays grey counts.
+                val now = clock()
+                val since = disabledSince ?: now.also { disabledSince = it }
+                if (now - since >= DISABLED_SETTLE_MS) finish(true)
                 return
             }
+            disabledSince = null
             pressedButton = target.click()
             return
         }
@@ -197,5 +206,10 @@ class ForceStop(
         if (finished) return
         finished = true
         onDone(ok)
+    }
+
+    companion object {
+        /** How long the Force stop button must stay greyed out before the game counts as already stopped. */
+        const val DISABLED_SETTLE_MS = 1_000L
     }
 }

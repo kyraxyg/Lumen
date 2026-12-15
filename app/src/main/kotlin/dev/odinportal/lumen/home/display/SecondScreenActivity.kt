@@ -123,6 +123,7 @@ fun SecondScreenView(content: SecondScreenContent?) {
                     maxLines = 3,
                     color = Color.White,
                     textAlign = TextAlign.Center,
+                    translate = false,
                 )
             }
             val logo = game.logoArt

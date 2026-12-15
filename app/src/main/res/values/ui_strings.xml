@@ -1151,6 +1151,18 @@
     <string name="ui_admin_pin" formatted="false">Admin PIN</string>
     <string name="ui_only_games_approved_for_kids_a_daily_pla" formatted="false">Only games approved for kids, a daily play time, and the admin\'s PIN to leave.</string>
     <string name="ui_also_allowed" formatted="false">Also allowed</string>
+    <string name="ui_profile_pin" formatted="false">Profile PIN</string>
+    <string name="ui_add" formatted="false">Add</string>
+    <string name="ui_iidb_key" formatted="false">iiDB key</string>
+    <string name="ui_on" formatted="false">On</string>
+    <string name="ui_game_this_week" formatted="false">GAME THIS WEEK</string>
+    <string name="ui_games_this_week" formatted="false">GAMES THIS WEEK</string>
+    <string name="ui_game_this_month" formatted="false">GAME THIS MONTH</string>
+    <string name="ui_games_this_month" formatted="false">GAMES THIS MONTH</string>
+    <string name="ui_games_played" formatted="false">GAMES PLAYED</string>
+    <string name="ui_your_top_game" formatted="false">YOUR TOP GAME</string>
+    <string name="ui_played" formatted="false">PLAYED</string>
+    <string name="ui_of_your_playtime" formatted="false">OF YOUR PLAYTIME</string>
     <string name="ui_count_games">%1$s games</string>
     <string name="ui_count_systems">%1$s systems</string>
     <string name="ui_days_days_ago">%1$s days ago</string>
@@ -1312,4 +1324,10 @@
     <string name="ui_your_unlocks_couldn_t_be_read_error">Your unlocks couldn\'t be read: %1$s</string>
     <string name="ui_tool_label_not_installed">%1$s (not installed)</string>
     <string name="ui_game_title_clustertune_s_own">%1$s: ClusterTune\'s own</string>
+    <string name="ui_card_title_card">%1$s card</string>
+    <string name="ui_longest_playhours_sessions_longestmillis">longest %1$s</string>
+    <string name="ui_as_much_as_before">as much as %1$s</string>
+    <string name="ui_change_more_than_before">%1$s%% more than %2$s</string>
+    <string name="ui_change_less_than_before">%1$s%% less than %2$s</string>
+    <string name="ui_most_in_month_first_title">most in %1$s</string>
 </resources>

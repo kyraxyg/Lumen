@@ -999,7 +999,7 @@ private fun GameTitle(game: GameView?, logos: Boolean, width: Dp, height: Dp) {
 @Composable
 private fun TitleFace(game: GameView, logos: Boolean, ready: () -> Unit) {
     val name: @Composable () -> Unit = {
-        LText(game.title, Lumen.typography.display, maxLines = 2, color = Color.White)
+        LText(game.title, Lumen.typography.display, maxLines = 2, color = Color.White, translate = false)
     }
     val logo = game.logoArt?.takeIf { logos }
     if (logo == null) {

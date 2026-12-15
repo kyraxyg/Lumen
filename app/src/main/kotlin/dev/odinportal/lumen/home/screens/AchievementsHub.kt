@@ -522,7 +522,7 @@ private fun HubGameRow(set: AchievementSet, game: GameView?, on: Boolean, k: Flo
             (game?.tileArt)?.let { ArtImage(it, Modifier.fillMaxSize(), decodeWidth = scale.px(192f * k).toInt(), decodeHeight = scale.px(192f * k).toInt()) }
         }
         Column(Modifier.weight(1f).padding(start = (20f * k).su)) {
-            LText(game?.title ?: set.title, type.bodyStrong.copy(fontSize = scale.sp(25f * k), fontWeight = FontWeight.SemiBold), maxLines = 1)
+            LText(game?.title ?: set.title, type.bodyStrong.copy(fontSize = scale.sp(25f * k), fontWeight = FontWeight.SemiBold), maxLines = 1, translate = false)
             game?.entry?.source?.label()?.let { store ->
                 Box(
                     Modifier.padding(top = (6f * k).su)

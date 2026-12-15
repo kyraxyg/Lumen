@@ -122,15 +122,46 @@ object UiText {
         fun translate(text: String): String {
             plain[text]?.let { return it }
             synchronized(seen) { seen[text] }?.let { return it }
-            val result = upper[text] ?: sentence(text) ?: text
+            val result = upper[text] ?: sentence(text) ?: joined(text) ?: text
             synchronized(seen) { seen[text] = result }
             return result
         }
 
-        /** A sentence's part: its translation, a lower-case word ("cover") as its capitalised one's ("Kapak" -> "kapak"). */
+        /**
+         * Texts joined by " · " ("PSP · INSTALLED", "Last played 4 days ago · 1 session"), each translated on its own; null
+         * when there is no such separator or nothing in it has a translation (device test 2026-12-15: they stayed English).
+         */
+        private fun joined(text: String): String? {
+            if (!text.contains(SEPARATOR)) return null
+            var changed = false
+            val made = StringBuilder()
+            var last = 0
+            for (match in SEPARATOR.findAll(text)) {
+                val piece = text.substring(last, match.range.first)
+                val done = one(piece)
+                if (done != piece) changed = true
+                made.append(done).append(match.value)
+                last = match.range.last + 1
+            }
+            val tail = text.substring(last)
+            val done = one(tail)
+            if (done != tail) changed = true
+            made.append(done)
+            return if (changed) made.toString() else null
+        }
+
+        /** One text, without looking for separators in it. */
+        private fun one(text: String): String = plain[text] ?: upper[text] ?: sentence(text) ?: text
+
+        /**
+         * A sentence's part: its translation, a lower-case word ("cover") as its capitalised one's ("Kapak" -> "kapak"),
+         * or a count or time that is a sentence of its own ("4 days ago" in "Last played 4 days ago").
+         */
         private fun part(text: String): String {
             plain[text]?.let { return it }
             upper[text]?.let { return it }
+            // only a count or a time ("4 days ago", "2 h"): a game's name ("Escape from Tarkov") is never rebuilt as one
+            if (text.length < MAX_PART_SENTENCE && text.firstOrNull()?.isDigit() == true) sentence(text)?.let { return it }
             val first = text.firstOrNull() ?: return text
             if (first.isLowerCase()) {
                 plain[first.titlecase(Locale.ENGLISH) + text.drop(1)]?.let { found ->
@@ -141,9 +172,14 @@ object UiText {
         }
 
         private fun sentence(text: String): String? {
+            // Lumen's own sentences are one line with short parts (a game's name, a folder): a longer text or one over
+            // several lines is a game's or a site's own and never one of them (device test 2026-12-15: a description
+            // containing "from" was rebuilt as "{1} kaynağından {0}")
+            if (!mayBeSentence(text)) return null
             val caps = text.any { it.isLetter() } && text == text.uppercase(Locale.ENGLISH)
             for (s in sentences) {
                 val match = s.pattern.matchEntire(text) ?: continue
+                if (match.groupValues.drop(1).any { it.length > MAX_PART }) continue
                 val parts = match.groupValues.drop(1).map(::part)
                 val made = runCatching { String.format(locale, s.format, *parts.toTypedArray()) }.getOrNull() ?: continue
                 return if (caps) made.uppercase(locale) else made
@@ -153,6 +189,7 @@ object UiText {
                 for (s in sentences) {
                     val match = Regex(s.pattern.pattern, setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL)).matchEntire(text) ?: continue
                     val parts = match.groupValues.drop(1)
+                    if (parts.any { it.length > MAX_PART }) continue
                     val made = runCatching { String.format(locale, s.format, *parts.toTypedArray()) }.getOrNull() ?: continue
                     return made.uppercase(locale)
                 }
@@ -160,6 +197,21 @@ object UiText {
             return null
         }
     }
+
+    /** Whether [text] can be one of Lumen's sentences with parts: one line, at most [MAX_SENTENCE] characters. */
+    internal fun mayBeSentence(text: String): Boolean = '\n' !in text && '\r' !in text && text.length <= MAX_SENTENCE
+
+    /** The longest sentence of Lumen's own with its parts filled in; a game's description is far longer. */
+    private const val MAX_SENTENCE = 300
+
+    /** The longest part of one of Lumen's sentences (a game's name, a folder); longer, it is a game's or a site's own text. */
+    private const val MAX_PART = 80
+
+    /** Between joined texts: a middle dot with spaces around it. */
+    private val SEPARATOR = Regex("\\s+·\\s+")
+
+    /** A part starting with a number and this short may be a sentence of its own ("4 days ago"). */
+    private const val MAX_PART_SENTENCE = 40
 
     private const val MAX_SEEN = 4000
 }

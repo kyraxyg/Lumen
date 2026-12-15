@@ -1151,6 +1151,18 @@
     <string name="ui_admin_pin" formatted="false">Yönetici PIN\'i</string>
     <string name="ui_only_games_approved_for_kids_a_daily_pla" formatted="false">Yalnızca çocuk için onaylı oyunlar, günlük oyun süresi ve çıkmak için yöneticinin PIN\'i.</string>
     <string name="ui_also_allowed" formatted="false">Ayrıca izin verilenler</string>
+    <string name="ui_profile_pin" formatted="false">Profil PIN\'i</string>
+    <string name="ui_add" formatted="false">Ekle</string>
+    <string name="ui_iidb_key" formatted="false">iiDB anahtarı</string>
+    <string name="ui_on" formatted="false">Açık</string>
+    <string name="ui_game_this_week" formatted="false">BU HAFTA OYNANAN</string>
+    <string name="ui_games_this_week" formatted="false">BU HAFTA OYNANAN</string>
+    <string name="ui_game_this_month" formatted="false">BU AY OYNANAN</string>
+    <string name="ui_games_this_month" formatted="false">BU AY OYNANAN</string>
+    <string name="ui_games_played" formatted="false">OYNANAN OYUN</string>
+    <string name="ui_your_top_game" formatted="false">EN ÇOK OYNADIĞIN OYUN</string>
+    <string name="ui_played" formatted="false">OYNANDI</string>
+    <string name="ui_of_your_playtime" formatted="false">OYUN SÜRENDEN</string>
     <string name="ui_count_games">%1$s oyun</string>
     <string name="ui_count_systems">%1$s sistem</string>
     <string name="ui_days_days_ago">%1$s gün önce</string>
@@ -1312,4 +1324,10 @@
     <string name="ui_your_unlocks_couldn_t_be_read_error">Açtıkların okunamadı: %1$s</string>
     <string name="ui_tool_label_not_installed">%1$s (yüklü değil)</string>
     <string name="ui_game_title_clustertune_s_own">%1$s: ClusterTune\'un kendi ayarı</string>
+    <string name="ui_card_title_card">%1$s kartı</string>
+    <string name="ui_longest_playhours_sessions_longestmillis">en uzun %1$s</string>
+    <string name="ui_as_much_as_before">%1$s ile aynı</string>
+    <string name="ui_change_more_than_before">%2$s ayından %%%1$s fazla</string>
+    <string name="ui_change_less_than_before">%2$s ayından %%%1$s az</string>
+    <string name="ui_most_in_month_first_title">en çok %1$s</string>
 </resources>

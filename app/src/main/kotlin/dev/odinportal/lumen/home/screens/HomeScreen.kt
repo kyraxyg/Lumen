@@ -1002,7 +1002,9 @@ fun HomeScreen(controller: ShellController, entry: BackStackEntry) {
             }
             action == InputAction.PREV_TAB || action == InputAction.NEXT_TAB -> {
                 if (!isRepeat) {
-                    stepTab(if (action == InputAction.NEXT_TAB) 1 else -1, keepTopFocus = key?.startsWith("tab:") == true)
+                    // the focus stays up on the tabs only when the player put it there: an empty tab leaves it there on its own,
+                    // and every tab after it lost the focus to the hidden tab strip (device test 2026-12-15, L1/R1 past PS2)
+                    stepTab(if (action == InputAction.NEXT_TAB) 1 else -1, keepTopFocus = hasGames && key?.startsWith("tab:") == true)
                 }
                 true
             }

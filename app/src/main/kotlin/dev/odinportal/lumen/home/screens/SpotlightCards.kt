@@ -479,10 +479,10 @@ private fun ShowcaseChip(entry: ShowcaseEntry, modifier: Modifier) {
                 color = colors.onFocus,
             )
             if (entry.title.isNotEmpty()) {
-                LText(entry.title, type.chip.copy(fontSize = scale.sp(18f)), Modifier.padding(start = 8.su), color = Color.White, maxLines = 1)
+                LText(entry.title, type.chip.copy(fontSize = scale.sp(18f)), Modifier.padding(start = 8.su), color = Color.White, maxLines = 1, translate = false)
             }
         } else {
-            LText(entry.title, type.chip, Modifier.widthIn(max = 250.su), color = Color.White, maxLines = 1)
+            LText(entry.title, type.chip, Modifier.widthIn(max = 250.su), color = Color.White, maxLines = 1, translate = false)
             if (entry.sub.isNotEmpty()) {
                 LText(
                     entry.sub,
