@@ -199,22 +199,30 @@ class ShellNavigator(root: Destination = Destination.Home) {
     }
 
     fun back(): Boolean {
-        if (stack.size <= 1) return false
+        if (stack.size <= 1 || gateIndex() == stack.lastIndex) return false
         stack.removeAt(stack.lastIndex)
         current.onTop = true
         return true
     }
 
-    fun popToRoot() {
-        popTo(0)
+    /**
+     * Back to the home: never past the "Who's playing?" asked at start, which only a sign-in leaves ([passGate]). Home
+     * while its PIN pad was up, then B, opened the admin's profile without the PIN (device test 2026-12-15).
+     */
+    fun popToRoot(passGate: Boolean = false) {
+        popTo(0, passGate)
     }
 
     fun rememberFocus(entry: BackStackEntry, key: String) {
         entry.focusKey = key
     }
 
-    private fun popTo(index: Int) {
-        while (stack.lastIndex > index) stack.removeAt(stack.lastIndex)
+    /** The "Who's playing?" asked at start, while it is up: nothing pops it but a sign-in. */
+    private fun gateIndex(): Int = stack.indexOfFirst { (it.destination as? Destination.Who)?.atStart == true }
+
+    private fun popTo(index: Int, passGate: Boolean = false) {
+        val floor = if (passGate) index else maxOf(index, gateIndex())
+        while (stack.lastIndex > floor) stack.removeAt(stack.lastIndex)
         current.onTop = true
     }
 

@@ -105,4 +105,21 @@ class ShellNavigatorTest {
         navigator.back()
         assertEquals(true, home.onTop)
     }
+
+    /** Device test, 2026-12-15: Home on the PIN pad of "Who's playing?", then B, opened the admin's profile without its PIN. */
+    @Test
+    fun whosPlayingAtStartIsLeftOnlyBySigningIn() {
+        val navigator = ShellNavigator()
+        navigator.navigate(Destination.Who(atStart = true))
+        navigator.navigate(Destination.ProfileEdit(null))
+
+        navigator.popToRoot()
+        assertEquals(Destination.Who(atStart = true), navigator.current.destination)
+        assertFalse(navigator.back())
+        navigator.navigate(Destination.Home)
+        assertEquals(Destination.Who(atStart = true), navigator.current.destination)
+
+        navigator.popToRoot(passGate = true)
+        assertEquals(Destination.Home, navigator.current.destination)
+    }
 }

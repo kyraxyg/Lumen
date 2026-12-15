@@ -57,6 +57,30 @@ class UiTextTest {
         assertEquals("Game options", UiText.tr("Game options"))
     }
 
+    /**
+     * Device test, 2026-12-15: Mario Kart World's description, which has "from" in it, was matched as "%1${'$'}s from %2${'$'}s"
+     * and rebuilt as "{1} kaynağından {0}". A long or multi-line text is a game's own and never one of Lumen's sentences.
+     */
+    @Test
+    @Config(qualifiers = "tr")
+    fun aDescriptionIsNeverReadAsOneOfLumensSentences() {
+        UiText.install(ApplicationProvider.getApplicationContext())
+        val description = "Race across a vast connected world in Mario Kart World. Drivers from across the Mushroom Kingdom " +
+            "join the grand prix, and tracks flow from one into the next over land, sea and sky. Knockout Tour takes " +
+            "twenty-four racers from start to finish line in one long rally."
+        assertEquals(description, UiText.tr(description))
+        assertEquals("First line from here\nsecond", UiText.tr("First line from here\nsecond"))
+        // Lumen's own sentence is still translated
+        assertEquals("iiDB'den kapak seç", UiText.tr("Choose cover from iiDB"))
+    }
+
+    @Test
+    fun onlyShortSingleLineTextsCanBeSentences() {
+        assertEquals(true, UiText.mayBeSentence("Cover from SteamGridDB"))
+        assertEquals(false, UiText.mayBeSentence("a\nb from c"))
+        assertEquals(false, UiText.mayBeSentence("x".repeat(301)))
+    }
+
     @Test
     fun aSentencesPartsBecomeGroups() {
         assertEquals("Yakuza 0", UiText.sentencePattern("Remove %1\$s?")!!.matchEntire("Remove Yakuza 0?")!!.groupValues[1])

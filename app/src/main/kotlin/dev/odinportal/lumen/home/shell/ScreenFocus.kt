@@ -51,6 +51,10 @@ class ScreenFocus(private val entry: BackStackEntry, private val onMoved: () -> 
         if (requesters[key] === requester) {
             requesters.remove(key)
             activators.remove(key)
+            // the focused element is gone (its game hidden, say): nothing has the focus now, so the next press brings it
+            // back to the screen. Left set, every key went to an element no longer there and only a touch got out
+            // (device test 2026-12-15)
+            if (focusedKey == key) focusedKey = null
         }
     }
 

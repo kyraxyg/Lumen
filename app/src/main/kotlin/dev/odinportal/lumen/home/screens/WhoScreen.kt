@@ -115,7 +115,7 @@ fun WhoScreen(controller: ShellController, entry: BackStackEntry, atStart: Boole
                             val started = System.currentTimeMillis()
                             manager.switchTo(profile.id)
                             delay((SIGN_IN_LEAVE_MILLIS - (System.currentTimeMillis() - started)).coerceAtLeast(0L))
-                            controller.navigator.popToRoot()
+                            controller.navigator.popToRoot(passGate = true)
                         }
                     }
                     // a profile with a PIN (the admin's is the parent's) asks for it, at start too; leaving a kids' profile needs one

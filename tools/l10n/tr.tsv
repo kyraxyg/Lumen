@@ -1310,3 +1310,63 @@ Set PIN	PIN belirle
 Admin PIN	Yönetici PIN'i
 Only games approved for kids, a daily play time, and the admin's PIN to leave.	Yalnızca çocuk için onaylı oyunlar, günlük oyun süresi ve çıkmak için yöneticinin PIN'i.
 Also allowed	Ayrıca izin verilenler
+Profile PIN	Profil PIN'i
+Add	Ekle
+iiDB key	iiDB anahtarı
+On	Açık
+${card.title} card	{0} kartı
+GAME THIS WEEK	BU HAFTA OYNANAN
+GAMES THIS WEEK	BU HAFTA OYNANAN
+GAME THIS MONTH	BU AY OYNANAN
+GAMES THIS MONTH	BU AY OYNANAN
+GAMES PLAYED	OYNANAN OYUN
+YOUR TOP GAME	EN ÇOK OYNADIĞIN OYUN
+#${rank + 1} MOST PLAYED	EN ÇOK OYNANAN {0}.
+PLAYED	OYNANDI
+OF YOUR PLAYTIME	OYUN SÜRENDEN
+longest ${playHours(sessions.longestMillis)}	en uzun {0}
+as much as $before	{0} ile aynı
+$change% more than $before	{1} ayından %{0} fazla
+$change% less than $before	{1} ayından %{0} az
+most in ${month.first().title}	en çok {0}
+h (hours)	sa
+m (minutes)	dk
+NOW PLAYING	ŞİMDİ OYNANIYOR
+#$n of ${order.size}	{1} oyundan {0}.
+ALL PLAYTIME	TÜM OYUN SÜRESİ
+Latest from 1 source: ${all.first().title}	1 kaynaktan en yeni: {0}
+Latest from $sources sources: ${all.first().title}	{0} kaynaktan en yeni: {1}
+Sunshine or Apollo	Sunshine veya Apollo
+Keeps your achievements up to date. Your game details must be public on Steam.	Başarımlarını güncel tutar. Steam'de oyun ayrıntıların herkese açık olmalı.
+Action	Aksiyon
+Adventure	Macera
+Card & Board Game	Kart ve masa oyunu
+Fighting	Dövüş
+Hack and slash/Beat 'em up	Kes-biç / Dövüş
+Indie	Bağımsız
+Platform	Platform
+Point-and-click	Tıkla ve oyna
+Puzzle	Bulmaca
+Quiz/Trivia	Bilgi yarışması
+Racing	Yarış
+Real Time Strategy	Gerçek zamanlı strateji
+Role-playing	Rol yapma
+Role-playing (RPG)	Rol yapma (RPG)
+Shooter	Nişancı
+Simulator	Simülasyon
+Simulation	Simülasyon
+Sport	Spor
+Sports	Spor
+Strategy	Strateji
+Tactical	Taktik
+Turn-based strategy	Sıra tabanlı strateji
+Turn Based Strategy	Sıra tabanlı strateji
+Visual Novel	Görsel roman
+Casual	Gündelik
+Family	Aile
+Party	Parti
+Educational	Eğitici
+Horror	Korku
+Open world	Açık dünya
+Sandbox	Sandbox
+Survival	Hayatta kalma

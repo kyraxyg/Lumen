@@ -460,7 +460,7 @@ private fun CaptureTile(store: CaptureStore, capture: Capture, focused: Boolean,
             if (capture.isVideo) {
                 Canvas(Modifier.padding(end = (7f * k).su).size((14f * k).su, (11f * k).su)) { drawFilm(colors.inkAt(0.8f)) }
             }
-            LText(capture.game, type.label.copy(fontSize = scale.sp(15f * k)), Modifier.widthIn(max = ((TILE_W - 90f) * k).su), color = colors.ink)
+            LText(capture.game, type.label.copy(fontSize = scale.sp(15f * k)), Modifier.widthIn(max = ((TILE_W - 90f) * k).su), color = colors.ink, translate = false)
             LText("  " + captureAgo(capture.takenAt), type.label.copy(fontSize = scale.sp(14f * k)), color = colors.ink60)
         }
     }
@@ -656,6 +656,7 @@ private fun CaptureViewerContent(store: CaptureStore, capture: Capture, open: In
                     type.headline.copy(fontSize = scale.sp(30f * k), fontWeight = FontWeight.SemiBold),
                     Modifier.widthIn(max = (1200f * k).su),
                     color = Color.White,
+                    translate = false,
                 )
                 LText(if (capture.isVideo && viewer.failed) "This clip can't be played here." else captureDate(capture.takenAt), type.label.copy(fontSize = scale.sp(17f * k)), Modifier.padding(start = 1.su, top = (4f * k).su), color = Color.White.copy(alpha = 0.7f))
             }

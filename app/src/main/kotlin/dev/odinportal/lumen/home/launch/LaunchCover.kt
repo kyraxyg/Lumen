@@ -194,6 +194,7 @@ fun LaunchCover(
                 maxLines = 3,
                 color = Color.White,
                 textAlign = TextAlign.Center,
+                translate = false,
             )
         }
         if (logo != null) {

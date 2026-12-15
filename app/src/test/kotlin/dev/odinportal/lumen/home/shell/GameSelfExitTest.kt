@@ -112,6 +112,21 @@ class GameSelfExitTest {
         assertEquals(listOf("lumenResumed running=g1"), shell.sessionTracker.calls)
     }
 
+    /** Device test, 2026-12-15: the game ended in the background while Lumen was in front, and Now playing stayed. */
+    @Test
+    fun aGameEndedInTheBackgroundLeavesNowPlayingWithoutShizuku() {
+        launch()
+        back(home = true)
+        idle(2_000)
+        assertEquals("g1", controller.runningGameId)
+
+        // force-stopped (or its process died) while Lumen is in front; no privileged backend to look
+        shell.processes.running["pkg.one"] = false
+        idle(6_000)
+
+        assertNull(controller.runningGameId)
+    }
+
     @Test
     fun doubleHomeOrGuideKeepsNowPlaying() {
         launch()

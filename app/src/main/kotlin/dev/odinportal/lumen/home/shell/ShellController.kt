@@ -176,7 +176,7 @@ class ShellDependencies(
 /** The Steam sign-in reminder's line: "Sign in by 3 Jun". */
 internal fun steamSignInByNotice(atMillis: Long, zone: java.time.ZoneId = java.time.ZoneId.systemDefault()): String {
     val date = java.time.Instant.ofEpochMilli(atMillis).atZone(zone).toLocalDate()
-    return "Sign in by " + java.time.format.DateTimeFormatter.ofPattern("d MMM", java.util.Locale.ENGLISH).format(date)
+    return "Sign in by " + java.time.format.DateTimeFormatter.ofPattern("d MMM", dev.odinportal.lumen.home.ui.UiText.locale ?: java.util.Locale.ENGLISH).format(date)
 }
 
 /** A hint shown in the hint bar: a glyph for [action] and its label. */
@@ -1687,7 +1687,7 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
             trailers.setResumed(lumenInFront)
         }
         if (deps.closer.canClose()) {
-            deps.closer.close(view, pkg, closed)
+            closeAndCheck(view, pkg, CLOSE_TRIES, closed)
             return
         }
         closingGame = view
@@ -1698,6 +1698,38 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
             val stillOpen = deps.processes.isRunning(pkg, runningSince) == true
             closingGame = null
             closed(!stillOpen)
+        }
+    }
+
+    /**
+     * The closer's Force stop, checked: the game counts as closed only once Android marks it stopped. Pressing the button
+     * can miss (App info still loading, the confirmation not taken), and the closer then said done while the emulator kept
+     * running (device test 2026-12-15: "Session ended", PPSSPP still open, 1 in 4). A miss is tried again, then reported.
+     * Where Lumen can't read the stopped state, the closer's own word stands.
+     */
+    private fun closeAndCheck(view: GameView, pkg: String, triesLeft: Int, closed: (Boolean) -> Unit) {
+        deps.closer.close(view, pkg) { ok ->
+            deps.scope.launch {
+                var stopped = deps.processes.isForceStopped(pkg)
+                var waited = 0L
+                // Settings ends the app just after the confirmation: a moment for the state to land
+                while (stopped == false && waited < CLOSE_CHECK_MILLIS) {
+                    delay(CLOSE_CHECK_STEP_MILLIS)
+                    waited += CLOSE_CHECK_STEP_MILLIS
+                    stopped = deps.processes.isForceStopped(pkg)
+                }
+                when {
+                    stopped == true -> closed(true)
+                    stopped == false && triesLeft > 1 -> {
+                        Log.i(TAG, "$pkg still running after Close game (closer said $ok): trying again")
+                        // the closing screen fades out first; the closer takes one game at a time
+                        delay(CLOSE_RETRY_MILLIS)
+                        closeAndCheck(view, pkg, triesLeft - 1, closed)
+                    }
+                    stopped == false -> closed(false)
+                    else -> closed(ok)
+                }
+            }
         }
     }
 
@@ -1992,12 +2024,23 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
         return open
     }
 
-    /** A privileged look only: the game is forgotten when a backend sees it ended, never on a guess. */
-    private suspend fun lookAgain(): GoneGame? {
+    /**
+     * The game is forgotten when a backend sees it ended, never on a guess. With [androidsWord], where no backend can look,
+     * also when Android has proof it is gone ([GameProcesses.isRunning] false: force-stopped, or its process died on
+     * screen); without it "Now playing" stayed over the home after the game was ended in the background (device test
+     * 2026-12-15, Lumen without Shizuku).
+     */
+    private suspend fun lookAgain(androidsWord: Boolean = false): GoneGame? {
         val id = runningGameId ?: return null
         val pkg = runningPackage ?: return null
         val seen = privilegedLook(pkg)
-        if (runningGameId != id || seen != false) return null
+        if (runningGameId != id) return null
+        if (seen == null && androidsWord) {
+            if (deps.processes.isRunning(pkg, runningSince) != false || runningGameId != id) return null
+            Log.i(TAG, "$pkg ended: Android says it is gone after ${deps.processes.now() - runningSince} ms")
+            return forgetRunningGame(quickExitNotice = false)
+        }
+        if (seen != false) return null
         Log.i(TAG, "$pkg ended: privileged look $lastRunState after ${deps.processes.now() - runningSince} ms")
         return forgetRunningGame(quickExitNotice = GameExit.failedToStart(lastRunState, null))
     }
@@ -2047,7 +2090,8 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
 
     /**
      * While Lumen is in front with a game marked running: looked at again a moment after Lumen came back (with Android's
-     * evidence: its last event can come late), then every [RUNNING_LOOK_EVERY_MILLIS] by the privileged backend alone.
+     * evidence: its last event can come late), then every [RUNNING_LOOK_EVERY_MILLIS] by the privileged backend, or
+     * Android's proof that it is gone where no backend can look.
      * Stops when Lumen leaves the front or no game is running.
      */
     private fun watchRunningGame() {
@@ -2059,7 +2103,7 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
                 val id = runningGameId ?: return@launch
                 delay(if (first) RUNNING_RECHECK_MILLIS else RUNNING_LOOK_EVERY_MILLIS)
                 if (runningGameId != id || !lumenInFront) continue
-                val gone = if (first) lookAtRunningGame() else lookAgain()
+                val gone = if (first) lookAtRunningGame() else lookAgain(androidsWord = true)
                 first = false
                 if (gone != null) reportEnded(listOfNotNull(deps.sessionTracker.onGameEnded(gone.id, deps.processes.now())), gone)
             }
@@ -3291,6 +3335,12 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
         /** Selene's closing screen: up at least this long, then it fades once the game is gone. */
         private const val CLOSING_MIN_MILLIS = 900L
         private const val CLOSING_SETTLE_MILLIS = 650L
+
+        /** Close game's Force stop: tries before the game is reported still open, and how long each is checked. */
+        private const val CLOSE_TRIES = 2
+        private const val CLOSE_CHECK_MILLIS = 1_500L
+        private const val CLOSE_CHECK_STEP_MILLIS = 250L
+        private const val CLOSE_RETRY_MILLIS = 700L
 
         /** The game's last activity event can land a moment after Lumen is back: looked at again after this. */
         private const val RUNNING_RECHECK_MILLIS = 1_500L

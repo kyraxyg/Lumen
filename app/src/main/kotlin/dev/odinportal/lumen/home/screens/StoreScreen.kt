@@ -764,6 +764,7 @@ internal fun StoreCard(item: StoreItem, sizeSu: Float, focused: Boolean, k: Floa
                 Modifier.align(Alignment.Center).padding((20f * k).su),
                 maxLines = 3,
                 textAlign = TextAlign.Center,
+                translate = false,
             )
         }
         Column(
@@ -781,7 +782,7 @@ internal fun StoreCard(item: StoreItem, sizeSu: Float, focused: Boolean, k: Floa
                 exit = fadeOut(tween(CAPTION_MILLIS, easing = LumenEasing.CubicOut)) +
                     shrinkVertically(tween(CAPTION_MILLIS, easing = LumenEasing.CubicOut), shrinkTowards = Alignment.Bottom),
             ) {
-                LText(item.title, type.bodyStrong.copy(fontSize = scale.sp((if (small) 19f else 22f) * k)), Modifier.padding(bottom = (6f * k).su), color = Color.White)
+                LText(item.title, type.bodyStrong.copy(fontSize = scale.sp((if (small) 19f else 22f) * k)), Modifier.padding(bottom = (6f * k).su), color = Color.White, translate = false)
             }
             val label = if (item.free) "Free" else item.price ?: item.note
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -825,7 +826,7 @@ private fun StoreBanner(catalog: StoreCatalog, item: StoreItem, widthSu: Float, 
                 StoreMark(item.storeName, colors.accentInk, Modifier.padding(end = (9f * k).su).size((18f * k).su))
                 LText(item.storeName.uppercase(), type.microCaps.copy(fontSize = scale.sp(15f * k), fontWeight = FontWeight.SemiBold), color = colors.accentInk)
             }
-            LText(item.title, type.headline.copy(fontSize = scale.sp(46f * k)), Modifier.padding(top = (6f * k).su), maxLines = 2, color = Color.White)
+            LText(item.title, type.headline.copy(fontSize = scale.sp(46f * k)), Modifier.padding(top = (6f * k).su), maxLines = 2, color = Color.White, translate = false)
             StorePriceLine(item, k, Modifier.padding(top = (14f * k).su), big = false)
         }
     }

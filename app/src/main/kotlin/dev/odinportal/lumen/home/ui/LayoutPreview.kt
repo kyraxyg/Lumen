@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -42,12 +43,27 @@ fun HomeLayoutPreview(mode: HomeMode, modifier: Modifier = Modifier) {
             Crossfade(mode, label = "layoutPreview") { shown ->
                 // the layout as it last looked on this device; its sketch until it has been used
                 val picture = LayoutSnapshots.rememberPicture(shown)
-                if (picture != null) {
+                if (picture != null) Box(Modifier.fillMaxSize()) {
                     androidx.compose.foundation.Image(
                         picture,
                         contentDescription = null,
                         modifier = Modifier.fillMaxSize().background(Color.Black),
                         contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                    )
+                    // the picture's own button hints sit where Settings' are: hidden, so the two never overlap (device
+                    // test 2026-12-15)
+                    Box(
+                        Modifier
+                            .align(androidx.compose.ui.Alignment.BottomCenter)
+                            .fillMaxWidth()
+                            .height((dev.odinportal.lumen.home.theme.LumenSpacing.HINT_BAR_HEIGHT + HINT_COVER_FADE_SU).su)
+                            .background(
+                                Brush.verticalGradient(
+                                    0f to Color.Transparent,
+                                    HINT_COVER_FADE_SU / (dev.odinportal.lumen.home.theme.LumenSpacing.HINT_BAR_HEIGHT + HINT_COVER_FADE_SU) to Color.Black,
+                                    1f to Color.Black,
+                                ),
+                            ),
                     )
                 } else {
                     val ink = colors.ink
@@ -158,3 +174,6 @@ private fun DrawScope.sketch(mode: HomeMode, ink: Color) {
 }
 
 private const val PREVIEW_W_SU = 760f
+
+/** Above the hidden hint bar, the picture fades out over this much. */
+private const val HINT_COVER_FADE_SU = 40f

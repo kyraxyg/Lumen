@@ -801,7 +801,7 @@ class AndroidGameProcesses(
         GameAlive.decide(forceStopped = isForceStopped(packageName)) { usageAccess.isStillOpen(packageName, launchedAtMillis, now()) }
 
     /** Android's stopped state: set by a force stop (Settings, Close game, recents' app info) until the app starts again. */
-    private fun isForceStopped(packageName: String): Boolean? = try {
+    override fun isForceStopped(packageName: String): Boolean? = try {
         context.packageManager.getApplicationInfo(packageName, 0).flags and android.content.pm.ApplicationInfo.FLAG_STOPPED != 0
     } catch (_: android.content.pm.PackageManager.NameNotFoundException) {
         // not visible to Lumen (or uninstalled): no evidence either way

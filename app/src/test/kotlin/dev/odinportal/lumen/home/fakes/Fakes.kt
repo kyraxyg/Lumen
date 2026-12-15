@@ -817,6 +817,7 @@ class FakeShell(
     captureStore: dev.odinportal.lumen.home.media.CaptureStore = dev.odinportal.lumen.home.media.NoCaptures,
     avatars: dev.odinportal.lumen.home.shell.AvatarPictures = dev.odinportal.lumen.home.shell.NoAvatarPictures,
     val processes: FakeGameProcesses = FakeGameProcesses(),
+    closer: dev.odinportal.lumen.home.shell.GameCloserPort = dev.odinportal.lumen.home.shell.NoGameCloser,
     val gamePause: FakeGamePause = FakeGamePause(),
     val sessionTracker: FakeSessionTracker = FakeSessionTracker(),
     val frontSignals: FakeFrontSignals = FakeFrontSignals(),
@@ -873,6 +874,7 @@ class FakeShell(
         captureStore = captureStore,
         avatars = avatars,
         processes = processes,
+        closer = closer,
         gamePause = gamePause,
         sessionTracker = sessionTracker,
         frontSignals = frontSignals,
@@ -909,6 +911,10 @@ class FakeGameProcesses(var clock: Long = 1_000_000L) : dev.odinportal.lumen.hom
     override fun now(): Long = clock
     override fun isRunning(packageName: String, launchedAtMillis: Long): Boolean? = running[packageName]
     override fun close(packageName: String): Boolean = true
+
+    /** Each package's stopped state (a Force stop sets it); absent: Lumen can't see it. */
+    val forceStopped = mutableMapOf<String, Boolean?>()
+    override fun isForceStopped(packageName: String): Boolean? = forceStopped[packageName]
 
     /** What a privileged backend sees of each package; absent: no backend can look. */
     val runStates = mutableMapOf<String, dev.odinportal.lumen.privileged.PackageRunState?>()

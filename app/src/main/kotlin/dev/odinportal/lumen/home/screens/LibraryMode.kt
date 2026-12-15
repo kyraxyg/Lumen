@@ -398,7 +398,7 @@ private fun LibraryInfo(
             // block is short of room (larger text: Android's font size or Text size), so the figures below stay whole
             Box(Modifier.weight(1f, fill = false).height(logoSlot.su), contentAlignment = Alignment.BottomStart) {
                 val title = @Composable {
-                    LText(shown.title, type.heroName.forLogoFallback(shown.entry.source), Modifier.testTag(LIBRARY_NAME_TAG).wrapContentHeight(Alignment.Bottom, unbounded = true), maxLines = 2)
+                    LText(shown.title, type.heroName.forLogoFallback(shown.entry.source), Modifier.testTag(LIBRARY_NAME_TAG).wrapContentHeight(Alignment.Bottom, unbounded = true), maxLines = 2, translate = false)
                 }
                 if (logo != null) {
                     dev.odinportal.lumen.home.ui.GameLogo(
