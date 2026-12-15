@@ -1,12 +1,12 @@
 name: Pre-release
 
-# A pre-release of a beta version from a working branch: when app/build.gradle.kts's versionName has a suffix
-# (2.2.0-beta.1) and no release has that tag yet, the debug APK is built and published as a GitHub pre-release
+# A pre-release of a beta version from main: when app/build.gradle.kts's versionName has a suffix
+# (2.2.0-beta.1, or this edition's 2.1.1+odin.1 on top of upstream 2.1.1) and no release has that tag yet, the debug APK is built and published as a GitHub pre-release
 # v<versionName> on the pushed commit, with that version's CHANGELOG section as its notes. Plain versions (2.2.0)
 # are left to a normal release. Actions > Pre-release > Run workflow runs it by hand too.
 on:
   push:
-    branches: ['claude/**']
+    branches: ['main']
     paths: ['app/build.gradle.kts', '.github/workflows/prerelease.yml']
   workflow_dispatch:
 
@@ -32,7 +32,7 @@ jobs:
         run: |
           version=$(sed -n 's/^ *versionName = "\(.*\)"/\1/p' app/build.gradle.kts | head -1)
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          if [[ "$version" != *-* ]]; then
+          if [[ "$version" != *-* && "$version" != *+* ]]; then
             echo "$version is not a pre-release version: nothing to do"
             echo "skip=true" >> "$GITHUB_OUTPUT"
           elif gh release view "v$version" >/dev/null 2>&1; then
@@ -65,4 +65,4 @@ jobs:
           awk -v head="## $VERSION" '$0 == head {on=1; next} on && /^## / {exit} on {print}' CHANGELOG.md > notes.md
           cp app/build/outputs/apk/debug/*.apk "Lumen-$VERSION.apk"
           gh release create "v$VERSION" "Lumen-$VERSION.apk" \
-            --prerelease --target "$GITHUB_SHA" --title "Lumen $VERSION" --notes-file notes.md
+            --prerelease --target "$GITHUB_SHA" --title "Lumen $VERSION (beta)" --notes-file notes.md

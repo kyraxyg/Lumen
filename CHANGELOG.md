@@ -1,15 +1,30 @@
 # Changelog
 
-## Unreleased
+## 2.1.1+odin.1
 
-- **Thermal management tool.** Settings > System > Thermal management tool: PULSE or ClusterTune. With ClusterTune,
-  Game options > Performance in ClusterTune picks a ClusterTune profile for any game, ROMs too: when Lumen starts it,
-  the app it runs in (the game, its emulator or PC runner) gets that profile, and gets its own back when you are in
-  Lumen again, so games in one emulator each have theirs. Lumen's profile (Settings > System) is the one ClusterTune
-  applies while Lumen is on screen. ClusterTune asks you once to allow Lumen. The quick panel's CPU and GPU row opens
-  the tool chosen.
-- **Fixed:** after a game or another app changed the screen, Lumen could show English while Settings said Türkçe. The
-  texts now follow the language Android keeps for Lumen, not the app's resources.
+The first pre-release of Lumen, Odin edition: everything in Lumen 2.1.1, plus all of this.
+
+- **Six languages.** Lumen now speaks English, Türkçe, Italiano, Español, Français and Deutsch. Choose in Settings >
+  System > Language, or let Lumen follow your device. Dates, play times and genres speak your language too, and your
+  choice stays put even after a game changes the screen.
+- **Pick your performance companion.** Settings > System > Thermal management tool lets you choose PULSE or ClusterTune.
+- **Automatic game profiles with ClusterTune.** Give any game its own CPU, GPU and fan profile, ROMs and PC games
+  included. Press Play and the game gets its profile; return to Lumen and everything goes back as it was, so every game
+  in the same emulator keeps its own. Lumen has a profile of its own for while you browse.
+- **Profiles for the whole family.** Each player can protect their profile with a PIN. The first profile is the admin;
+  kids' profiles see only games approved for kids, with a daily play time limit and the admin's PIN to leave. Kids'
+  lists, Activity and suggestions show only their games, and Who's playing never lets anyone skip a PIN.
+- **Art for your ROMs from iiDB.** Add your iiDB key for box art, backgrounds and logos from iiSU's game database, and
+  choose any picture yourself from Game options, with a quick search for another name.
+- **Lemon and Lemon Nightly** for Switch, next to Eden and Eden Nightly, and a clear one-tap list to pick the emulator.
+- **Close game, for real.** Lumen checks that the game has really stopped and tries again if needed; Now Playing clears
+  itself as soon as a game is gone.
+- **Smoother controller play.** Focus no longer gets lost when you move fast or a game is hidden, held directions stop
+  before they run into a menu, and L1 / R1 skip empty tabs.
+- **Cleaner game pages.** Game names, descriptions, news and achievements always show exactly as written.
+- **From upstream:** Lumen 2.1.1 (asks before replacing an open GameNative game), artwork now saves for shortcuts and
+  ROMs with very long names, and Shizuku pause and resume no longer gets stuck.
+- Plus a refreshed look in light themes, a tidier Activity page and many small fixes.
 
 ## 2.2.0-beta.1
 

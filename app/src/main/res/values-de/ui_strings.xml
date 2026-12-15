@@ -1151,6 +1151,56 @@
     <string name="ui_admin_pin" formatted="false">Admin-PIN</string>
     <string name="ui_only_games_approved_for_kids_a_daily_pla" formatted="false">Nur für Kinder freigegebene Spiele, eine tägliche Spielzeit und die Admin-PIN zum Verlassen.</string>
     <string name="ui_also_allowed" formatted="false">Auch erlaubt</string>
+    <string name="ui_profile_pin" formatted="false">Profil-PIN</string>
+    <string name="ui_add" formatted="false">Hinzufügen</string>
+    <string name="ui_iidb_key" formatted="false">iiDB-Schlüssel</string>
+    <string name="ui_on" formatted="false">An</string>
+    <string name="ui_game_this_week" formatted="false">SPIEL DIESE WOCHE</string>
+    <string name="ui_games_this_week" formatted="false">SPIELE DIESE WOCHE</string>
+    <string name="ui_game_this_month" formatted="false">SPIEL DIESEN MONAT</string>
+    <string name="ui_games_this_month" formatted="false">SPIELE DIESEN MONAT</string>
+    <string name="ui_games_played" formatted="false">GESPIELTE SPIELE</string>
+    <string name="ui_your_top_game" formatted="false">DEIN TOP-SPIEL</string>
+    <string name="ui_played" formatted="false">GESPIELT</string>
+    <string name="ui_of_your_playtime" formatted="false">DEINER SPIELZEIT</string>
+    <string name="ui_h_hours" formatted="false">Std.</string>
+    <string name="ui_m_minutes" formatted="false">Min.</string>
+    <string name="ui_now_playing" formatted="false">LÄUFT GERADE</string>
+    <string name="ui_all_playtime" formatted="false">GESAMTE SPIELZEIT</string>
+    <string name="ui_sunshine_or_apollo" formatted="false">Sunshine oder Apollo</string>
+    <string name="ui_keeps_your_achievements_up_to_date_your_" formatted="false">Hält deine Erfolge aktuell. Deine Spieldetails müssen auf Steam öffentlich sein.</string>
+    <string name="ui_action" formatted="false">Action</string>
+    <string name="ui_adventure" formatted="false">Abenteuer</string>
+    <string name="ui_card_board_game" formatted="false">Karten- und Brettspiel</string>
+    <string name="ui_fighting" formatted="false">Kampfspiel</string>
+    <string name="ui_hack_and_slash_beat_em_up" formatted="false">Hack and Slash/Beat \'em up</string>
+    <string name="ui_indie" formatted="false">Indie</string>
+    <string name="ui_platform" formatted="false">Plattformer</string>
+    <string name="ui_point_and_click" formatted="false">Point-and-Click</string>
+    <string name="ui_puzzle" formatted="false">Rätsel</string>
+    <string name="ui_quiz_trivia" formatted="false">Quiz</string>
+    <string name="ui_racing" formatted="false">Rennspiel</string>
+    <string name="ui_real_time_strategy" formatted="false">Echtzeitstrategie</string>
+    <string name="ui_role_playing" formatted="false">Rollenspiel</string>
+    <string name="ui_role_playing_rpg" formatted="false">Rollenspiel (RPG)</string>
+    <string name="ui_shooter" formatted="false">Shooter</string>
+    <string name="ui_simulator" formatted="false">Simulator</string>
+    <string name="ui_simulation" formatted="false">Simulation</string>
+    <string name="ui_sport" formatted="false">Sport</string>
+    <string name="ui_sports" formatted="false">Sport</string>
+    <string name="ui_strategy" formatted="false">Strategie</string>
+    <string name="ui_tactical" formatted="false">Taktik</string>
+    <string name="ui_turn_based_strategy" formatted="false">Rundenbasierte Strategie</string>
+    <string name="ui_turn_based_strategy_2" formatted="false">Rundenbasierte Strategie</string>
+    <string name="ui_visual_novel" formatted="false">Visual Novel</string>
+    <string name="ui_casual" formatted="false">Casual</string>
+    <string name="ui_family" formatted="false">Familie</string>
+    <string name="ui_party" formatted="false">Party</string>
+    <string name="ui_educational" formatted="false">Lernspiel</string>
+    <string name="ui_horror" formatted="false">Horror</string>
+    <string name="ui_open_world" formatted="false">Open World</string>
+    <string name="ui_sandbox" formatted="false">Sandbox</string>
+    <string name="ui_survival" formatted="false">Survival</string>
     <string name="ui_count_games">%1$s Spiele</string>
     <string name="ui_count_systems">%1$s Systeme</string>
     <string name="ui_days_days_ago">vor %1$s Tagen</string>
@@ -1312,4 +1362,12 @@
     <string name="ui_your_unlocks_couldn_t_be_read_error">Deine Freischaltungen konnten nicht gelesen werden: %1$s</string>
     <string name="ui_tool_label_not_installed">%1$s (nicht installiert)</string>
     <string name="ui_game_title_clustertune_s_own">%1$s: von ClusterTune</string>
+    <string name="ui_card_title_card">%1$s-Karte</string>
+    <string name="ui_longest_playhours_sessions_longestmillis">längste %1$s</string>
+    <string name="ui_as_much_as_before">so viel wie im %1$s</string>
+    <string name="ui_change_more_than_before">%1$s %% mehr als im %2$s</string>
+    <string name="ui_change_less_than_before">%1$s %% weniger als im %2$s</string>
+    <string name="ui_most_in_month_first_title">am meisten %1$s</string>
+    <string name="ui_latest_from_1_source_all_first_title">Neuestes aus 1 Quelle: %1$s</string>
+    <string name="ui_latest_from_sources_sources_all_first_ti">Neuestes aus %1$s Quellen: %2$s</string>
 </resources>
