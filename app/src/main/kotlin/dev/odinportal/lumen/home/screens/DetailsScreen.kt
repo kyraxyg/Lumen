@@ -146,10 +146,13 @@ internal fun detailsStats(game: GameView, sourcePackage: String?, compat: dev.od
 @Composable
 fun DetailsScreen(controller: ShellController, entry: BackStackEntry, gameId: String) {
     val deps = controller.deps
-    val games by deps.library.games.collectAsStateWithLifecycle()
+    val allGames by deps.library.games.collectAsStateWithLifecycle()
+    // a kids' profile sees only the games it is allowed, in More like this too (device test 2026-12-15)
+    val kids = controller.profiles.activeKids
+    val games = remember(allGames, kids) { dev.odinportal.lumen.home.shell.KidsRules.visible(allGames, kids) }
     val hiddenGames by deps.libraryActions.hiddenGames.collectAsStateWithLifecycle()
     val metadata by deps.metadata.all.collectAsStateWithLifecycle()
-    val game by remember(gameId) {
+    val game by remember(gameId, games) {
         derivedStateOf {
             val found = games.firstOrNull { it.id == gameId } ?: hiddenGames.firstOrNull { it.id == gameId }
             found?.let { GameView(it, metadata[gameId]) }

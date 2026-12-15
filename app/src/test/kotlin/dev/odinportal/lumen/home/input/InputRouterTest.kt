@@ -310,6 +310,19 @@ class InputRouterTest {
     }
 
     @Test
+    fun aHeldDirectionStopsAtXForDetails() = runTest {
+        val events = mutableListOf<Event>()
+        val router = router(events = events)
+        router.onKeyDown(KeyEvent.KEYCODE_DPAD_DOWN)
+        router.onKeyDown(KeyEvent.KEYCODE_BUTTON_X)
+        events.clear()
+        advanceTimeBy(1_000)
+        runCurrent()
+        assertTrue("the held Down scrolls the details: $events", events.isEmpty())
+        router.reset()
+    }
+
+    @Test
     fun viewPressedIsOptionsAndHeldIsSearch() = runTest {
         val events = mutableListOf<Event>()
         val router = router(events = events)

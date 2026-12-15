@@ -45,6 +45,21 @@ object UiText {
     /** The language the texts are shown in now; null before [install]. */
     val locale: Locale? get() = shown.value
 
+    /**
+     * A day in the app's language: English as Lumen always wrote it ("Apr 26, 2023", [long]: "April 26, 2023"), any other
+     * language in its own order and month names ("26 Nis 2023"; device test 2026-12-15: dates stayed English).
+     */
+    fun date(day: java.time.LocalDate, long: Boolean = false): String {
+        val shown = locale?.takeIf { it.language != "en" }
+            ?: return day.format(java.time.format.DateTimeFormatter.ofPattern(if (long) "MMMM d, yyyy" else "MMM d, yyyy", Locale.US))
+        val style = if (long) java.time.format.FormatStyle.LONG else java.time.format.FormatStyle.MEDIUM
+        return day.format(java.time.format.DateTimeFormatter.ofLocalizedDate(style).withLocale(shown))
+    }
+
+    /** [millis]'s day in this device's time zone, as [date]. */
+    fun date(millis: Long, long: Boolean = false, zone: java.time.ZoneId = java.time.ZoneId.systemDefault()): String =
+        date(java.time.Instant.ofEpochMilli(millis).atZone(zone).toLocalDate(), long)
+
     /** Back to no translations (tests): every text as the code writes it. */
     internal fun reset() {
         context = null

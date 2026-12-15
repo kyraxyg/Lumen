@@ -90,7 +90,10 @@ private class ActivityRow(val title: String, val about: String?, val games: List
 @Composable
 fun ActivityScreen(controller: ShellController, entry: BackStackEntry) {
     val deps = controller.deps
-    val library by deps.library.games.collectAsStateWithLifecycle()
+    val allGames by deps.library.games.collectAsStateWithLifecycle()
+    // a kids' profile sees only the games it is allowed (device test 2026-12-15: the whole library showed here)
+    val kids = controller.profiles.activeKids
+    val library = remember(allGames, kids) { dev.odinportal.lumen.home.shell.KidsRules.visible(allGames, kids) }
     val metadata by deps.metadata.all.collectAsStateWithLifecycle()
     val games = remember(library, metadata) { oneCopyPerGame(library.map { GameView(it, metadata[it.id]) }) }
     val sessionGame = remember(games) { shownGameIdFor(games) }
@@ -263,7 +266,7 @@ fun ActivityScreen(controller: ShellController, entry: BackStackEntry) {
                     val never = games.count { it.entry.totalPlayMillis == 0L && it.entry.lastPlayedAtMillis == null }
                     ActivityStat("$week", if (week == 1) "GAME THIS WEEK" else "GAMES THIS WEEK", first = true, k = k)
                     ActivityStat("$month", if (month == 1) "GAME THIS MONTH" else "GAMES THIS MONTH", first = false, k = k)
-                    ActivityStat(if (totalMillis < 3_600_000) playHours(totalMillis) else "${totalMillis / 3_600_000} h", "PLAYTIME", first = false, k = k)
+                    ActivityStat(if (totalMillis < 3_600_000) playHours(totalMillis) else "${totalMillis / 3_600_000} " + dev.odinportal.lumen.home.ui.UiText.tr(HOURS_UNIT).let { if (it == HOURS_UNIT) "h" else it }, "PLAYTIME", first = false, k = k)
                     ActivityStat("${played.size}", "GAMES PLAYED", first = false, k = k)
                     ActivityStat("${games.size}", "$installed INSTALLED  ·  $never NEVER PLAYED", first = false, k = k)
                 }
@@ -742,7 +745,7 @@ private fun agoMillis(millis: Long?): String {
         days <= 0 -> "Today"
         days == 1 -> "Yesterday"
         days < 7 -> "$days days ago"
-        else -> java.text.SimpleDateFormat("MMM d, yyyy", Locale.US).format(java.util.Date(millis))
+        else -> dev.odinportal.lumen.home.ui.UiText.date(millis)
     }
 }
 

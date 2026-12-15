@@ -338,7 +338,11 @@ private const val VIEW_HOLD_MILLIS = 500L
  * Buttons that open a menu or a screen over what is shown: a held direction stops at them ([InputRouter.swallowHeld]). Not
  * A or B, which a held direction keeps running through (a list scrolled while A is tapped).
  */
-private val OPENS_OR_LEAVES = setOf(InputAction.MENU, InputAction.SETTINGS, InputAction.OPTIONS, InputAction.SEARCH)
+private val OPENS_OR_LEAVES = setOf(
+    InputAction.MENU, InputAction.SETTINGS, InputAction.OPTIONS, InputAction.SEARCH,
+    // X opens a game's details: Down held into it scrolled them to the bottom (device test 2026-12-15)
+    InputAction.INFO,
+)
 
 /** The buttons with a held meaning, and what holding them does. */
 private val HELD = mapOf(InputAction.OPTIONS to InputAction.SEARCH, InputAction.MENU to InputAction.SETTINGS)

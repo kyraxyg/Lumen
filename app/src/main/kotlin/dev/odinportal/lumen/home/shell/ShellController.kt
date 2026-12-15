@@ -176,7 +176,7 @@ class ShellDependencies(
 /** The Steam sign-in reminder's line: "Sign in by 3 Jun". */
 internal fun steamSignInByNotice(atMillis: Long, zone: java.time.ZoneId = java.time.ZoneId.systemDefault()): String {
     val date = java.time.Instant.ofEpochMilli(atMillis).atZone(zone).toLocalDate()
-    return "Sign in by " + java.time.format.DateTimeFormatter.ofPattern("d MMM", java.util.Locale.ENGLISH).format(date)
+    return "Sign in by " + java.time.format.DateTimeFormatter.ofPattern("d MMM", dev.odinportal.lumen.home.ui.UiText.locale ?: java.util.Locale.ENGLISH).format(date)
 }
 
 /** A hint shown in the hint bar: a glyph for [action] and its label. */

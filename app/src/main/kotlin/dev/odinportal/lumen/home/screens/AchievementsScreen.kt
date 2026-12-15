@@ -930,7 +930,7 @@ private fun DrawScope.drawTrophy(grade: TrophyGrade, tint: Color?) {
 
 internal fun status(item: GameAchievement): String = when {
     item.unlocked && item.unlockedAtSeconds > 0 ->
-        (if (item.hardcore) "Hardcore  ·  " else "Unlocked ") + SimpleDateFormat("MMM d, yyyy", Locale.getDefault()).format(Date(item.unlockedAtSeconds * 1000))
+        (if (item.hardcore) "Hardcore  ·  " else "Unlocked ") + dev.odinportal.lumen.home.ui.UiText.date(item.unlockedAtSeconds * 1000)
     item.unlocked -> if (item.hardcore) "Hardcore" else "Unlocked"
     else -> "Locked"
 }
@@ -949,7 +949,7 @@ internal fun ago(seconds: Long): String {
         days <= 0 -> "Today"
         days == 1 -> "Yesterday"
         days < 7 -> "$days days ago"
-        else -> SimpleDateFormat("MMM d, yyyy", Locale.US).format(Date(seconds * 1000))
+        else -> dev.odinportal.lumen.home.ui.UiText.date(seconds * 1000)
     }
 }
 
