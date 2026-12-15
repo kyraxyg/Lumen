@@ -53,7 +53,7 @@ val SETTINGS_LAYOUT: Map<SettingsGroup, List<SettingsSection>> = linkedMapOf(
     SettingsGroup.ACCOUNTS to listOf(
         SettingsSection("Steam", listOf(SettingsKeys.STEAM_ACCOUNT, SettingsKeys.STEAM_PROFILE_ACCOUNT, SettingsKeys.STEAM_FAMILY, SettingsKeys.STEAM_WEB_API_KEY, SettingsKeys.STEAM_WEB_API_KEY_REMOVE, SettingsKeys.STEAM_AUTO_SYNC, SettingsKeys.STEAM_SIGN_OUT)),
         SettingsSection("RetroAchievements", listOf(SettingsKeys.RA_ACCOUNT, SettingsKeys.RA_SIGN_OUT)),
-        SettingsSection("Profiles", listOf(SettingsKeys.PROFILES, SettingsKeys.PROFILE_EDIT, SettingsKeys.WHO_AT_START)),
+        SettingsSection("Profiles", listOf(SettingsKeys.PROFILES, SettingsKeys.PROFILE_EDIT, SettingsKeys.PROFILE_PIN, SettingsKeys.PROFILE_PIN_REMOVE, SettingsKeys.WHO_AT_START)),
     ),
     SettingsGroup.START_UP to listOf(
         SettingsSection(
@@ -124,7 +124,7 @@ val SETTINGS_LAYOUT: Map<SettingsGroup, List<SettingsSection>> = linkedMapOf(
         SettingsSection("Controls", listOf(SettingsKeys.HINTS_AUTO_HIDE)),
     ),
     SettingsGroup.DOWNLOADS to listOf(
-        SettingsSection("Art", listOf(SettingsKeys.STEAMGRIDDB_KEY, SettingsKeys.STEAMGRIDDB_REMOVE, SettingsKeys.ART_SERVER)),
+        SettingsSection("Art", listOf(SettingsKeys.STEAMGRIDDB_KEY, SettingsKeys.STEAMGRIDDB_REMOVE, SettingsKeys.IIDB_KEY, SettingsKeys.IIDB_REMOVE, SettingsKeys.ART_SERVER)),
         SettingsSection(
             "Downloads",
             listOf(

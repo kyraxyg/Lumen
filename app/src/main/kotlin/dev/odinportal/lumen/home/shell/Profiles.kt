@@ -30,15 +30,35 @@ data class Profile(
     val collections: List<GameCollection> = emptyList(),
     /** A kids' profile's allowed games, daily play time and when it was signed in; null for everyone else. */
     val kids: KidsSettings? = null,
+    /**
+     * Their own 4-digit PIN as a [ParentalPin] hash, asked when someone signs them in; null signs them in at once. The
+     * admin's (the first profile's) PIN is the parent's PIN, kept on its own ([PinStore]), never here.
+     */
+    val pinHash: String? = null,
 )
 
 /** The profiles and who is signed in. */
-data class ProfileBook(val profiles: List<Profile>, val activeId: String?, val askAtStart: Boolean = true) {
+data class ProfileBook(
+    val profiles: List<Profile>,
+    val activeId: String?,
+    val askAtStart: Boolean = true,
+    /** Games marked Approved for kids in their options: every kids' profile sees them. */
+    val kidsApproved: Set<String> = emptySet(),
+) {
     val active: Profile? get() = profiles.firstOrNull { it.id == activeId }
+
+    /** The admin: the first profile. Only they make others kids' profiles; their PIN is the parent's PIN. */
+    val admin: Profile? get() = profiles.firstOrNull()
+
+    fun isAdmin(id: String?): Boolean = id != null && admin?.id == id
+
+    /** Whether [gameId] is approved for kids (a Steam game's copies together). */
+    fun approvesForKids(gameId: String): Boolean = gameId in kidsApproved || kidsApproved.any { GameCollection.sameGame(it, gameId) }
 
     fun toJson(): String = JSONObject()
         .put("active", activeId ?: JSONObject.NULL)
         .put("askAtStart", askAtStart)
+        .put("kidsApproved", JSONArray(kidsApproved.sorted()))
         .put("profiles", JSONArray(profiles.map { p ->
             JSONObject()
                 .put("id", p.id)
@@ -51,6 +71,7 @@ data class ProfileBook(val profiles: List<Profile>, val activeId: String?, val a
                 .put("favourites", JSONArray(p.favourites.sorted()))
                 .put("collections", GameCollection.toJson(p.collections))
                 .apply { p.kids?.let { put("kids", it.toJson()) } }
+                .apply { p.pinHash?.let { put("pin", it) } }
         }))
         .toString()
 
@@ -74,10 +95,17 @@ data class ProfileBook(val profiles: List<Profile>, val activeId: String?, val a
                     avatar = o.optString("avatar").takeIf { it.isNotEmpty() }?.let(::currentBuiltInAvatar),
                     collections = GameCollection.fromJson(o.optJSONArray("collections")),
                     kids = o.optJSONObject("kids")?.let(KidsSettings::fromJson),
+                    pinHash = o.optString("pin").takeIf(ParentalPin::isHash),
                 )
             }
             val active = if (root.isNull("active")) null else root.optString("active").takeIf { id -> profiles.any { it.id == id } }
-            return ProfileBook(profiles, active, root.optBoolean("askAtStart", true))
+            val approved = root.optJSONArray("kidsApproved") ?: JSONArray()
+            return ProfileBook(
+                profiles,
+                active,
+                root.optBoolean("askAtStart", true),
+                (0 until approved.length()).map { approved.optString(it) }.filter { it.isNotEmpty() }.toSet(),
+            )
         }
 
         fun newId(): String = UUID.randomUUID().toString()
@@ -143,8 +171,28 @@ class ProfileManager(
 
     val active: Profile? get() = book.active
 
-    /** The signed-in person's kids' profile settings, or null when they aren't a kids' profile. */
-    val activeKids: KidsSettings? get() = book.active?.kids
+    /**
+     * The signed-in person's kids' profile settings, or null when they aren't a kids' profile. Its allowed games take in
+     * the games approved for kids, so every check of what a kids' profile sees and opens counts them.
+     */
+    val activeKids: KidsSettings? get() = book.active?.kids?.let { kids ->
+        if (book.kidsApproved.isEmpty()) kids else kids.copy(allowedGames = kids.allowedGames + book.kidsApproved)
+    }
+
+    /** Whether the signed-in person is the admin (the first profile). */
+    val adminSignedIn: Boolean get() = book.isAdmin(book.activeId)
+
+    /** [gameId] approved for kids or not, every copy of a Steam game together. */
+    fun setKidsApproved(gameId: String, approved: Boolean) {
+        val rest = book.kidsApproved.filterNot { it == gameId || GameCollection.sameGame(it, gameId) }.toSet()
+        save(book.copy(kidsApproved = if (approved) rest + gameId else rest))
+    }
+
+    /** [id]'s own PIN hash ([ParentalPin.hash]), or null to take it away. The admin's is the parent's PIN, kept elsewhere. */
+    fun setPin(id: String, hash: String?) {
+        if (book.isAdmin(id)) return
+        save(book.copy(profiles = book.profiles.map { if (it.id == id) it.copy(pinHash = hash) else it }))
+    }
 
     /** The games the signed-in person sees ([KidsRules.visible]). */
     fun visibleGames(games: List<dev.odinportal.lumen.core.library.GameEntry>): List<dev.odinportal.lumen.core.library.GameEntry> =
@@ -155,6 +203,8 @@ class ProfileManager(
      * counting their play time now; played sessions themselves are never changed.
      */
     fun setKids(id: String, kids: KidsSettings?) {
+        // the admin stays an ordinary profile: they are the one who looks after the kids' ones
+        if (kids != null && book.isAdmin(id)) return
         val now = deps.processes.now()
         save(book.copy(profiles = book.profiles.map { p ->
             if (p.id != id) return@map p
@@ -298,8 +348,9 @@ class ProfileManager(
         save(book.copy(profiles = book.profiles.map { if (it.id == id) profile.copy(themeId = themeId, wallpaper = wallpaper, homeBackground = homeBackground) else it }))
     }
 
-    /** Removes a person; removing the signed-in one signs the first other person in. */
+    /** Removes a person; removing the signed-in one signs the first other person in. The admin stays. */
     suspend fun remove(id: String) {
+        if (book.isAdmin(id) && book.profiles.size > 1) return
         val rest = book.profiles.filter { it.id != id }
         if (id == book.activeId && rest.isNotEmpty()) {
             switchTo(rest.first().id)

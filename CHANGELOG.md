@@ -1,5 +1,52 @@
 # Changelog
 
+## 2.1.1+odin.1
+
+The first pre-release of Lumen, Odin edition: everything in Lumen 2.1.1, plus all of this.
+
+- **Six languages.** Lumen now speaks English, Türkçe, Italiano, Español, Français and Deutsch. Choose in Settings >
+  System > Language, or let Lumen follow your device. Dates, play times and genres speak your language too, and your
+  choice stays put even after a game changes the screen.
+- **Pick your performance companion.** Settings > System > Thermal management tool lets you choose PULSE or ClusterTune.
+- **Automatic game profiles with ClusterTune.** Give any game its own CPU, GPU and fan profile, ROMs and PC games
+  included. Press Play and the game gets its profile; return to Lumen and everything goes back as it was, so every game
+  in the same emulator keeps its own. Lumen has a profile of its own for while you browse.
+- **Profiles for the whole family.** Each player can protect their profile with a PIN. The first profile is the admin;
+  kids' profiles see only games approved for kids, with a daily play time limit and the admin's PIN to leave. Kids'
+  lists, Activity and suggestions show only their games, and Who's playing never lets anyone skip a PIN.
+- **Art for your ROMs from iiDB.** Add your iiDB key for box art, backgrounds and logos from iiSU's game database, and
+  choose any picture yourself from Game options, with a quick search for another name.
+- **Lemon and Lemon Nightly** for Switch, next to Eden and Eden Nightly, and a clear one-tap list to pick the emulator.
+- **Close game, for real.** Lumen checks that the game has really stopped and tries again if needed; Now Playing clears
+  itself as soon as a game is gone.
+- **Smoother controller play.** Focus no longer gets lost when you move fast or a game is hidden, held directions stop
+  before they run into a menu, and L1 / R1 skip empty tabs.
+- **Cleaner game pages.** Game names, descriptions, news and achievements always show exactly as written.
+- **From upstream:** Lumen 2.1.1 (asks before replacing an open GameNative game), artwork now saves for shortcuts and
+  ROMs with very long names, and Shizuku pause and resume no longer gets stuck.
+- Plus a refreshed look in light themes, a tidier Activity page and many small fixes.
+
+## 2.2.0-beta.1
+
+- **Türkçe.** Lumen speaks Turkish: Settings > System > Language goes through System default, English and Türkçe (it is
+  Android's own per-app language, so Settings > Apps > Lumen > Language works too). The translations are Android string
+  resources in `values-tr`, written from `tools/l10n/tr.tsv`.
+- **iiDB.** Add your own iiDB key (on the setup check, or Settings > Art and Downloads > Add iiDB key) and ROMs get box art, backgrounds and
+  logos from iiSU's game database first; other games get its art when no other source found any. iiDB checks the key
+  when you save it and says so if it doesn't take it.
+- **Choose art from iiDB.** Game options > Artwork has Choose cover, tile, background and logo from iiDB too, for any
+  game, once your iiDB key is in. In either picker, Y searches another name when the game was matched wrong.
+- **Fixed:** on a light theme (Catppuccin Latte) the setup check's focused Done button was a blank white pill, and so
+  were the focused buttons of Game sources.
+- **Switch:** Lemon and Lemon Nightly play your `switch` dumps (`.nsp`, `.xci`), each its own choice.
+- **Play with** is a list of radio buttons, as is a platform's icon: one is always chosen.
+
+## 2.1.1
+
+- **Fixed:** with a GameNative game open, Play on another GameNative game brought the open one back (Hades running,
+  Play on Persona 5 showed Hades). It now asks to close the open game first; with root, Lumen reads which game GameNative
+  has open, even after Lumen restarted.
+
 ## 2.1.0
 
 - **Quick Access Menu** (hold Home in a game): Quick settings grew into seven pages, switched with L1 / R1, each keeping

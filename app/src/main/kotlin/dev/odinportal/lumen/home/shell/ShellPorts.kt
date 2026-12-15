@@ -63,6 +63,7 @@ object ShellPreferenceDefaults {
     val COLLECTION_ORDER = CollectionOrder.NAME
     val BATTERY_SAVER = BatterySaver.WHEN_LOW
     val REFRESH_POLICY = RefreshPolicy.DYNAMIC
+    val THERMAL_TOOL = dev.odinportal.lumen.home.thermal.ThermalTool.PULSE
     /** The home starts on All, as it always has. */
     const val HOME_START_TAB = "ALL"
     const val HOME_START_FILTER = "ALL"
@@ -114,6 +115,9 @@ interface ShellPreferences {
     val batterySaver: StateFlow<BatterySaver>
     val refreshPolicy: StateFlow<RefreshPolicy>
 
+    /** Settings > System > Thermal management tool: the app Game options sends a game's CPU and GPU profile to. */
+    val thermalTool: StateFlow<dev.odinportal.lumen.home.thermal.ThermalTool>
+
     /** Spotlight's cards in the order the player moved them to (Selene's `selene-card-order.txt`), by card key; empty: as shipped. */
     val cardOrder: StateFlow<List<String>>
 
@@ -158,6 +162,7 @@ interface ShellPreferences {
     fun setCollectionOrder(order: CollectionOrder)
     fun setBatterySaver(saver: BatterySaver)
     fun setRefreshPolicy(policy: RefreshPolicy)
+    fun setThermalTool(tool: dev.odinportal.lumen.home.thermal.ThermalTool)
     fun setCardOrder(keys: List<String>)
     fun setGamePins(ids: List<String>)
 
@@ -273,6 +278,12 @@ interface GameProcesses {
     fun close(packageName: String): Boolean
 
     /**
+     * Android's stopped state for [packageName], which a Force stop sets: true once it was force-stopped (and not started
+     * again), false while it was not, null when Lumen can't see the package.
+     */
+    fun isForceStopped(packageName: String): Boolean? = null
+
+    /**
      * What a privileged backend sees of [packageName] now: its task and processes (read-only, ADR-0019 amendment). Null
      * when no backend can look (no Shizuku, not granted, a failed read). See [GameExit.privileged].
      */
@@ -280,6 +291,9 @@ interface GameProcesses {
 
     /** The id of [packageName]'s open task, read by a privileged backend; null when none or no backend can read it. */
     suspend fun taskId(packageName: String): Int? = null
+
+    /** The container of the game GameNative has open (`STEAM_1145360`), read as root; null when it can't be read. */
+    suspend fun gameNativeContainer(): String? = null
 }
 
 /** How the game Lumen started left the front, as Lumen's accessibility service saw it since the game was last in front. */
@@ -462,6 +476,8 @@ object NoDeviceControls : DeviceControls {
 }
 
 interface SystemActions {
+    /** Lumen's language moved on to the next choice ([dev.odinportal.lumen.home.ui.AppLanguage]); false when Android can't. */
+    fun nextLanguage(): Boolean = false
     /** Whether Lumen may read app usage (playtime of games started outside Lumen). */
     fun hasUsageAccess(): Boolean
     fun openUsageAccessSettings(): Boolean
@@ -518,6 +534,12 @@ interface ArtworkKeys {
 
     /** Stores [url], or removes it with null. An address that isn't https throws [IllegalArgumentException]. */
     suspend fun setArtServer(url: String?)
+
+    /** Whether the player's iiDB key is stored; null until the stored state has been read. */
+    val iidbKey: StateFlow<CredentialState?>
+
+    /** Stores [key], or removes the stored key with null. A malformed key throws [IllegalArgumentException]. */
+    suspend fun setIidbKey(key: String?)
 }
 
 /** The user's game media download choices and the storage the media takes (Settings > Downloads). */

@@ -90,7 +90,10 @@ private class ActivityRow(val title: String, val about: String?, val games: List
 @Composable
 fun ActivityScreen(controller: ShellController, entry: BackStackEntry) {
     val deps = controller.deps
-    val library by deps.library.games.collectAsStateWithLifecycle()
+    val allGames by deps.library.games.collectAsStateWithLifecycle()
+    // a kids' profile sees only the games it is allowed (device test 2026-12-15: the whole library showed here)
+    val kids = controller.profiles.activeKids
+    val library = remember(allGames, kids) { dev.odinportal.lumen.home.shell.KidsRules.visible(allGames, kids) }
     val metadata by deps.metadata.all.collectAsStateWithLifecycle()
     val games = remember(library, metadata) { oneCopyPerGame(library.map { GameView(it, metadata[it.id]) }) }
     val sessionGame = remember(games) { shownGameIdFor(games) }
@@ -106,12 +109,18 @@ fun ActivityScreen(controller: ShellController, entry: BackStackEntry) {
             if (month.isNotEmpty()) {
                 val monthMillis = activity.monthByGame.values.sum()
                 val today = LocalDate.now()
-                val monthName = today.month.getDisplayName(TextStyle.FULL, Locale.getDefault())
+                val monthName = today.month.getDisplayName(TextStyle.FULL, dev.odinportal.lumen.home.ui.UiText.locale ?: Locale.getDefault())
                 var about = playHours(monthMillis)
                 if (activity.lastMonthMillis > 0) {
                     val diff = Math.round(100.0 * (monthMillis - activity.lastMonthMillis) / activity.lastMonthMillis).toInt()
-                    val before = today.minusMonths(1).month.getDisplayName(TextStyle.FULL, Locale.getDefault())
-                    about += "  ·  " + if (diff == 0) "as much as $before" else "${kotlin.math.abs(diff)}% ${if (diff > 0) "more" else "less"} than $before"
+                    val before = today.minusMonths(1).month.getDisplayName(TextStyle.FULL, dev.odinportal.lumen.home.ui.UiText.locale ?: Locale.getDefault())
+                    val change = kotlin.math.abs(diff)
+                    // (each a whole sentence of its own, so it can be translated)
+                    about += "  ·  " + when {
+                        diff == 0 -> "as much as $before"
+                        diff > 0 -> "$change% more than $before"
+                        else -> "$change% less than $before"
+                    }
                 }
                 about += "  ·  most in ${month.first().title}"
                 add(ActivityRow("$monthName so far", about, month, { playHours(activity.monthByGame[it.id] ?: 0L) }, null))
@@ -257,7 +266,7 @@ fun ActivityScreen(controller: ShellController, entry: BackStackEntry) {
                     val never = games.count { it.entry.totalPlayMillis == 0L && it.entry.lastPlayedAtMillis == null }
                     ActivityStat("$week", if (week == 1) "GAME THIS WEEK" else "GAMES THIS WEEK", first = true, k = k)
                     ActivityStat("$month", if (month == 1) "GAME THIS MONTH" else "GAMES THIS MONTH", first = false, k = k)
-                    ActivityStat(if (totalMillis < 3_600_000) playHours(totalMillis) else "${totalMillis / 3_600_000} h", "PLAYTIME", first = false, k = k)
+                    ActivityStat(if (totalMillis < 3_600_000) playHours(totalMillis) else "${totalMillis / 3_600_000} " + dev.odinportal.lumen.home.ui.UiText.tr(HOURS_UNIT).let { if (it == HOURS_UNIT) "h" else it }, "PLAYTIME", first = false, k = k)
                     ActivityStat("${played.size}", "GAMES PLAYED", first = false, k = k)
                     ActivityStat("${games.size}", "$installed INSTALLED  ·  $never NEVER PLAYED", first = false, k = k)
                 }
@@ -435,7 +444,7 @@ private fun PanelTitle(title: String, maxWidthSu: Float, maxHeightSu: Float) {
             ?: candidates.lastIndex
         candidates[index]
     }
-    LText(title, style, Modifier.widthIn(max = maxWidthSu.su), maxLines = 2)
+    LText(title, style, Modifier.widthIn(max = maxWidthSu.su), maxLines = 2, translate = false)
 }
 
 /** One line of the panel: as many of its parts as fit on one line (whole parts only), a trophy before it when it has one. */
@@ -446,12 +455,15 @@ private fun PanelLine(line: ActivityPanelLine, maxWidthSu: Float) {
     val measurer = rememberTextMeasurer()
     val scale = Lumen.scale
     val room = scale.px(maxWidthSu - if (line.trophy != null) TROPHY_ROOM else 0f)
-    val text = remember(line, room, style) {
-        fitParts(line.parts) { measurer.measure(it, style, maxLines = 1, softWrap = false).size.width <= room }
+    // each part in the app's language before they are joined: the joined line matches none of Lumen's texts (device test
+    // 2026-12-15: the panel stayed English)
+    val language = dev.odinportal.lumen.home.ui.UiText.locale
+    val text = remember(line, room, style, language) {
+        fitParts(line.parts.map(dev.odinportal.lumen.home.ui.UiText::tr)) { measurer.measure(it, style, maxLines = 1, softWrap = false).size.width <= room }
     }
     Row(verticalAlignment = Alignment.CenterVertically) {
         line.trophy?.let { TrophyIcon(it, 17f, Modifier.padding(end = 7.su)) }
-        LText(text, style, maxLines = 1)
+        LText(text, style, maxLines = 1, translate = false)
     }
 }
 
@@ -654,9 +666,11 @@ private fun ActivityRows(rows: List<ActivityRow>, zone: Int, col: Int, along: Ma
             // the strip starts [RING_ROOM] left of the covers so a focused first cover's ring isn't clipped by it (QA 2026-12-05)
             Column(Modifier.padding(start = (SIDE - RING_ROOM).su, bottom = (34f * k).su)) {
                 LText(
+                    // an AnnotatedString is drawn as it is: its texts in the app's language here, each part of the line
+                    // on its own (device test 2026-12-15: the rows' headings stayed English)
                     buildAnnotatedString {
-                        append(row.title)
-                        row.about?.let {
+                        append(dev.odinportal.lumen.home.ui.UiText.tr(row.title))
+                        row.about?.split(PANEL_SEPARATOR)?.joinToString(PANEL_SEPARATOR, transform = dev.odinportal.lumen.home.ui.UiText::tr)?.let {
                             withStyle(SpanStyle(fontSize = Lumen.scale.sp(17f), fontWeight = FontWeight.Normal, color = Lumen.colors.ink60)) { append("   $it") }
                         }
                     },
@@ -731,7 +745,7 @@ private fun agoMillis(millis: Long?): String {
         days <= 0 -> "Today"
         days == 1 -> "Yesterday"
         days < 7 -> "$days days ago"
-        else -> java.text.SimpleDateFormat("MMM d, yyyy", Locale.US).format(java.util.Date(millis))
+        else -> dev.odinportal.lumen.home.ui.UiText.date(millis)
     }
 }
 

@@ -98,4 +98,24 @@ class ArtworkSettingsTest {
         compose.showSettingsRow(SettingsKeys.STEAMGRIDDB_KEY)
         compose.onNodeWithText("Add SteamGridDB key").assertExists()
     }
+
+    /** iiDB (user, 2026-12-08): its own key beside SteamGridDB's; a key of any length is saved only when asked. */
+    @Test
+    fun anIidbKeyIsSavedFromItsOwnRowAndRemovable() {
+        openArtworkRow(SettingsKeys.IIDB_KEY)
+        assertEquals(Destination.IidbKey, controller.navigator.current.destination)
+        compose.onNodeWithTag(IidbKeyKeys.FIELD).performTextInput("iidb_live_0123456789abcdef")
+        compose.waitForIdle()
+        assertEquals("not saved while typing", Destination.IidbKey, controller.navigator.current.destination)
+        compose.onNodeWithTag(IidbKeyKeys.SAVE).performClick()
+        compose.waitForIdle()
+
+        assertEquals("iidb_live_0123456789abcdef", shell.artworkKeys.iidbStored)
+        assertEquals(Destination.Settings, controller.navigator.current.destination)
+
+        openArtworkRow(SettingsKeys.IIDB_REMOVE)
+        assertNull(shell.artworkKeys.iidbStored)
+        compose.showSettingsRow(SettingsKeys.IIDB_KEY)
+        compose.onNodeWithText("Add iiDB key").assertExists()
+    }
 }

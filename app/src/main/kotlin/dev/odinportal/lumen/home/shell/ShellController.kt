@@ -71,6 +71,8 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.withLock
+import dev.odinportal.lumen.home.thermal.ClusterTuneReply
 import dev.odinportal.lumen.home.theme.SeleneWallpapers
 import dev.odinportal.lumen.home.update.UpdateStatus
 import dev.odinportal.lumen.core.library.SafLocation
@@ -133,6 +135,10 @@ class ShellDependencies(
     /** Selene's Store: free games, sales and new releases from the stores (keyless feeds); null in tests. */
     val store: dev.odinportal.lumen.core.store.StoreCatalog? = null,
     val deviceControls: DeviceControls = NoDeviceControls,
+    /** ClusterTune's API, when it is the thermal management tool: a game's CPU and GPU profile. */
+    val clusterTune: dev.odinportal.lumen.home.thermal.ClusterTunePort = dev.odinportal.lumen.home.thermal.NoClusterTune,
+    /** The ClusterTune profile each game starts with, and the assignments Lumen took over meanwhile. */
+    val clusterTuneGames: dev.odinportal.lumen.home.thermal.ClusterTuneGames = dev.odinportal.lumen.home.thermal.InMemoryClusterTuneGames(),
     /** Selene's News: the headlines from the followed feeds; null in tests. */
     val news: dev.odinportal.lumen.core.news.NewsCatalog? = null,
     /** GameNative's compatibility verdicts (its public list), shown with a GameNative game's stats. */
@@ -170,7 +176,7 @@ class ShellDependencies(
 /** The Steam sign-in reminder's line: "Sign in by 3 Jun". */
 internal fun steamSignInByNotice(atMillis: Long, zone: java.time.ZoneId = java.time.ZoneId.systemDefault()): String {
     val date = java.time.Instant.ofEpochMilli(atMillis).atZone(zone).toLocalDate()
-    return "Sign in by " + java.time.format.DateTimeFormatter.ofPattern("d MMM", java.util.Locale.ENGLISH).format(date)
+    return "Sign in by " + java.time.format.DateTimeFormatter.ofPattern("d MMM", dev.odinportal.lumen.home.ui.UiText.locale ?: java.util.Locale.ENGLISH).format(date)
 }
 
 /** A hint shown in the hint bar: a glyph for [action] and its label. */
@@ -236,6 +242,14 @@ data class SuspendedSlot(
 )
 
 @Stable
+/** ClusterTune's profiles, and what it applies while Lumen is on screen ([lumen]; null: ClusterTune's own). */
+data class ClusterTuneView(
+    val loading: Boolean = true,
+    val profiles: List<dev.odinportal.lumen.home.thermal.ClusterTuneProfile> = emptyList(),
+    val lumen: dev.odinportal.lumen.home.thermal.ClusterTuneAssignment? = null,
+    val error: String? = null,
+)
+
 class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean) : InputSink {
     val navigator = ShellNavigator(Destination.Home)
 
@@ -1046,7 +1060,7 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
     /** A new parent's PIN, entered twice; kept hashed. [then] runs once it is set. */
     fun chooseParentalPin(then: () -> Unit = {}) {
         openPinPad(
-            PinPad("Parental PIN", PinPad.Mode.CREATE, pinTries, onCreated = { pin ->
+            PinPad("Admin PIN", PinPad.Mode.CREATE, pinTries, onCreated = { pin ->
                 deps.parentalPin.write(ParentalPin.hash(pin))
                 pinChanges++
                 showNotice("PIN set", "", NoticeKind.DONE)
@@ -1067,6 +1081,69 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
             pinChanges++
             showNotice("PIN removed", "", NoticeKind.DONE)
         }
+    }
+
+    /**
+     * [then] for the admin's eyes only (making someone a kids' profile, approving games for kids): at once while the admin
+     * is signed in, else once the admin's PIN (the parent's PIN) is entered. With no PIN set there is nothing to ask.
+     */
+    fun withAdmin(title: String, then: () -> Unit) {
+        if (profiles.adminSignedIn) then() else withParentalPin(title, then)
+    }
+
+    /**
+     * [then] once [profile] may be signed in: the admin with their PIN (the parent's), anyone else with their own PIN or
+     * the admin's. Leaving a kids' profile always needs one of them. [always] asks even to stay signed in (at start).
+     */
+    fun withProfilePin(profile: Profile, always: Boolean = false, then: () -> Unit) {
+        val book = profiles.book
+        val staying = profile.id == book.activeId && !always
+        val parent = deps.parentalPin.read()
+        val accepted = when {
+            staying -> emptyList()
+            book.isAdmin(profile.id) -> listOfNotNull(parent)
+            profile.pinHash != null -> listOfNotNull(profile.pinHash, parent)
+            profiles.activeKids != null && profile.id != book.activeId -> listOfNotNull(parent)
+            else -> emptyList()
+        }
+        if (accepted.isEmpty()) {
+            then()
+            return
+        }
+        openPinPad(PinPad(profile.name, PinPad.Mode.VERIFY, pinTries, check = { pin -> accepted.any { ParentalPin.verify(pin, it) } }, onVerified = then))
+    }
+
+    /** A new PIN for [profile], entered twice (the admin's is the parent's PIN). */
+    fun chooseProfilePin(profile: Profile) {
+        if (profiles.book.isAdmin(profile.id)) {
+            chooseParentalPin()
+            return
+        }
+        openPinPad(
+            PinPad("Profile PIN", PinPad.Mode.CREATE, pinTries, onCreated = { pin ->
+                profiles.setPin(profile.id, ParentalPin.hash(pin))
+                showNotice("PIN set", "", NoticeKind.DONE)
+            }),
+        )
+    }
+
+    /** Takes [profile]'s PIN away (the admin's only while no kids' profile needs it). */
+    fun removeProfilePin(profile: Profile) {
+        if (profiles.book.isAdmin(profile.id)) {
+            removeParentalPin()
+            return
+        }
+        profiles.setPin(profile.id, null)
+        showNotice("PIN removed", "", NoticeKind.DONE)
+    }
+
+    /** Whether [profile] has a PIN (the admin's is the parent's PIN). */
+    fun hasProfilePin(profile: Profile): Boolean =
+        if (profiles.book.isAdmin(profile.id)) hasParentalPin else profile.pinHash != null
+
+    /** [game] approved for kids or not (Game options), by the admin. */
+    fun setKidsApproved(game: GameEntry, approved: Boolean) {
+        withAdmin("Approved for kids") { profiles.setKidsApproved(game.id, approved) }
     }
 
     private fun openPinPad(pad: PinPad) {
@@ -1180,9 +1257,42 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
         }
         deps.scope.launch {
             val taskId = withTimeoutOrNull(PRIVILEGED_LOOK_MILLIS) { deps.processes.taskId(game.packageName) }
-            if (taskId != null && startGame(game, resume = true, taskId = taskId)) return@launch
+            if (taskId != null) {
+                // the task holds whichever game was started in it last: moving it for another game brought that one back
+                // (Hades running, Play on Persona 5 resumed Hades; user, 2026-12-10)
+                val holder = withTimeoutOrNull(PRIVILEGED_LOOK_MILLIS) { gameHoldingRunner(game.packageName) }
+                if (holder != null && holder.id != game.id) {
+                    askToCloseForRunner(holder, game) { closeGame(holder, holder.packageName) { play(game, resume = false) } }
+                    return@launch
+                }
+                if (startGame(game, resume = true, taskId = taskId)) return@launch
+            }
             play(game, resume = resumeIntent)
         }
+    }
+
+    /**
+     * The game open in hosted runner [packageName]'s task: for GameNative the one its open container names (read as root),
+     * else the one Lumen has running in it, or else (Lumen restarted and lost track) the last one played in it. Null when
+     * none is known.
+     */
+    private suspend fun gameHoldingRunner(packageName: String): GameEntry? {
+        if (packageName == Integrations.GAMENATIVE_PACKAGE) {
+            deps.processes.gameNativeContainer()?.let { container ->
+                deps.library.games.value.firstOrNull { it.packageName == packageName && gameNativeContainerOf(it) == container }?.let { return it }
+            }
+        }
+        runningGameId?.let { deps.library.game(it) }?.takeIf { it.packageName == packageName }?.let { return it }
+        return deps.library.games.value
+            .filter { it.packageName == packageName && it.lastPlayedAtMillis != null }
+            .maxByOrNull { it.lastPlayedAtMillis ?: 0L }
+    }
+
+    /** GameNative's name for [game]'s container (`STEAM_1145360`). */
+    private fun gameNativeContainerOf(game: GameEntry): String? {
+        val source = game.launchExtras[Integrations.GAMENATIVE_EXTRA_GAME_SOURCE] ?: return null
+        val appId = game.launchExtras[Integrations.GAMENATIVE_EXTRA_APP_ID] ?: return null
+        return "${source.uppercase()}_$appId"
     }
 
     /** The loading-screen service being turned on (D-4); a launch waits for it. */
@@ -1577,7 +1687,7 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
             trailers.setResumed(lumenInFront)
         }
         if (deps.closer.canClose()) {
-            deps.closer.close(view, pkg, closed)
+            closeAndCheck(view, pkg, CLOSE_TRIES, closed)
             return
         }
         closingGame = view
@@ -1588,6 +1698,38 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
             val stillOpen = deps.processes.isRunning(pkg, runningSince) == true
             closingGame = null
             closed(!stillOpen)
+        }
+    }
+
+    /**
+     * The closer's Force stop, checked: the game counts as closed only once Android marks it stopped. Pressing the button
+     * can miss (App info still loading, the confirmation not taken), and the closer then said done while the emulator kept
+     * running (device test 2026-12-15: "Session ended", PPSSPP still open, 1 in 4). A miss is tried again, then reported.
+     * Where Lumen can't read the stopped state, the closer's own word stands.
+     */
+    private fun closeAndCheck(view: GameView, pkg: String, triesLeft: Int, closed: (Boolean) -> Unit) {
+        deps.closer.close(view, pkg) { ok ->
+            deps.scope.launch {
+                var stopped = deps.processes.isForceStopped(pkg)
+                var waited = 0L
+                // Settings ends the app just after the confirmation: a moment for the state to land
+                while (stopped == false && waited < CLOSE_CHECK_MILLIS) {
+                    delay(CLOSE_CHECK_STEP_MILLIS)
+                    waited += CLOSE_CHECK_STEP_MILLIS
+                    stopped = deps.processes.isForceStopped(pkg)
+                }
+                when {
+                    stopped == true -> closed(true)
+                    stopped == false && triesLeft > 1 -> {
+                        Log.i(TAG, "$pkg still running after Close game (closer said $ok): trying again")
+                        // the closing screen fades out first; the closer takes one game at a time
+                        delay(CLOSE_RETRY_MILLIS)
+                        closeAndCheck(view, pkg, triesLeft - 1, closed)
+                    }
+                    stopped == false -> closed(false)
+                    else -> closed(ok)
+                }
+            }
         }
     }
 
@@ -1703,7 +1845,11 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
         }
     }
 
-    private fun askToCloseForRunner(open: GameEntry, game: GameEntry) {
+    private fun askToCloseForRunner(
+        open: GameEntry,
+        game: GameEntry,
+        closeAndPlay: () -> Unit = { closeGame(open) { launch(game, askSource = false) } },
+    ) {
         openDialog(
             ShellDialog(
                 icon = LumenIcon.CLOSE,
@@ -1713,14 +1859,20 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
                 noLabel = "Cancel",
                 warning = true,
                 widthSu = ShellDialog.WIDTH,
-                onYes = { closeGame(open) { launch(game, askSource = false) } },
+                onYes = { closeAndPlay() },
                 onNo = { sounds.play(UiSound.BACK) },
             ),
         )
     }
 
     /** [resume] brings the running game's task forward as it was left instead of starting it (no reload, no cover). */
-    private fun startGame(game: GameEntry, resume: Boolean = false, taskId: Int? = null, quiet: Boolean = false): Boolean =
+    private fun startGame(game: GameEntry, resume: Boolean = false, taskId: Int? = null, quiet: Boolean = false): Boolean {
+        // the game's ClusterTune profile, set on the app it runs in as it comes up (Lumen gives it back on return)
+        applyClusterTune(game)
+        return startGameNow(game, resume, taskId, quiet)
+    }
+
+    private fun startGameNow(game: GameEntry, resume: Boolean, taskId: Int?, quiet: Boolean): Boolean =
         when (
             val result = when {
                 resume && quiet -> deps.launcher.resume(game, taskId, quiet = true)
@@ -1872,12 +2024,23 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
         return open
     }
 
-    /** A privileged look only: the game is forgotten when a backend sees it ended, never on a guess. */
-    private suspend fun lookAgain(): GoneGame? {
+    /**
+     * The game is forgotten when a backend sees it ended, never on a guess. With [androidsWord], where no backend can look,
+     * also when Android has proof it is gone ([GameProcesses.isRunning] false: force-stopped, or its process died on
+     * screen); without it "Now playing" stayed over the home after the game was ended in the background (device test
+     * 2026-12-15, Lumen without Shizuku).
+     */
+    private suspend fun lookAgain(androidsWord: Boolean = false): GoneGame? {
         val id = runningGameId ?: return null
         val pkg = runningPackage ?: return null
         val seen = privilegedLook(pkg)
-        if (runningGameId != id || seen != false) return null
+        if (runningGameId != id) return null
+        if (seen == null && androidsWord) {
+            if (deps.processes.isRunning(pkg, runningSince) != false || runningGameId != id) return null
+            Log.i(TAG, "$pkg ended: Android says it is gone after ${deps.processes.now() - runningSince} ms")
+            return forgetRunningGame(quickExitNotice = false)
+        }
+        if (seen != false) return null
         Log.i(TAG, "$pkg ended: privileged look $lastRunState after ${deps.processes.now() - runningSince} ms")
         return forgetRunningGame(quickExitNotice = GameExit.failedToStart(lastRunState, null))
     }
@@ -1927,7 +2090,8 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
 
     /**
      * While Lumen is in front with a game marked running: looked at again a moment after Lumen came back (with Android's
-     * evidence: its last event can come late), then every [RUNNING_LOOK_EVERY_MILLIS] by the privileged backend alone.
+     * evidence: its last event can come late), then every [RUNNING_LOOK_EVERY_MILLIS] by the privileged backend, or
+     * Android's proof that it is gone where no backend can look.
      * Stops when Lumen leaves the front or no game is running.
      */
     private fun watchRunningGame() {
@@ -1939,7 +2103,7 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
                 val id = runningGameId ?: return@launch
                 delay(if (first) RUNNING_RECHECK_MILLIS else RUNNING_LOOK_EVERY_MILLIS)
                 if (runningGameId != id || !lumenInFront) continue
-                val gone = if (first) lookAtRunningGame() else lookAgain()
+                val gone = if (first) lookAtRunningGame() else lookAgain(androidsWord = true)
                 first = false
                 if (gone != null) reportEnded(listOfNotNull(deps.sessionTracker.onGameEnded(gone.id, deps.processes.now())), gone)
             }
@@ -1961,6 +2125,7 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
         deps.launchCover.dismissNow()
         trailers.setResumed(true)
         applyMetadataPause()
+        giveBackClusterTune()
         serviceChance++
         if (firstFrameDrawn) keepServiceOn()
         scanGameNativeWhenDue()
@@ -2447,12 +2612,115 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
         }
     }
 
-    /** PULSE, which owns per-game CPU, GPU and fan profiles on the device. */
-    fun openPulse() {
+    /** The thermal management tool (PULSE or ClusterTune, Settings > System), which keeps per-game CPU and GPU profiles. */
+    fun openThermalTool() {
         sounds.play(UiSound.CONFIRM)
-        if (!deps.systemActions.openApp(dev.odinportal.lumen.core.library.Integrations.PULSE_PACKAGE)) {
-            showNotice("PULSE", "Couldn't open")
+        val tool = deps.preferences.thermalTool.value
+        if (!deps.systemActions.openApp(tool.packageName)) showNotice(tool.label, "Couldn't open")
+    }
+
+    /** ClusterTune's profiles, for Game options > Performance and Settings > Lumen's profile (null until read; read again on open). */
+    var clusterTune: ClusterTuneView? by mutableStateOf(null)
+        private set
+
+    /** Bumped when a game's ClusterTune profile changes, so the rows that show it read it again. */
+    var clusterTuneChoices: Int by mutableStateOf(0)
+        private set
+
+    /** Reads ClusterTune's profiles, and Lumen's own assignment. The first time, ClusterTune asks the player to allow Lumen. */
+    fun loadClusterTune() {
+        if (clusterTune?.loading != true) clusterTune = (clusterTune ?: ClusterTuneView()).copy(loading = true, error = null)
+        deps.scope.launch {
+            val profiles = deps.clusterTune.profiles()
+            val lumen = deps.clusterTune.assignment(deps.clusterTune.lumenPackage)
+            val failed = (profiles as? ClusterTuneReply.Failed) ?: (lumen as? ClusterTuneReply.Failed)
+            clusterTune = ClusterTuneView(
+                loading = false,
+                profiles = (profiles as? ClusterTuneReply.Ok)?.value.orEmpty(),
+                lumen = (lumen as? ClusterTuneReply.Ok)?.value,
+                error = failed?.let { clusterTuneAdvice(it, "Couldn't reach ClusterTune.") },
+            )
         }
+    }
+
+    /** The ClusterTune profile [game] starts with; null: the app it runs in keeps its own. */
+    fun clusterTuneProfileOf(game: GameEntry): dev.odinportal.lumen.home.thermal.ClusterTuneProfile? = deps.clusterTuneGames.profileOf(game.id)
+
+    /** Game options > Performance in ClusterTune: [profile] whenever Lumen starts [game]; null leaves it to ClusterTune. */
+    fun setClusterTuneProfile(game: GameEntry, profile: dev.odinportal.lumen.home.thermal.ClusterTuneProfile?) {
+        deps.clusterTuneGames.setProfile(game.id, profile)
+        clusterTuneChoices++
+        showNotice("ClusterTune", profile?.let { "${game.title}: ${it.name}" } ?: "${game.title}: ClusterTune's own", NoticeKind.DONE)
+    }
+
+    /** Settings > System > Lumen's profile: what ClusterTune applies while Lumen is on screen; null: ClusterTune's own. */
+    fun setLumenClusterTuneProfile(profile: dev.odinportal.lumen.home.thermal.ClusterTuneProfile?) {
+        sounds.play(UiSound.KEY)
+        deps.scope.launch {
+            when (val reply = deps.clusterTune.assign(deps.clusterTune.lumenPackage, profile?.id)) {
+                is ClusterTuneReply.Ok -> clusterTune?.let { view ->
+                    clusterTune = view.copy(lumen = profile?.let { dev.odinportal.lumen.home.thermal.ClusterTuneAssignment("profile", it) })
+                }
+                is ClusterTuneReply.Failed -> showNotice("ClusterTune", clusterTuneAdvice(reply, "Couldn't set the profile."))
+            }
+        }
+    }
+
+    private fun clusterTuneAdvice(failed: ClusterTuneReply.Failed, otherwise: String): String =
+        dev.odinportal.lumen.home.thermal.ClusterTuneJson.advice(failed.code) ?: failed.message.ifEmpty { otherwise }
+
+    /** One ClusterTune change at a time, in the order asked: a game's profile, then Lumen giving the apps theirs back. */
+    private val clusterTuneTurns = kotlinx.coroutines.sync.Mutex()
+
+    private fun usesClusterTune(): Boolean =
+        deps.preferences.thermalTool.value == dev.odinportal.lumen.home.thermal.ThermalTool.CLUSTERTUNE &&
+            deps.systemActions.hasApp(dev.odinportal.lumen.home.thermal.ThermalTool.CLUSTERTUNE.packageName)
+
+    /**
+     * [game] is starting: the app it runs in gets the game's profile (ClusterTune applies it while that app is on screen and
+     * goes back to its own tuning when it leaves). Its own assignment is noted first and put back when Lumen is in front.
+     */
+    private fun applyClusterTune(game: GameEntry) {
+        val pkg = game.packageName
+        if (pkg.isEmpty() || !usesClusterTune()) return
+        val profile = deps.clusterTuneGames.profileOf(game.id)
+        deps.scope.launch {
+            clusterTuneTurns.withLock {
+                if (profile == null) {
+                    giveBackClusterTune(pkg)
+                    return@withLock
+                }
+                if (pkg !in deps.clusterTuneGames.taken()) {
+                    when (val own = deps.clusterTune.assignment(pkg)) {
+                        is ClusterTuneReply.Ok -> deps.clusterTuneGames.take(
+                            pkg,
+                            own.value?.let { it.restore ?: return@withLock } ?: dev.odinportal.lumen.home.thermal.ClusterTuneGames.CLEAR,
+                        )
+                        is ClusterTuneReply.Failed -> {
+                            showNotice("ClusterTune", clusterTuneAdvice(own, "Couldn't set the profile."))
+                            return@withLock
+                        }
+                    }
+                }
+                val reply = deps.clusterTune.assign(pkg, profile.id)
+                if (reply is ClusterTuneReply.Failed) showNotice("ClusterTune", clusterTuneAdvice(reply, "Couldn't set the profile."))
+            }
+        }
+    }
+
+    /** Lumen is in front: every app that had a game's profile gets its own assignment back. */
+    private fun giveBackClusterTune() {
+        if (deps.clusterTuneGames.taken().isEmpty()) return
+        deps.scope.launch {
+            clusterTuneTurns.withLock { deps.clusterTuneGames.taken().keys.forEach { giveBackClusterTune(it) } }
+        }
+    }
+
+    private suspend fun giveBackClusterTune(pkg: String) {
+        val restore = deps.clusterTuneGames.taken()[pkg] ?: return
+        val reply = if (restore == dev.odinportal.lumen.home.thermal.ClusterTuneGames.CLEAR) deps.clusterTune.assign(pkg, null) else deps.clusterTune.restore(restore)
+        // ClusterTune gone or the app uninstalled: nothing left to give back
+        if (reply is ClusterTuneReply.Ok || (reply as ClusterTuneReply.Failed).code == "invalid_argument") deps.clusterTuneGames.giveBack(pkg)
     }
 
     fun signOutOfSteam() {
@@ -2849,6 +3117,12 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
         }
     }
 
+    /** Settings > System > Language: the next of System default, English and Türkçe; Android shows Lumen again in it. */
+    fun nextLanguage() {
+        sounds.play(UiSound.CONFIRM)
+        if (!deps.systemActions.nextLanguage()) showNotice("Language", "Change it in Android settings > Apps > Lumen.")
+    }
+
     /** Game options > Artwork > Use automatic art. */
     fun useAutomaticArt(game: GameEntry) {
         sounds.play(UiSound.CONFIRM)
@@ -2954,6 +3228,34 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
     }
 
     /**
+     * Saves the player's iiDB key, or removes it with null, then reports success to [onResult]. The metadata repository
+     * fetches every ROM again after a save.
+     */
+    fun setIidbKey(key: String?, onResult: (Boolean) -> Unit = {}) {
+        deps.scope.launch {
+            try {
+                deps.artworkKeys.setIidbKey(key)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                val refused = error is dev.odinportal.lumen.core.metadata.IidbKeyRefused
+                showNotice(
+                    when {
+                        key == null -> "Couldn't remove the key"
+                        refused -> "iiDB didn't accept this key"
+                        else -> "Couldn't save the key"
+                    },
+                    if (refused) "Copy it again from accounts.iisu.network." else "",
+                )
+                onResult(false)
+                return@launch
+            }
+            sounds.play(if (key != null) UiSound.SUCCESS else UiSound.CONFIRM)
+            onResult(true)
+        }
+    }
+
+    /**
      * Saves the player's own Steam Web API key, or removes it with null, then reports success to [onResult]. The owned
      * games are fetched again with it, and the achievements hub reads every game again when next opened.
      */
@@ -3033,6 +3335,12 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
         /** Selene's closing screen: up at least this long, then it fades once the game is gone. */
         private const val CLOSING_MIN_MILLIS = 900L
         private const val CLOSING_SETTLE_MILLIS = 650L
+
+        /** Close game's Force stop: tries before the game is reported still open, and how long each is checked. */
+        private const val CLOSE_TRIES = 2
+        private const val CLOSE_CHECK_MILLIS = 1_500L
+        private const val CLOSE_CHECK_STEP_MILLIS = 250L
+        private const val CLOSE_RETRY_MILLIS = 700L
 
         /** The game's last activity event can land a moment after Lumen is back: looked at again after this. */
         private const val RUNNING_RECHECK_MILLIS = 1_500L

@@ -78,6 +78,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Lumen's language as Android keeps it, not as the resources say after a game changed the screen (UiText)
+        dev.odinportal.lumen.home.ui.UiText.refresh()
         graph = LumenApp.graph(this)
         if (graph.crashGuard.shouldEnterRecovery()) {
             startActivity(RecoveryActivity.intent(this))
@@ -177,6 +179,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        dev.odinportal.lumen.home.ui.UiText.refresh()
         // two frames on, Lumen has drawn: a guide fade over it can start
         window.decorView.postOnAnimation { window.decorView.postOnAnimation { dev.odinportal.lumen.home.launch.GameScreenService.lumenDrawn() } }
         if (!::controller.isInitialized) return
@@ -282,6 +285,7 @@ class MainActivity : ComponentActivity() {
      */
     override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
         super.onConfigurationChanged(newConfig)
+        dev.odinportal.lumen.home.ui.UiText.refresh()
         if (!::refreshVoter.isInitialized) return
         val current = display
         graph.lumenDisplay.update(current)

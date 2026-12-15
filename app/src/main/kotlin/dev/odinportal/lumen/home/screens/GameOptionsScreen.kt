@@ -20,6 +20,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -46,6 +47,10 @@ import dev.odinportal.lumen.home.ui.glideHost
 import dev.odinportal.lumen.home.ui.glideTarget
 import dev.odinportal.lumen.home.ui.rememberGlideHighlight
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -80,7 +85,6 @@ import dev.odinportal.lumen.home.ui.GameView
 import dev.odinportal.lumen.home.ui.ArtImage
 import androidx.compose.ui.graphics.StrokeJoin
 import dev.odinportal.lumen.core.library.InstallState
-import dev.odinportal.lumen.core.library.Integrations
 import dev.odinportal.lumen.home.input.InputAction
 import dev.odinportal.lumen.home.shell.BackStackEntry
 import dev.odinportal.lumen.home.shell.Destination
@@ -95,12 +99,16 @@ import dev.odinportal.lumen.home.theme.LumenEasing
 import dev.odinportal.lumen.home.theme.su
 import dev.odinportal.lumen.home.ui.LText
 import dev.odinportal.lumen.home.ui.PlayGlyph
+import dev.odinportal.lumen.home.shell.ClusterTuneView
+import dev.odinportal.lumen.home.thermal.ThermalTool
 
 private class GameOption(
     val label: String,
     val sub: String?,
     val icon: LumenIcon,
     val toggle: Boolean? = null,
+    /** One of a list where exactly one is chosen (Play with, a platform's icon): a radio button, on when chosen. */
+    val radio: Boolean? = null,
     /** Opens another screen: Selene's chevron at the right. */
     val opens: Boolean = false,
     /** Removes something (Selene's Warn rows): the icon in quiet ink instead of the accent; it asks first. */
@@ -119,6 +127,7 @@ internal enum class OptionLevel(val title: String) {
     COLLECTIONS("Collections and platform"),
     PLATFORM("Platform"),
     PLATFORM_ICON("Icon"),
+    PERFORMANCE("Performance"),
 }
 
 /**
@@ -147,6 +156,7 @@ fun GameOptionsScreen(controller: ShellController, entry: BackStackEntry, gameId
     val emulatorChoices by deps.libraryActions.emulatorChoices.collectAsStateWithLifecycle()
     val offHome by deps.preferences.offHomeGames.collectAsStateWithLifecycle()
     val userArt by deps.metadata.userArt.collectAsStateWithLifecycle()
+    val thermalTool by deps.preferences.thermalTool.collectAsStateWithLifecycle()
 
     LaunchedEffect(game == null) {
         if (game == null && controller.navigator.current == entry) controller.navigator.back()
@@ -173,7 +183,7 @@ fun GameOptionsScreen(controller: ShellController, entry: BackStackEntry, gameId
     val level = levels.last()
     val options = when (level) {
         OptionLevel.MAIN -> GameCopies.copiesOf(game, games).let { copies ->
-            gameOptions(controller, game, emulatorChoices.games[game.id], copies.any { it.id in offHome }, copies.size) { levels.add(it) }
+            gameOptions(controller, game, emulatorChoices.games[game.id], copies.any { it.id in offHome }, copies.size, thermalTool) { levels.add(it) }
         }
         OptionLevel.ARTWORK -> artworkOptions(controller, game, userArt[game.id].orEmpty())
         OptionLevel.METADATA -> metadataOptions(controller, game)
@@ -183,8 +193,13 @@ fun GameOptionsScreen(controller: ShellController, entry: BackStackEntry, gameId
         OptionLevel.COLLECTIONS -> collectionOptions(controller, game, collections) + platformOptions(controller, game, platforms) { levels.add(it) }
         OptionLevel.PLATFORM -> platformOptions(controller, game, platforms) { levels.add(it) }
         OptionLevel.PLATFORM_ICON -> platformIconOptions(controller, game, platforms)
+        OptionLevel.PERFORMANCE -> clusterTuneOptions(controller, game, controller.clusterTune)
     }
     val index = (indices[level] ?: 0).coerceIn(0, options.lastIndex)
+    // back on Performance after Lumen was away (its list kept, ClusterTune's answer not): ask again
+    LaunchedEffect(level) {
+        if (level == OptionLevel.PERFORMANCE && controller.clusterTune == null) controller.loadClusterTune()
+    }
 
     ScreenInput(controller, entry) { action, _ ->
         when (action) {
@@ -204,8 +219,9 @@ fun GameOptionsScreen(controller: ShellController, entry: BackStackEntry, gameId
                 false
             }
             InputAction.CONFIRM -> {
-                // Selene: a switch flips with the Key sound, anything else confirms
-                controller.sounds.play(if (options[index].toggle != null) UiSound.KEY else UiSound.CONFIRM)
+                // Selene: a switch flips (or a radio button is picked) with the Key sound, anything else confirms
+                val picks = options[index].toggle != null || options[index].radio != null
+                controller.sounds.play(if (picks) UiSound.KEY else UiSound.CONFIRM)
                 options[index].run()
                 true
             }
@@ -393,7 +409,15 @@ private fun emulatorsFor(controller: ShellController, game: GameEntry): List<Str
     return controller.deps.libraryActions.installedEmulators(system, Emulation.fileNameOf(game.launchExtras[Emulation.EXTRA_DOCUMENT_ID]))
 }
 
-private fun gameOptions(controller: ShellController, game: GameEntry, emulatorChoice: String?, offHome: Boolean, copies: Int, open: (OptionLevel) -> Unit): List<GameOption> = buildList {
+private fun gameOptions(
+    controller: ShellController,
+    game: GameEntry,
+    emulatorChoice: String?,
+    offHome: Boolean,
+    copies: Int,
+    thermalTool: ThermalTool,
+    open: (OptionLevel) -> Unit,
+): List<GameOption> = buildList {
     val back = { if (controller.navigator.current.destination is Destination.GameOptions) controller.navigator.back() }
     if (controller.isRunning(game)) {
         add(GameOption("Resume", null, LumenIcon.PLAY) { back(); controller.launch(game, askSource = false) })
@@ -403,12 +427,21 @@ private fun gameOptions(controller: ShellController, game: GameEntry, emulatorCh
     } else {
         add(GameOption("Play", null, LumenIcon.PLAY) { back(); controller.launch(game, askSource = false) })
     }
-    // PULSE owns CPU, GPU and fan on the device (Lumen only observes it): per-game performance is set there
-    if (controller.deps.systemActions.hasApp(Integrations.PULSE_PACKAGE)) {
-        add(GameOption("Performance in PULSE", "CPU, GPU and fan profile for this game.", LumenIcon.PERFORMANCE) {
-            back()
-            controller.openPulse()
-        })
+    // the thermal management tool (Settings > System) owns CPU, GPU and governors: PULSE keeps per-game profiles in its
+    // own app; with ClusterTune (its API) Lumen keeps each game's profile and sets it on the app the game runs in as it starts
+    if (controller.deps.systemActions.hasApp(thermalTool.packageName)) {
+        if (thermalTool == ThermalTool.PULSE) {
+            add(GameOption("Performance in PULSE", "CPU, GPU and fan profile for this game.", LumenIcon.PERFORMANCE) {
+                back()
+                controller.openThermalTool()
+            })
+        } else {
+            controller.clusterTuneChoices // read: the row follows a change
+            add(GameOption("Performance in ClusterTune", controller.clusterTuneProfileOf(game)?.name ?: CLUSTERTUNE_OWN, LumenIcon.PERFORMANCE, opens = true) {
+                controller.loadClusterTune()
+                open(OptionLevel.PERFORMANCE)
+            })
+        }
     }
     if (achievementAppIdOf(game.id, controller.deps.metadata.all.value[game.id]) != null) {
         add(GameOption("Achievements", null, LumenIcon.ACHIEVEMENTS, opens = true) {
@@ -443,6 +476,11 @@ private fun gameOptions(controller: ShellController, game: GameEntry, emulatorCh
     add(GameOption("Rename", null, LumenIcon.EDIT, opens = true) { controller.navigate(Destination.GameName(game.id)) })
     add(GameOption("Hidden", "Hidden games stay out of your lists.", LumenIcon.HIDDEN, toggle = game.isHidden) {
         controller.setHidden(game, !game.isHidden, sound = null)
+    })
+    // like Hidden, for the kids' profiles: only the games approved here show there (the admin's to change)
+    val approved = controller.profiles.book.approvesForKids(game.id)
+    add(GameOption("Approved for kids", "Kids' profiles show only these games.", LumenIcon.PERSON, toggle = approved) {
+        controller.setKidsApproved(game, !approved)
     })
     if (game.id in controller.deps.preferences.pinnedApps.value) {
         // an app pinned from Apps: on the home only for that, so it comes off it here too
@@ -483,23 +521,23 @@ internal const val PIN_TO_HOME = "Pin to home"
 internal const val UNPIN_FROM_HOME = "Unpin from home"
 internal const val ASK_EACH_TIME = "Ask each time"
 
-/** Play with for a PC game: Ask each time, then each runner it's pinned from; the one chosen is switched on. */
+/** Play with for a PC game: Ask each time, then each runner it's pinned from; the one chosen has its radio button on. */
 private fun runnerOptions(controller: ShellController, game: GameEntry, library: List<GameEntry>): List<GameOption> {
     val chosen = controller.runnerCopy(game)?.let(PcRunners::runnerOf)
     val runners = GameCopies.copiesOf(game, library).mapNotNull(PcRunners::runnerOf)
     return listOf(
-        GameOption(ASK_EACH_TIME, null, LumenIcon.PLAY, toggle = chosen == null) {
+        GameOption(ASK_EACH_TIME, null, LumenIcon.PLAY, radio = chosen == null) {
             if (chosen != null) controller.setGameRunner(game, null)
         },
     ) + runners.map { pkg ->
-        GameOption(PcRunners.name(pkg).orEmpty(), null, LumenIcon.PLAY, toggle = chosen == pkg) {
+        GameOption(PcRunners.name(pkg).orEmpty(), null, LumenIcon.PLAY, radio = chosen == pkg) {
             if (chosen != pkg) controller.setGameRunner(game, pkg)
         }
     }
 }
 
 /**
- * Play with: the system's default, then each installed emulator; the one chosen is switched on. With one chosen, Use for
+ * Play with: the system's default, then each installed emulator; the one chosen has its radio button on. With one chosen, Use for
  * all makes it the system's default (Settings > Emulators) and this game follows it.
  */
 private fun emulatorOptions(controller: ShellController, game: GameEntry, emulatorChoice: String?): List<GameOption> {
@@ -514,15 +552,45 @@ private fun emulatorOptions(controller: ShellController, game: GameEntry, emulat
         emptyList()
     }
     return listOf(
-        GameOption(SYSTEM_DEFAULT, null, LumenIcon.EMULATION, toggle = chosen == null) {
+        GameOption(SYSTEM_DEFAULT, null, LumenIcon.EMULATION, radio = chosen == null) {
             if (chosen != null) controller.setGameEmulator(game, null)
         },
     ) + emulators.map { pkg ->
-        GameOption(Emulation.emulatorLabel(pkg, emulators), null, LumenIcon.EMULATION, toggle = chosen == pkg) {
+        GameOption(Emulation.emulatorLabel(pkg, emulators), null, LumenIcon.EMULATION, radio = chosen == pkg) {
             if (chosen != pkg) controller.setGameEmulator(game, pkg)
         }
     } + forAll
 }
+/**
+ * Game options > Performance in ClusterTune: ClusterTune's profiles as radio buttons. Lumen keeps the one picked and gives
+ * it to the app the game runs in (the game, its emulator or PC runner) each time Lumen starts it; none: that app keeps
+ * ClusterTune's own. So games in one emulator each have theirs.
+ */
+private fun clusterTuneOptions(controller: ShellController, game: GameEntry, view: ClusterTuneView?): List<GameOption> {
+    val open = GameOption("Open ClusterTune", null, LumenIcon.PERFORMANCE) { controller.openThermalTool() }
+    if (view == null || view.loading) return listOf(GameOption("Asking ClusterTune…", null, LumenIcon.PERFORMANCE) {}, open)
+    if (view.error != null) return listOf(GameOption("Try again", view.error, LumenIcon.REFRESH) { controller.loadClusterTune() }, open)
+    controller.clusterTuneChoices // read: the radio buttons follow a pick
+    val chosen = controller.clusterTuneProfileOf(game)
+    return buildList {
+        add(GameOption(CLUSTERTUNE_OWN, null, LumenIcon.PERFORMANCE, radio = chosen == null) {
+            if (chosen != null) controller.setClusterTuneProfile(game, null)
+        })
+        // a profile picked before and since removed from ClusterTune: still shown, so it can be changed
+        val profiles = view.profiles + listOfNotNull(chosen?.takeIf { c -> view.profiles.none { it.id == c.id } })
+        profiles.forEach { profile ->
+            val on = chosen?.id == profile.id
+            add(GameOption(profile.name, null, LumenIcon.PERFORMANCE, radio = on) {
+                if (!on) controller.setClusterTuneProfile(game, profile)
+            })
+        }
+        add(open)
+    }
+}
+
+/** No profile from Lumen: the app keeps ClusterTune's own. */
+internal const val CLUSTERTUNE_OWN = "ClusterTune's own"
+
 /** A checklist of the player's collections (A puts the game in or takes it out), then New collection. */
 private fun collectionOptions(controller: ShellController, game: GameEntry, collections: List<dev.odinportal.lumen.home.shell.GameCollection>): List<GameOption> =
     collections.byName().map { collection ->
@@ -556,12 +624,12 @@ private fun platformOptions(
     })
 }
 
-/** The console icons for the game's platform, the one it shows switched on. */
+/** The console icons for the game's platform, the one it shows with its radio button on. */
 private fun platformIconOptions(controller: ShellController, game: GameEntry, platforms: List<dev.odinportal.lumen.home.shell.GameCollection>): List<GameOption> {
     val platform = platforms.firstOrNull { it.holds(game.id) } ?: return emptyList()
     val current = dev.odinportal.lumen.home.ui.platformShape(platform.name, platform.icon)
     return dev.odinportal.lumen.home.ui.SystemShape.entries.map { shape ->
-        GameOption(shape.label, null, LumenIcon.COLLECTION, toggle = shape == current) {
+        GameOption(shape.label, null, LumenIcon.COLLECTION, radio = shape == current) {
             controller.platforms.setIcon(platform.id, shape.name)
         }
     }
@@ -675,6 +743,10 @@ private fun OptionRow(option: GameOption, focused: Boolean) {
             Spacer(Modifier.width(24.su))
             OptionToggle(option.toggle)
         }
+        if (option.radio != null) {
+            Spacer(Modifier.width(24.su))
+            OptionRadio(option.radio)
+        }
         if (option.opens) {
             Spacer(Modifier.width(24.su))
             dev.odinportal.lumen.home.ui.ChevronGlyph(colors.inkAt(0.5f))
@@ -703,6 +775,37 @@ private fun OptionToggle(on: Boolean) {
         )
     }
 }
+
+/** A radio button the size of the switch's knob track: a 30 su ring, the accent with a white dot growing in when chosen. */
+@Composable
+private fun OptionRadio(on: Boolean) {
+    val colors = Lumen.colors
+    val dot by animateFloatAsState(if (on) 1f else 0f, tween(160, easing = LumenEasing.CubicOut), label = "optionRadio")
+    Box(
+        Modifier
+            .size(30.su)
+            .semantics {
+                role = Role.RadioButton
+                selected = on
+            }
+            .testTag(OPTION_RADIO_TAG)
+            .background(if (on) colors.accent else Color.Transparent, CircleShape)
+            .border(2.su, if (on) colors.accent else colors.inkAt(0.4f), CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(
+            Modifier
+                .graphicsLayer {
+                    scaleX = dot
+                    scaleY = dot
+                }
+                .size(12.su)
+                .background(Color.White, CircleShape),
+        )
+    }
+}
+
+internal const val OPTION_RADIO_TAG = "gameOptions:radio"
 
 @Composable
 private fun OptionGlyph(icon: LumenIcon, color: Color) {
@@ -745,6 +848,7 @@ private fun sourceOptions(controller: ShellController, game: GameEntry, library:
  */
 private fun artworkOptions(controller: ShellController, game: GameEntry, chosen: Set<dev.odinportal.lumen.core.metadata.ArtKind>): List<GameOption> = buildList {
     val online = controller.deps.mediaStorage.downloads.value?.allowed == true
+    val iidbKey = controller.deps.artworkKeys.iidbKey.value == dev.odinportal.lumen.core.metadata.CredentialState.PRESENT
     dev.odinportal.lumen.core.metadata.ArtKind.entries.forEach { kind ->
         add(GameOption("${kind.label} from device", if (kind in chosen) "Your picture" else null, LumenIcon.FOLDER) { controller.chooseGameArt(game, kind) })
     }
@@ -753,6 +857,14 @@ private fun artworkOptions(controller: ShellController, game: GameEntry, chosen:
             add(GameOption("Choose ${kind.label.lowercase()} from SteamGridDB", null, LumenIcon.APPS, opens = true) {
                 controller.navigate(Destination.ArtworkPicker(game.id, kind))
             })
+        }
+        // iiDB's pictures, with the player's own key (Settings > Art and Downloads)
+        if (iidbKey) {
+            dev.odinportal.lumen.core.metadata.ArtKind.entries.forEach { kind ->
+                add(GameOption("Choose ${kind.label.lowercase()} from iiDB", null, LumenIcon.APPS, opens = true) {
+                    controller.navigate(Destination.ArtworkPicker(game.id, kind, dev.odinportal.lumen.core.metadata.ArtSource.IIDB))
+                })
+            }
         }
         dev.odinportal.lumen.core.metadata.ArtKind.entries.forEach { kind ->
             add(GameOption("Next ${kind.label.lowercase()} from SteamGridDB", null, LumenIcon.REFRESH) { controller.nextProviderArt(game, kind) })

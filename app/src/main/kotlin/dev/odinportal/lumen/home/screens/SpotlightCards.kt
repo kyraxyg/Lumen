@@ -164,7 +164,12 @@ fun newsInfo(state: dev.odinportal.lumen.core.news.NewsState?, now: Long = Syste
     val newest = all.filter { it.publishedAt > 0 }.maxOfOrNull { it.publishedAt }
     return CardInfo(
         if (all.isEmpty()) "No news right now" else "What's new",
-        if (all.isEmpty()) "" else "Latest from " + (if (sources == 1) "1 source" else "$sources sources") + ": ${all.first().title}",
+        // (whole sentences, so they can be translated)
+        when {
+            all.isEmpty() -> ""
+            sources == 1 -> "Latest from 1 source: ${all.first().title}"
+            else -> "Latest from $sources sources: ${all.first().title}"
+        },
         listOf(
             "NEW TODAY" to articles(today),
             "THIS WEEK" to articles(week),
@@ -225,12 +230,26 @@ fun playHours(millis: Long): String {
     if (seconds < 60) return "Under a minute"
     val hours = seconds / 3600
     val minutes = seconds % 3600 / 60
+    // the units in the app's language ("1 sa 35 dk"; device test 2026-12-15: "1h 35m" in Turkish); English as always
+    val h = dev.odinportal.lumen.home.ui.UiText.tr(HOURS_UNIT)
+    val m = dev.odinportal.lumen.home.ui.UiText.tr(MINUTES_UNIT)
+    if (h != HOURS_UNIT || m != MINUTES_UNIT) {
+        return when {
+            hours >= 100 -> "$hours $h"
+            hours >= 1 -> "$hours $h $minutes $m"
+            else -> "$minutes $m"
+        }
+    }
     return when {
         hours >= 100 -> "$hours h"
         hours >= 1 -> "${hours}h ${minutes}m"
         else -> "${minutes}m"
     }
 }
+
+/** The units of [playHours], looked up in the app's language (named in full, so a lone letter on screen never matches). */
+internal const val HOURS_UNIT = "h (hours)"
+internal const val MINUTES_UNIT = "m (minutes)"
 
 /**
  * The focused card's panel in the game block's place (Selene's card StackPanels under the row). What A does is in the hint
@@ -479,10 +498,10 @@ private fun ShowcaseChip(entry: ShowcaseEntry, modifier: Modifier) {
                 color = colors.onFocus,
             )
             if (entry.title.isNotEmpty()) {
-                LText(entry.title, type.chip.copy(fontSize = scale.sp(18f)), Modifier.padding(start = 8.su), color = Color.White, maxLines = 1)
+                LText(entry.title, type.chip.copy(fontSize = scale.sp(18f)), Modifier.padding(start = 8.su), color = Color.White, maxLines = 1, translate = false)
             }
         } else {
-            LText(entry.title, type.chip, Modifier.widthIn(max = 250.su), color = Color.White, maxLines = 1)
+            LText(entry.title, type.chip, Modifier.widthIn(max = 250.su), color = Color.White, maxLines = 1, translate = false)
             if (entry.sub.isNotEmpty()) {
                 LText(
                     entry.sub,

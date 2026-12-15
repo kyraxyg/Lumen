@@ -228,7 +228,7 @@ fun SurpriseScreen(controller: ShellController, entry: BackStackEntry) {
                 if (told != null) {
                     key(lands) {
                         Rising(delayMillis = 60, fromSu = 10f, millis = 300) {
-                            LText(told.title, type.headline.copy(fontSize = scale.sp(36f * k)), Modifier.padding(top = (26f * k).su).widthIn(max = 1100.su), maxLines = 1)
+                            LText(told.title, type.headline.copy(fontSize = scale.sp(36f * k)), Modifier.padding(top = (26f * k).su).widthIn(max = 1100.su), maxLines = 1, translate = false)
                         }
                         Rising(delayMillis = 120, fromSu = 10f, millis = 300) {
                             val parts = buildList {

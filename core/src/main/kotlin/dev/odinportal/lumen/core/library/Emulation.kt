@@ -96,9 +96,16 @@ object Emulation {
     private const val EDEN_NIGHTLY = "dev.eden.eden_emulator.nightly"
     private const val EDEN_LEGACY_NIGHTLY = "dev.legacy.eden_emulator.nightly"
     private const val EDEN_DUO = "dev.igawa6.edenduo"
+    // Lemon (Ghael-V/Lemon-Project, user 2026-12-08), an Eden fork whose activity moved to its own package; its nightly
+    // takes the same `.nightly` suffix
+    private const val LEMON = "dev.lemon.lemon_emulator"
+    private const val LEMON_NIGHTLY = "$LEMON.nightly"
     private val SWITCH_DUMPS = setOf("nsp", "xci", "nsz", "xcz")
     private val EDEN_FAMILY = listOf(EDEN, EDEN_NIGHTLY, EDEN_LEGACY, EDEN_LEGACY_NIGHTLY, EDEN_DUO).map {
         EmulatorLaunch.Saf(it, "org.yuzu.yuzu_emu.activities.EmulationActivity", "android.nfc.action.TECH_DISCOVERED", extensions = SWITCH_DUMPS)
+    }
+    private val LEMON_FAMILY = listOf(LEMON, LEMON_NIGHTLY).map {
+        EmulatorLaunch.Saf(it, "dev.lemon.lemon_emu.activities.EmulationActivity", "android.nfc.action.TECH_DISCOVERED", extensions = SWITCH_DUMPS)
     }
 
     // Kenji-NX (ES-DE's KENJI-NX rule): its own action, the ROM's document URI in `bootPath`
@@ -114,7 +121,7 @@ object Emulation {
         EmuSystem("gba", "Game Boy Advance", setOf("gba"), setOf("gba"), retroArch("mgba"), setOf("gba")),
         EmuSystem("nds", "Nintendo DS", setOf("nds"), setOf("nds"), listOf(MELONDS) + retroArch("melondsds"), setOf("nds")),
         // a dump plays in Eden first, a native port's .nup only in Peanuts or Banana ([EmulatorLaunch.extensions])
-        EmuSystem("switch", "Nintendo Switch", setOf("switch", "nx", "nsw", "nintendoswitch", "banananative", "peanutsnative"), setOf("nup", "nutshell") + SWITCH_DUMPS, EDEN_FAMILY + KENJI + NATIVE_SWITCH, setOf("switch", "switch-2")),
+        EmuSystem("switch", "Nintendo Switch", setOf("switch", "nx", "nsw", "nintendoswitch", "banananative", "peanutsnative"), setOf("nup", "nutshell") + SWITCH_DUMPS, EDEN_FAMILY + LEMON_FAMILY + KENJI + NATIVE_SWITCH, setOf("switch", "switch-2")),
         EmuSystem("n3ds", "Nintendo 3DS", setOf("n3ds", "3ds"), setOf("3ds", "cci", "cxi", "3dsx", "app"), listOf(AZAHAR), setOf("3ds")),
         EmuSystem("gc", "GameCube", setOf("gc", "gamecube"), setOf("iso", "gcm", "gcz", "rvz", "ciso"), DOLPHIN, setOf("ngc")),
         EmuSystem("wii", "Wii", setOf("wii"), setOf("iso", "wbfs", "wad", "rvz"), DOLPHIN, setOf("wii")),
@@ -221,7 +228,7 @@ object Emulation {
      * nightly and legacy builds go unnamed beside Eden).
      */
     fun missingEmulatorMessage(system: EmuSystem, fileName: String?): String {
-        val builds = setOf(EDEN_NIGHTLY, EDEN_LEGACY, EDEN_LEGACY_NIGHTLY)
+        val builds = setOf(EDEN_NIGHTLY, EDEN_LEGACY, EDEN_LEGACY_NIGHTLY, LEMON_NIGHTLY)
         val names = emulatorsOf(system).filter { it.opens(fileName) && it.packageName !in builds }.map { emulatorName(it.packageName) }.distinct()
         val type = fileName?.substringAfterLast('.', "")?.lowercase()?.takeIf { it.isNotEmpty() }
         if (names.isEmpty()) return "No emulator Lumen knows opens ${type?.let { ".$it" } ?: "this"} files. Add one in Custom emulators."
@@ -246,6 +253,8 @@ object Emulation {
         packageName == EDEN_LEGACY -> "Eden Legacy"
         packageName == EDEN_LEGACY_NIGHTLY -> "Eden Legacy Nightly"
         packageName == EDEN_DUO -> "Eden Duo"
+        packageName == LEMON -> "Lemon"
+        packageName == LEMON_NIGHTLY -> "Lemon Nightly"
         packageName == KENJI_NX -> "Kenji-NX"
         else -> custom.firstOrNull { it.packageName == packageName }?.label ?: packageName
     }

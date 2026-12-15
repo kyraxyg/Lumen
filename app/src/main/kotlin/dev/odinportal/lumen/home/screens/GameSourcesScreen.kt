@@ -397,7 +397,7 @@ private fun SourcePane(
                         .semantics { selected = focused },
                     contentAlignment = Alignment.Center,
                 ) {
-                    LText(b.label, type.bodyStrong, maxLines = 1, color = if (focused) colors.onFocus else colors.ink)
+                    LText(b.label, type.bodyStrong, maxLines = 1, color = dev.odinportal.lumen.home.ui.buttonText(colors, if (focused) 1f else 0f))
                 }
             }
         }

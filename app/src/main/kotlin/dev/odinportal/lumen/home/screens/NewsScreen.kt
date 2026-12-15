@@ -233,7 +233,7 @@ fun NewsScreen(controller: ShellController, entry: BackStackEntry) {
                     type.microCaps.copy(fontSize = scale.sp(15f * k), fontWeight = FontWeight.SemiBold),
                     color = colors.accentInk,
                 )
-                LText(focused.title, type.displayLarge.copy(fontSize = scale.sp(50f * k), fontWeight = FontWeight.SemiBold), Modifier.padding(top = (6f * k).su), maxLines = 3)
+                LText(focused.title, type.displayLarge.copy(fontSize = scale.sp(50f * k), fontWeight = FontWeight.SemiBold), Modifier.padding(top = (6f * k).su), maxLines = 3, translate = false)
                 if (focused.summary.isNotEmpty()) {
                     LText(
                         focused.summary,
@@ -241,6 +241,7 @@ fun NewsScreen(controller: ShellController, entry: BackStackEntry) {
                         Modifier.padding(top = (14f * k).su),
                         maxLines = 4,
                         color = colors.ink82,
+                        translate = false,
                     )
                 }
             }
@@ -365,7 +366,7 @@ private fun NewsRow(articles: List<NewsArticle>, index: Int, focused: Boolean, k
                                     .background(Color(0xB4000000), Lumen.shapes.chip)
                                     .padding(start = (10f * k).su, end = (12f * k).su, top = (4f * k).su, bottom = (5f * k).su),
                             ) {
-                                LText(article.title, type.bodyStrong.copy(fontSize = scale.sp(16f * k)), Modifier.widthIn(max = ((NEWS_TILE_W - 64f) * k).su), color = Color.White)
+                                LText(article.title, type.bodyStrong.copy(fontSize = scale.sp(16f * k)), Modifier.widthIn(max = ((NEWS_TILE_W - 64f) * k).su), color = Color.White, translate = false)
                             }
                         }
                     }

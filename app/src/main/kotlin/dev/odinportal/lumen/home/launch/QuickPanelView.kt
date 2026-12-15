@@ -398,7 +398,7 @@ private fun DisplayCard(display: ExternalDisplayInfo) {
     ) {
         LumenIconImage(LumenIcon.TV, Color.White, Modifier.size(40.su))
         Column(Modifier.padding(start = 18.su)) {
-            LText(display.name, Lumen.typography.bodyStrong, color = Color.White, maxLines = 1)
+            LText(display.name, Lumen.typography.bodyStrong, color = Color.White, maxLines = 1, translate = false)
             LText(displayLine(display), Lumen.typography.bodySmall, Modifier.padding(top = 2.su), color = Deck.dim, maxLines = 1)
         }
     }
@@ -425,8 +425,8 @@ private fun NoticesCard(notices: List<NoticeLine>) {
         notices.take(MAX_NOTICES).forEachIndexed { i, notice ->
             Column(Modifier.padding(top = if (i == 0) 0.su else 14.su)) {
                 LText(notice.app.uppercase(), Lumen.typography.captionStrong, color = Deck.dim, maxLines = 1)
-                LText(notice.title, Lumen.typography.bodyStrong, Modifier.padding(top = 2.su), color = Color.White, maxLines = 1)
-                notice.text?.let { LText(it, Lumen.typography.bodySmall, Modifier.padding(top = 2.su), color = Deck.text, maxLines = 2) }
+                LText(notice.title, Lumen.typography.bodyStrong, Modifier.padding(top = 2.su), color = Color.White, maxLines = 1, translate = false)
+                notice.text?.let { LText(it, Lumen.typography.bodySmall, Modifier.padding(top = 2.su), color = Deck.text, maxLines = 2, translate = false) }
             }
         }
     }
@@ -604,7 +604,7 @@ private fun PlayingAndSwitch(state: QuickPanelState, modifier: Modifier) {
                         Box(Modifier.size(8.su).background(Lumen.colors.success, CircleShape))
                         LText("Playing", type.captionStrong, Modifier.padding(start = 8.su), color = Lumen.colors.ink82)
                     }
-                    LText(title, type.bodyStrong, Modifier.padding(top = 4.su), maxLines = 2, color = Color.White)
+                    LText(title, type.bodyStrong, Modifier.padding(top = 4.su), maxLines = 2, color = Color.White, translate = false)
                     state.play?.let { play ->
                         LText(play.line, type.captionStrong, Modifier.padding(top = 2.su).testTag(PLAY_TAG), maxLines = 2, color = Color.White.copy(alpha = 0.78f))
                         play.leftLine?.let {
@@ -1018,7 +1018,7 @@ internal fun rowLook(state: QuickPanelState, item: QuickItem): RowLook = when (i
     QuickItem.BATTERY_SAVER -> RowLook(LumenIcon.BATTERY, "Battery saver", switchOn = state.batterySaver == true)
     QuickItem.SCREEN_TIMEOUT -> RowLook(LumenIcon.TIMER, "Screen timeout", SCREEN_TIMEOUTS.labelOf(state.screenTimeoutMs?.let(::nearestTimeout)))
     QuickItem.HAPTICS -> RowLook(LumenIcon.VIBRATION, "Touch vibration", switchOn = state.haptics == true)
-    QuickItem.OPEN_PULSE -> RowLook(LumenIcon.PERFORMANCE, "CPU and GPU", "PULSE")
+    QuickItem.OPEN_PULSE -> RowLook(LumenIcon.PERFORMANCE, "CPU and GPU", state.thermalToolName)
     QuickItem.HOME_LAYOUT -> RowLook(LumenIcon.HOME, "Home layout", state.homeLayout?.label)
     QuickItem.HOME_BACKGROUND -> RowLook(LumenIcon.CAPTURES, "Background", HOME_BACKGROUNDS.labelOf(state.homeBackground?.ordinal))
     QuickItem.THEME -> RowLook(LumenIcon.THEME, "Theme", state.themes.firstOrNull { it.first == state.themeId }?.second)

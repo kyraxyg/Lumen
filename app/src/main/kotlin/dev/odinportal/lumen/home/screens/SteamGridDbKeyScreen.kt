@@ -41,6 +41,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
+import dev.odinportal.lumen.core.metadata.Iidb
 import dev.odinportal.lumen.core.metadata.SteamGridDb
 import dev.odinportal.lumen.core.metadata.SteamWebApiKeys
 import dev.odinportal.lumen.home.ui.focusGlow
@@ -74,6 +75,19 @@ object SteamWebApiKeyKeys {
     const val SAVE = "steamkey:save"
     const val QR = "steamkey:qr"
 }
+
+object IidbKeyKeys {
+    const val FIELD = "iidb:field"
+    const val OPEN = "iidb:open"
+    const val PASTE = "iidb:paste"
+    const val SAVE = "iidb:save"
+    const val QR = "iidb:qr"
+}
+
+const val IIDB_ABOUT = "Box art, backgrounds and logos for your ROMs from iiSU's game database."
+
+/** iiSU Accounts, where a signed-in player copies their iiDB API key from their profile. */
+const val IIDB_KEY_URL = "https://accounts.iisu.network"
 
 const val STEAMGRIDDB_ABOUT = "Square tile art, logos and missing covers."
 
@@ -109,6 +123,9 @@ internal class KeyEntrySpec(
     val qrDescription: String,
     val steps: List<String>,
     val isValid: (String) -> Boolean,
+    /** The key's one length, counted under the field, and a typed key saves itself once it is whole; null: any length. */
+    val keyLength: Int? = KEY_LENGTH,
+    val maxChars: Int = MAX_TYPED_CHARS,
     val invalidMessage: String,
     val emptyClipboardMessage: String,
     val field: String,
@@ -188,6 +205,40 @@ fun SteamWebApiKeyScreen(controller: ShellController, entry: BackStackEntry) {
     )
 }
 
+/** Entering the player's iiDB key, from Settings > Game sources: the same page, for iiSU Accounts. */
+@Composable
+fun IidbKeyScreen(controller: ShellController, entry: BackStackEntry) {
+    KeyEntryScreen(
+        controller,
+        entry,
+        KeyEntrySpec(
+            title = "iiDB key",
+            about = IIDB_ABOUT,
+            url = IIDB_KEY_URL,
+            urlLabel = IIDB_KEY_URL.removePrefix("https://"),
+            qrDescription = "QR code for iiSU Accounts",
+            steps = listOf(
+                "Choose Open page, or scan the code with your phone.",
+                "Sign in, then copy the iiDB API key from your profile.",
+                "Choose Paste, or type it below.",
+            ),
+            isValid = Iidb::isValidKey,
+            keyLength = null,
+            maxChars = IIDB_MAX_CHARS,
+            invalidMessage = "An iiDB key is letters and digits, with no spaces.",
+            emptyClipboardMessage = "The clipboard is empty. Copy the key on iiSU Accounts first.",
+            field = IidbKeyKeys.FIELD,
+            open = IidbKeyKeys.OPEN,
+            paste = IidbKeyKeys.PASTE,
+            saveTag = IidbKeyKeys.SAVE,
+            qr = IidbKeyKeys.QR,
+            save = controller::setIidbKey,
+        ),
+    )
+}
+
+private const val IIDB_MAX_CHARS = 128
+
 @Composable
 private fun KeyEntryScreen(controller: ShellController, entry: BackStackEntry, spec: KeyEntrySpec) {
     val colors = Lumen.colors
@@ -224,7 +275,7 @@ private fun KeyEntryScreen(controller: ShellController, entry: BackStackEntry, s
             error = spec.emptyClipboardMessage
             return
         }
-        text = pasted.filterNot(Char::isWhitespace).take(MAX_TYPED_CHARS)
+        text = pasted.filterNot(Char::isWhitespace).take(spec.maxChars)
         error = null
         controller.sounds.play(UiSound.KEY)
         if (spec.isValid(text)) save()
@@ -334,11 +385,11 @@ private fun KeyEntryScreen(controller: ShellController, entry: BackStackEntry, s
                         value = text,
                         onValueChange = { typed ->
                             val wasValid = spec.isValid(text)
-                            text = typed.filterNot(Char::isWhitespace).take(MAX_TYPED_CHARS)
+                            text = typed.filterNot(Char::isWhitespace).take(spec.maxChars)
                             error = null
                             // a whole key pasted (or typed) on the keyboard saves at once: with the keyboard up, Save was
                             // easy to miss and the key was never kept (user 2026-12-07)
-                            if (!wasValid && spec.isValid(text)) save()
+                            if (spec.keyLength != null && !wasValid && spec.isValid(text)) save()
                             // typing on the system keyboard reaches Lumen only here: it counts as input
                             controller.deps.idle.onInput()
                         },
@@ -368,7 +419,7 @@ private fun KeyEntryScreen(controller: ShellController, entry: BackStackEntry, s
                 Spacer(Modifier.height(LumenSpacing.S10.su))
                 val status = error
                 LText(
-                    status ?: "${text.length} / $KEY_LENGTH",
+                    status ?: spec.keyLength?.let { "${text.length} / $it" } ?: "${text.length}",
                     type.caption,
                     Modifier.padding(start = LumenSpacing.S6.su),
                     maxLines = 2,

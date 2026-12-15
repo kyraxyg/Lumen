@@ -69,7 +69,7 @@ fun NotInstalledScreen(controller: ShellController, entry: BackStackEntry, gameI
                 .lumenGlassPanel(Lumen.shapes.dialog, shadowSu = 60f, shadowAlpha = 0.55f)
                 .padding(LumenSpacing.S40.su),
         ) {
-            LText(game.title, type.captionStrong, maxLines = 1)
+            LText(game.title, type.captionStrong, maxLines = 1, translate = false)
             LText("Not installed", type.title)
             Spacer(Modifier.height(LumenSpacing.S14.su))
             LText(

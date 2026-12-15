@@ -118,6 +118,7 @@ fun LText(
     color: Color = Color.Unspecified,
     textAlign: TextAlign? = null,
     wholeWords: Boolean = false,
+    translate: Boolean = true,
 ) {
     val resolved = when {
         color != Color.Unspecified && textAlign != null -> style.copy(color = color, textAlign = textAlign)
@@ -131,7 +132,10 @@ fun LText(
     } else {
         null
     }
-    BasicText(text = text, style = resolved, modifier = modifier, maxLines = maxLines, overflow = TextOverflow.Ellipsis, autoSize = autoSize)
+    // in the app's language (UiText): the code writes English. A game's name, description or developer, a news story or an
+    // achievement ([translate] false) is shown as it is: never matched against Lumen's own sentences (device test
+    // 2026-12-15: Mario Kart World's description was cut and reordered around "kaynağından", read as "X from Y").
+    BasicText(text = if (translate) UiText.tr(text) else text, style = resolved, modifier = modifier, maxLines = maxLines, overflow = TextOverflow.Ellipsis, autoSize = autoSize)
 }
 
 /**
@@ -294,7 +298,9 @@ fun StatRow(stats: List<Stat>, modifier: Modifier = Modifier, stackWhenNarrow: B
                     Spacer(Modifier.height(LumenSpacing.S2.su))
                     val logo = stat.logo
                     if (logo != null) {
-                        Box(Modifier.height(STAT_VALUE_HEIGHT_SU.su).semantics { contentDescription = "${stat.caption} ${stat.value}" }, contentAlignment = Alignment.Center) {
+                        // at least the value line's height, taller with a bigger text size: a fixed height cut off the
+                        // bottom of the platform's name at 150 % (device test 2026-12-15)
+                        Box(Modifier.heightIn(min = STAT_VALUE_HEIGHT_SU.su).semantics { contentDescription = "${stat.caption} ${stat.value}" }, contentAlignment = Alignment.Center) {
                             logo()
                         }
                     } else {

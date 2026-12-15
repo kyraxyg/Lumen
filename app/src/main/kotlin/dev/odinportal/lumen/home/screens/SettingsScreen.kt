@@ -1,5 +1,6 @@
 package dev.odinportal.lumen.home.screens
 
+import dev.odinportal.lumen.home.thermal.ThermalTool
 import android.net.Uri
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Modifier
@@ -85,6 +86,9 @@ private fun RefreshPolicy.label(): String = when (this) {
 }
 
 object SettingsKeys {
+    const val LANGUAGE = "language"
+    const val THERMAL_TOOL = "thermal_tool"
+    const val LUMEN_PROFILE = "lumen_profile"
     const val GAME_SOURCES = "game_sources"
     const val CLOCK_24_HOUR = "clock_24_hour"
     const val TOP_BAR_CLOCK = "top_bar_clock"
@@ -103,6 +107,8 @@ object SettingsKeys {
     const val BACKGROUND_MUSIC = "background_music"
     const val STEAMGRIDDB_KEY = "steamgriddb_key"
     const val STEAMGRIDDB_REMOVE = "steamgriddb_remove"
+    const val IIDB_KEY = "iidb_key"
+    const val IIDB_REMOVE = "iidb_remove"
     const val ART_SERVER = "art_server"
     const val SYSTEM_STATUS = "system_status"
     const val STEAM_ACCOUNT = "steam_account"
@@ -134,6 +140,8 @@ object SettingsKeys {
     const val STORE_ART_BACKGROUND = "store_art_background"
     const val PROFILES = "profiles"
     const val PROFILE_EDIT = "profile_edit"
+    const val PROFILE_PIN = "profile_pin"
+    const val PROFILE_PIN_REMOVE = "profile_pin_remove"
     fun emulator(systemId: String) = "emulator:$systemId"
 }
 
@@ -383,12 +391,20 @@ fun SettingsScreen(controller: ShellController, entry: BackStackEntry) {
     val platforms by controller.platforms.all.collectAsStateWithLifecycle()
     val batterySaver by deps.preferences.batterySaver.collectAsStateWithLifecycle()
     val refreshPolicy by deps.preferences.refreshPolicy.collectAsStateWithLifecycle()
+    val thermalTool by deps.preferences.thermalTool.collectAsStateWithLifecycle()
+    val clusterTune = controller.clusterTune
+    androidx.compose.runtime.LaunchedEffect(thermalTool) {
+        if (thermalTool == ThermalTool.CLUSTERTUNE && controller.clusterTune == null && deps.systemActions.hasApp(ThermalTool.CLUSTERTUNE.packageName)) {
+            controller.loadClusterTune()
+        }
+    }
     val homeMode by deps.preferences.homeMode.collectAsStateWithLifecycle()
     val homeStartTab by deps.preferences.homeStartTab.collectAsStateWithLifecycle()
     val homeStartFilter by deps.preferences.homeStartFilter.collectAsStateWithLifecycle()
     val startUpAnimation by deps.preferences.startUpAnimation.collectAsStateWithLifecycle()
     val loadingScreen by deps.preferences.loadingScreen.collectAsStateWithLifecycle()
     val steamGridDbKey by deps.artworkKeys.steamGridDbKey.collectAsStateWithLifecycle()
+    val iidbKey by deps.artworkKeys.iidbKey.collectAsStateWithLifecycle()
     val artServer by deps.artworkKeys.artServer.collectAsStateWithLifecycle()
     val shizukuState by deps.privileged.state.collectAsStateWithLifecycle()
     val steamAccount by deps.steam.state.collectAsStateWithLifecycle()
@@ -948,6 +964,19 @@ fun SettingsScreen(controller: ShellController, entry: BackStackEntry) {
                 trailingColor = Lumen.colors.ink85,
             )
         },
+        // the signed-in person's own PIN, asked when someone signs them in (the admin's guards the kids' profiles)
+        controller.profiles.active?.let { active ->
+            SettingsItem.Action(
+                key = SettingsKeys.PROFILE_PIN,
+                label = if (controller.hasProfilePin(active)) "Change PIN" else "Set PIN",
+                onActivate = { controller.chooseProfilePin(active) },
+            )
+        },
+        controller.profiles.active?.takeIf { active ->
+            controller.hasProfilePin(active) && (!controller.profiles.book.isAdmin(active.id) || controller.profiles.book.profiles.none { it.kids != null })
+        }?.let { active ->
+            SettingsItem.Action(key = SettingsKeys.PROFILE_PIN_REMOVE, label = "Remove PIN", onActivate = { controller.removeProfilePin(active) })
+        },
         SettingsItem.Action(
             key = SettingsKeys.GAME_SOURCES,
             label = "Game sources",
@@ -1036,6 +1065,34 @@ fun SettingsScreen(controller: ShellController, entry: BackStackEntry) {
             )
         },
         SettingsItem.Action(
+            key = SettingsKeys.IIDB_KEY,
+            label = if (iidbKey == CredentialState.PRESENT) "iiDB key" else "Add iiDB key",
+            about = IIDB_ABOUT,
+            onActivate = { controller.navigate(Destination.IidbKey) },
+            trailingText = when (iidbKey) {
+                CredentialState.PRESENT -> "Set"
+                CredentialState.NEEDS_REENTRY -> "Enter again"
+                CredentialState.ABSENT -> "Not set"
+                null -> null
+            },
+            trailingColor = when (iidbKey) {
+                CredentialState.PRESENT -> Lumen.colors.success
+                CredentialState.NEEDS_REENTRY -> Lumen.colors.warning
+                else -> Lumen.colors.ink60
+            },
+        ),
+        if (iidbKey == CredentialState.ABSENT || iidbKey == null) {
+            null
+        } else {
+            SettingsItem.Action(
+                key = SettingsKeys.IIDB_REMOVE,
+                label = "Remove key",
+                about = "Art it already found stays.",
+                onActivate = { controller.setIidbKey(null) },
+                chevron = false,
+            )
+        },
+        SettingsItem.Action(
             key = SettingsKeys.ART_SERVER,
             label = "Artwork server",
             about = ART_SERVER_ABOUT,
@@ -1056,6 +1113,47 @@ fun SettingsScreen(controller: ShellController, entry: BackStackEntry) {
             key = "setup_check",
             label = "Setup check",
             onActivate = { controller.navigate(Destination.SetupCheck) },
+        ),
+        // the app that owns CPU and GPU limits and governors per game (user, 2026-12-14): PULSE or ClusterTune
+        SettingsItem.Choice(
+            key = SettingsKeys.THERMAL_TOOL,
+            label = "Thermal management tool",
+            about = "Where Game options sets a game's CPU and GPU profile.",
+            options = ThermalTool.entries.map { tool -> if (deps.systemActions.hasApp(tool.packageName)) tool.label else "${tool.label} (not installed)" },
+            selected = thermalTool.ordinal,
+            onSelect = { i -> deps.preferences.setThermalTool(ThermalTool.entries[i]) },
+        ),
+        // ClusterTune's profile while Lumen is on screen: a game's goes back to it when Lumen is in front again
+        if (thermalTool != ThermalTool.CLUSTERTUNE || !deps.systemActions.hasApp(ThermalTool.CLUSTERTUNE.packageName)) {
+            null
+        } else if (clusterTune == null || clusterTune.loading || clusterTune.error != null) {
+            SettingsItem.Action(
+                key = SettingsKeys.LUMEN_PROFILE,
+                label = "Lumen's profile",
+                about = clusterTune?.error,
+                onActivate = { controller.loadClusterTune() },
+                trailingText = if (clusterTune?.error != null) "Try again" else "…",
+                chevron = false,
+            )
+        } else {
+            val profiles = clusterTune.profiles
+            val current = clusterTune.lumen?.takeIf { it.isProfile }?.profile
+            SettingsItem.Choice(
+                key = SettingsKeys.LUMEN_PROFILE,
+                label = "Lumen's profile",
+                about = "ClusterTune profile while Lumen is on screen.",
+                options = listOf(CLUSTERTUNE_OWN) + profiles.map { it.name },
+                selected = current?.let { c -> profiles.indexOfFirst { it.id == c.id } + 1 }?.coerceAtLeast(0) ?: 0,
+                onSelect = { i -> controller.setLumenClusterTuneProfile(profiles.getOrNull(i - 1)) },
+            )
+        },
+        // A goes through System default, English and Türkçe: Android's own per-app language, so Android's Settings shows it too
+        SettingsItem.Action(
+            key = SettingsKeys.LANGUAGE,
+            label = "Language",
+            onActivate = { controller.nextLanguage() },
+            trailingText = dev.odinportal.lumen.home.ui.AppLanguage.label(dev.odinportal.lumen.home.ui.AppLanguage.current(androidx.compose.ui.platform.LocalContext.current)),
+            chevron = false,
         ),
         SettingsItem.Action(
             key = "usage_access",
@@ -1337,6 +1435,7 @@ fun SettingsScreen(controller: ShellController, entry: BackStackEntry) {
         val replacement = when (previous) {
             "wallpapers_clear" -> "wallpapers_folder"
             SettingsKeys.STEAMGRIDDB_REMOVE -> SettingsKeys.STEAMGRIDDB_KEY
+            SettingsKeys.IIDB_REMOVE -> SettingsKeys.IIDB_KEY
             SettingsKeys.STEAM_SIGN_OUT -> SettingsKeys.STEAM_ACCOUNT
             SettingsKeys.STEAM_WEB_API_KEY_REMOVE -> SettingsKeys.STEAM_WEB_API_KEY
             SettingsKeys.RA_SIGN_OUT -> SettingsKeys.RA_ACCOUNT

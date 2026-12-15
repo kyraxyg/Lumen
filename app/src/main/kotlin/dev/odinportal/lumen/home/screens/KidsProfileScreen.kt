@@ -38,9 +38,9 @@ internal fun kidsGameChoices(games: List<dev.odinportal.lumen.core.library.GameE
     oneCopyPerGame(games.map { dev.odinportal.lumen.home.ui.GameView(it, null) }).map { it.entry }.sortedBy { it.title.lowercase() }
 
 /**
- * A profile's kids' settings (Who's playing? > Menu, behind the parent's PIN once there is one): Kids' profile on or off
- * (turning it on the first time sets the PIN), the daily play time, a new PIN, and the games the profile may see. With no
- * kids' profile left, Remove PIN takes the PIN away (entered once more).
+ * A profile's settings (Who's playing? > Menu, the admin's: behind their PIN once there is one): its PIN, Kids' profile on
+ * or off (turning it on the first time sets the admin's PIN), the daily play time, and games it may see besides those
+ * approved for kids. The admin (the first profile) is never a kids' profile; their PIN goes only with no kids' profile left.
  */
 @Composable
 fun KidsProfileScreen(controller: ShellController, entry: BackStackEntry, profileId: String) {
@@ -55,25 +55,32 @@ fun KidsProfileScreen(controller: ShellController, entry: BackStackEntry, profil
 
     fun setKids(next: KidsSettings?) = manager.setKids(profileId, next)
 
+    val admin = manager.book.isAdmin(profileId)
     val items = buildList {
-        add(
-            SettingsItem.Toggle(
-                key = KidsProfileKeys.KIDS,
-                label = "Kids' profile",
-                about = "Only the games you allow, a daily play time, and your PIN to leave.",
-                checked = kids != null,
-                onToggle = { on ->
-                    when {
-                        !on -> setKids(null)
-                        controller.hasParentalPin -> setKids(KidsSettings())
-                        else -> controller.chooseParentalPin { setKids(KidsSettings()) }
-                    }
-                },
-            ),
-        )
-        // the PIN goes only once no profile needs it (turning kids' mode off everywhere first is the parent's choice)
-        if (kids == null && controller.hasParentalPin && manager.book.profiles.none { it.kids != null }) {
-            add(SettingsItem.Action(KidsProfileKeys.REMOVE_PIN, "Remove PIN", onActivate = { controller.removeParentalPin() }))
+        // their own PIN, asked when someone signs them in (the admin's is the one that guards the kids' profiles)
+        val hasPin = controller.hasProfilePin(profile)
+        add(SettingsItem.Action(KidsProfileKeys.CHANGE_PIN, if (hasPin) "Change PIN" else "Set PIN", onActivate = { controller.chooseProfilePin(profile) }))
+        // the admin's PIN goes only once no profile needs it (turning kids' mode off everywhere first is the admin's choice)
+        if (hasPin && (!admin || manager.book.profiles.none { it.kids != null })) {
+            add(SettingsItem.Action(KidsProfileKeys.REMOVE_PIN, "Remove PIN", onActivate = { controller.removeProfilePin(profile) }))
+        }
+        // the admin stays an ordinary profile (one made a kids' profile before keeps the switch to turn it off)
+        if (!admin || kids != null) {
+            add(
+                SettingsItem.Toggle(
+                    key = KidsProfileKeys.KIDS,
+                    label = "Kids' profile",
+                    about = "Only games approved for kids, a daily play time, and the admin's PIN to leave.",
+                    checked = kids != null,
+                    onToggle = { on ->
+                        when {
+                            !on -> setKids(null)
+                            controller.hasParentalPin -> setKids(KidsSettings())
+                            else -> controller.chooseParentalPin { setKids(KidsSettings()) }
+                        }
+                    },
+                ),
+            )
         }
         if (kids != null) {
             add(
@@ -86,10 +93,10 @@ fun KidsProfileScreen(controller: ShellController, entry: BackStackEntry, profil
                     slider = true,
                 ),
             )
-            add(SettingsItem.Action(KidsProfileKeys.CHANGE_PIN, "Change PIN", onActivate = { controller.chooseParentalPin() }))
-            add(SettingsItem.Header("Allowed games"))
+            add(SettingsItem.Header("Also allowed"))
             if (games.isEmpty()) add(SettingsItem.Action(KidsProfileKeys.NO_GAMES, "No games yet", onActivate = null))
-            games.forEach { game ->
+            // the games approved for kids are theirs already
+            games.filterNot { manager.book.approvesForKids(it.id) }.forEach { game ->
                 add(
                     SettingsItem.Toggle(
                         key = KidsProfileKeys.game(game.id),

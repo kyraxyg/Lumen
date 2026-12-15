@@ -432,6 +432,11 @@ class FakeShellPreferences(swap: Boolean = false, onboardingDone: Boolean = true
     override fun setRefreshPolicy(policy: RefreshPolicy) {
         refresh.value = policy
     }
+    val thermal = MutableStateFlow(dev.odinportal.lumen.home.thermal.ThermalTool.PULSE)
+    override val thermalTool: StateFlow<dev.odinportal.lumen.home.thermal.ThermalTool> = thermal
+    override fun setThermalTool(tool: dev.odinportal.lumen.home.thermal.ThermalTool) {
+        thermal.value = tool
+    }
     val startTab = MutableStateFlow(dev.odinportal.lumen.home.shell.ShellPreferenceDefaults.HOME_START_TAB)
     val lastTab = MutableStateFlow(dev.odinportal.lumen.home.shell.ShellPreferenceDefaults.HOME_START_TAB)
     val startFilter = MutableStateFlow(dev.odinportal.lumen.home.shell.ShellPreferenceDefaults.HOME_START_FILTER)
@@ -482,7 +487,16 @@ class FakeMetadataRepository(initial: Map<String, GameMetadata> = emptyMap()) : 
 
     var artChoices: List<dev.odinportal.lumen.core.metadata.ArtChoice> = emptyList()
     val usedArt = mutableListOf<Triple<String, dev.odinportal.lumen.core.metadata.ArtKind, dev.odinportal.lumen.core.metadata.ArtChoice>>()
-    override suspend fun providerArtChoices(gameId: String, kind: dev.odinportal.lumen.core.metadata.ArtKind) = artChoices
+    val artQueries = mutableListOf<Pair<dev.odinportal.lumen.core.metadata.ArtSource, String?>>()
+    override suspend fun providerArtChoices(
+        gameId: String,
+        kind: dev.odinportal.lumen.core.metadata.ArtKind,
+        source: dev.odinportal.lumen.core.metadata.ArtSource,
+        query: String?,
+    ): List<dev.odinportal.lumen.core.metadata.ArtChoice> {
+        artQueries += source to query
+        return artChoices
+    }
     override suspend fun useProviderArt(
         gameId: String,
         kind: dev.odinportal.lumen.core.metadata.ArtKind,
@@ -509,6 +523,15 @@ class FakeArtworkKeys(initial: CredentialState = CredentialState.ABSENT) : Artwo
 
     override suspend fun setArtServer(url: String?) {
         server.value = if (url.isNullOrBlank()) null else requireNotNull(ArtServer.normalize(url)) { "Use an https:// address." }
+    }
+
+    val iidbState = MutableStateFlow<CredentialState?>(CredentialState.ABSENT)
+    var iidbStored: String? = null
+    override val iidbKey: StateFlow<CredentialState?> = iidbState
+    override suspend fun setIidbKey(key: String?) {
+        require(key == null || dev.odinportal.lumen.core.metadata.Iidb.isValidKey(key)) { "That isn't an iiDB API key" }
+        iidbStored = key
+        iidbState.value = if (key == null) CredentialState.ABSENT else CredentialState.PRESENT
     }
 }
 
@@ -794,6 +817,7 @@ class FakeShell(
     captureStore: dev.odinportal.lumen.home.media.CaptureStore = dev.odinportal.lumen.home.media.NoCaptures,
     avatars: dev.odinportal.lumen.home.shell.AvatarPictures = dev.odinportal.lumen.home.shell.NoAvatarPictures,
     val processes: FakeGameProcesses = FakeGameProcesses(),
+    closer: dev.odinportal.lumen.home.shell.GameCloserPort = dev.odinportal.lumen.home.shell.NoGameCloser,
     val gamePause: FakeGamePause = FakeGamePause(),
     val sessionTracker: FakeSessionTracker = FakeSessionTracker(),
     val frontSignals: FakeFrontSignals = FakeFrontSignals(),
@@ -850,6 +874,7 @@ class FakeShell(
         captureStore = captureStore,
         avatars = avatars,
         processes = processes,
+        closer = closer,
         gamePause = gamePause,
         sessionTracker = sessionTracker,
         frontSignals = frontSignals,
@@ -887,6 +912,10 @@ class FakeGameProcesses(var clock: Long = 1_000_000L) : dev.odinportal.lumen.hom
     override fun isRunning(packageName: String, launchedAtMillis: Long): Boolean? = running[packageName]
     override fun close(packageName: String): Boolean = true
 
+    /** Each package's stopped state (a Force stop sets it); absent: Lumen can't see it. */
+    val forceStopped = mutableMapOf<String, Boolean?>()
+    override fun isForceStopped(packageName: String): Boolean? = forceStopped[packageName]
+
     /** What a privileged backend sees of each package; absent: no backend can look. */
     val runStates = mutableMapOf<String, dev.odinportal.lumen.privileged.PackageRunState?>()
     val runStateReads = mutableListOf<String>()
@@ -900,6 +929,10 @@ class FakeGameProcesses(var clock: Long = 1_000_000L) : dev.odinportal.lumen.hom
     val taskIds = mutableMapOf<String, Int>()
 
     override suspend fun taskId(packageName: String): Int? = taskIds[packageName]
+
+    var gameNativeContainer: String? = null
+
+    override suspend fun gameNativeContainer(): String? = gameNativeContainer
 }
 
 /** What the accessibility service saw of how the game left the front; null: the service is off. */

@@ -181,6 +181,9 @@ class UrlConnectionHttp(
             "cdn.fastly.steamstatic.com",
             SteamGridDb.API_HOST,
             "cdn2.steamgriddb.com",
+            Iidb.API_HOST,
+            Iidb.ASSET_HOST,
+            Iidb.CDN_HOST,
             Igdb.IMAGE_HOST,
             Igdb.RAWG_IMAGE_HOST,
             YouTubeTrailers.SEARCH_HOST,
@@ -197,6 +200,7 @@ class UrlConnectionHttp(
             SteamStore.STORE_HOST -> 1_500
             SteamStore.API_HOST -> 500
             SteamGridDb.API_HOST -> 1_000
+            Iidb.API_HOST -> 1_000
             YouTubeTrailers.SEARCH_HOST -> 3_000
             SteamAppInfo.HOST -> 1_000
             dev.odinportal.lumen.core.retro.RetroAchievementsApi.HOST -> 500

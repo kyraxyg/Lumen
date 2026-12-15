@@ -289,6 +289,39 @@ class InputRouterTest {
         router.reset()
     }
 
+    /** Device test, 2026-12-15: Down held, Start pressed, and the menu opened on Theme instead of Settings. */
+    @Test
+    fun aHeldDirectionStopsAtAButtonThatOpensSomething() = runTest {
+        val events = mutableListOf<Event>()
+        val router = router(events = events)
+        router.onKeyDown(KeyEvent.KEYCODE_DPAD_DOWN)
+        router.onKeyDown(KeyEvent.KEYCODE_BUTTON_START)
+        router.onKeyUp(KeyEvent.KEYCODE_BUTTON_START)
+        events.clear()
+
+        advanceTimeBy(1_000)
+        runCurrent()
+        assertTrue("the held Down runs on into the menu: $events", events.isEmpty())
+
+        router.onKeyUp(KeyEvent.KEYCODE_DPAD_DOWN)
+        router.onKeyDown(KeyEvent.KEYCODE_DPAD_DOWN)
+        assertEquals(listOf(InputAction.DOWN), events.map { it.action })
+        router.reset()
+    }
+
+    @Test
+    fun aHeldDirectionStopsAtXForDetails() = runTest {
+        val events = mutableListOf<Event>()
+        val router = router(events = events)
+        router.onKeyDown(KeyEvent.KEYCODE_DPAD_DOWN)
+        router.onKeyDown(KeyEvent.KEYCODE_BUTTON_X)
+        events.clear()
+        advanceTimeBy(1_000)
+        runCurrent()
+        assertTrue("the held Down scrolls the details: $events", events.isEmpty())
+        router.reset()
+    }
+
     @Test
     fun viewPressedIsOptionsAndHeldIsSearch() = runTest {
         val events = mutableListOf<Event>()

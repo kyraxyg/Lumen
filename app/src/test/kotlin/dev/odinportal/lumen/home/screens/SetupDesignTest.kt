@@ -5,6 +5,7 @@ import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.ColorDrawable
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.test.core.app.ApplicationProvider
@@ -95,7 +96,7 @@ class SetupDesignTest {
             LumenScale.from(1334, 750, 2f, 1.5f, 1f),
         )
         for (scale in canvases) {
-            for (count in 3..5) {
+            for (count in 3..7) {
                 val fit = setupRowFit(count, scale)
                 val row = count * fit.cardSu + (count - 1) * fit.gapSu
                 val grown = row + fit.cardSu * 0.06f
@@ -124,4 +125,16 @@ class SetupDesignTest {
 
     private fun androidx.compose.ui.test.junit4.ComposeContentTestRule.onAllNodesWithTagCount(tag: String): Int =
         onAllNodes(androidx.compose.ui.test.hasTestTag(tag)).fetchSemanticsNodes().size
+
+    /** User, 2026-12-10: on Catppuccin Latte the focused Done was a blank white pill (onFocus is as pale as the ink there). */
+    @Test
+    fun theFocusedContinueLabelStandsOutOnEveryPalette() {
+        dev.odinportal.lumen.home.theme.SelenePalettes.all.forEach { palette ->
+            val colors = palette.colors
+            val fill = dev.odinportal.lumen.home.ui.buttonFill(colors, 1f)
+            val label = dev.odinportal.lumen.home.ui.buttonText(colors, 1f)
+            val gap = kotlin.math.abs(fill.luminance() - label.luminance())
+            assertTrue("${palette.id}: label ${label} on ${fill}", gap > 0.3f)
+        }
+    }
 }

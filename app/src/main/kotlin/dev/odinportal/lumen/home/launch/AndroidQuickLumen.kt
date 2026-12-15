@@ -150,8 +150,10 @@ internal class AndroidQuickLumen(
     override fun perfOverlay(): Int = settings.perfOverlay
     override fun setPerfOverlay(level: Int) = update { it.copy(perfOverlay = level.coerceIn(0, 4)) }
 
-    override fun hasPulse(): Boolean = context.packageManager.getLaunchIntentForPackage(PULSE) != null
-    override fun openPulse(): Boolean = context.packageManager.getLaunchIntentForPackage(PULSE)?.let(::start) == true
+    // the thermal management tool chosen in Settings > System (PULSE or ClusterTune)
+    override fun hasPulse(): Boolean = context.packageManager.getLaunchIntentForPackage(shell.thermalTool.value.packageName) != null
+    override fun openPulse(): Boolean = context.packageManager.getLaunchIntentForPackage(shell.thermalTool.value.packageName)?.let(::start) == true
+    override fun thermalToolName(): String = shell.thermalTool.value.label
 
     private fun appName(pkg: String): String = runCatching {
         val pm = context.packageManager
@@ -163,8 +165,6 @@ internal class AndroidQuickLumen(
     }.isSuccess
 
     private companion object {
-        const val PULSE = "com.kei.pulse"
-
         /** Long enough for the panel to close first. */
         const val RESTART_AFTER_MS = 300L
     }

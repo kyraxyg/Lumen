@@ -94,13 +94,15 @@ fun captureAgo(millis: Long, today: LocalDate = LocalDate.now(), zone: ZoneId = 
         days <= 0 -> "Today"
         days == 1L -> "Yesterday"
         days < 7 -> "$days days ago"
-        else -> day.format(DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.US))
+        else -> dev.odinportal.lumen.home.ui.UiText.date(day)
     }
 }
 
 /** The viewer's date line: "December 4, 2026  ·  01:07". */
 fun captureDate(millis: Long, zone: ZoneId = ZoneId.systemDefault()): String =
-    Instant.ofEpochMilli(millis).atZone(zone).format(DateTimeFormatter.ofPattern("MMMM d, yyyy  ·  HH:mm", Locale.US))
+    Instant.ofEpochMilli(millis).atZone(zone).let { at ->
+        dev.odinportal.lumen.home.ui.UiText.date(at.toLocalDate(), long = true) + "  ·  " + at.format(DateTimeFormatter.ofPattern("HH:mm", Locale.US))
+    }
 
 /** A clip's time: "0:42", "12:05", "1:02:09". */
 fun clipClock(millis: Long): String {

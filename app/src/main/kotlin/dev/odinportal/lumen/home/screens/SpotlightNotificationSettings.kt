@@ -159,7 +159,7 @@ internal fun spotlightItems(
         add(
             SettingsItem.Toggle(
                 key = SpotlightSettingsKeys.card(card),
-                label = card.title + " card",
+                label = "${card.title} card",
                 checked = card.shownBy(settings),
                 onToggle = { on -> change { it.withCard(card, on) } },
             ),

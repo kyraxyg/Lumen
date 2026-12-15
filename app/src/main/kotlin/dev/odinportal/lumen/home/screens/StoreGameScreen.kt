@@ -365,7 +365,7 @@ fun StoreGameScreen(controller: ShellController, entry: BackStackEntry, store: S
                     StoreMark(item.storeName, colors.accentInk, Modifier.padding(end = (10f * k).su).size((20f * k).su))
                     LText(item.storeName.uppercase(), type.microCaps.copy(fontSize = scale.sp(16f * k), fontWeight = FontWeight.SemiBold), color = colors.accentInk)
                 }
-                LText(item.title, type.displayLarge.copy(fontSize = scale.sp(60f * k), fontWeight = FontWeight.SemiBold), Modifier.padding(top = (8f * k).su), maxLines = 2)
+                LText(item.title, type.displayLarge.copy(fontSize = scale.sp(60f * k), fontWeight = FontWeight.SemiBold), Modifier.padding(top = (8f * k).su), maxLines = 2, translate = false)
                 val facts = storeFacts(item, details)
                 if (facts.isNotEmpty() || storeFactsRoom(item, lookup)) {
                     LText(facts.ifEmpty { " " }, type.label.copy(fontSize = scale.sp(18f * k)), Modifier.padding(top = (10f * k).su), color = colors.inkAt(0.65f))
@@ -394,6 +394,7 @@ fun StoreGameScreen(controller: ShellController, entry: BackStackEntry, store: S
                         Modifier.padding(top = (22f * k).su).graphicsLayer { alpha = aboutAlpha },
                         maxLines = 4,
                         color = colors.ink85,
+                        translate = false,
                     )
                 }
                 val pillGrow by animateFloatAsState(if (zone == -1) 1.06f else 1f, tween(160, easing = LumenEasing.CubicOut), label = "storePill")

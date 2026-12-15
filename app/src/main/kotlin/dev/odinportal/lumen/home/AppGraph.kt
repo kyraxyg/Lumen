@@ -320,6 +320,8 @@ class AppGraph(private val app: Application) {
             playHistory = sessionTracker,
             store = storeCatalog,
             deviceControls = AndroidDeviceControls(app),
+            clusterTune = dev.odinportal.lumen.home.thermal.AndroidClusterTune(app),
+            clusterTuneGames = dev.odinportal.lumen.home.thermal.SharedPrefsClusterTuneGames(app),
             news = newsCatalog,
             gameNativeCompat = gameNativeCompat,
             achievementsSeen = dev.odinportal.lumen.home.screens.AchievementSeenStore(java.io.File(app.filesDir, "achievements_seen.json")),

@@ -16,6 +16,7 @@ downloads altogether, in Settings > Art and Downloads.
 | Game artwork, details, screenshots and trailers | Steam's public store pages and CDN (`store.steampowered.com`, `api.steamcmd.net`), SteamGridDB | A game's name or Steam app ID |
 | Details, backgrounds and screenshots for games that aren't on Steam | Lumen's game-info relay (a Cloudflare Worker, `lumen-game-info.mattxslv.workers.dev`), which asks Playnite's IGDB service (`api2.playnite.link`) and, if needed, [RAWG](https://rawg.io); pictures from IGDB (`images.igdb.com`) or RAWG's CDN (`media.rawg.io`) | Lumen's relay receives a game's name, or the IGDB / RAWG id it gave for it, and passes only that on (never your IP address or anything about you). The relay stores nothing about you; it only caches the answers |
 | More artwork for games Steam doesn't cover | Lumen's artwork server (a Cloudflare Worker that forwards to SteamGridDB, `lumen-art.mattxslv.workers.dev`), or SteamGridDB directly with your own key | A game's name or SteamGridDB / Steam ID. The server stores nothing about you; it only caches SteamGridDB's answers |
+| Box art, backgrounds and logos for ROMs and for games no other source found (only with your own iiDB key) | iiSU's iiDB (`iidb-api.iisu.network`, pictures from `assets.iisu.network` and `cdn.iisu.network`) | Your iiDB API key and a game's name, plus its console for a ROM. Pictures are downloaded without the key |
 | Trailers | Steam's CDN, YouTube (`youtube-nocookie.com`) | The video being played |
 | Store (free games, sales, top sellers) | Steam, Epic Games, GOG, Microsoft Store, CheapShark | Nothing about you; the lists are the same for everyone (plus your chosen currency's country) |
 | News | PC Gamer, Rock Paper Shotgun, PCGamesN and any feed you add | Nothing about you |
@@ -31,6 +32,7 @@ downloads altogether, in Settings > Art and Downloads.
   A profile can have its own Steam sign-in and Web API key (encrypted the same way) and its own owned-games list;
   removing the profile or signing it out of Steam deletes them.
 - **Your SteamGridDB key**, if you add one: stored encrypted the same way.
+- **Your iiDB key**, if you add one: stored encrypted the same way, sent only to iiDB.
 - **Your PC's web-page login** (PC streaming), if you set it up: stored encrypted the same way, sent only to that PC on
   your network, and left out of backups and problem reports.
 - **Your RetroAchievements username and Web API key**, if you sign in: stored encrypted the same way. Backups hold
@@ -43,6 +45,9 @@ downloads altogether, in Settings > Art and Downloads.
   when the art cache is cleared. Choosing "Next ... from SteamGridDB" asks SteamGridDB (or Lumen's artwork server) for
   that game's pictures as the automatic art does. Emulator apps you add (Settings > Games > Custom emulators) are kept
   as the app's name and package name, on the device and in your backups.
+- **ClusterTune** (Settings > System > Thermal management tool): Lumen asks ClusterTune, an app on the same
+  device, for its profiles and assignments, and gives it the package name of the app a game runs in and that game's
+  profile as it starts. The profile picked for each game is kept in Lumen's own storage. Nothing goes online.
 - **Backups** you make in Settings > System are files you choose where to save. They hold your settings, favourites,
   hidden games, collections, chosen emulators and PC runners, the kids' PIN as a salted hash, your RetroAchievements username and
   your play history (each session's game, app, start and end time). Restoring adds the sessions the device doesn't

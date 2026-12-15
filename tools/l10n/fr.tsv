@@ -1,0 +1,1372 @@
+# English (as written in the Kotlin source)	French. Lines with {0}, {1}... are sentences with parts filled in at run time.
+1 article	1 article
+1 day ago	il y a 1 jour
+1 game	1 jeu
+1 game installed	1 jeu installé
+1 game this week	1 jeu cette semaine
+1 player	1 joueur
+1 point	1 point
+1 second	1 seconde
+1 session	1 session
+1 source	1 source
+1 system	1 système
+10 minutes	10 minutes
+100% complete	100 % terminé
+2.5 seconds	2,5 secondes
+20 minutes	20 minutes
+24-hour clock	Format 24 heures
+30 min	30 min
+5 minutes	5 minutes
+5 seconds	5 secondes
+A game is running	Un jeu est en cours
+A new preview is taken next time it's on screen	Un nouvel aperçu sera pris la prochaine fois qu'il sera à l'écran
+A tab of its own on the home.	Un onglet à part sur l'accueil.
+A Web API key is letters and digits only.	Une clé Web API ne contient que des lettres et des chiffres.
+About & credits	À propos et crédits
+Access lost	Accès perdu
+Accessibility	Accessibilité
+Accessibility service	Service d'accessibilité
+Achievements	Succès
+Achievements for your ROMs. Your Web API key is at retroachievements.org/settings.	Succès pour vos ROM. Votre clé Web API se trouve sur retroachievements.org/settings.
+Activity	Activité
+Add another folder	Ajouter un autre dossier
+Add emulator	Ajouter un émulateur
+Add games and Lumen picks one for you.	Ajoutez des jeux et Lumen en choisit un pour vous.
+Add iiDB key	Ajouter une clé iiDB
+Add installed games	Ajouter les jeux installés
+Add key	Ajouter une clé
+Add SteamGridDB key	Ajouter une clé SteamGridDB
+Add to collection	Ajouter à une collection
+Add to games	Ajouter aux jeux
+Add to home screen in an app (Winlator, GameHub…) adds the game to Android.	« Ajouter à l'écran d'accueil » dans une appli (Winlator, GameHub…) ajoute le jeu à Android.
+Add your Steam games	Ajoutez vos jeux Steam
+Added automatically	Ajouté automatiquement
+Added to games	Ajouté aux jeux
+Added to Lumen	Ajouté à Lumen
+Adding games…	Ajout des jeux…
+Address	Adresse
+Address, such as 192.168.1.20	Adresse, par exemple 192.168.1.20
+Adds its favourites and hidden games to your ROMs.	Ajoute ses favoris et jeux masqués à vos ROM.
+Airplane mode	Mode avion
+All	Tous
+All apps	Toutes les applis
+All games	Tous les jeux
+All set	Tout est prêt
+Allow	Autoriser
+Allow folder access first.	Autorisez d'abord l'accès au dossier.
+Allow Lumen in Shizuku and it turns on by itself. Double Home needs it too.	Autorisez Lumen dans Shizuku et il s'active tout seul. Le double appui sur Accueil en a aussi besoin.
+Allow Lumen in Shizuku.	Autorisez Lumen dans Shizuku.
+Allowed	Autorisé
+Allowed games	Jeux autorisés
+Also B to cancel a launch, and Close game. Turns on by itself with Shizuku, otherwise in Accessibility.	Aussi B pour annuler un lancement, et Fermer le jeu. S'active tout seul avec Shizuku, sinon dans Accessibilité.
+Also on when Android's Remove animations is on.	Aussi actif quand « Supprimer les animations » d'Android est activé.
+Always	Toujours
+Always 120 Hz	Toujours 120 Hz
+Always 60 Hz	Toujours 60 Hz
+Always on	Toujours activé
+Among your most played	Parmi vos plus joués
+An iiDB key is letters and digits, with no spaces.	Une clé iiDB contient des lettres et des chiffres, sans espaces.
+Android asks you to confirm. Lumen starts again once it's in.	Android vous demande de confirmer. Lumen redémarre une fois installé.
+Android didn't install it.	Android ne l'a pas installé.
+Android didn't take the update. Allow Lumen to install apps, then try again.	Android n'a pas accepté la mise à jour. Autorisez Lumen à installer des applis, puis réessayez.
+Android refused the pin request	Android a refusé la demande d'épinglage
+Android settings	Paramètres Android
+Android wallpaper	Fond d'écran Android
+API key	Clé API
+Approve on your phone	Approuvez sur votre téléphone
+Approve the sign-in on your phone	Approuvez la connexion sur votre téléphone
+Apps	Applis
+Arcade	Arcade
+Arcade stick	Stick arcade
+Art	Visuels
+Art and Downloads	Visuels et téléchargements
+Art and trailers download only for games you have installed.	Les visuels et bandes-annonces ne sont téléchargés que pour les jeux installés.
+Art it already found stays.	Les visuels déjà trouvés restent.
+Art, details and trailers from Steam, IGDB, RAWG and SteamGridDB.	Visuels, détails et bandes-annonces de Steam, IGDB, RAWG et SteamGridDB.
+Artwork	Illustrations
+Artwork server	Serveur de visuels
+As Android's setting.	Comme le réglage d'Android.
+Ask each time	Demander à chaque fois
+Asking Steam for a code	Demande d'un code à Steam
+At once	Immédiatement
+Audio device	Périphérique audio
+Australian dollar	Dollar australien
+Auto-brightness	Luminosité automatique
+Auto-rotate	Rotation automatique
+Automatic	Automatique
+Autoplay a game's trailer while it's focused, in every layout. Off keeps the art still.	Lit la bande-annonce d'un jeu quand il est sélectionné, dans toutes les dispositions. Désactivé laisse les visuels fixes.
+Availabilities	Disponibilités
+Available	Disponible
+B held	B maintenu
+Back	Retour
+Back up settings	Sauvegarder les paramètres
+Background	Arrière-plan
+Background music	Musique de fond
+Background only	Arrière-plan uniquement
+Background shade	Assombrissement du fond
+Backup and restore	Sauvegarde et restauration
+Base Game	Jeu de base
+Basic	Basique
+Basic 	Basique 
+Battery	Batterie
+Battery percentage	Pourcentage de batterie
+Battery saver	Économiseur de batterie
+Best deals	Meilleures offres
+Best deals in other stores	Meilleures offres dans d'autres boutiques
+Bestsellers	Meilleures ventes
+Biggest discount	Plus grosse réduction
+Blue	Bleu
+Both	Les deux
+Box art, backgrounds and logos for your ROMs from iiSU's game database.	Jaquettes, arrière-plans et logos pour vos ROM depuis la base de jeux d'iiSU.
+Box art, backgrounds and logos for your ROMs. Sign in at accounts.iisu.network and copy the iiDB API key from your profile.	Jaquettes, arrière-plans et logos pour vos ROM. Connectez-vous sur accounts.iisu.network et copiez la clé API iiDB de votre profil.
+Brazilian real	Réal brésilien
+Brightness	Luminosité
+British pound	Livre sterling
+Broken	Ne fonctionne pas
+Bronze	Bronze
+Browse	Parcourir
+Button guide	Guide des boutons
+Button layout	Disposition des boutons
+Bypass charging	Charge en bypass
+Can't be opened	Impossible d'ouvrir
+Can't reach RetroAchievements.	Impossible de joindre RetroAchievements.
+Can't reach Steam.	Impossible de joindre Steam.
+Canadian dollar	Dollar canadien
+Cancel	Annuler
+Captures	Captures
+Catalog	Catalogue
+Certificate changed	Certificat modifié
+Change	Modifier
+Change default home app	Changer l'appli d'accueil par défaut
+Change folder	Changer de dossier
+Change Frontend Sync folder	Changer le dossier Frontend Sync
+Change its place on Spotlight.	Changer sa place dans Spotlight.
+Change PIN	Modifier le code PIN
+Charging speed	Vitesse de charge
+Check again	Vérifier à nouveau
+Check for updates	Rechercher des mises à jour
+Check the username and key.	Vérifiez le nom d'utilisateur et la clé.
+Checking	Vérification
+Checking for updates…	Recherche de mises à jour…
+Checking GameNative	Vérification de GameNative
+Checking…	Vérification…
+Checks for a new Lumen once a day.	Recherche une nouvelle version de Lumen une fois par jour.
+Chilean peso	Peso chilien
+Chinese yuan	Yuan chinois
+Choose	Choisir
+Choose a 4-digit PIN	Choisissez un code PIN à 4 chiffres
+Choose a picture	Choisir une image
+Choose a ROMs folder in Game sources first: games from RomM are saved there.	Choisissez d'abord un dossier ROM dans Sources de jeux : les jeux de RomM y sont enregistrés.
+Choose another folder	Choisir un autre dossier
+Choose folder	Choisir un dossier
+Choose Frontend Sync folder	Choisir le dossier Frontend Sync
+Choose Open page, or scan the code with your phone.	Choisissez Ouvrir la page, ou scannez le code avec votre téléphone.
+Choose Paste, or type it below.	Choisissez Coller, ou saisissez-la ci-dessous.
+Choose ROMs folder	Choisir le dossier ROM
+Choose Use this folder, then Allow.	Choisissez Utiliser ce dossier, puis Autoriser.
+Choose your avatar	Choisissez votre avatar
+Choose your background	Choisissez votre arrière-plan
+Choose your currency	Choisissez votre devise
+Choose your theme	Choisissez votre thème
+Classic controller	Manette classique
+Clear	Effacer
+Clear all	Tout effacer
+Clear downloaded media	Effacer les médias téléchargés
+Clear downloaded media?	Effacer les médias téléchargés ?
+Clear folder	Vider le dossier
+Clip	Clip
+Clips	Clips
+Clock	Horloge
+Close	Fermer
+Close and play	Fermer et jouer
+Close game	Fermer le jeu
+Close Game	Fermer le jeu
+Close it from Recents	Fermez-le depuis les applis récentes
+Close the game first	Fermez d'abord le jeu
+Closed before it started	Fermé avant de démarrer
+Closing this game or app	Fermeture de ce jeu ou de cette appli
+Code expired	Code expiré
+Collection	Collection
+Collections	Collections
+Collections and platform	Collections et plateforme
+Colombian peso	Peso colombien
+Coming	À venir
+Coming soon	Bientôt disponible
+Compact	Compact
+Compatibility	Compatibilité
+Connect	Connecter
+Connect Shizuku	Connecter Shizuku
+Connected	Connecté
+Connecting	Connexion
+Console panels	Panneaux des consoles
+Continue	Continuer
+Controller	Manette
+Controller as mouse	Manette comme souris
+Controls	Commandes
+Copy it again from accounts.iisu.network.	Copiez-la à nouveau depuis accounts.iisu.network.
+Copy the key and choose Paste, or type it below.	Copiez la clé et choisissez Coller, ou saisissez-la ci-dessous.
+Couldn't add the emulator	Impossible d'ajouter l'émulateur
+Couldn't change the emulator	Impossible de changer d'émulateur
+Couldn't change the runner	Impossible de changer de runner
+Couldn't check	Vérification impossible
+Couldn't clear media	Impossible d'effacer les médias
+Couldn't clear the folder	Impossible de vider le dossier
+Couldn't download	Téléchargement impossible
+Couldn't measure media	Impossible de mesurer les médias
+Couldn't open	Ouverture impossible
+Couldn't read the picture	Impossible de lire l'image
+Couldn't remove the emulator	Impossible de supprimer l'émulateur
+Couldn't remove the folder	Impossible de retirer le dossier
+Couldn't remove the key	Impossible de supprimer la clé
+Couldn't remove the picture	Impossible de supprimer l'image
+Couldn't resume	Reprise impossible
+Couldn't save settings	Impossible d'enregistrer les paramètres
+Couldn't save the address	Impossible d'enregistrer l'adresse
+Couldn't save the key	Impossible d'enregistrer la clé
+Couldn't save the screenshot	Impossible d'enregistrer la capture
+Couldn't sign out of RetroAchievements	Impossible de se déconnecter de RetroAchievements
+Couldn't sign out of Steam	Impossible de se déconnecter de Steam
+Couldn't start	Démarrage impossible
+Couldn't take a screenshot	Impossible de faire une capture
+Couldn't turn off art server	Impossible de désactiver le serveur de visuels
+Couldn't uninstall	Désinstallation impossible
+Couldn't use that folder	Impossible d'utiliser ce dossier
+Couldn't use the picture	Impossible d'utiliser l'image
+Counts playtime for games started outside Lumen.	Compte le temps de jeu des jeux lancés hors de Lumen.
+Counts playtime for games started outside Lumen. The data stays on this device.	Compte le temps de jeu des jeux lancés hors de Lumen. Les données restent sur cet appareil.
+Cover	Jaquette
+Covers, backgrounds, logos and screenshots · a few MB per game	Jaquettes, arrière-plans, logos et captures · quelques Mo par jeu
+Covers, backgrounds, logos and screenshots: a few MB per game.	Jaquettes, arrière-plans, logos et captures : quelques Mo par jeu.
+CPU and GPU	CPU et GPU
+CPU, GPU and fan profile for this game.	Profil CPU, GPU et ventilateur pour ce jeu.
+Create profile	Créer un profil
+Critics	Critiques
+Currency	Devise
+Custom	Personnalisé
+Custom emulators	Émulateurs personnalisés
+Cyan	Cyan
+Daily play time	Temps de jeu quotidien
+Default	Par défaut
+Default home app	Appli d'accueil par défaut
+Default order	Ordre par défaut
+Delete	Supprimer
+Description	Description
+Detailed	Détaillé
+Details	Détails
+Device	Appareil
+Device features and Shizuku.	Fonctions de l'appareil et Shizuku.
+Didn't open	Ne s'est pas ouvert
+Digital	Numérique
+Disc	Disque
+Disconnect	Déconnecter
+Display	Affichage
+Do Not Disturb	Ne pas déranger
+Done	Terminé
+Double Home needs it too.	Le double appui sur Accueil en a aussi besoin.
+Download	Télécharger
+Download game media	Télécharger les médias des jeux
+Download game media?	Télécharger les médias des jeux ?
+Downloaded	Téléchargé
+Downloaded files stay.	Les fichiers téléchargés restent.
+Downloading	Téléchargement
+Downloading game media	Téléchargement des médias des jeux
+Downloading…	Téléchargement…
+Downloads	Téléchargements
+DroidDeck folder	Dossier DroidDeck
+DroidDeck frontend files	Fichiers frontend de DroidDeck
+Drop	Sortie
+Dual screen	Double écran
+Dynamic	Dynamique
+Dynamic drops to 60 Hz while Lumen is still; games aren't affected.	Dynamique passe à 60 Hz quand Lumen est immobile ; les jeux ne sont pas concernés.
+Each console's ROMs, PC games and Android games get a tab of their own.	Les ROM de chaque console, les jeux PC et les jeux Android ont chacun leur onglet.
+Each time Lumen starts. Off: the last player signs in.	À chaque démarrage de Lumen. Désactivé : le dernier joueur se connecte.
+Edit profile	Modifier le profil
+Emulators	Émulateurs
+Enabled	Activé
+End search	Terminer la recherche
+Enter address	Saisir l'adresse
+Enter again	Saisissez à nouveau
+Enter it again	Saisissez-le à nouveau
+Enter PIN	Saisir le code PIN
+Enter the password, or a client API token.	Saisissez le mot de passe ou un jeton API client.
+Enter the PC's address, such as 192.168.1.20.	Saisissez l'adresse du PC, par exemple 192.168.1.20.
+Enter the username and password.	Saisissez le nom d'utilisateur et le mot de passe.
+Enter your RetroAchievements username.	Saisissez votre nom d'utilisateur RetroAchievements.
+Enter your username, then paste or type the key.	Saisissez votre nom d'utilisateur, puis collez ou saisissez la clé.
+Every game	Chaque jeu
+Every game you own on Steam shows in the GameNative tab, installed or not.	Chaque jeu que vous possédez sur Steam apparaît dans l'onglet GameNative, installé ou non.
+Every installed Steam game is on the PC.	Chaque jeu Steam installé est sur le PC.
+Fade games not installed	Estomper les jeux non installés
+Fade stick lights	Estomper les lumières des sticks
+Failed	Échec
+Fast	Rapide
+Favourite	Favori
+Favourites	Favoris
+Favourites stay first.	Les favoris restent en premier.
+Featured	À la une
+Fetch this game's screenshots again.	Récupérer à nouveau les captures de ce jeu.
+Find a game	Trouver un jeu
+Find a setting	Trouver un réglage
+Finding your games…	Recherche de vos jeux…
+Fix pending	Correctif en attente
+Fixes and improvements.	Corrections et améliorations.
+Folder access	Accès au dossier
+Follow	Suivre
+Following	Abonnements
+Font	Police
+Force stop	Forcer l'arrêt
+Forget this PC	Oublier ce PC
+Forgot the PIN? Clearing Lumen's storage in Android Settings > Apps removes it, with Lumen's profiles and settings.	Code PIN oublié ? Effacer le stockage de Lumen dans Paramètres Android > Applis le supprime, avec les profils et réglages de Lumen.
+Found	Trouvé
+Free	Gratuit
+Free from 	Gratuit à partir du 
+Free next	Gratuit prochainement
+Free now	Gratuit maintenant
+Free this week	Gratuit cette semaine
+Free to keep	Gratuit à conserver
+Free until 	Gratuit jusqu'au 
+Frost	Givre
+Frosted glass	Verre dépoli
+Full	Complet
+Game	Jeu
+Game art	Visuels du jeu
+Game art background	Arrière-plan avec visuel du jeu
+Game details stay.	Les détails du jeu restent.
+Game info	Infos du jeu
+Game info from IGDB (via Playnite's service) and RAWG: details, backgrounds and screenshots for 	Infos de jeux d'IGDB (via le service de Playnite) et RAWG : détails, arrière-plans et captures pour 
+Game logos	Logos des jeux
+Game media	Médias des jeux
+Game media and GameNative downloads.	Médias des jeux et téléchargements GameNative.
+Game media downloads	Téléchargements des médias des jeux
+Game music	Musique du jeu
+Game music is streamed from YouTube, never saved.	La musique des jeux est diffusée depuis YouTube, jamais enregistrée.
+Game music without trailers	Musique du jeu sans bandes-annonces
+Game names	Noms des jeux
+Game options	Options du jeu
+Game source panels	Panneaux des sources de jeux
+Game sources	Sources de jeux
+Game stats	Statistiques de jeu
+Game title	Titre du jeu
+GameNative closed it	GameNative l'a fermé
+GameNative compatibility from GameNative's public compatibility list, built from players' 	Compatibilité GameNative d'après la liste publique de compatibilité de GameNative, établie à partir des rapports des joueurs 
+GameNative didn't open	GameNative ne s'est pas ouvert
+GameNative download alerts	Alertes de téléchargement GameNative
+GameNative folder	Dossier GameNative
+GameNative left the front	GameNative est passé en arrière-plan
+GameNative uses this folder. Choose another one for DroidDeck.	GameNative utilise ce dossier. Choisissez-en un autre pour DroidDeck.
+Games	Jeux
+Games and Emulators	Jeux et émulateurs
+Games on your PC through Moonlight, from Sunshine or Apollo.	Les jeux de votre PC via Moonlight, depuis Sunshine ou Apollo.
+Games shown	Jeux affichés
+Genres	Genres
+Get Shizuku	Obtenir Shizuku
+Getting new screenshots	Récupération de nouvelles captures
+Getting new square art	Récupération d'un nouveau visuel carré
+GitHub didn't answer in time. Try again later.	GitHub n'a pas répondu à temps. Réessayez plus tard.
+GitHub isn't answering right now. Try again later.	GitHub ne répond pas pour le moment. Réessayez plus tard.
+GitHub's answer couldn't be read.	Impossible de lire la réponse de GitHub.
+Gives up your pictures for this game.	Abandonne vos images pour ce jeu.
+Gold	Or
+Green	Vert
+Handheld	Portable
+Header	En-tête
+Help	Aide
+Hidden	Masqué
+Hidden achievement	Succès caché
+Hidden games	Jeux masqués
+Hidden games in Settings brings it back.	Jeux masqués dans les Paramètres le fait revenir.
+Hidden games stay out of your lists.	Les jeux masqués restent hors de vos listes.
+Hide after 2.5 seconds	Masquer après 2,5 secondes
+Hide games not installed	Masquer les jeux non installés
+Hide games you own	Masquer les jeux possédés
+Hide keyboard	Masquer le clavier
+High	Élevée
+High contrast	Contraste élevé
+Highest price	Prix le plus élevé
+Hold: Settings	Maintenir : Paramètres
+Hold: Surprise me	Maintenir : Surprenez-moi
+Home	Accueil
+Home layout	Disposition de l'accueil
+Home Screen	Écran d'accueil
+Hong Kong dollar	Dollar de Hong Kong
+How does it open games?	Comment ouvre-t-il les jeux ?
+How long you played, after a game closes.	Combien de temps vous avez joué, après la fermeture d'un jeu.
+How much the art darkens behind text.	À quel point les visuels s'assombrissent derrière le texte.
+Icon	Icône
+Images	Images
+Import from ES-DE	Importer depuis ES-DE
+In your library	Dans votre bibliothèque
+Indian rupee	Roupie indienne
+Indonesian rupiah	Roupie indonésienne
+Install	Installer
+Installed	Installé
+Installed games only	Jeux installés uniquement
+Installed only	Installés uniquement
+Interface size	Taille de l'interface
+Interface sounds	Sons de l'interface
+Internal storage	Stockage interne
+Israeli new shekel	Nouveau shekel israélien
+It isn't signed like this Lumen, so Android kept the one you have.	Il n'est pas signé comme ce Lumen, donc Android a gardé celui que vous avez.
+It may still be open in the same emulator. Unsaved progress is lost.	Il est peut-être encore ouvert dans le même émulateur. La progression non sauvegardée sera perdue.
+It stays installed, and Hidden games in Settings brings it back.	Il reste installé, et Jeux masqués dans les Paramètres le fait revenir.
+Its performance mode, fan and refresh rate. Yours come back when it closes.	Son mode de performance, son ventilateur et sa fréquence d'affichage. Les vôtres reviennent à sa fermeture.
+Japanese yen	Yen japonais
+Jump here	Aller ici
+Just now	À l'instant
+Kazakhstani tenge	Tenge kazakh
+Keep	Conserver
+Keep it	Le garder
+Keep running	Laisser tourner
+Keep screen on	Garder l'écran allumé
+Keep them	Les garder
+Keeps watched trailers so they start faster.	Garde les bandes-annonces vues pour qu'elles démarrent plus vite.
+Keyboard	Clavier
+Kids' profile	Profil enfant
+Korean won	Won sud-coréen
+Kuwaiti dinar	Dinar koweïtien
+Large	Grand
+Last crash	Dernier plantage
+Last played	Dernière partie
+Last unlocked	Dernier débloqué
+Last used	Dernière utilisation
+Later	Plus tard
+Latest from 	Dernières nouvelles de 
+Launching	Lancement
+Layout	Disposition
+Layouts	Dispositions
+Least complete	Moins complétés
+Leave empty for the original name	Laissez vide pour le nom d'origine
+Leave off if Android already swaps them.	Laissez désactivé si Android les inverse déjà.
+Leaves out games already in your library.	Exclut les jeux déjà dans votre bibliothèque.
+Let's get Lumen ready	Préparons Lumen
+Lets Lumen change the screen brightness.	Permet à Lumen de changer la luminosité de l'écran.
+Lets Lumen show and clear your notifications here.	Permet à Lumen d'afficher et d'effacer vos notifications ici.
+Lets Lumen turn auto-rotate on and off.	Permet à Lumen d'activer et de désactiver la rotation automatique.
+Lets Lumen turn Do Not Disturb on and off.	Permet à Lumen d'activer et de désactiver Ne pas déranger.
+Library	Bibliothèque
+Library didn't open	La bibliothèque ne s'est pas ouverte
+Library folder	Dossier de la bibliothèque
+Library folder ready	Dossier de la bibliothèque prêt
+Library refresh failed	Échec de l'actualisation de la bibliothèque
+Library, Shelf and Art Book.	Bibliothèque, Étagère et Art Book.
+Light brightness	Luminosité des lumières
+Light colour	Couleur des lumières
+Lights after wake	Lumières au réveil
+Likely broken	Probablement non fonctionnel
+Limited	Limité
+Loading achievements…	Chargement des succès…
+Loading screen	Écran de chargement
+Loading screen over games	Écran de chargement par-dessus les jeux
+Loading the code	Chargement du code
+Loading the news…	Chargement des actualités…
+Loading the store…	Chargement de la boutique…
+Loading your games…	Chargement de vos jeux…
+Locked	Verrouillé
+Log out	Se déconnecter
+Logos	Logos
+Long	Longue
+Looking for PCs…	Recherche de PC…
+Lowest price	Prix le plus bas
+Lumen can no longer read your ROMs folder. Choose it again in Settings > Game sources.	Lumen ne peut plus lire votre dossier ROM. Choisissez-le à nouveau dans Paramètres > Sources de jeux.
+Lumen can't keep a Web API key here	Lumen ne peut pas conserver de clé Web API ici
+Lumen can't save in your ROMs folder. Choose it again in Game sources.	Lumen ne peut pas enregistrer dans votre dossier ROM. Choisissez-le à nouveau dans Sources de jeux.
+Lumen couldn't keep the key safely on this device.	Lumen n'a pas pu conserver la clé en sécurité sur cet appareil.
+Lumen couldn't read the saved key. Enter it again.	Lumen n'a pas pu lire la clé enregistrée. Saisissez-la à nouveau.
+Lumen couldn't read the saved Steam sign-in. Sign in again.	Lumen n'a pas pu lire la connexion Steam enregistrée. Reconnectez-vous.
+Lumen finds the games you install in GameNative by itself.	Lumen trouve tout seul les jeux que vous installez dans GameNative.
+Lumen finds your PC running Sunshine or Apollo and adds its games.	Lumen trouve votre PC équipé de Sunshine ou Apollo et ajoute ses jeux.
+Lumen is not the default home app; Moonlight shortcut discovery needs it	Lumen n'est pas l'appli d'accueil par défaut ; la détection des raccourcis Moonlight en a besoin
+Lumen is the default home app	Lumen est l'appli d'accueil par défaut
+Lumen isn't home	Lumen n'est pas l'accueil
+Lumen keeps stopping	Lumen s'arrête sans cesse
+Lumen loading screen is off	L'écran de chargement de Lumen est désactivé
+Lumen lost access to it. Remove it, then add it again.	Lumen y a perdu l'accès. Retirez-le, puis ajoutez-le à nouveau.
+Lumen lost access to the DroidDeck frontend files folder. Pick the folder again.	Lumen a perdu l'accès au dossier des fichiers frontend de DroidDeck. Choisissez à nouveau le dossier.
+Lumen lost access to the GameNative folder. Choose it again.	Lumen a perdu l'accès au dossier GameNative. Choisissez-le à nouveau.
+Lumen needs access to your photos and videos.	Lumen a besoin d'accéder à vos photos et vidéos.
+Lumen needs access to your photos and videos. Nothing leaves the device.	Lumen a besoin d'accéder à vos photos et vidéos. Rien ne quitte l'appareil.
+Lumen picks from your 	Lumen choisit parmi vos 
+Lumen problem report	Rapport de problème Lumen
+Lumen reads only GameNative's notifications.	Lumen ne lit que les notifications de GameNative.
+Lumen's look recreates Selene, the Playnite theme by Matthew Silva (mattxslv), used under the MIT License. 	L'apparence de Lumen reprend Selene, le thème Playnite de Matthew Silva (mattxslv), utilisé sous licence MIT. 
+Lumen's own shortcuts aren't games	Les raccourcis de Lumen ne sont pas des jeux
+Make Lumen your home app, then add the shortcut again in its app (Winlator, GameHub…).	Faites de Lumen votre appli d'accueil, puis ajoutez à nouveau le raccourci dans son appli (Winlator, GameHub…).
+Malaysian ringgit	Ringgit malaisien
+Manage feeds	Gérer les flux
+Matched by title. Unlocks count only with a version RetroAchievements supports.	Associé par titre. Les déblocages ne comptent qu'avec une version prise en charge par RetroAchievements.
+Matte Black	Noir mat
+Media	Médias
+Medium	Moyen
+Menu	Menu
+Metadata source	Source des métadonnées
+Mexican peso	Peso mexicain
+MIT License.	Licence MIT.
+Mixed	Mitigé
+Mono audio	Audio mono
+Moonlight closed it	Moonlight l'a fermé
+More	Plus
+More like this	Plus de jeux similaires
+More stores	Plus de boutiques
+Most complete	Plus complétés
+Most played	Plus joués
+Most trophies	Plus de trophées
+Motion remote	Télécommande à détection de mouvement
+Move	Déplacer
+Moving	Déplacement
+Music	Musique
+Music volume	Volume de la musique
+Mute	Couper le son
+Muted	Son coupé
+Name	Nom
+Name A–Z	Nom A–Z
+Needed	Requis
+Needs accessibility service	Nécessite le service d'accessibilité
+Needs folder access	Nécessite l'accès au dossier
+Needs permission	Nécessite une autorisation
+Never	Jamais
+Never played	Jamais joué
+Never: trailers play only when opened.	Jamais : les bandes-annonces ne se lancent qu'à l'ouverture.
+New	Nouveau
+New code	Nouveau code
+New collection	Nouvelle collection
+New on Steam	Nouveautés sur Steam
+New platform	Nouvelle plateforme
+New releases	Nouvelles sorties
+New Taiwan dollar	Nouveau dollar de Taïwan
+New Zealand dollar	Dollar néo-zélandais
+Newest unlocked	Derniers débloqués
+News	Actualités
+Next	Suivant
+Next square art	Visuel carré suivant
+Night Light	Éclairage nocturne
+No achievements for this game.	Aucun succès pour ce jeu.
+No Android games yet	Pas encore de jeux Android
+No apps found	Aucune appli trouvée
+No apps match	Aucune appli ne correspond
+No articles came back. Y checks your feeds.	Aucun article reçu. Y vérifie vos flux.
+No browser installed	Aucun navigateur installé
+No browser to open the page. Scan the code with your phone.	Aucun navigateur pour ouvrir la page. Scannez le code avec votre téléphone.
+No capabilities reported	Aucune capacité signalée
+No captures of this game yet	Pas encore de captures de ce jeu
+No captures yet	Pas encore de captures
+No clips here.	Aucun clip ici.
+No code	Aucun code
+No description for this game yet.	Pas encore de description pour ce jeu.
+No emulator games yet	Pas encore de jeux d'émulateur
+No favourites yet	Pas encore de favoris
+No file picker	Aucun sélecteur de fichiers
+No folder picker	Aucun sélecteur de dossiers
+No game called that.	Aucun jeu de ce nom.
+No game lists found	Aucune liste de jeux trouvée
+No games here	Aucun jeu ici
+No games in this pool.	Aucun jeu dans ce groupe.
+No games yet	Pas encore de jeux
+No hidden games	Aucun jeu masqué
+No installed games	Aucun jeu installé
+No installed games here	Aucun jeu installé ici
+No installed Steam games to add. Add apps in Sunshine or Apollo, then sync.	Aucun jeu Steam installé à ajouter. Ajoutez des applis dans Sunshine ou Apollo, puis synchronisez.
+No internet connection	Aucune connexion Internet
+No matching games	Aucun jeu correspondant
+No news right now	Aucune actualité pour le moment
+No notifications	Aucune notification
+No picture picker	Aucun sélecteur d'images
+No play time left today	Plus de temps de jeu aujourd'hui
+No privileged backend; Tier 0 features only	Aucun backend privilégié ; fonctions de niveau 0 uniquement
+No screenshots for this game	Aucune capture pour ce jeu
+No screenshots here.	Aucune capture ici.
+No screenshots or clips yet. Press Power + Volume down in a game to take one.	Pas encore de captures ni de clips. Appuyez sur Marche + Volume bas en jeu pour en faire une.
+No setting matches that.	Aucun réglage ne correspond.
+No store apps found.	Aucune appli de boutique trouvée.
+No updates available	Aucune mise à jour disponible
+No updates yet	Pas encore de mises à jour
+None	Aucun
+None found yet	Aucun trouvé pour l'instant
+None of your Steam games has achievements yet.	Aucun de vos jeux Steam n'a encore de succès.
+Norwegian krone	Couronne norvégienne
+Not a Lumen backup	Ce n'est pas une sauvegarde Lumen
+Not allowed	Non autorisé
+Not answering	Ne répond pas
+Not available	Non disponible
+Not checked yet	Pas encore vérifié
+Not connected	Non connecté
+Not exporting yet	Pas encore d'export
+Not granted; play time ends when you return to Lumen	Non accordé ; le temps de jeu s'arrête quand vous revenez à Lumen
+Not installed	Non installé
+Not loaded	Non chargé
+Not now	Pas maintenant
+Not played	Non joué
+Not played yet	Pas encore joué
+Not refreshed yet	Pas encore actualisé
+Not running	Pas en cours
+Not set	Non défini
+Not signed in	Non connecté
+Not sure what to play?	Vous ne savez pas à quoi jouer ?
+Not synced	Non synchronisé
+Not yet	Pas encore
+Nothing changed yet.	Rien n'a encore changé.
+Nothing here right now.	Rien ici pour le moment.
+Nothing installed here	Rien d'installé ici
+Nothing is followed yet. Y adds feeds.	Aucun abonnement pour l'instant. Y ajoute des flux.
+Nothing new to import	Rien de nouveau à importer
+Nothing played this week	Rien joué cette semaine
+Nothing played yet	Rien joué pour l'instant
+Nothing played yet.	Rien joué pour l'instant.
+Nothing saved	Rien d'enregistré
+Nothing unlocked yet.	Rien de débloqué pour l'instant.
+Nothing yet	Rien pour l'instant
+Notification sound	Son des notifications
+Notification time	Durée des notifications
+Notifications	Notifications
+Off	Désactivé
+Off (optional); in-game window detection is unavailable	Désactivé (facultatif) ; la détection de la fenêtre de jeu est indisponible
+Off: each panel shows its name.	Désactivé : chaque panneau affiche son nom.
+Off: Home opens the system launcher.	Désactivé : Accueil ouvre le lanceur système.
+Off: out of All, still in its own tab.	Désactivé : hors de Tous, toujours dans son onglet.
+Off: reload them from Steam account.	Désactivé : rechargez-les depuis le compte Steam.
+Off: the game's name.	Désactivé : le nom du jeu.
+Offline	Hors ligne
+OLED black	Noir OLED
+On sale	En promo
+One folder per system inside (nes, snes, gba, psx…), as in ES-DE.	Un dossier par système à l'intérieur (nes, snes, gba, psx…), comme dans ES-DE.
+Online	En ligne
+Only if you reinstalled Sunshine or Apollo on the PC.	Seulement si vous avez réinstallé Sunshine ou Apollo sur le PC.
+Only shortcuts can be pinned	Seuls les raccourcis peuvent être épinglés
+Only Steam games and ROMs have achievements.	Seuls les jeux Steam et les ROM ont des succès.
+Only the games you allow, a daily play time, and your PIN to leave.	Seulement les jeux que vous autorisez, un temps de jeu quotidien et votre code PIN pour sortir.
+Only this profile uses this sign-in. It stays encrypted on this device.	Seul ce profil utilise cette connexion. Elle reste chiffrée sur cet appareil.
+Open	Ouvrir
+Open first	Ouvrir d'abord
+Open GitHub	Ouvrir GitHub
+Open launcher	Ouvrir le lanceur
+Open page	Ouvrir la page
+Open Shizuku	Ouvrir Shizuku
+Open Steam on your phone	Ouvrez Steam sur votre téléphone
+Open system launcher	Ouvrir le lanceur système
+Open the ROM	Ouvrir la ROM
+Open the Steam app on your phone	Ouvrez l'appli Steam sur votre téléphone
+Opens on	S'ouvre sur
+Optional	Facultatif
+Optional. Lumen works without Shizuku.	Facultatif. Lumen fonctionne sans Shizuku.
+Order	Ordre
+Origin	Origine
+Other	Autre
+Other PC	Autre PC
+Out when the screen turns off, in when it wakes. Needs root.	S'éteignent quand l'écran s'éteint, se rallument au réveil. Nécessite le root.
+Overlay	Superposition
+Owned	Possédé
+Owned Steam games not on this device leave the home. They stay in Search.	Les jeux Steam possédés absents de cet appareil quittent l'accueil. Ils restent dans Rechercher.
+Panel art	Visuels des panneaux
+Parallax	Parallaxe
+Parallax strength	Intensité de la parallaxe
+Parental PIN	Code PIN parental
+Password	Mot de passe
+Password or token	Mot de passe ou jeton
+Paste	Coller
+Patch notes and news of the games you play	Notes de mise à jour et actualités de vos jeux
+Pause downloads	Suspendre les téléchargements
+Paused	En pause
+PC is off	Le PC est éteint
+PC offline	PC hors ligne
+PC streaming	Streaming PC
+Performance	Performances
+Performance in PULSE	Performances dans PULSE
+Performance mode	Mode de performance
+Performance tuner conflict	Conflit d'optimiseurs de performances
+Peruvian sol	Sol péruvien
+Philippine peso	Peso philippin
+Photos and videos access is off. Turn it on in Lumen's app info under Permissions.	L'accès aux photos et vidéos est désactivé. Activez-le dans les infos de l'appli Lumen, sous Autorisations.
+Pick up again	Reprendre
+Picture in use	Image utilisée
+Pictures under cards	Images sous les cartes
+PIN removed	Code PIN supprimé
+PIN set	Code PIN défini
+Pin to home	Épingler à l'accueil
+Pinned to home	Épinglé à l'accueil
+Platform: a tab of its own. A game is in one at most.	Plateforme : un onglet à part. Un jeu est dans une seule au plus.
+Platforms	Plateformes
+Platinum	Platine
+Play	Jouer
+Play on	Jouer sur
+Play on…	Jouer sur…
+Play time uses exact app pause times	Le temps de jeu utilise les heures exactes de mise en pause des applis
+Play time's up	Temps de jeu écoulé
+Play trailers	Lire les bandes-annonces
+Play with	Jouer avec
+Play with…	Jouer avec…
+Play your PC games here	Jouez ici à vos jeux PC
+Playable	Jouable
+Played last	Joué en dernier
+Played this week	Joués cette semaine
+Player	Joueur
+Player 1	Joueur 1
+Players	Joueurs
+Playing	En jeu
+Plays well	Fonctionne bien
+Playtime	Temps de jeu
+Playtime 45 h   ·   Last played Today	Temps de jeu 45 h   ·   Dernière partie Aujourd'hui
+Playtime, last played and platform.	Temps de jeu, dernière partie et plateforme.
+Plugged in, it runs from the charger and leaves the battery alone.	Branché, il fonctionne sur le chargeur et laisse la batterie tranquille.
+Pocket handheld	Console de poche
+Points	Points
+Polish złoty	Złoty polonais
+Power saving	Économie d'énergie
+Press A again to restart	Appuyez à nouveau sur A pour redémarrer
+Press A again to restart Lumen	Appuyez à nouveau sur A pour redémarrer Lumen
+Press A again to shut down	Appuyez à nouveau sur A pour éteindre
+Press Home twice to go home	Appuyez deux fois sur Accueil pour revenir à l'accueil
+Press Y on a game and choose Add to collection.	Appuyez sur Y sur un jeu et choisissez Ajouter à une collection.
+Press Y on a game and turn Favourite on.	Appuyez sur Y sur un jeu et activez Favori.
+Press Y on a game and turn Hidden on.	Appuyez sur Y sur un jeu et activez Masqué.
+Previous	Précédent
+Previous / next	Précédent / suivant
+Price	Prix
+Privileged access	Accès privilégié
+Privileged backend is installed but not running; Tier 0 features only	Le backend privilégié est installé mais ne tourne pas ; fonctions de niveau 0 uniquement
+Privileged backend needs permission	Le backend privilégié nécessite une autorisation
+Products	Produits
+Profile	Profil
+Profiles	Profils
+Profiles, sign-ins, theme and library stay.	Les profils, connexions, thème et bibliothèque restent.
+Progress cards	Cartes de progression
+PULSE and ClusterTune are both installed. Both control CPU/GPU; keep only one active.	PULSE et ClusterTune sont tous deux installés. Les deux contrôlent CPU/GPU ; n'en gardez qu'un actif.
+Pure black behind the menus instead of the wallpaper.	Noir pur derrière les menus au lieu du fond d'écran.
+Purple	Violet
+Qatari riyal	Riyal qatari
+QR code for iiSU Accounts	Code QR pour iiSU Accounts
+QR code for the RetroAchievements settings page	Code QR pour la page des paramètres RetroAchievements
+QR code for the Steam Web API key page	Code QR pour la page de la clé Steam Web API
+QR code for the SteamGridDB API page	Code QR pour la page API de SteamGridDB
+QR codes	Codes QR
+Quiet	Silencieux
+Rarest first	Les plus rares d'abord
+Rarest unlocked	Plus rares débloqués
+Read	Lu
+Read with the ROMs folder: a folder per system, or one system's own folder.	Lu avec le dossier ROM : un dossier par système, ou le dossier d'un seul système.
+Reads the games GameNative, DroidDeck and your ROMs folder hold.	Lit les jeux de GameNative, DroidDeck et de votre dossier ROM.
+Ready	Prêt
+Recently added	Ajoutés récemment
+Recently Changed	Modifiés récemment
+Recently played	Joués récemment
+Recently unlocked	Débloqués récemment
+Recommended	Recommandé
+Recommended. Lets Lumen pause games fully, notice when one closes and keep its loading screen on.	Recommandé. Permet à Lumen de mettre entièrement les jeux en pause, de remarquer quand l'un se ferme et de garder son écran de chargement.
+Red	Rouge
+Reduce motion	Réduire les animations
+Refresh	Actualiser
+Refresh rate	Fréquence d'affichage
+Refresh screenshots	Actualiser les captures
+Released	Sortie
+Remove	Retirer
+Remove folder	Retirer le dossier
+Remove from library	Retirer de la bibliothèque
+Remove key	Supprimer la clé
+Remove picture	Supprimer l'image
+Remove PIN	Supprimer le code PIN
+Remove this picture?	Supprimer cette image ?
+Remove Web API key	Supprimer la clé Web API
+Removed from library	Retiré de la bibliothèque
+Rename	Renommer
+Rename collection	Renommer la collection
+Rename platform	Renommer la plateforme
+Report a problem	Signaler un problème
+Report copied	Rapport copié
+Rescan	Analyser à nouveau
+Reset	Réinitialiser
+Reset Lumen settings	Réinitialiser les paramètres de Lumen
+Reset Lumen settings?	Réinitialiser les paramètres de Lumen ?
+Reset order	Réinitialiser l'ordre
+Restart	Redémarrer
+Restart Lumen	Redémarrer Lumen
+Restart?	Redémarrer ?
+Restore	Restaurer
+Restore settings	Restaurer les paramètres
+Resume	Reprendre
+Resume downloads	Reprendre les téléchargements
+Retake	Reprendre
+RetroAchievements didn't accept that username and key.	RetroAchievements n'a pas accepté ce nom d'utilisateur et cette clé.
+RetroAchievements has no achievements for this game.	RetroAchievements n'a pas de succès pour ce jeu.
+RetroAchievements is busy. Try again in a minute.	RetroAchievements est occupé. Réessayez dans une minute.
+RetroAchievements sent something Lumen can't read.	RetroAchievements a envoyé quelque chose que Lumen ne sait pas lire.
+Return to Android	Revenir à Android
+RomM isn't available.	RomM n'est pas disponible.
+RomM server	Serveur RomM
+ROMs folder	Dossier ROM
+Running	En cours
+Sale ends 	Promo jusqu'au 
+Saudi riyal	Riyal saoudien
+Save	Enregistrer
+Saving	Enregistrement
+Saving the sign-in	Enregistrement de la connexion
+Scanned. Approve the sign-in on your phone.	Scanné. Approuvez la connexion sur votre téléphone.
+Screen off	Écran éteint
+Screen PWM	PWM de l'écran
+Screen recording	Enregistrement de l'écran
+Screen timeout	Mise en veille de l'écran
+Screenshot	Capture d'écran
+Screenshot saved	Capture enregistrée
+Screenshots	Captures d'écran
+Scroll speed	Vitesse de défilement
+Search	Rechercher
+Search apps	Rechercher des applis
+Second screen	Second écran
+See more	Voir plus
+Select	Sélectionner
+Selected game	Jeu sélectionné
+Server	Serveur
+Session card	Carte de session
+Session ended	Session terminée
+Set	Définir
+Set up	Configurer
+Set up again	Reconfigurer
+Set up your RomM server in Game sources first.	Configurez d'abord votre serveur RomM dans Sources de jeux.
+Settings	Paramètres
+Settings backed up	Paramètres sauvegardés
+Settings restored	Paramètres restaurés
+Settings, favourites and your theme stay as they are.	Les paramètres, favoris et votre thème restent tels quels.
+Settings, favourites, hidden games and collections. Sign-ins aren't saved.	Paramètres, favoris, jeux masqués et collections. Les connexions ne sont pas sauvegardées.
+Setup	Configuration
+Setup check	Vérification de la configuration
+Shared games show once they're installed in GameNative or DroidDeck.	Les jeux partagés apparaissent une fois installés dans GameNative ou DroidDeck.
+Shelf	Étagère
+Shizuku off	Shizuku désactivé
+Shizuku on	Shizuku activé
+Short	Courte
+Shortcuts	Raccourcis
+Show	Afficher
+Show another of SteamGridDB's square pictures on its tile.	Affiche une autre image carrée de SteamGridDB sur sa vignette.
+Show on home	Afficher sur l'accueil
+Show on Spotlight	Afficher dans Spotlight
+Shows the selected game's art on the other screen.	Affiche les visuels du jeu sélectionné sur l'autre écran.
+Shows your Steam games, and your Steam Family's installed ones, in the GameNative tab.	Affiche vos jeux Steam, et ceux installés de votre Famille Steam, dans l'onglet GameNative.
+Shuffle	Aléatoire
+Shuffle my wallpapers	Alterner mes fonds d'écran
+Shut down	Éteindre
+Shut down?	Éteindre ?
+Sign in	Se connecter
+Sign in again	Se reconnecter
+Sign in and copy your Web API key under Keys.	Connectez-vous et copiez votre clé Web API dans Keys.
+Sign in by 	Connectez-vous avant le 
+Sign in to RetroAchievements in Settings > Users and Accounts to see them.	Connectez-vous à RetroAchievements dans Paramètres > Utilisateurs et comptes pour les voir.
+Sign in to Steam	Se connecter à Steam
+Sign in to Steam (Settings > Users and Accounts) to see them.	Connectez-vous à Steam (Paramètres > Utilisateurs et comptes) pour les voir.
+Sign in to Steam again in Settings.	Reconnectez-vous à Steam dans les Paramètres.
+Sign in to Steam again to keep achievements up to date.	Reconnectez-vous à Steam pour garder vos succès à jour.
+Sign in to Steam again to see your family's games.	Reconnectez-vous à Steam pour voir les jeux de votre famille.
+Sign in to Steam in Settings first.	Connectez-vous d'abord à Steam dans les Paramètres.
+Sign in to Steam, or allow folder access to use GameNative's Frontend Sync.	Connectez-vous à Steam ou autorisez l'accès au dossier pour utiliser le Frontend Sync de GameNative.
+Sign in with its Sunshine or Apollo login.	Connectez-vous avec les identifiants Sunshine ou Apollo.
+Sign in with Steam	Se connecter avec Steam
+Sign in with Steam to see which ones you've unlocked.	Connectez-vous avec Steam pour voir ceux que vous avez débloqués.
+Sign in with Steam, then generate an API key.	Connectez-vous avec Steam, puis générez une clé API.
+Sign in, then copy the iiDB API key from your profile.	Connectez-vous, puis copiez la clé API iiDB de votre profil.
+Sign in, type any domain name, then choose Register.	Connectez-vous, saisissez n'importe quel nom de domaine, puis choisissez Register.
+Sign out	Se déconnecter
+Sign out of RetroAchievements	Se déconnecter de RetroAchievements
+Signed in	Connecté
+Silver	Argent
+Singapore dollar	Dollar de Singapour
+Skip	Passer
+Sleep	Veille
+Sleep?	Mettre en veille ?
+Slow	Lente
+Slow charging is gentler on the battery.	La charge lente ménage davantage la batterie.
+Small	Petit
+Smart	Intelligent
+Social	Social
+Something went wrong. Try again later.	Une erreur s'est produite. Réessayez plus tard.
+Sort	Trier
+Sort automatically	Trier automatiquement
+Sort by	Trier par
+Sound	Son
+Sound effects	Effets sonores
+Sound volume	Volume des sons
+Sounds	Sons
+Source logos	Logos des sources
+South African rand	Rand sud-africain
+Spin again	Relancer
+Spotlight cards	Cartes Spotlight
+Spotlight order	Ordre de Spotlight
+Square art	Visuel carré
+Square art needs a key	Le visuel carré nécessite une clé
+Square tile art and missing covers come from SteamGridDB. Get a free key at steamgriddb.com > Preferences > API.	Les visuels carrés des vignettes et les jaquettes manquantes viennent de SteamGridDB. Obtenez une clé gratuite sur steamgriddb.com > Preferences > API.
+Square tile art, logos and missing covers.	Visuels carrés des vignettes, logos et jaquettes manquantes.
+Start Shizuku, then connect.	Lancez Shizuku, puis connectez.
+Start-up	Démarrage
+Start-up animation	Animation de démarrage
+Start-up sound	Son de démarrage
+Starting filter	Filtre de départ
+Starts with a different one of your own wallpapers each time.	Démarre à chaque fois avec un autre de vos fonds d'écran.
+Status	État
+Steam account	Compte Steam
+Steam assets	Ressources Steam
+Steam couldn't be reached.	Impossible de joindre Steam.
+Steam didn't list the PC's games	Steam n'a pas listé les jeux du PC
+Steam didn't list your Steam clients	Steam n'a pas listé vos clients Steam
+Steam didn't send the achievements	Steam n'a pas envoyé les succès
+Steam didn't send your achievements	Steam n'a pas envoyé vos succès
+Steam didn't send your family	Steam n'a pas envoyé votre famille
+Steam didn't send your family's games	Steam n'a pas envoyé les jeux de votre famille
+Steam didn't send your family's games. A tries again.	Steam n'a pas envoyé les jeux de votre famille. A réessaie.
+Steam didn't send your games	Steam n'a pas envoyé vos jeux
+Steam didn't start a sign-in	Steam n'a pas lancé de connexion
+Steam Family	Famille Steam
+Steam games	Jeux Steam
+Steam games (Steam must be open on the PC), its Playnite games and games in its folders.	Jeux Steam (Steam doit être ouvert sur le PC), ses jeux Playnite et les jeux de ses dossiers.
+Steam games you haven't installed leave the library.	Les jeux Steam non installés quittent la bibliothèque.
+Steam Guard > Scan a QR code	Steam Guard > Scanner un code QR
+Steam is limiting sign-in renewals. Lumen tries again later.	Steam limite les renouvellements de connexion. Lumen réessaiera plus tard.
+Steam library	Bibliothèque Steam
+Steam refused the sign-in	Steam a refusé la connexion
+Steam sign-in QR code	Code QR de connexion Steam
+Steam stopped the sign-in	Steam a interrompu la connexion
+Steam Web API key	Clé Steam Web API
+Steam: your games	Steam : vos jeux
+SteamGridDB art without a personal key.	Visuels SteamGridDB sans clé personnelle.
+SteamGridDB cover	Jaquette SteamGridDB
+SteamGridDB hero	Hero SteamGridDB
+SteamGridDB images	Images SteamGridDB
+SteamGridDB key	Clé SteamGridDB
+SteamGridDB logo	Logo SteamGridDB
+SteamGridDB lookup	Recherche SteamGridDB
+SteamGridDB search	Recherche dans SteamGridDB
+Stick lights	Lumières des sticks
+Still downloading	Téléchargement en cours
+Still waiting	Toujours en attente
+Stop	Arrêter
+Stop charging at 80%	Arrêter la charge à 80 %
+Stop downloads?	Arrêter les téléchargements ?
+Storage	Stockage
+Store	Boutique
+Store apps	Applis de boutique
+Store currency	Devise de la boutique
+Store opens on	La boutique s'ouvre sur
+Store trailers	Bandes-annonces de la boutique
+Streamed while you browse · nothing kept	Diffusé pendant la navigation · rien n'est conservé
+Streaming	Streaming
+Streams with	Streaming avec
+Surprise me	Surprenez-moi
+Swap A and B	Inverser A et B
+Swiss franc	Franc suisse
+Switch profile	Changer de profil
+Switch to	Passer à
+Switch user	Changer d'utilisateur
+Sync now	Synchroniser maintenant
+Syncing	Synchronisation
+Syncing…	Synchronisation…
+System	Système
+System check failed	Échec de la vérification système
+System controls	Commandes système
+System default	Langue du système
+System software	Logiciel système
+System status	État du système
+Tab order	Ordre des onglets
+Tap Scan a QR code and point it here	Touchez Scanner un code QR et visez ici
+Tap the shield (Steam Guard)	Touchez le bouclier (Steam Guard)
+Teal	Bleu sarcelle
+Text size	Taille du texte
+Thai baht	Baht thaïlandais
+That download isn't Lumen, so Android kept the one you have.	Ce téléchargement n'est pas Lumen, donc Android a gardé celui que vous avez.
+The app and its data are deleted.	L'appli et ses données sont supprimées.
+The background art shifts a little as you tilt the device.	Le visuel d'arrière-plan bouge un peu quand vous inclinez l'appareil.
+The capability probe returned nothing.	La détection des capacités n'a rien renvoyé.
+The clipboard is empty.	Le presse-papiers est vide.
+The clipboard is empty. Copy the key on iiSU Accounts first.	Le presse-papiers est vide. Copiez d'abord la clé sur iiSU Accounts.
+The clipboard is empty. Copy the key on retroachievements.org first.	Le presse-papiers est vide. Copiez d'abord la clé sur retroachievements.org.
+The clipboard is empty. Copy the key on steamcommunity.com first.	Le presse-papiers est vide. Copiez d'abord la clé sur steamcommunity.com.
+The clipboard is empty. Copy the key on steamgriddb.com first.	Le presse-papiers est vide. Copiez d'abord la clé sur steamgriddb.com.
+The code expired.	Le code a expiré.
+The code expired. Switch tabs and back for a new one.	Le code a expiré. Changez d'onglet puis revenez pour en obtenir un nouveau.
+The connection to GitHub failed. Try again later.	La connexion à GitHub a échoué. Réessayez plus tard.
+The download stopped.	Le téléchargement s'est arrêté.
+The emulator	L'émulateur
+The emulator closed it	L'émulateur l'a fermé
+The game's name	Le nom du jeu
+The games stay in your library.	Les jeux restent dans votre bibliothèque.
+The install was cancelled.	L'installation a été annulée.
+The intent carries no pin request	L'intent ne contient pas de demande d'épinglage
+The latest release has no version number.	La dernière version n'a pas de numéro de version.
+The loading screen over games, B to cancel a launch, and Close game. Turns on by itself with Shizuku.	L'écran de chargement par-dessus les jeux, B pour annuler un lancement, et Fermer le jeu. S'active tout seul avec Shizuku.
+The Moonlight shortcut is not a game shortcut	Le raccourci Moonlight n'est pas un raccourci de jeu
+The PC's certificate couldn't be read.	Impossible de lire le certificat du PC.
+The pin request is no longer valid	La demande d'épinglage n'est plus valide
+The PINs didn't match	Les codes PIN ne correspondent pas
+The sign-in stays encrypted on this device and is used only to list your games.	La connexion reste chiffrée sur cet appareil et sert uniquement à lister vos jeux.
+The username and password of Sunshine or Apollo's web page.	Le nom d'utilisateur et le mot de passe de la page web de Sunshine ou Apollo.
+Their favourites and playtime are deleted.	Ses favoris et son temps de jeu sont supprimés.
+Theme	Thème
+Theme and Display	Thème et affichage
+Theme and wallpaper	Thème et fond d'écran
+Theme art	Visuels du thème
+Theme's own	Celui du thème
+There isn't enough space for it.	Il n'y a pas assez d'espace.
+This clip can't be played here.	Ce clip ne peut pas être lu ici.
+This device	Cet appareil
+This device does not offer a home app role	Cet appareil ne propose pas le rôle d'appli d'accueil
+This device has no audio service	Cet appareil n'a pas de service audio
+This device has no clipboard	Cet appareil n'a pas de presse-papiers
+This game is no longer in your library	Ce jeu n'est plus dans votre bibliothèque
+This game isn't on your RomM server.	Ce jeu n'est pas sur votre serveur RomM.
+This game only	Ce jeu uniquement
+This profile goes back to the account the others use.	Ce profil revient au compte utilisé par les autres.
+This release has no app to download. Get it from GitHub instead.	Cette version n'a pas d'appli à télécharger. Récupérez-la sur GitHub.
+This session	Cette session
+Thumbnail	Miniature
+Tile	Vignette
+Tile size	Taille des vignettes
+Tilt parallax	Parallaxe par inclinaison
+Title	Titre
+Today	Aujourd'hui
+Tools	Outils
+Top bar	Barre supérieure
+Top sellers	Meilleures ventes
+Total	Total
+Touch vibration	Vibration au toucher
+Trailer	Bande-annonce
+Trailer audio	Audio de la bande-annonce
+Trailer cache	Cache des bandes-annonces
+Trailer delay	Délai de la bande-annonce
+Trailer poster	Affiche de la bande-annonce
+Trailer sound	Son de la bande-annonce
+Trailer sound off	Son de la bande-annonce coupé
+Trailers	Bandes-annonces
+Triggers	Gâchettes
+Trophies	Trophées
+Try again	Réessayer
+Try again in an hour	Réessayez dans une heure
+Try the other if the screen whines or flickers.	Essayez l'autre si l'écran siffle ou scintille.
+Turn it on, then sync.	Activez-le, puis synchronisez.
+Turn off	Désactiver
+Turn on	Activer
+Turn on or off	Activer ou désactiver
+Type a game's name	Saisissez le nom d'un jeu
+Type a setting's name	Saisissez le nom d'un réglage
+UAE dirham	Dirham des EAU
+UI size	Taille de l'interface
+Ukrainian hryvnia	Hryvnia ukrainienne
+Unavailable	Indisponible
+Under 1 min	Moins de 1 min
+Under a minute	Moins d'une minute
+Unhide	Ne plus masquer
+Uninstall	Désinstaller
+Unknown	Inconnu
+Unlocked	Débloqué
+Unlocked 	Débloqué le 
+Unlocked in hardcore 	Débloqué en hardcore le 
+Unmute	Réactiver le son
+Unpin from home	Désépingler de l'accueil
+Unpinned from home	Désépinglé de l'accueil
+Unsaved progress is lost.	La progression non sauvegardée sera perdue.
+Up to date	À jour
+Update available	Mise à jour disponible
+Update check	Vérification des mises à jour
+Update games automatically	Mettre à jour les jeux automatiquement
+Update Lumen	Mettre à jour Lumen
+Update notifications	Notifications de mise à jour
+Update now	Mettre à jour maintenant
+US dollar	Dollar américain
+US dollar, Middle East prices	Dollar américain, prix Moyen-Orient
+Usage access	Accès aux données d'utilisation
+Use automatic art	Utiliser les visuels automatiques
+Use it	L'utiliser
+Use Lumen as home	Utiliser Lumen comme accueil
+Use ROMs folder	Utiliser le dossier ROM
+Use this currency	Utiliser cette devise
+Use this folder	Utiliser ce dossier
+User	Utilisateur
+Username	Nom d'utilisateur
+Username (empty with a token)	Nom d'utilisateur (vide avec un jeton)
+Users	Utilisateurs
+Users and Accounts	Utilisateurs et comptes
+Vibration	Vibration
+Vietnamese dong	Dong vietnamien
+View	Afficher
+Visual design	Design visuel
+Volume	Volume
+Waiting for Shizuku.	En attente de Shizuku.
+Waiting for your phone	En attente de votre téléphone
+Wallpaper	Fond d'écran
+Wallpaper set	Fond d'écran défini
+Wallpapers folder	Dossier des fonds d'écran
+Web API key	Clé Web API
+Web page	Page web
+What should we call you?	Comment devons-nous vous appeler ?
+What's new	Nouveautés
+When low	En cas de batterie faible
+Which app?	Quelle appli ?
+Which system?	Quel système ?
+White	Blanc
+Who's playing?	Qui joue ?
+Wi-Fi · Connected	Wi-Fi · Connecté
+With the name	Avec le nom
+With Vibepollo on the PC, Lumen also links its Playnite library and finds games in its folders, 	Avec Vibepollo sur le PC, Lumen relie aussi sa bibliothèque Playnite et trouve les jeux dans ses dossiers, 
+Wrong folder	Mauvais dossier
+Wrong PIN	Code PIN incorrect
+Yes	Oui
+Yesterday	Hier
+You can come back to this in Settings > System > Setup check.	Vous pouvez y revenir dans Paramètres > Système > Vérification de la configuration.
+You've played them all	Vous les avez tous joués
+Your activity	Votre activité
+Your captures	Vos captures
+Your feeds	Vos flux
+Your folder	Votre dossier
+Your games	Vos jeux
+Your games and the system launcher are untouched.	Vos jeux et le lanceur système restent intacts.
+Your own picture as the background.	Votre propre image en arrière-plan.
+Your own pictures: choose their folder with View.	Vos propres images : choisissez leur dossier avec View.
+Your picture	Votre image
+Your profile	Votre profil
+Your RomM library: its games show in Emulators and download into the ROMs folder.	Votre bibliothèque RomM : ses jeux apparaissent dans Émulateurs et se téléchargent dans le dossier ROM.
+Your RomM server's address and your RomM username and password. A client API token (rmm_…) works in place of the password, with no username.	L'adresse de votre serveur RomM et vos nom d'utilisateur et mot de passe RomM. Un jeton API client (rmm_…) remplace le mot de passe, sans nom d'utilisateur.
+Your screenshot	Votre capture
+Your Steam game details are private. Make them public in Steam's privacy settings.	Les détails de vos jeux Steam sont privés. Rendez-les publics dans les paramètres de confidentialité de Steam.
+Your Steam games show in the GameNative tab.	Vos jeux Steam apparaissent dans l'onglet GameNative.
+Your wallpapers	Vos fonds d'écran
+Yuzu-based (Eden, Citron)	Basés sur Yuzu (Eden, Citron)
+Zoom in	Zoom avant
+Zoom out	Zoom arrière
+$count games	{0} jeux
+$count systems	{0} systèmes
+$days days ago	il y a {0} jours
+$found games installed	{0} jeux installés
+$installed installed 	{0} installés 
+$installed INSTALLED  ·  $never NEVER PLAYED	{0} INSTALLÉS  ·  {1} JAMAIS JOUÉS
+$it players	{0} joueurs
+$minutes min	{0} min
+$monthName so far	{0} jusqu'ici
+$n articles	{0} articles
+$n games	{0} jeux
+$points points	{0} points
+$sources sources	{0} sources
+$title isn't on this device's storage, so ${emulatorName(emulator.packageName)} can't open it	{0} n'est pas dans le stockage de cet appareil, donc {1} ne peut pas l'ouvrir
+$title isn't on this device's storage, so RetroArch can't open it	{0} n'est pas dans le stockage de cet appareil, donc RetroArch ne peut pas l'ouvrir
+$unlocked of $total unlocked	{0} sur {1} débloqués
+$week games this week	{0} jeux cette semaine
+${account.gameCount} games added to your library	{0} jeux ajoutés à votre bibliothèque
+${account.syncError} A in Settings > Users and Accounts tries again.	{0} A dans Paramètres > Utilisateurs et comptes réessaie.
+${best.title} is ${best.price} on ${best.storeName}, down from ${best.oldPrice}.	{0} est à {1} sur {2}, au lieu de {3}.
+${finished.title} is ready to play	{0} est prêt à jouer
+${free.size} free games this week	{0} jeux gratuits cette semaine
+${game.title} cannot be launched	{0} ne peut pas être lancé
+${game.title} has no launcher activity	{0} n'a pas d'activité de lancement
+${game.title} has no valid GameNative app id	{0} n'a pas d'ID d'appli GameNative valide
+${game.title} is for a system Lumen doesn't know	{0} est pour un système que Lumen ne connaît pas
+${game.title}'s shortcut is gone. Add it again from its app.	Le raccourci de {0} a disparu. Ajoutez-le à nouveau depuis son appli.
+${host.name} is offline	{0} est hors ligne
+${it.unlocked} of ${it.total} trophies	{0} trophées sur {1}
+${items.count { it.ready || it.optional }} of ${items.size} ready	{0} sur {1} prêts
+${kind.label} from ${source.label}	{0} depuis {1}
+${kind.label} from device	{0} depuis l'appareil
+${kind.label} set	Image définie : {0}
+${left.size} left	{0} restants
+${minutes / (24 * 60)} days ago	il y a {0} jours
+${minutes / 60} h ago	il y a {0} h
+${minutes.coerceAtLeast(1)} min	{0} min
+${ms / 1000.0} seconds	{0} secondes
+${ms / 1000} seconds	{0} secondes
+${playHours(millis)} played	{0} joué
+${providerLabel(game)} is not installed or cannot open ${game.title}	{0} n'est pas installé ou ne peut pas ouvrir {1}
+${rarity(it)}% of players	{0} % des joueurs
+${rarity(it)}% of players have it	{0} % des joueurs l'ont
+${result.gameCount} games	{0} jeux
+${sessions.count} sessions	{0} sessions
+${short(it)} left today	{0} restant aujourd'hui
+${signedIn.gameCount} games added	{0} jeux ajoutés
+${source.label} has none for that name.	{0} n'a rien pour ce nom.
+${source.label} has none for this game. Press Y to search another name.	{0} n'a rien pour ce jeu. Appuyez sur Y pour chercher un autre nom.
+${state.gameCount} games. A reloads them.	{0} jeux. A les recharge.
+${state.syncError} A tries again.	{0} A réessaie.
+A Steam Web API key is $KEY_LENGTH characters: digits 0-9 and letters A-F.	Une clé Steam Web API fait {0} caractères : chiffres 0-9 et lettres A-F.
+A SteamGridDB key is $KEY_LENGTH characters: digits 0-9 and letters a-f.	Une clé SteamGridDB fait {0} caractères : chiffres 0-9 et lettres a-f.
+Add installed games to ${host.name}	Ajouter les jeux installés de {0}
+Added ${steam.added} of ${steam.total}.	{0} sur {1} ajoutés.
+Added ${steam.added}. ${steam.error}	{0} ajoutés. {1}
+Added to ${made.name}	Ajouté à {0}
+Adding ${steam.done + 1} of ${steam.total}…	Ajout {0} sur {1}…
+Adding games from ${host.name}	Ajout des jeux de {0}
+Adding installed games to ${host.name}	Ajout des jeux installés de {0}
+Android blocked Lumen from opening ${game.title}	Android a empêché Lumen d'ouvrir {0}
+Automatic · ${gamesLabel(state.games)}	Automatique · {0}
+Bluetooth · $it	Bluetooth · {0}
+Buy on ${item.storeName}	Acheter sur {0}
+Can't reach ${source.label}.	Impossible de joindre {0}.
+Checking your games… ${state.checked} of ${state.total}	Vérification de vos jeux… {0} sur {1}
+Choose ${kind.label.lowercase()} from iiDB	Choisir {0} depuis iiDB
+Choose ${kind.label.lowercase()} from SteamGridDB	Choisir {0} depuis SteamGridDB
+Close ${last.title}?	Fermer {0} ?
+Close ${open.title}?	Fermer {0} ?
+Connected · ${gamesLabel(state.games)}	Connecté · {0}
+Couldn't remove ${game.title}	Impossible de retirer {0}
+Couldn't rename ${game.title}	Impossible de renommer {0}
+Couldn't restore ${game.title}	Impossible de restaurer {0}
+Couldn't start ${game.title}	Impossible de lancer {0}
+Couldn't update ${game.title}	Impossible de mettre à jour {0}
+Daily limit ${kids.limit.label}	Limite quotidienne {0}
+Delete ${collection.name}?	Supprimer {0} ?
+Downloading ${current.title} · ${current.percent}%	Téléchargement de {0} · {1} %
+Downloading · ${mediaCount(state.done, state.total)}	Téléchargement · {0}
+DroidDeck's game files are in the $folder folder inside this one. Choose that folder.	Les fichiers de jeux de DroidDeck sont dans le dossier {0} à l'intérieur de celui-ci. Choisissez ce dossier.
+Found ${first.name}	{0} trouvé
+Found ${treeFolderLabel(folders.romsFound)} on this device: $PICKER_STEPS	{0} trouvé sur cet appareil : {1}
+Found ${treeFolderLabel(state.folder)} on this device: ${PICKER_STEPS}	{0} trouvé sur cet appareil : {1}
+Free from $it	Gratuit à partir du {0}
+Free until $it	Gratuit jusqu'au {0}
+GameNative runs one game at a time. Unsaved progress in ${open.title} is lost.	GameNative exécute un seul jeu à la fois. La progression non sauvegardée dans {0} sera perdue.
+Get ${recovery.name}	Obtenir {0}
+Get it free on ${item.storeName}	Obtenez-le gratuitement sur {0}
+Getting ${kind.label.lowercase()}	Récupération de {0}
+GitHub answered with error ${answer.code}.	GitHub a répondu avec l'erreur {0}.
+Icon for ${platform.name}	Icône pour {0}
+In DroidDeck's Games page, press the sync icon at the top right, then Sync all game files to folder, and pick ${treeFolderLabel(folder)}.	Dans la page Games de DroidDeck, appuyez sur l'icône de synchronisation en haut à droite, puis sur Sync all game files to folder, et choisissez {0}.
+In GameNative, open Settings > Interface > Frontend Sync and choose ${treeFolderLabel(folder)}.	Dans GameNative, ouvrez Settings > Interface > Frontend Sync et choisissez {0}.
+Last played $it	Dernière partie {0}
+Lumen can add the Steam games installed on ${host.name}.	Lumen peut ajouter les jeux Steam installés sur {0}.
+Lumen copies the title so you can paste it into $app's search.	Lumen copie le titre pour que vous puissiez le coller dans la recherche de {0}.
+Lumen doesn't play $systemId games.	Lumen ne lance pas les jeux {0}.
+More from ${item.storeName}	Plus de {0}
+Most played: ${it.title} (${playHours(it.entry.totalPlayMillis)})	Le plus joué : {0} ({1})
+New from ${fromGame.game}	Nouveautés de {0}
+Next ${kind.label.lowercase()} from SteamGridDB	Suivant sur SteamGridDB : {0}
+No ${filter.label} games here	Aucun jeu {0} ici
+No ${kind.label.lowercase()} found	Aucun résultat : {0}
+No ${source.label()} games yet	Pas encore de jeux {0}
+No emulator for ${system.name} is installed. Install $apps.	Aucun émulateur pour {0} n'est installé. Installez {1}.
+No games from ${host.name}	Aucun jeu de {0}
+No games in ${tab.label} yet	Pas encore de jeux dans {0}
+No games on ${host.name} yet	Pas encore de jeux sur {0}
+No Sunshine or Apollo PC answered at ${address.text}.	Aucun PC Sunshine ou Apollo n'a répondu à {0}.
+Not added: ${result.reason}	Non ajouté : {0}
+Nothing from ${tab.label}	Rien de {0}
+Nothing in ${filter.label} yet	Rien dans {0} pour l'instant
+Offline: prices from ${storeAgo(state.loadedAt)} ago	Hors ligne : prix d'il y a {0}
+Open $app	Ouvrir {0}
+Open $name	Ouvrir {0}
+Open ${shown.label} once to see it here	Ouvrez {0} une fois pour le voir ici
+Open ${source.label()}	Ouvrir {0}
+Open Steam on ${cfg.hostName} to add its games.	Ouvrez Steam sur {0} pour ajouter ses jeux.
+Opens ${game.source.label()} to install it.	Ouvre {0} pour l'installer.
+Paste it into a new issue at ${dev.odinportal.lumen.home.report.ISSUES_LABEL}.	Collez-le dans une nouvelle issue sur {0}.
+Paused · $count	En pause · {0}
+Pauses trailers, songs, effects and downloads, and keeps 60 Hz. When low: ${BatterySaver.LOW_PERCENT}% or less, unplugged.	Met en pause bandes-annonces, musiques, effets et téléchargements, et reste à 60 Hz. Batterie faible : {0} % ou moins, débranché.
+Platform: ${it.name}	Plateforme : {0}
+Player ${book.profiles.size + 1}	Joueur {0}
+Player ${maxOf(1, book.profiles.size) + 1}	Joueur {0}
+Playing for ${short(it)}	En jeu depuis {0}
+Put games in a folder per system in ${treeFolderLabel(folders.roms)} (nes, snes, gba, psx, psp...).	Placez les jeux dans un dossier par système dans {0} (nes, snes, gba, psx, psp...).
+Put games in a folder per system in ${treeFolderLabel(state.folder)} (nes, snes, gba, psx…).	Placez les jeux dans un dossier par système dans {0} (nes, snes, gba, psx…).
+Remove ${game.title}?	Retirer {0} ?
+Remove ${profile.name}?	Supprimer {0} ?
+Removes ${amount}art and cached trailers.	Supprime {0}visuels et bandes-annonces en cache.
+RetroAchievements couldn't be read (HTTP ${e.code}).	Impossible de lire RetroAchievements (HTTP {0}).
+Sale ends $it	Promo jusqu'au {0}
+Search ${search.source.label}	Rechercher dans {0}
+Search: $query	Recherche : {0}
+See it on ${item.storeName}	Voir sur {0}
+Sign in to an account only $name uses. The other profiles keep this one.	Connectez-vous à un compte utilisé uniquement par {0}. Les autres profils gardent celui-ci.
+Sign in to Steam again by $text to keep achievements up to date.	Reconnectez-vous à Steam avant le {0} pour garder vos succès à jour.
+Sign in to Steam and Lumen adds the games installed on ${host.name}.	Connectez-vous à Steam et Lumen ajoute les jeux installés sur {0}.
+Signed in as ${signedIn.displayName}. Finding your games…	Connecté en tant que {0}. Recherche de vos jeux…
+Sort by: ${sort.label}	Trier par : {0}
+Steam account for $name	Compte Steam pour {0}
+Steam couldn't be reached: ${state.reason}	Impossible de joindre Steam : {0}
+Still to do: ${left.joinToString { it.title }}.	Reste à faire : {0}.
+Streamed while you browse · cached up to ${cache.label()}	Diffusé pendant la navigation · cache jusqu'à {0}
+The $folderLabel folder could not be listed.	Impossible de lister le dossier {0}.
+The file for ${game.title} isn't there any more. It may have been moved or deleted, or its SD card is out.	Le fichier de {0} n'est plus là. Il a peut-être été déplacé ou supprimé, ou sa carte SD est retirée.
+The server didn't answer at ${candidate.address}.	Le serveur n'a pas répondu à {0}.
+Today ${short(todayMillis)}	Aujourd'hui {0}
+Try again in $locked s	Réessayez dans {0} s
+Try again in $wait s	Réessayez dans {0} s
+Turn on $host	Allumer {0}
+Uninstall ${game.title}?	Désinstaller {0} ?
+Up to ${best.discount}% off	Jusqu'à -{0} %
+Use for all $systemName games	Utiliser pour tous les jeux {0}
+You have ${controller.deps.versionName}.	Vous avez {0}.
+Your own pictures come from ${treeFolderLabel(ownFolder)}.	Vos images viennent de {0}.
+Your unlocks couldn't be read: $error	Impossible de lire vos déblocages : {0}
+Language	Langue
+Change it in Android settings > Apps > Lumen.	Modifiez-la dans Paramètres Android > Applis > Lumen.
+Thermal management tool	Outil de gestion thermique
+Where Game options sets a game's CPU and GPU profile.	Là où Options du jeu définit le profil CPU et GPU d'un jeu.
+${tool.label} (not installed)	{0} (non installé)
+Performance in ClusterTune	Performances dans ClusterTune
+Open ClusterTune	Ouvrir ClusterTune
+Asking ClusterTune…	Interrogation de ClusterTune…
+ClusterTune's own	Celui de ClusterTune
+${game.title}: ClusterTune's own	{0} : celui de ClusterTune
+Couldn't reach ClusterTune.	Impossible de joindre ClusterTune.
+Couldn't set the profile.	Impossible de définir le profil.
+Allow Lumen in ClusterTune's notification, then try again.	Autorisez Lumen dans la notification de ClusterTune, puis réessayez.
+Allow Lumen in ClusterTune > Settings > App access.	Autorisez Lumen dans ClusterTune > Settings > App access.
+Open ClusterTune and finish its setup.	Ouvrez ClusterTune et terminez sa configuration.
+That profile is gone from ClusterTune.	Ce profil n'existe plus dans ClusterTune.
+Lumen's profile	Profil de Lumen
+ClusterTune profile while Lumen is on screen.	Profil ClusterTune quand Lumen est à l'écran.
+Approved for kids	Approuvé pour les enfants
+Kids' profiles show only these games.	Les profils enfants n'affichent que ces jeux.
+Profile settings	Paramètres du profil
+Admin	Administrateur
+Kids	Enfants
+Set PIN	Définir un code PIN
+Admin PIN	Code PIN administrateur
+Only games approved for kids, a daily play time, and the admin's PIN to leave.	Seulement les jeux approuvés pour les enfants, un temps de jeu quotidien et le code PIN de l'administrateur pour sortir.
+Also allowed	Également autorisés
+Profile PIN	Code PIN du profil
+Add	Ajouter
+iiDB key	Clé iiDB
+On	Activé
+${card.title} card	Carte {0}
+GAME THIS WEEK	JEU CETTE SEMAINE
+GAMES THIS WEEK	JEUX CETTE SEMAINE
+GAME THIS MONTH	JEU CE MOIS-CI
+GAMES THIS MONTH	JEUX CE MOIS-CI
+GAMES PLAYED	JEUX JOUÉS
+YOUR TOP GAME	VOTRE JEU PHARE
+#${rank + 1} MOST PLAYED	#{0} LE PLUS JOUÉ
+PLAYED	JOUÉ
+OF YOUR PLAYTIME	DE VOTRE TEMPS DE JEU
+longest ${playHours(sessions.longestMillis)}	la plus longue {0}
+as much as $before	autant qu'en {0}
+$change% more than $before	{0} % de plus qu'en {1}
+$change% less than $before	{0} % de moins qu'en {1}
+most in ${month.first().title}	le plus joué : {0}
+h (hours)	h
+m (minutes)	min
+NOW PLAYING	EN COURS
+#$n of ${order.size}	#{0} sur {1}
+ALL PLAYTIME	TEMPS DE JEU TOTAL
+Latest from 1 source: ${all.first().title}	Dernières nouvelles d'1 source : {0}
+Latest from $sources sources: ${all.first().title}	Dernières nouvelles de {0} sources : {1}
+Sunshine or Apollo	Sunshine ou Apollo
+Keeps your achievements up to date. Your game details must be public on Steam.	Garde vos succès à jour. Les détails de vos jeux doivent être publics sur Steam.
+Action	Action
+Adventure	Aventure
+Card & Board Game	Cartes et jeux de plateau
+Fighting	Combat
+Hack and slash/Beat 'em up	Hack and slash/Beat them all
+Indie	Indé
+Platform	Plateforme
+Point-and-click	Point-and-click
+Puzzle	Réflexion
+Quiz/Trivia	Quiz
+Racing	Course
+Real Time Strategy	Stratégie en temps réel
+Role-playing	Jeu de rôle
+Role-playing (RPG)	Jeu de rôle (RPG)
+Shooter	Tir
+Simulator	Simulateur
+Simulation	Simulation
+Sport	Sport
+Sports	Sports
+Strategy	Stratégie
+Tactical	Tactique
+Turn-based strategy	Stratégie au tour par tour
+Turn Based Strategy	Stratégie au tour par tour
+Visual Novel	Visual novel
+Casual	Casual
+Family	Famille
+Party	Party game
+Educational	Éducatif
+Horror	Horreur
+Open world	Monde ouvert
+Sandbox	Bac à sable
+Survival	Survie

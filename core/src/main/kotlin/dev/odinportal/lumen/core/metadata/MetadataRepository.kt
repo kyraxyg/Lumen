@@ -66,10 +66,16 @@ interface MetadataRepository {
     suspend fun nextProviderArt(gameId: String, kind: ArtKind): Boolean = false
 
     /**
-     * SteamGridDB's pictures of [kind] for [gameId], best first: those [nextProviderArt] goes through. Empty when there are
-     * none (or no access); throws [java.io.IOException] when SteamGridDB can't be read.
+     * [source]'s pictures of [kind] for [gameId], best first (SteamGridDB's are those [nextProviderArt] goes through), found
+     * by the game's name or by [query] when the player typed another. Empty when there are none (or no access, or no iiDB
+     * key); throws [java.io.IOException] when the source can't be read.
      */
-    suspend fun providerArtChoices(gameId: String, kind: ArtKind): List<ArtChoice> = emptyList()
+    suspend fun providerArtChoices(
+        gameId: String,
+        kind: ArtKind,
+        source: ArtSource = ArtSource.STEAMGRIDDB,
+        query: String? = null,
+    ): List<ArtChoice> = emptyList()
 
     /** [choice] as [gameId]'s [kind], kept as the player's as [nextProviderArt] keeps one. False when it can't be had or read. */
     suspend fun useProviderArt(gameId: String, kind: ArtKind, choice: ArtChoice): Boolean = false

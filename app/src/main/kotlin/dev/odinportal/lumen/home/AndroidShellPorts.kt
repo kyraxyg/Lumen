@@ -81,6 +81,9 @@ class SharedPrefsShellPreferences(context: Context) : ShellPreferences {
         CollectionOrder.entries.firstOrNull { it.name == prefs.getString(KEY_COLLECTION_ORDER, null) } ?: ShellPreferenceDefaults.COLLECTION_ORDER,
     )
     private val refresh = MutableStateFlow(readRefreshPolicy())
+    private val thermal = MutableStateFlow(
+        dev.odinportal.lumen.home.thermal.ThermalTool.fromStorage(prefs.getString(KEY_THERMAL_TOOL, null)) ?: ShellPreferenceDefaults.THERMAL_TOOL,
+    )
     private val cards = MutableStateFlow(readList(KEY_CARD_ORDER))
     private val pins = MutableStateFlow(readList(KEY_GAME_PINS))
     private val offHome = MutableStateFlow(readList(KEY_OFF_HOME))
@@ -111,6 +114,7 @@ class SharedPrefsShellPreferences(context: Context) : ShellPreferences {
     override val collectionOrder: StateFlow<CollectionOrder> = collection
     override val batterySaver: StateFlow<BatterySaver> = saver
     override val refreshPolicy: StateFlow<RefreshPolicy> = refresh
+    override val thermalTool: StateFlow<dev.odinportal.lumen.home.thermal.ThermalTool> = thermal
     override val cardOrder: StateFlow<List<String>> = cards
     override val gamePins: StateFlow<List<String>> = pins
     override val offHomeGames: StateFlow<List<String>> = offHome
@@ -236,6 +240,11 @@ class SharedPrefsShellPreferences(context: Context) : ShellPreferences {
         refresh.value = policy
     }
 
+    override fun setThermalTool(tool: dev.odinportal.lumen.home.thermal.ThermalTool) {
+        prefs.edit().putString(KEY_THERMAL_TOOL, tool.name).apply()
+        thermal.value = tool
+    }
+
     override fun setCardOrder(keys: List<String>) {
         prefs.edit().putString(KEY_CARD_ORDER, keys.joinToString(LIST_SEPARATOR)).apply()
         cards.value = keys.toList()
@@ -300,6 +309,7 @@ class SharedPrefsShellPreferences(context: Context) : ShellPreferences {
         private const val KEY_COLLECTION_ORDER = "collection_order"
         private const val KEY_BATTERY_SAVER = "battery_saver"
         private const val KEY_REFRESH_POLICY = "refresh_policy"
+        private const val KEY_THERMAL_TOOL = "thermal_tool"
         private const val KEY_CARD_ORDER = "spotlight_card_order"
         private const val KEY_GAME_PINS = "spotlight_game_pins"
         private const val KEY_OFF_HOME = "off_home_games"
@@ -335,6 +345,7 @@ class HomeAliasController(private val context: Context) : HomeAliasControl {
 }
 
 class AndroidSystemActions(private val context: Context) : SystemActions {
+    override fun nextLanguage(): Boolean = dev.odinportal.lumen.home.ui.AppLanguage.next(context)
     private val usageAccess = UsageAccess.create(context)
 
     override fun hasUsageAccess(): Boolean = usageAccess.isGranted()
@@ -702,11 +713,21 @@ class SteamGridDbArtworkKeys(
     private val server = MutableStateFlow<String?>(null)
     override val artServer: StateFlow<String?> = server
     override val artServerDefault: String? = ArtServer.normalize(buildArtServer)
+    private val iidb = MutableStateFlow<CredentialState?>(null)
+    override val iidbKey: StateFlow<CredentialState?> = iidb
 
     init {
         scope.launch(Dispatchers.IO) {
             state.value = metadata.steamGridDbKeyState()
             server.value = metadata.artServerUrl()
+            iidb.value = metadata.iidbKeyState()
+        }
+    }
+
+    override suspend fun setIidbKey(key: String?) {
+        iidb.value = withContext(Dispatchers.IO) {
+            metadata.setIidbKey(key)
+            metadata.iidbKeyState()
         }
     }
 
@@ -772,13 +793,15 @@ class AndroidGameProcesses(
 
     override suspend fun taskId(packageName: String): Int? = privileged?.taskIdOf(packageName)
 
+    override suspend fun gameNativeContainer(): String? = privileged?.gameNativeContainer()
+
     override fun now(): Long = System.currentTimeMillis()
 
     override fun isRunning(packageName: String, launchedAtMillis: Long): Boolean? =
         GameAlive.decide(forceStopped = isForceStopped(packageName)) { usageAccess.isStillOpen(packageName, launchedAtMillis, now()) }
 
     /** Android's stopped state: set by a force stop (Settings, Close game, recents' app info) until the app starts again. */
-    private fun isForceStopped(packageName: String): Boolean? = try {
+    override fun isForceStopped(packageName: String): Boolean? = try {
         context.packageManager.getApplicationInfo(packageName, 0).flags and android.content.pm.ApplicationInfo.FLAG_STOPPED != 0
     } catch (_: android.content.pm.PackageManager.NameNotFoundException) {
         // not visible to Lumen (or uninstalled): no evidence either way

@@ -37,6 +37,20 @@ class NativeSwitchTest {
         assertEquals("Eden", Emulation.emulatorName("dev.eden.eden_emulator"))
     }
 
+    /** Lemon (user, 2026-12-08): its stable and nightly builds each their own choice, playing dumps like Eden. */
+    @Test
+    fun lemonAndLemonNightlyPlaySwitchDumps() {
+        for ((pkg, name) in mapOf("dev.lemon.lemon_emulator" to "Lemon", "dev.lemon.lemon_emulator.nightly" to "Lemon Nightly")) {
+            val lemon = Emulation.resolveEmulator(switch, { it == pkg }, fileName = "Game.xci")
+            assertEquals(pkg, lemon?.packageName)
+            assertEquals(null, Emulation.resolveEmulator(switch, { it == pkg }, fileName = "Game.nup"))
+            assertEquals(name, Emulation.emulatorName(pkg))
+            val intent = Emulation.intent(lemon!!, Uri.parse("content://x/document/primary%3AROMs%2Fswitch%2FGame.nsp"), "primary:ROMs/switch/Game.nsp", "Game")
+            assertEquals("$pkg/dev.lemon.lemon_emu.activities.EmulationActivity", intent.component!!.flattenToString())
+        }
+        assertEquals("dev.eden.eden_emulator", Emulation.resolveEmulator(switch, { true }, fileName = "Game.nsp")?.packageName)
+    }
+
     /** Reddit, 2.0.0: Eden Nightly installed, yet Play said no Switch emulator was installed. */
     @Test
     fun edenNightlyAndOtherEdenBuildsPlaySwitchDumps() {
@@ -70,7 +84,7 @@ class NativeSwitchTest {
 
     @Test
     fun noEmulatorNamesOnlyTheAppsThatOpenTheFile() {
-        assertEquals("No emulator for Nintendo Switch is installed. Install Eden, Eden Duo or Kenji-NX.", Emulation.missingEmulatorMessage(switch, "Game.xci"))
+        assertEquals("No emulator for Nintendo Switch is installed. Install Eden, Eden Duo, Lemon or Kenji-NX.", Emulation.missingEmulatorMessage(switch, "Game.xci"))
         assertEquals("No emulator for Nintendo Switch is installed. Install Peanuts Native or Banana Native.", Emulation.missingEmulatorMessage(switch, "Game.nup"))
     }
 
