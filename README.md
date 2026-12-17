@@ -1,62 +1,138 @@
 <p align="center"><img src="docs/logo/icon-512.png" width="128" alt="Lumen logo"></p>
 
-<h1 align="center">Lumen</h1>
+<h1 align="center">Lumen · Odin edition</h1>
 
 <p align="center">
-  <a href="https://github.com/kyraxyg/Lumen/releases/latest"><img src="https://img.shields.io/github/v/release/kyraxyg/Lumen?style=for-the-badge&amp;label=Get%20Lumen&amp;labelColor=202938&amp;color=9CCBFF" height="28" alt="Get the latest Lumen release"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-9CCBFF?style=for-the-badge&amp;labelColor=202938" height="28" alt="Code license: MIT"></a> <a href="https://github.com/kyraxyg/Lumen/releases"><img src="https://img.shields.io/github/downloads/kyraxyg/Lumen/total?style=for-the-badge&amp;label=Total%20downloads&amp;labelColor=202938&amp;color=9CCBFF" height="28" alt="Total file downloads across currently available releases; excludes removed files"></a> <a href="https://github.com/kyraxyg/Lumen/releases/latest"><img src="https://img.shields.io/github/downloads/kyraxyg/Lumen/latest/total?style=for-the-badge&amp;label=Latest%20release%20downloads&amp;labelColor=202938&amp;color=9CCBFF" height="28" alt="File downloads from the latest version only"></a>
+  <a href="https://github.com/kyraxyg/Lumen/releases"><img src="https://img.shields.io/github/v/release/kyraxyg/Lumen?include_prereleases&amp;style=for-the-badge&amp;label=Get%20Lumen%20Odin%20edition&amp;labelColor=202938&amp;color=9CCBFF" height="28" alt="Get the latest Lumen, Odin edition build"></a> <a href="https://github.com/mattxslv/Lumen"><img src="https://img.shields.io/badge/Based%20on-Lumen%202.1.1-9CCBFF?style=for-the-badge&amp;labelColor=202938" height="28" alt="Based on Lumen 2.1.1 by mattxslv"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-9CCBFF?style=for-the-badge&amp;labelColor=202938" height="28" alt="Code license: MIT"></a> <a href="https://github.com/kyraxyg/Lumen/releases"><img src="https://img.shields.io/github/downloads/kyraxyg/Lumen/total?style=for-the-badge&amp;label=Downloads&amp;labelColor=202938&amp;color=9CCBFF" height="28" alt="Total file downloads across this edition's releases"></a>
 </p>
 
 <p align="center">
-  <b>A calm, console-style home launcher for Android devices</b>, made for the controller.<br>
-  <a href="https://github.com/mattxslv/Selene">Selene</a> on Android: your GameNative, DroidDeck, Moonlight, emulator and Android games in one library,<br>
-  with four home layouts to choose from: Spotlight, Library, Shelf and Art Book.
+  <b>The console-style Android launcher, tuned for the AYN Odin 3.</b><br>
+  A fork of <a href="https://github.com/mattxslv/Lumen">Lumen by mattxslv</a> that keeps everything you love about it and adds<br>
+  six languages, automatic per-game ClusterTune profiles, family profiles with PINs, iiDB art for your ROMs and more.
 </p>
 
 <p align="center">
+  <a href="#whats-new-in-the-odin-edition">What's new</a> ·
+  <a href="#lumen-vs-lumen-odin-edition">Compare</a> ·
   <a href="#install">Install</a> ·
-  <a href="#themes">Themes</a> ·
-  <a href="PRIVACY.md">Privacy</a> ·
-  <a href="#building-from-source">Building</a> ·
+  <a href="#everything-from-lumen">Lumen's features</a> ·
+  <a href="https://github.com/kyraxyg/Lumen/issues">Report a bug</a> ·
   <a href="CHANGELOG.md">Changelog</a>
 </p>
 
 <p align="center">
-  <img src="docs/readme/layouts.gif" alt="Lumen's four home layouts: Spotlight, Library, Shelf and Art Book" width="100%">
+  <img src="docs/odin/turkish-home.jpg" alt="Lumen, Odin edition's Spotlight home in Turkish on the AYN Odin 3" width="100%">
 </p>
 
-## Lumen, Odin edition
+> **This is a fork.** Lumen, Odin edition is a community edition of [mattxslv/Lumen](https://github.com/mattxslv/Lumen),
+> built and tested on the AYN Odin 3 Max. Every upstream release is merged in, so you never miss what Lumen gets; the
+> features below are what this edition adds on top. Please report problems with this edition
+> [here](https://github.com/kyraxyg/Lumen/issues), not to the upstream project.
 
-This is a community edition of [Lumen by mattxslv](https://github.com/mattxslv/Lumen), tuned on the AYN Odin 3 and
-kept in step with every upstream release. It's the Lumen you know, plus:
+## What's new in the Odin edition
 
-- **Speaks your language.** Lumen now comes in English, Türkçe, Italiano, Español, Français and Deutsch. Pick one in
-  Settings → System → Language, or let Lumen follow your device. Your choice sticks, even after a game changes the screen.
-- **Your games, your performance.** Choose your thermal companion in Settings → System: PULSE or ClusterTune.
-- **The right profile for every game, automatically.** With ClusterTune, give any game its own CPU, GPU and fan profile,
-  ROMs and PC games included. The moment you press Play, your game gets its profile; come back to Lumen and everything
-  returns to how it was. Lumen even has a calm profile of its own while you browse.
-- **A home for the whole family.** Every player gets a profile, with an optional PIN. The first profile is the admin,
-  and kids' profiles see only the games the admin approved, with a daily play time and the admin's PIN to leave.
-- **Beautiful art for your ROMs.** Add your iiDB key and your collection fills with box art, backgrounds and logos from
-  iiSU's game database. Not the right picture? Choose another, or search a different name, right from Game options.
-- **More Switch choices.** Lemon and Lemon Nightly join Eden and Eden Nightly, and picking an emulator is a simple
-  one-tap list.
-- **Closing a game means closed.** Close game now makes sure the game is really gone, and Now Playing clears itself the
-  moment a game ends.
-- **Smoother with a controller.** Focus never gets lost when you move fast, held buttons don't leak into the next menu,
-  and L1 / R1 skip past empty tabs.
-- **Always up to date with upstream.** Includes Lumen 2.1.1 and upstream's latest fixes for long artwork names and
-  Shizuku pause and resume.
+### Speaks your language
 
-Builds come as pre-releases on this repository's [Releases](../../releases) page and install as updates over each other.
+Lumen now comes in **English, Türkçe, Italiano, Español, Français and Deutsch**. Pick one in
+**Settings → System → Language**, or let Lumen follow your device; it's Android's own per-app language, so
+Settings → Apps → Lumen → Language works too. Dates, play times, genres and the Activity page all follow your choice,
+and it sticks, even after a game changes the screen. Game names, descriptions, news and achievements always show
+exactly as written.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/odin/turkish-settings.jpg" alt="Home screen settings in Turkish"><p align="center"><sub><b>Settings in Türkçe</b></sub></p></td>
+    <td width="50%"><img src="docs/odin/turkish-home.jpg" alt="Spotlight in Turkish"><p align="center"><sub><b>Spotlight in Türkçe</b> Play, Details and figures in your language</sub></p></td>
+  </tr>
+</table>
+
+### The right performance profile for every game, automatically
+
+Choose your thermal companion in **Settings → System → Thermal management tool**: PULSE or
+[ClusterTune](https://github.com/kyraxyg/clustertune).
+
+With ClusterTune, every game can have **its own CPU, GPU and fan profile**, ROMs and PC streaming games included. The
+moment you press Play, Lumen hands the game's profile to the app that runs it (the game, the emulator or the PC
+runner); come back to Lumen and that app's own setting is restored, so every game in the same emulator keeps its own
+profile. Lumen even has a calm profile of its own while you browse (Settings → System → Lumen's profile). Your saved
+ClusterTune tuning is never overwritten.
+
+### A home for the whole family
+
+- Every player gets a profile, and each profile can have its own **PIN**.
+- The **first profile is the admin**: its PIN is the parental PIN, and it can't be turned into a kids' profile or removed.
+- **Kids' profiles see only games the admin approved** (Game options → *Approved for kids*), with a daily play time
+  limit and the admin's PIN to leave. Their lists, Activity, suggestions and *More like this* show only their games,
+  and empty tabs and collections are hidden.
+- *Who's playing?* at start-up can't be skipped without signing in.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/odin/profile-pin.jpg" alt="Profile PIN pad"><p align="center"><sub><b>Profile PIN</b> Controller-friendly PIN pad</sub></p></td>
+    <td width="50%"><img src="docs/odin/quick-panel.jpg" alt="Quick panel"><p align="center"><sub><b>Quick panel</b> Profile, settings and more one press away</sub></p></td>
+  </tr>
+</table>
+
+### Beautiful art for your ROMs, from iiDB
+
+Add your own [iiDB](https://iisu.network) key (on the setup check, or **Settings → Art and Downloads → Add iiDB key**)
+and your ROM collection fills with box art, backgrounds and logos from iiSU's game database; other games get its art
+when no other source found any. The key is checked when you save it. Not the right picture? **Game options → Artwork**
+lets you choose the cover, tile, background and logo from iiDB yourself, and **Y** searches a different name when a game
+was matched wrong.
+
+### More Switch choices
+
+**Lemon** and **Lemon Nightly** join Eden and Eden Nightly for your `switch` dumps (`.nsp`, `.xci`). *Play with* and
+platform icons are now a simple one-tap list of radio buttons.
+
+### Closing a game means closed
+
+**Close game** checks that the game has really stopped (and tries once more if it hasn't), and **Now Playing** clears
+itself as soon as Android shows the game is gone, no Shizuku needed.
+
+<p align="center"><img src="docs/odin/now-playing.jpg" alt="Now Playing with Resume and Close game" width="70%"></p>
+
+### Smoother with a controller
+
+Focus never gets lost when you move fast or a game is hidden, held D-pad directions stop before they run into the next
+menu, and L1 / R1 skip past empty tabs.
+
+### Always in step with upstream
+
+Includes Lumen 2.1.1 and upstream fixes that hadn't shipped yet: artwork now saves for shortcuts and ROMs with very
+long names, and Shizuku pause and resume no longer gets stuck. Versions are named after the upstream release they're
+built on, plus an `+odin.N` suffix (for example `2.1.1+odin.1`).
+
+## Lumen vs. Lumen, Odin edition
+
+| | Lumen (upstream) | Lumen, Odin edition |
+|---|:---:|:---:|
+| Four home layouts, themes, store, achievements, trailers | ✅ | ✅ |
+| Every upstream release merged in | ✅ | ✅ |
+| Languages | English | English, Türkçe, Italiano, Español, Français, Deutsch |
+| Thermal tool choice (PULSE / ClusterTune) | | ✅ |
+| Automatic per-game ClusterTune profiles, ROMs and PC games included | | ✅ |
+| Profile PINs, admin profile, kids see only approved games | | ✅ |
+| iiDB art for ROMs, pick art from iiDB, search another name | | ✅ |
+| Lemon and Lemon Nightly for Switch | | ✅ |
+| Verified Close game, self-clearing Now Playing | | ✅ |
+| Controller focus and held-button fixes | | ✅ |
+| Tested on | many devices | AYN Odin 3 Max |
 
 ## Install
 
-1. Download the APK from the [latest release](../../releases/latest) and open it on your device. Or add this repository
-   to [Obtainium](https://github.com/ImranR98/Obtainium) for automatic updates.
+1. Download the APK (`Lumen-<version>.apk`) from this repository's [Releases](https://github.com/kyraxyg/Lumen/releases)
+   page and open it on your device. Builds are published as **pre-releases** and install as updates over each other.
+   Using [Obtainium](https://github.com/ImranR98/Obtainium)? Add `https://github.com/kyraxyg/Lumen` and turn on
+   *Include prereleases*.
 2. Open Lumen from your app drawer. It runs as a normal app and walks you through the rest: your game sources, Usage
    access for play time, and the loading cover.
 3. To make it your home screen: Lumen's **Settings → Use Lumen as home**.
+
+The Odin edition installs as its own app (`dev.odinportal.lumen.home.dev`), right next to upstream Lumen, so you can
+keep both and try it without losing anything.
 
 Works on Android 13 or newer, best with a controller. The layout scales to fit handhelds, phones and tablets, from
 small 4:3 screens to large 16:10 ones. Nothing to root, unlock or flash. [Shizuku](https://shizuku.rikka.app) is optional.
@@ -70,7 +146,11 @@ platforms of your own (Game options → Platform).
 Back to the stock launcher: Android **Settings → Apps → Default apps → Home app**. If Lumen stops several times in a
 row, a recovery screen opens instead. No account, no telemetry: [PRIVACY.md](PRIVACY.md) lists what goes online.
 
-## In motion
+## Everything from Lumen
+
+Everything below comes from upstream Lumen and works the same in this edition.
+
+### In motion
 
 <table>
   <tr>
@@ -91,7 +171,7 @@ row, a recovery screen opens instead. No account, no telemetry: [PRIVACY.md](PRI
   </tr>
 </table>
 
-## Screens
+### Screens
 
 Four home layouts, picked in Settings → Home Screen → Layout (with a full-screen preview of each):
 
@@ -125,7 +205,7 @@ Four home layouts, picked in Settings → Home Screen → Layout (with a full-sc
   </tr>
 </table>
 
-## Themes
+### Themes
 
 **23 color themes**, dark and light, each with its own wallpaper (Lumen's own has a moving backdrop). Pick one per
 profile; every screen follows it.
@@ -146,13 +226,18 @@ Release builds: [docs/RELEASING.md](docs/RELEASING.md).
 
 ## Development
 
-Lumen started as a personal project: the Selene experience I wanted on my handheld. I shared it in case others would enjoy
-it too.
+Lumen, Odin edition is developed on `main` in this repository and tested on an AYN Odin 3 Max. Bugs and ideas for this
+edition go to [this repository's issues](https://github.com/kyraxyg/Lumen/issues). New UI text needs an entry in every
+file under `tools/l10n/` (see `tools/l10n/generate.py`).
 
-I'll keep fixing bugs and improving stability as time allows. Suggestions are welcome, but new features aren't
-promised, and there is no fixed release schedule.
+Upstream Lumen started as mattxslv's personal project: the Selene experience they wanted on their handheld. Upstream
+fixes and releases are merged here as they come out.
 
 ## Credits
+
+**Lumen** is created by [Matthew Silva (mattxslv)](https://github.com/mattxslv): this edition is built on their work and
+wouldn't exist without it. If you enjoy Lumen, star and follow [the original project](https://github.com/mattxslv/Lumen).
+Odin edition additions by [kyraxyg](https://github.com/kyraxyg). Game art for ROMs from [iiDB](https://iisu.network) by iiSU.
 
 Lumen's look recreates [Selene](https://github.com/mattxslv/Selene) (MIT), by the same author. Sounds: Selene's menu
 sounds from SQUARE ENIX games, (c) SQUARE ENIX. Music: Selene's soundtrack. Avatars: Xbox gamer pictures, property of
