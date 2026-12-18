@@ -2827,9 +2827,13 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
         }
     }
 
+    private var artChecked = false
+
     /**
-     * Rescans every source and recovers art whose files are gone; a signed-in Steam account also fetches its owned games
-     * when the list is old (unless Settings > Users and Accounts > Update games automatically is off).
+     * Rescans every source and, once after Lumen starts, recovers art whose files are gone (lost with app data restored
+     * without them; checking every game's files on each return to Lumen kept it busy as a game started); a signed-in
+     * Steam account also fetches its owned games when the list is old (unless Settings > Users and Accounts > Update games
+     * automatically is off).
      */
     fun refreshLibrary() {
         if (deps.uiSettings.value.steamAutoSync) deps.steam.syncOwnedGames(force = false)
@@ -2837,7 +2841,10 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
         refreshJob = deps.scope.launch {
             try {
                 deps.library.refresh()
-                deps.metadata.recoverMissingArt()
+                if (!artChecked) {
+                    deps.metadata.recoverMissingArt()
+                    artChecked = true
+                }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
@@ -2965,11 +2972,16 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
         runLibraryAction("Couldn't change the emulator") { deps.libraryActions.setSystemEmulator(systemId, packageName) }
     }
 
-    /** Settings > Reset: every system back to its first installed emulator (each game's own choice stays). */
+    /**
+     * Settings > Reset: every system back to its first installed emulator and its default core (each game's own choices
+     * stay).
+     */
     fun clearSystemEmulators() {
         val choices = deps.libraryActions.emulatorChoices.value
-        if (choices.systems.isEmpty()) return
-        runLibraryAction("Couldn't change the emulator") { deps.libraryActions.setEmulatorChoices(choices.copy(systems = emptyMap())) }
+        if (choices.systems.isEmpty() && choices.systemCores.isEmpty()) return
+        runLibraryAction("Couldn't change the emulator") {
+            deps.libraryActions.setEmulatorChoices(choices.copy(systems = emptyMap(), systemCores = emptyMap()))
+        }
     }
 
     /** The copy of [game] in the runner Play with chose for it (any of its copies' choice); null when none is there. */
@@ -2998,6 +3010,28 @@ class ShellController(val deps: ShellDependencies, startWithOnboarding: Boolean)
         val system = game.launchExtras[dev.odinportal.lumen.core.library.Emulation.EXTRA_SYSTEM] ?: return
         runLibraryAction("Couldn't change the emulator") {
             deps.libraryActions.setEmulatorChoices(deps.libraryActions.emulatorChoices.value.withSystemFromGame(game.id, system, packageName))
+        }
+    }
+
+    /** Settings > Emulators > <system> core: the RetroArch core its games play with; null: the system's default core. */
+    fun setSystemCore(systemId: String, core: String?) {
+        runLibraryAction("Couldn't change the core") {
+            deps.libraryActions.setEmulatorChoices(deps.libraryActions.emulatorChoices.value.withSystemCore(systemId, core))
+        }
+    }
+
+    /** [game]'s own RetroArch core (Game options > Core); null: its system's. The library follows. */
+    fun setGameCore(game: GameEntry, core: String?) {
+        runLibraryAction("Couldn't change the core") {
+            deps.libraryActions.setEmulatorChoices(deps.libraryActions.emulatorChoices.value.withGameCore(game.id, core))
+        }
+    }
+
+    /** Game options > Core… > Use for all: [game]'s core becomes its system's, and the game follows it. */
+    fun useGameCoreForSystem(game: GameEntry, core: String) {
+        val system = game.launchExtras[dev.odinportal.lumen.core.library.Emulation.EXTRA_SYSTEM] ?: return
+        runLibraryAction("Couldn't change the core") {
+            deps.libraryActions.setEmulatorChoices(deps.libraryActions.emulatorChoices.value.withSystemCoreFromGame(game.id, system, core))
         }
     }
 

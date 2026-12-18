@@ -143,6 +143,7 @@ object SettingsKeys {
     const val PROFILE_PIN = "profile_pin"
     const val PROFILE_PIN_REMOVE = "profile_pin_remove"
     fun emulator(systemId: String) = "emulator:$systemId"
+    fun core(systemId: String) = "core:$systemId"
 }
 
 /** A system's emulator row's first option: the first installed one plays it. */
@@ -168,6 +169,32 @@ internal fun emulatorItems(
         onSelect = { i -> select(system.id, packages.getOrNull(i - 1)) },
     )
 }
+
+/**
+ * A system's RetroArch core row, for each system RetroArch is installed for and offers more than one core: Default (the
+ * system's own core, named) then the others. Lumen can't see which cores RetroArch has, so it doesn't pretend to pick one.
+ */
+internal fun coreItems(
+    installed: Map<String, List<String>>,
+    systemCores: Map<String, String>,
+    select: (String, String?) -> Unit,
+): List<SettingsItem.Choice> = Emulation.systems.mapNotNull { system ->
+    if (installed[system.id].orEmpty().none(Emulation::isRetroArch)) return@mapNotNull null
+    val cores = Emulation.coresOf(system)
+    if (cores.size < 2) return@mapNotNull null
+    val others = cores.drop(1)
+    SettingsItem.Choice(
+        key = SettingsKeys.core(system.id),
+        label = "${system.name} core",
+        options = listOf(coreDefaultLabel(cores.first())) + others.map(Emulation::coreName),
+        // a choice that isn't offered any more shows (and plays) as Default
+        selected = others.indexOf(systemCores[system.id]) + 1,
+        onSelect = { i -> select(system.id, others.getOrNull(i - 1)) },
+    )
+}
+
+/** The core row's first option: the system's own core, named, so it's clear what Default plays with. */
+internal fun coreDefaultLabel(core: String): String = "Default (${Emulation.coreName(core)})"
 
 private const val SOUND_VOLUME_STEP = 10
 private const val MUSIC_VOLUME_STEP = 25
@@ -456,6 +483,7 @@ fun SettingsScreen(controller: ShellController, entry: BackStackEntry) {
         askAtStart = controller.profiles.book.askAtStart,
         backgroundMusic = backgroundMusic,
         systemEmulators = emulatorChoices.systems,
+        systemCores = emulatorChoices.systemCores,
         collectionOrder = collectionOrder,
         storeStartTab = storeStartTab.takeIf { deps.store != null },
         homeStartTab = homeStartTab,
@@ -1022,6 +1050,7 @@ fun SettingsScreen(controller: ShellController, entry: BackStackEntry) {
             trailingColor = Lumen.colors.ink70,
         ),
         *emulatorItems(installedEmulators, emulatorChoices.systems, controller::setSystemEmulator).toTypedArray(),
+        *coreItems(installedEmulators, emulatorChoices.systemCores, controller::setSystemCore).toTypedArray(),
         SettingsItem.Action(
             key = SettingsKeys.COLLECTIONS,
             label = "Collections",
@@ -1763,6 +1792,7 @@ internal fun changedSettings(
     homeStartFilter: String = ShellPreferenceDefaults.HOME_START_FILTER,
     startUpAnimation: Boolean = ShellPreferenceDefaults.START_UP_ANIMATION,
     loadingScreen: Boolean = ShellPreferenceDefaults.LOADING_SCREEN,
+    systemCores: Map<String, String> = emptyMap(),
 ): Set<String> = buildSet {
     val ui = UiSettings()
     if (settings.uiSize != ui.uiSize) add("ui_size")
@@ -1803,6 +1833,7 @@ internal fun changedSettings(
     if (startUpAnimation != defaults.START_UP_ANIMATION) add(SettingsKeys.START_UP_ANIMATION)
     if (loadingScreen != defaults.LOADING_SCREEN) add("launch_cover")
     systemEmulators.keys.forEach { add(SettingsKeys.emulator(it)) }
+    systemCores.keys.forEach { add(SettingsKeys.core(it)) }
     if (downloads != null) {
         val media = MediaDownloads()
         if (downloads.gameArt != media.gameArt) add(DownloadSettingsKeys.GAME_ART)

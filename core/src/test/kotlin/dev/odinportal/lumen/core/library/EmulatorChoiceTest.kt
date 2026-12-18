@@ -15,6 +15,27 @@ class EmulatorChoiceTest {
     private fun installed(vararg packages: String): (String) -> Boolean = { it in packages }
 
     @Test
+    fun compressedGamesKeepTheirPathsAndResolveCompatibleEmulators() {
+        for ((systemId, filename, pkg) in listOf(
+            Triple("n64", "Game.7z", retro),
+            Triple("nds", "Game.zip", "me.magnum.melonds"),
+            Triple("n3ds", "Game.zcci", "org.azahar_emu.azahar"),
+        )) {
+            val system = Emulation.system(systemId)!!
+            val documentId = "ABCD-1234:ROMs/$systemId/$filename"
+            val uri = "content://test/$filename"
+            val entry = EmulationSource.entry(system, documentId, filename, uri, EmulatorChoices(), installed(pkg))
+            assertEquals(filename, pkg, entry.packageName)
+            assertEquals(filename, InstallState.INSTALLED, entry.installState)
+            assertEquals(documentId, entry.launchExtras[Emulation.EXTRA_DOCUMENT_ID])
+            assertEquals(uri, entry.launchExtras[Emulation.EXTRA_DOCUMENT_URI])
+            // Discovery still returns a game without an installed emulator; Installed hides it, All games does not.
+            val withoutEmulator = EmulationSource.entry(system, documentId, filename, uri, EmulatorChoices(), installed())
+            assertEquals(InstallState.UNKNOWN, withoutEmulator.installState)
+        }
+    }
+
+    @Test
     fun theGamesChoiceComesBeforeTheSystemsAndTheSystemsBeforeTheFirstInstalled() {
         val all = installed(duck, retro, retro32)
         assertEquals(duck, Emulation.resolveEmulator(psx, all)?.packageName)

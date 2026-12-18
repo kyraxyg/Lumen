@@ -14,16 +14,14 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.requiredSize
-import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.viewinterop.AndroidView
+
+internal const val YOUTUBE_SURFACE_TAG = "youtube:surface"
 
 /**
  * YouTube trailers through YouTube's official IFrame Player API in one reused [WebView]: nothing is downloaded and no
@@ -114,19 +112,11 @@ class YouTubeTrailerPlayer(context: Context) : TrailerPlayer {
 
     @Composable
     override fun Surface(modifier: Modifier) {
-        // The WebView keeps one 16:9 size that covers the slot (a Spotlight card grows into 16:9 while the trailer loads):
-        // the page's fit-to-width zoom is set once at load, so a WebView that resized mid-load showed the video off-centre
-        // with a black band. The growing slot reveals it from the centre instead.
-        BoxWithConstraints(modifier.clipToBounds().background(Color.Black), contentAlignment = Alignment.Center) {
-            val width = maxOf(maxWidth, maxHeight * 16f / 9f)
-            AndroidView(
-                factory = { webView.also { (it.parent as? ViewGroup)?.removeView(it) } },
-                modifier = Modifier.wrapContentSize(unbounded = true).requiredSize(width, width * 9f / 16f).graphicsLayer {
-                    scaleX = CROP_SCALE
-                    scaleY = CROP_SCALE
-                },
-            )
-        }
+        // The responsive embed fills the slot; YouTube fits the video's own aspect ratio inside it.
+        AndroidView(
+            factory = { webView.also { (it.parent as? ViewGroup)?.removeView(it) } },
+            modifier = modifier.clipToBounds().background(Color.Black).testTag(YOUTUBE_SURFACE_TAG),
+        )
     }
 
     private fun onState(fromGeneration: Int, state: Int) {
@@ -167,8 +157,6 @@ class YouTubeTrailerPlayer(context: Context) : TrailerPlayer {
         /** The page's origin, sent to YouTube as the embedding site (embeds without a referrer are refused). */
         const val BASE_URL = "https://dev.odinportal.lumen"
 
-        /** Slight zoom so YouTube's title bar and corner branding fall outside the slot. */
-        const val CROP_SCALE = 1.06f
         private const val STATE_ENDED = 0
         private const val STATE_PLAYING = 1
 
@@ -176,26 +164,16 @@ class YouTubeTrailerPlayer(context: Context) : TrailerPlayer {
         val UNPLAYABLE_ERRORS = setOf(100, 101, 150)
         private val VIDEO_ID = Regex("^[A-Za-z0-9_-]{11}$")
 
-        /**
-         * The page is a fixed 1280x720 CSS px stage scaled into the slot: YouTube then picks a 720p stream, and the
-         * player never sees the zero height the WebView's layout viewport reports here.
-         */
-        private const val LAYOUT_WIDTH_CSS_PX = 1280
-        private const val LAYOUT_HEIGHT_CSS_PX = 720
-
-        /** Crops the title bar and corner buttons YouTube draws over an embed. */
-        private const val CHROME_CROP_SCALE = 1.16
-
         /** YouTube hides its title bar a few seconds into playback; the slot is revealed after that. */
         private const val CHROME_HIDE_DELAY_MS = 1_000L
 
         fun embedHtml(videoId: String, muted: Boolean, loop: Boolean, generation: Int): String = """
             <!DOCTYPE html>
             <html><head>
-            <meta name="viewport" content="width=$LAYOUT_WIDTH_CSS_PX">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
             <style>
-            html, body { margin: 0; padding: 0; width: ${LAYOUT_WIDTH_CSS_PX}px; height: ${LAYOUT_HEIGHT_CSS_PX}px; background: #000; overflow: hidden; }
-            #player, iframe { position: fixed; top: 0; left: 0; width: ${LAYOUT_WIDTH_CSS_PX}px; height: ${LAYOUT_HEIGHT_CSS_PX}px; border: 0; pointer-events: none; transform: scale($CHROME_CROP_SCALE); transform-origin: center; }
+            html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden; }
+            #player, iframe { position: fixed; top: 0; left: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
             </style>
             </head><body>
             <div id="player"></div>

@@ -1201,6 +1201,7 @@
     <string name="ui_open_world" formatted="false">Monde ouvert</string>
     <string name="ui_sandbox" formatted="false">Bac à sable</string>
     <string name="ui_survival" formatted="false">Survie</string>
+    <string name="ui_core" formatted="false">Cœur…</string>
     <string name="ui_count_games">%1$s jeux</string>
     <string name="ui_count_systems">%1$s systèmes</string>
     <string name="ui_days_days_ago">il y a %1$s jours</string>
@@ -1370,4 +1371,6 @@
     <string name="ui_most_in_month_first_title">le plus joué : %1$s</string>
     <string name="ui_latest_from_1_source_all_first_title">Dernières nouvelles d\'1 source : %1$s</string>
     <string name="ui_latest_from_sources_sources_all_first_ti">Dernières nouvelles de %1$s sources : %2$s</string>
+    <string name="ui_system_name_core">Cœur %1$s</string>
+    <string name="ui_default_emulation_corename_core">Par défaut (%1$s)</string>
 </resources>

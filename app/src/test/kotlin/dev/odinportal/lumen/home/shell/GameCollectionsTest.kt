@@ -18,6 +18,37 @@ class GameCollectionsTest {
     private fun collections(store: CollectionStore = MemoryCollectionStore()) = GameCollections(store) { "c${++next}" }
 
     @Test
+    fun largePlatformMembershipDoesNotRescanEveryStoredRomForEachQuery() {
+        var reads = 0
+        val ids = object : AbstractList<String>() {
+            override val size = 600
+            override fun get(index: Int): String {
+                reads++
+                return "rom:n64:ABCD-1234:ROMs/n64/Game$index.7z"
+            }
+        }
+        val platform = GameCollection("n64", "Nintendo 64", ids)
+        assertTrue(platform.holds("rom:n64:ABCD-1234:ROMs/n64/Game599.7z"))
+        val afterFirstQuery = reads
+        for (i in 0 until 600) {
+            assertTrue(platform.holds("rom:n64:ABCD-1234:ROMs/n64/Game$i.7z"))
+            assertFalse(platform.holds("rom:snes:ABCD-1234:ROMs/snes/Game$i.zip"))
+        }
+        assertEquals("repeated membership checks must reuse the platform's index", afterFirstQuery, reads)
+    }
+
+    @Test
+    fun membershipIndexIsRebuiltWhenACollectionChangesAndKeepsSteamCopiesEquivalent() {
+        val original = GameCollection("pc", "PC", listOf("gamenative:STEAM:10", "rom:gba:Game.gba"))
+        assertTrue(original.holds("droiddeck:STEAM:10"))
+        assertFalse(original.holds("droiddeck:STEAM:11"))
+        val changed = original.copy(gameIds = listOf("droiddeck:STEAM:11"))
+        assertFalse(changed.holds("gamenative:STEAM:10"))
+        assertTrue(changed.holds("gamenative:STEAM:11"))
+        assertTrue(original.holds("rom:gba:Game.gba"))
+    }
+
+    @Test
     fun createRenameDeleteAndKeepTheOrderTheyWereMade() {
         val c = collections()
         val coop = c.create("Couch co-op")!!
