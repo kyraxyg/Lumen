@@ -1206,6 +1206,7 @@ internal val UI_TEXT_IDS = intArrayOf(
     R.string.ui_open_world,
     R.string.ui_sandbox,
     R.string.ui_survival,
+    R.string.ui_core,
 )
 
 /** The sentences with parts filled in at run time: each English is a format string, `%1$s` where a part goes. */
@@ -1379,4 +1380,6 @@ internal val UI_SENTENCE_IDS = intArrayOf(
     R.string.ui_most_in_month_first_title,
     R.string.ui_latest_from_1_source_all_first_title,
     R.string.ui_latest_from_sources_sources_all_first_ti,
+    R.string.ui_system_name_core,
+    R.string.ui_default_emulation_corename_core,
 )

@@ -49,6 +49,8 @@ sealed interface EmulatorLaunch {
         val activity: String,
         val extra: String,
         override val extensions: Set<String>? = null,
+        /** A fresh task (Winlator, as ES-DE starts it). */
+        val clearTask: Boolean = false,
     ) : EmulatorLaunch
 }
 
@@ -78,6 +80,35 @@ object Emulation {
     private val MELONDS = EmulatorLaunch.Saf("me.magnum.melonds", "me.magnum.melonds.ui.emulator.EmulatorActivity", "me.magnum.melonds.LAUNCH_ROM", "uri")
     private val FLYCAST = EmulatorLaunch.Saf("com.flycast.emulator", "com.flycast.emulator.MainActivity")
     private val AZAHAR = EmulatorLaunch.Saf("org.azahar_emu.azahar", "org.citra.citra_emu.activities.EmulationActivity")
+
+    // Emulators below from the quinoesteban555/Lumen fork (backported 2026-12-18), launched as ES-DE launches them.
+    // ARMSX2 takes the disc image as the intent's data
+    private val ARMSX2 = EmulatorLaunch.Saf("com.armsx2", "com.armsx2.MainActivity")
+    // XenDroid+ (the fork) first, as ES-DE lists it; both take the disc image as the intent's data
+    private val XENDROID = listOf("xendroid.compose.fork", "xendroid.compose").map { EmulatorLaunch.Saf(it, "xendroid.compose.EmulatorHostActivity") }
+    // Xenra plays both Xboxes: the disc image as the intent's data, on its launcher
+    private val XENRA = listOf("Ali.Xanite.green", "Ali.Xanite").map { EmulatorLaunch.Saf(it, "Ali.Xanite.LauncherActivity") }
+    // aX360e takes the disc image's document in the extra game_uri, with its own action
+    private val AX360E = listOf("aenu.ax360e", "aenu.ax360e.free").map {
+        EmulatorLaunch.Saf(it, "aenu.ax360e.EmulatorActivity", "aenu.intent.action.AX360E", "game_uri")
+    }
+    // the original Xbox: hakuX and X1 BOX take the disc image as the intent's data, on their launchers
+    private val XBOX = listOf(
+        EmulatorLaunch.Saf("com.rfandango.haku_x", "com.rfandango.haku_x.LauncherActivity"),
+        EmulatorLaunch.Saf("com.izzy2lost.x1box", "com.izzy2lost.x1box.LauncherActivity"),
+    ) + XENRA
+    // Winlator Cmod and its builds: a .desktop shortcut Winlator made (it names the container) opens by its file path
+    private val WINLATOR = listOf("com.winlator.cmod", "com.winlator.vanilla", "com.ludashi.benchmark").map {
+        EmulatorLaunch.Path(it, "com.winlator.cmod.XServerDisplayActivity", "shortcut_path", clearTask = true)
+    }
+    private val CEMU = listOf("info.cemu.cemu", "info.cemu.Cemu").map { EmulatorLaunch.Saf(it, "$it.emulation.EmulationActivity") }
+    // aPS3e opens an ISO by its document; ARMSX3 and EmuCoreC by its path
+    private val PS3 = listOf("aenu.aps3e.premium", "aenu.aps3e").map {
+        EmulatorLaunch.Saf(it, "aenu.aps3e.EmulatorActivity", "aenu.intent.action.APS3E", "iso_uri")
+    } + listOf(
+        EmulatorLaunch.Path("com.armsx3", "com.armsx2.Main", "path"),
+        EmulatorLaunch.Path("com.sbro.emucorec", "com.sbro.emucorec.core.ps3.Emulator", "gamePath"),
+    )
 
     // Switch games as native ports (android/FRONTENDS.md, peanuts/docs/LAUNCHERS.md): the exported `<package>.Launch` alias
     // takes the `.nup` (or Peanuts' `.nutshell` entry) by its path in the extra `game`; Peanuts reads both, Banana only `.nup`
@@ -128,7 +159,13 @@ object Emulation {
         EmuSystem("gc", "GameCube", setOf("gc", "gamecube"), setOf("iso", "gcm", "gcz", "rvz", "ciso"), DOLPHIN, setOf("ngc")),
         EmuSystem("wii", "Wii", setOf("wii"), setOf("iso", "wbfs", "wad", "rvz"), DOLPHIN, setOf("wii")),
         EmuSystem("psx", "PlayStation", setOf("psx", "ps1", "playstation"), setOf("chd", "cue", "pbp", "m3u", "ccd", "iso", "img"), listOf(DUCKSTATION) + retroArch("swanstation"), setOf("ps")),
-        EmuSystem("ps2", "PlayStation 2", setOf("ps2"), setOf("chd", "iso", "cso", "gz"), listOf(NETHERSX2), setOf("ps2")),
+        EmuSystem("ps2", "PlayStation 2", setOf("ps2"), setOf("chd", "iso", "cso", "gz"), listOf(NETHERSX2, ARMSX2), setOf("ps2")),
+        // disc images only: an unpacked game's folder isn't one file to list
+        EmuSystem("ps3", "PlayStation 3", setOf("ps3"), setOf("iso"), PS3, setOf("ps3")),
+        EmuSystem("wiiu", "Wii U", setOf("wiiu"), setOf("wua", "wud", "wux", "wuhb", "rpx"), CEMU, setOf("wiiu")),
+        // disc images only: an unpacked game's .xex files (one per mode or mod) would each show as a game
+        EmuSystem("xbox360", "Xbox 360", setOf("xbox360"), setOf("iso", "zar"), XENDROID + AX360E + XENRA, setOf("xbox360")),
+        EmuSystem("xbox", "Xbox", setOf("xbox"), setOf("iso", "xiso"), XBOX, setOf("xbox")),
         EmuSystem("psp", "PSP", setOf("psp"), setOf("iso", "cso", "pbp", "chd"), PPSSPP + retroArch("ppsspp"), setOf("psp")),
         EmuSystem("megadrive", "Mega Drive", setOf("megadrive", "genesis"), setOf("md", "gen", "smd", "bin", "zip", "7z"), retroArch("genesis_plus_gx"), setOf("genesis-slash-megadrive")),
         EmuSystem("mastersystem", "Master System", setOf("mastersystem", "sms"), setOf("sms", "zip", "7z"), retroArch("genesis_plus_gx"), setOf("sms")),
@@ -140,6 +177,8 @@ object Emulation {
         EmuSystem("arcade", "Arcade", setOf("arcade", "fbneo", "mame"), setOf("zip", "7z"), retroArch("fbneo"), setOf("arcade")),
         EmuSystem("ngp", "Neo Geo Pocket", setOf("ngp", "ngpc"), setOf("ngp", "ngc", "zip", "7z"), retroArch("mednafen_ngp"), setOf("neo-geo-pocket", "neo-geo-pocket-color")),
         EmuSystem("wonderswan", "WonderSwan", setOf("wonderswan", "wonderswancolor", "ws", "wsc"), setOf("ws", "wsc", "zip", "7z"), retroArch("mednafen_wswan"), setOf("wonderswan", "wonderswan-color")),
+        // Winlator's .desktop shortcuts
+        EmuSystem("windows", "Windows", setOf("windows"), setOf("desktop"), WINLATOR, setOf("win")),
     )
 
     /** The emulators the player added ([CustomEmulator]), kept here from the library's last scan so a launch needs no settings. */
@@ -258,6 +297,20 @@ object Emulation {
         packageName == LEMON -> "Lemon"
         packageName == LEMON_NIGHTLY -> "Lemon Nightly"
         packageName == KENJI_NX -> "Kenji-NX"
+        packageName == "com.armsx2" -> "ARMSX2"
+        packageName == "xendroid.compose.fork" -> "XenDroid+"
+        packageName == "xendroid.compose" -> "XenDroid"
+        packageName.startsWith("Ali.Xanite") -> "Xenra"
+        packageName.startsWith("aenu.ax360e") -> "aX360e"
+        packageName == "com.rfandango.haku_x" -> "hakuX"
+        packageName == "com.izzy2lost.x1box" -> "X1 BOX"
+        packageName.startsWith("info.cemu.") -> "Cemu"
+        packageName.startsWith("aenu.aps3e") -> "aPS3e"
+        packageName == "com.armsx3" -> "ARMSX3"
+        packageName == "com.sbro.emucorec" -> "EmuCoreC"
+        packageName == "com.winlator.cmod" -> "Winlator Cmod"
+        packageName == "com.winlator.vanilla" -> "Winlator"
+        packageName == "com.ludashi.benchmark" -> "Winlator Ludashi"
         else -> custom.firstOrNull { it.packageName == packageName }?.label ?: packageName
     }
 
@@ -303,6 +356,7 @@ object Emulation {
             // a Peanuts frontend entry (`<name> [<title ID>].nutshell`) is a game already on its Home: its title ID too, which
             // every version reads (seen on the device: a Peanuts build without .nutshell support took the entry for a dump)
             nutshellTitleId(path)?.let { intent.putExtra("title_id", it) }
+            if (emulator.clearTask) intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
             intent
         }
         is EmulatorLaunch.Saf -> {
