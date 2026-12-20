@@ -9,8 +9,8 @@ import dev.odinportal.lumen.core.steam.SteamAccountState
 import dev.odinportal.lumen.privileged.PrivilegedState
 
 /** Where Settings > Report a problem sends people, shown and opened without the scheme's noise. */
-const val ISSUES_URL = "https://github.com/mattxslv/Lumen/issues"
-const val ISSUES_LABEL = "github.com/mattxslv/Lumen/issues"
+const val ISSUES_URL = "https://github.com/kyraxyg/Lumen/issues"
+const val ISSUES_LABEL = "github.com/kyraxyg/Lumen/issues"
 
 /** The build and the device, as Android reports them (no serials, no user names). */
 data class ReportEnvironment(
