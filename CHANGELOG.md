@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.1+odin.4
+
+- **Report a problem to Lumen, Odin edition.** Settings > Report a problem now opens this edition's own issues
+  ([kyraxyg/Lumen/issues](https://github.com/kyraxyg/Lumen/issues)) instead of upstream Lumen's, so reports about
+  Odin edition features reach the people who build them.
+
 ## 2.1.1+odin.3
 
 - **Updates from Lumen, Odin edition.** Check for updates now looks at this edition's own releases
