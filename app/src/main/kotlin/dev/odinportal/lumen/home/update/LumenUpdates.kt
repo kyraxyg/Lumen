@@ -77,9 +77,17 @@ interface UpdateInstaller {
     val refusal: StateFlow<String?>
 }
 
-/** Is [newest] a later version than [current]? Only the numbers count ("0.2.0" > "0.1.0-m1-dev"). */
+/**
+ * Is [newest] a later version than [current]? The numbers count, then this edition's build number: "2.1.1+odin.2" is
+ * later than "2.1.1+odin.1-dev", which is later than plain "2.1.1". Other suffixes ("-beta.1", "-dev") don't count.
+ */
 fun isNewerVersion(newest: String, current: String): Boolean {
-    fun numbers(v: String): List<Int> = v.trimStart('v').substringBefore('-').split('.').map { it.toIntOrNull() ?: 0 }
+    fun numbers(v: String): List<Int> {
+        val core = v.trim().trimStart('v').substringBefore('-').substringBefore('+')
+        val build = Regex("""\+odin\.(\d+)""").find(v)?.groupValues?.get(1)?.toIntOrNull() ?: 0
+        val parts = core.split('.').map { it.toIntOrNull() ?: 0 }
+        return List(maxOf(parts.size, 3)) { parts.getOrElse(it) { 0 } } + build
+    }
     val a = numbers(newest)
     val b = numbers(current)
     for (i in 0 until maxOf(a.size, b.size)) {
@@ -89,6 +97,20 @@ fun isNewerVersion(newest: String, current: String): Boolean {
     }
     return false
 }
+
+/** GitHub's release list: every release with a tag, drafts left out; null when none in a non-empty list has one. */
+fun parseReleases(json: String): List<LumenRelease>? {
+    val list = org.json.JSONArray(json)
+    val releases = (0 until list.length()).mapNotNull { i ->
+        val item = list.optJSONObject(i) ?: return@mapNotNull null
+        if (item.optBoolean("draft")) null else parseRelease(item.toString())
+    }
+    return if (releases.isEmpty() && list.length() > 0) null else releases
+}
+
+/** The release with the highest version; on a tie the first listed (GitHub lists the newest first). */
+fun newestRelease(releases: List<LumenRelease>): LumenRelease =
+    releases.fold(releases.first()) { best, r -> if (isNewerVersion(r.version, best.version)) r else best }
 
 /** GitHub's latest-release answer: the tag as the version, the body as notes, the first .apk asset. */
 fun parseRelease(json: String): LumenRelease? {

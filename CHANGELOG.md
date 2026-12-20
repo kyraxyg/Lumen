@@ -1,5 +1,28 @@
 # Changelog
 
+## 2.1.1+odin.3
+
+- **Updates from Lumen, Odin edition.** Check for updates now looks at this edition's own releases
+  ([kyraxyg/Lumen](https://github.com/kyraxyg/Lumen/releases)), pre-releases included, instead of upstream Lumen, and
+  understands Odin build numbers: 2.1.1+odin.3 is newer than 2.1.1+odin.2, and upstream 2.1.1 is no longer offered as an
+  update. Install this one by hand once; from here on Lumen updates itself.
+
+### Backported from other Lumen forks
+
+Since 2.1.1+odin.2, Lumen carries these fixes and features from other forks of
+[mattxslv/Lumen](https://github.com/mattxslv/Lumen). Each cherry-picked commit keeps its author and a
+`cherry picked from` line. Thank you all!
+
+- **howtheflip**: ZIP and 7z ROMs for cartridge systems, Azahar's compressed 3DS formats (zcci, zcxi, z3dsx). [howtheflip/Lumen@cacc504](https://github.com/howtheflip/Lumen/commit/cacc5043a4771c84149b195959e6319f1905821f)
+- **howtheflip**: Trailers fit without cropping or stretching. [howtheflip/Lumen@09494ec](https://github.com/howtheflip/Lumen/commit/09494ec40e1dbdab61ba0d9fa351bac4b3302888)
+- **howtheflip**: Fast filtering of large console libraries (collection index). [howtheflip/Lumen@ad70c3e](https://github.com/howtheflip/Lumen/commit/ad70c3e04b1b6dd4ead414f6cc49cad76a8eb7f5)
+- **JohnBarbounis**: Manually added Android games follow app updates and uninstalls. [JohnBarbounis/Lumen@a56f64d](https://github.com/JohnBarbounis/Lumen/commit/a56f64d1ccbfa7702d6381eb426de14bea306f7c)
+- **quinoesteban555**: Returning to Lumen no longer rewrites every game (library side only). [quinoesteban555/Lumen@dc788d9](https://github.com/quinoesteban555/Lumen/commit/dc788d914e2550c9e29bab183439aa27b9bb6920)
+- **RunAway189**: RetroArch core per system and per game. [RunAway189/Lumen@26a0415](https://github.com/RunAway189/Lumen/commit/26a04154a75c44532a2f7329fb6c974ebbcffaba)
+- **quinoesteban555**: PS3, Wii U, Xbox 360, Xbox, Winlator shortcuts and ARMSX2 for PS2 (ported by hand, Skyline left out). [quinoesteban555/Lumen](https://github.com/quinoesteban555/Lumen/tree/1b364df7950c517d057c9ced3b2a54a431d5bec4)
+
+They came in through [PR #5](https://github.com/kyraxyg/Lumen/pull/5).
+
 ## 2.1.1+odin.2
 
 - **More systems.** PS3 (aPS3e, ARMSX3, EmuCoreC), Wii U (Cemu), Xbox 360 (XenDroid+, XenDroid, aX360e, Xenra), Xbox

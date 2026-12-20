@@ -27,9 +27,9 @@ import kotlin.coroutines.coroutineContext
 class HttpAnswer(val code: Int, val rateLimitRemaining: String? = null, val body: String? = null)
 
 /**
- * The latest release of the public repository through GitHub's API (HTTPS, GitHub's own hosts only). GitHub answers 404
- * both when the repository has no release and when the repository can't be seen, so a 404 is told apart by asking for
- * the repository itself.
+ * The newest release of this edition's repository through GitHub's API (HTTPS, GitHub's own hosts only). Every release of
+ * Lumen, Odin edition is a pre-release, which GitHub's `releases/latest` never answers, so the release list is read and
+ * the highest version in it is taken. GitHub answers 404 only when the repository itself can't be seen.
  */
 class GitHubReleaseSource(
     private val userAgent: String,
@@ -38,18 +38,17 @@ class GitHubReleaseSource(
 ) : ReleaseSource {
     override suspend fun latest(): ReleaseLookup = withContext(Dispatchers.IO) {
         try {
-            val answer = get("$API/repos/$repo/releases/latest")
+            val answer = get("$API/repos/$repo/releases?per_page=$RELEASES_PER_PAGE")
             when (answer.code) {
-                200 -> answer.body?.let(::parseRelease)?.let { ReleaseLookup.Found(it) }
-                    ?: ReleaseLookup.Failed("The latest release has no version number.")
-                404 -> {
-                    val repository = get("$API/repos/$repo")
-                    when (repository.code) {
-                        200 -> ReleaseLookup.NothingPublished
-                        404 -> ReleaseLookup.SourceUnavailable
-                        else -> httpFailure(repository)
+                200 -> {
+                    val releases = parseReleases(answer.body ?: "")
+                    when {
+                        releases == null -> ReleaseLookup.Failed("The latest release has no version number.")
+                        releases.isEmpty() -> ReleaseLookup.NothingPublished
+                        else -> ReleaseLookup.Found(newestRelease(releases))
                     }
                 }
+                404 -> ReleaseLookup.SourceUnavailable
                 else -> httpFailure(answer)
             }
         } catch (e: IOException) {
@@ -64,7 +63,9 @@ class GitHubReleaseSource(
     companion object {
         private const val TAG = "LumenUpdate"
         private const val API = "https://api.github.com"
-        const val PUBLIC_REPO = "mattxslv/Lumen"
+        /** Lumen, Odin edition's own repository: updates come from here, not from upstream mattxslv/Lumen. */
+        const val PUBLIC_REPO = "kyraxyg/Lumen"
+        private const val RELEASES_PER_PAGE = 20
 
         /** A non-200, non-404 answer: the hourly limit (403 or 429 with no requests left), GitHub down, or another error. */
         fun httpFailure(answer: HttpAnswer): ReleaseLookup = when {
