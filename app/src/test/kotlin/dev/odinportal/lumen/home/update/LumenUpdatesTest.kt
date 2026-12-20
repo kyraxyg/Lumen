@@ -29,6 +29,16 @@ class LumenUpdatesTest {
     }
 
     @Test
+    fun theOdinBuildNumberCountsAfterTheVersion() {
+        assertTrue(isNewerVersion("v2.1.1+odin.2", "2.1.1+odin.1-dev"))
+        assertTrue(isNewerVersion("2.1.1+odin.1", "2.1.1"))
+        assertTrue(isNewerVersion("2.1.2+odin.1", "2.1.1+odin.9-dev"))
+        assertTrue(isNewerVersion("2.2.0-beta.1", "2.1.1+odin.2-dev"))
+        assertFalse(isNewerVersion("v2.1.1+odin.2", "2.1.1+odin.2-dev"))
+        assertFalse(isNewerVersion("2.1.1+odin.1", "2.1.1+odin.2"))
+    }
+
+    @Test
     fun aReleaseReadsItsTagNotesAndApk() {
         val json = """{"tag_name":"v0.2.0","body":"## New\n- **Store**: free games\n- See [notes](https://x)","assets":[
             {"name":"notes.txt","browser_download_url":"https://github.com/mattxslv/Lumen/releases/download/v0.2.0/notes.txt"},
@@ -114,27 +124,37 @@ class LumenUpdatesTest {
     @Test
     fun aRepositoryWithoutReleasesIsNothingPublished() = runTest {
         val asked = mutableListOf<String>()
-        val source = GitHubReleaseSource("ua", "me/app") { url ->
-            asked += url
-            if (url.endsWith("/releases/latest")) HttpAnswer(404) else HttpAnswer(200, body = "{}")
-        }
+        val source = GitHubReleaseSource("ua", "me/app") { url -> asked += url; HttpAnswer(200, body = "[]") }
         assertEquals(ReleaseLookup.NothingPublished, source.latest())
-        assertEquals(listOf("https://api.github.com/repos/me/app/releases/latest", "https://api.github.com/repos/me/app"), asked)
+        assertEquals(listOf("https://api.github.com/repos/me/app/releases?per_page=20"), asked)
+    }
+
+    @Test
+    fun updatesComeFromThisEditionsRepository() {
+        assertEquals("kyraxyg/Lumen", GitHubReleaseSource.PUBLIC_REPO)
     }
 
     @Test
     fun aRepositoryThatCantBeSeenIsUnavailable() = runTest {
-        // a private or not yet published repository: GitHub answers 404 to both
+        // a private or not yet published repository: GitHub answers 404
         val source = GitHubReleaseSource("ua", "me/app") { HttpAnswer(404) }
         assertEquals(ReleaseLookup.SourceUnavailable, source.latest())
     }
 
     @Test
-    fun aPublishedReleaseIsFound() = runTest {
-        val json = """{"tag_name":"v0.2.0","body":"","assets":[]}"""
+    fun theHighestPreReleaseIsFound() = runTest {
+        // GitHub lists the newest first; drafts are left out and every Odin release is a pre-release
+        val json = """[
+            {"tag_name":"v2.1.1+odin.3","draft":true,"prerelease":true,"body":"","assets":[]},
+            {"tag_name":"v2.1.1+odin.2","prerelease":true,"body":"new","assets":[
+                {"name":"Lumen-2.1.1+odin.2.apk","browser_download_url":"https://github.com/kyraxyg/Lumen/releases/download/v2.1.1%2Bodin.2/Lumen-2.1.1+odin.2.apk"}]},
+            {"tag_name":"v2.1.1+odin.1","prerelease":true,"body":"old","assets":[]}]"""
         val source = GitHubReleaseSource("ua", "me/app") { HttpAnswer(200, body = json) }
-        assertEquals(ReleaseLookup.Found(LumenRelease("0.2.0", "", null)), source.latest())
-        val noTag = GitHubReleaseSource("ua", "me/app") { HttpAnswer(200, body = "{}") }
+        assertEquals(
+            ReleaseLookup.Found(LumenRelease("2.1.1+odin.2", "new", "https://github.com/kyraxyg/Lumen/releases/download/v2.1.1%2Bodin.2/Lumen-2.1.1+odin.2.apk")),
+            source.latest(),
+        )
+        val noTag = GitHubReleaseSource("ua", "me/app") { HttpAnswer(200, body = "[{}]") }
         assertTrue(noTag.latest() is ReleaseLookup.Failed)
         val garbage = GitHubReleaseSource("ua", "me/app") { HttpAnswer(200, body = "<html>") }
         assertTrue(garbage.latest() is ReleaseLookup.Failed)
@@ -146,7 +166,7 @@ class LumenUpdatesTest {
         assertEquals(ReleaseLookup.RateLimited, GitHubReleaseSource.httpFailure(HttpAnswer(429)))
         assertEquals(ReleaseLookup.Failed("GitHub answered with error 403."), GitHubReleaseSource.httpFailure(HttpAnswer(403, rateLimitRemaining = "12")))
         assertEquals(ReleaseLookup.Failed("GitHub isn't answering right now. Try again later."), GitHubReleaseSource.httpFailure(HttpAnswer(503)))
-        val repoError = GitHubReleaseSource("ua", "me/app") { url -> if (url.endsWith("latest")) HttpAnswer(404) else HttpAnswer(500) }
+        val repoError = GitHubReleaseSource("ua", "me/app") { HttpAnswer(500) }
         assertTrue(repoError.latest() is ReleaseLookup.Failed)
     }
 
