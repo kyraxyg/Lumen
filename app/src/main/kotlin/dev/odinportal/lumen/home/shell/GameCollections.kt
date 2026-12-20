@@ -21,8 +21,12 @@ data class GameCollection(
     /** A platform's icon, a [dev.odinportal.lumen.home.ui.SystemShape] name the player picked; null: guessed from its name. */
     val icon: String? = null,
 ) {
+    // Platform filtering calls holds once per library game. Index the immutable collection once, including Steam copies.
+    private val memberIds by lazy { gameIds.toHashSet() }
+    private val steamIds by lazy { gameIds.mapNotNull(::steamAppIdOf).toHashSet() }
+
     /** Whether [gameId] is in it; any copy of a Steam game (GameNative's or DroidDeck's) counts as the game. */
-    fun holds(gameId: String): Boolean = gameIds.any { sameGame(it, gameId) }
+    fun holds(gameId: String): Boolean = gameId in memberIds || steamAppIdOf(gameId)?.let { it in steamIds } == true
 
     companion object {
         /** The longest name a collection takes. */

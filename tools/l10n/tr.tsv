@@ -1370,3 +1370,6 @@ Horror	Korku
 Open world	Açık dünya
 Sandbox	Sandbox
 Survival	Hayatta kalma
+Core…	Çekirdek…
+${system.name} core	{0} çekirdeği
+Default (${Emulation.coreName(core)})	Varsayılan ({0})

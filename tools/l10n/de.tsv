@@ -1370,3 +1370,6 @@ Horror	Horror
 Open world	Open World
 Sandbox	Sandbox
 Survival	Survival
+Core…	Core…
+${system.name} core	{0}-Core
+Default (${Emulation.coreName(core)})	Standard ({0})

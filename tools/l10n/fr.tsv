@@ -1370,3 +1370,6 @@ Horror	Horreur
 Open world	Monde ouvert
 Sandbox	Bac à sable
 Survival	Survie
+Core…	Cœur…
+${system.name} core	Cœur {0}
+Default (${Emulation.coreName(core)})	Par défaut ({0})

@@ -49,6 +49,8 @@ sealed interface EmulatorLaunch {
         val activity: String,
         val extra: String,
         override val extensions: Set<String>? = null,
+        /** A fresh task (Winlator, as ES-DE starts it). */
+        val clearTask: Boolean = false,
     ) : EmulatorLaunch
 }
 
@@ -78,6 +80,35 @@ object Emulation {
     private val MELONDS = EmulatorLaunch.Saf("me.magnum.melonds", "me.magnum.melonds.ui.emulator.EmulatorActivity", "me.magnum.melonds.LAUNCH_ROM", "uri")
     private val FLYCAST = EmulatorLaunch.Saf("com.flycast.emulator", "com.flycast.emulator.MainActivity")
     private val AZAHAR = EmulatorLaunch.Saf("org.azahar_emu.azahar", "org.citra.citra_emu.activities.EmulationActivity")
+
+    // Emulators below from the quinoesteban555/Lumen fork (backported 2026-12-18), launched as ES-DE launches them.
+    // ARMSX2 takes the disc image as the intent's data
+    private val ARMSX2 = EmulatorLaunch.Saf("com.armsx2", "com.armsx2.MainActivity")
+    // XenDroid+ (the fork) first, as ES-DE lists it; both take the disc image as the intent's data
+    private val XENDROID = listOf("xendroid.compose.fork", "xendroid.compose").map { EmulatorLaunch.Saf(it, "xendroid.compose.EmulatorHostActivity") }
+    // Xenra plays both Xboxes: the disc image as the intent's data, on its launcher
+    private val XENRA = listOf("Ali.Xanite.green", "Ali.Xanite").map { EmulatorLaunch.Saf(it, "Ali.Xanite.LauncherActivity") }
+    // aX360e takes the disc image's document in the extra game_uri, with its own action
+    private val AX360E = listOf("aenu.ax360e", "aenu.ax360e.free").map {
+        EmulatorLaunch.Saf(it, "aenu.ax360e.EmulatorActivity", "aenu.intent.action.AX360E", "game_uri")
+    }
+    // the original Xbox: hakuX and X1 BOX take the disc image as the intent's data, on their launchers
+    private val XBOX = listOf(
+        EmulatorLaunch.Saf("com.rfandango.haku_x", "com.rfandango.haku_x.LauncherActivity"),
+        EmulatorLaunch.Saf("com.izzy2lost.x1box", "com.izzy2lost.x1box.LauncherActivity"),
+    ) + XENRA
+    // Winlator Cmod and its builds: a .desktop shortcut Winlator made (it names the container) opens by its file path
+    private val WINLATOR = listOf("com.winlator.cmod", "com.winlator.vanilla", "com.ludashi.benchmark").map {
+        EmulatorLaunch.Path(it, "com.winlator.cmod.XServerDisplayActivity", "shortcut_path", clearTask = true)
+    }
+    private val CEMU = listOf("info.cemu.cemu", "info.cemu.Cemu").map { EmulatorLaunch.Saf(it, "$it.emulation.EmulationActivity") }
+    // aPS3e opens an ISO by its document; ARMSX3 and EmuCoreC by its path
+    private val PS3 = listOf("aenu.aps3e.premium", "aenu.aps3e").map {
+        EmulatorLaunch.Saf(it, "aenu.aps3e.EmulatorActivity", "aenu.intent.action.APS3E", "iso_uri")
+    } + listOf(
+        EmulatorLaunch.Path("com.armsx3", "com.armsx2.Main", "path"),
+        EmulatorLaunch.Path("com.sbro.emucorec", "com.sbro.emucorec.core.ps3.Emulator", "gamePath"),
+    )
 
     // Switch games as native ports (android/FRONTENDS.md, peanuts/docs/LAUNCHERS.md): the exported `<package>.Launch` alias
     // takes the `.nup` (or Peanuts' `.nutshell` entry) by its path in the extra `game`; Peanuts reads both, Banana only `.nup`
@@ -112,32 +143,42 @@ object Emulation {
     private const val KENJI_NX = "org.kenjinx.android"
     private val KENJI = EmulatorLaunch.Saf(KENJI_NX, "$KENJI_NX.MainActivity", "org.kenjinx.android.LAUNCH_GAME", "bootPath", extensions = setOf("nsp", "xci"))
 
+    // ZIP/7z archives belong to their system folder; RetroArch and melonDS open them.
+    // Disc systems keep their native formats, and loose ZIPs never identify a system.
     val systems: List<EmuSystem> = listOf(
-        EmuSystem("nes", "NES", setOf("nes", "famicom"), setOf("nes", "fds", "unf", "unif"), retroArch("fceumm"), setOf("nes")),
-        EmuSystem("snes", "SNES", setOf("snes", "sfc", "superfamicom"), setOf("sfc", "smc", "swc", "fig", "bs"), retroArch("snes9x"), setOf("snes")),
-        EmuSystem("n64", "Nintendo 64", setOf("n64"), setOf("n64", "z64", "v64"), retroArch("mupen64plus_next_gles3"), setOf("n64")),
-        EmuSystem("gb", "Game Boy", setOf("gb"), setOf("gb"), retroArch("gambatte"), setOf("gb")),
-        EmuSystem("gbc", "Game Boy Color", setOf("gbc"), setOf("gbc"), retroArch("gambatte"), setOf("gbc")),
-        EmuSystem("gba", "Game Boy Advance", setOf("gba"), setOf("gba"), retroArch("mgba"), setOf("gba")),
-        EmuSystem("nds", "Nintendo DS", setOf("nds"), setOf("nds"), listOf(MELONDS) + retroArch("melondsds"), setOf("nds")),
+        EmuSystem("nes", "NES", setOf("nes", "famicom"), setOf("nes", "fds", "unf", "unif", "zip", "7z"), retroArch("fceumm"), setOf("nes")),
+        EmuSystem("snes", "SNES", setOf("snes", "sfc", "superfamicom"), setOf("sfc", "smc", "swc", "fig", "bs", "zip", "7z"), retroArch("snes9x"), setOf("snes")),
+        EmuSystem("n64", "Nintendo 64", setOf("n64"), setOf("n64", "z64", "v64", "zip", "7z"), retroArch("mupen64plus_next_gles3"), setOf("n64")),
+        EmuSystem("gb", "Game Boy", setOf("gb"), setOf("gb", "zip", "7z"), retroArch("gambatte"), setOf("gb")),
+        EmuSystem("gbc", "Game Boy Color", setOf("gbc"), setOf("gbc", "zip", "7z"), retroArch("gambatte"), setOf("gbc")),
+        EmuSystem("gba", "Game Boy Advance", setOf("gba"), setOf("gba", "zip", "7z"), retroArch("mgba"), setOf("gba")),
+        EmuSystem("nds", "Nintendo DS", setOf("nds"), setOf("nds", "zip", "7z"), listOf(MELONDS) + retroArch("melondsds"), setOf("nds")),
         // a dump plays in Eden first, a native port's .nup only in Peanuts or Banana ([EmulatorLaunch.extensions])
         EmuSystem("switch", "Nintendo Switch", setOf("switch", "nx", "nsw", "nintendoswitch", "banananative", "peanutsnative"), setOf("nup", "nutshell") + SWITCH_DUMPS, EDEN_FAMILY + LEMON_FAMILY + KENJI + NATIVE_SWITCH, setOf("switch", "switch-2")),
-        EmuSystem("n3ds", "Nintendo 3DS", setOf("n3ds", "3ds"), setOf("3ds", "cci", "cxi", "3dsx", "app"), listOf(AZAHAR), setOf("3ds")),
+        EmuSystem("n3ds", "Nintendo 3DS", setOf("n3ds", "3ds"), setOf("3ds", "cci", "cxi", "3dsx", "app", "zcci", "zcxi", "z3dsx"), listOf(AZAHAR), setOf("3ds")),
         EmuSystem("gc", "GameCube", setOf("gc", "gamecube"), setOf("iso", "gcm", "gcz", "rvz", "ciso"), DOLPHIN, setOf("ngc")),
         EmuSystem("wii", "Wii", setOf("wii"), setOf("iso", "wbfs", "wad", "rvz"), DOLPHIN, setOf("wii")),
         EmuSystem("psx", "PlayStation", setOf("psx", "ps1", "playstation"), setOf("chd", "cue", "pbp", "m3u", "ccd", "iso", "img"), listOf(DUCKSTATION) + retroArch("swanstation"), setOf("ps")),
-        EmuSystem("ps2", "PlayStation 2", setOf("ps2"), setOf("chd", "iso", "cso", "gz"), listOf(NETHERSX2), setOf("ps2")),
+        EmuSystem("ps2", "PlayStation 2", setOf("ps2"), setOf("chd", "iso", "cso", "gz"), listOf(NETHERSX2, ARMSX2), setOf("ps2")),
+        // disc images only: an unpacked game's folder isn't one file to list
+        EmuSystem("ps3", "PlayStation 3", setOf("ps3"), setOf("iso"), PS3, setOf("ps3")),
+        EmuSystem("wiiu", "Wii U", setOf("wiiu"), setOf("wua", "wud", "wux", "wuhb", "rpx"), CEMU, setOf("wiiu")),
+        // disc images only: an unpacked game's .xex files (one per mode or mod) would each show as a game
+        EmuSystem("xbox360", "Xbox 360", setOf("xbox360"), setOf("iso", "zar"), XENDROID + AX360E + XENRA, setOf("xbox360")),
+        EmuSystem("xbox", "Xbox", setOf("xbox"), setOf("iso", "xiso"), XBOX, setOf("xbox")),
         EmuSystem("psp", "PSP", setOf("psp"), setOf("iso", "cso", "pbp", "chd"), PPSSPP + retroArch("ppsspp"), setOf("psp")),
-        EmuSystem("megadrive", "Mega Drive", setOf("megadrive", "genesis"), setOf("md", "gen", "smd", "bin"), retroArch("genesis_plus_gx"), setOf("genesis-slash-megadrive")),
-        EmuSystem("mastersystem", "Master System", setOf("mastersystem", "sms"), setOf("sms"), retroArch("genesis_plus_gx"), setOf("sms")),
-        EmuSystem("gamegear", "Game Gear", setOf("gamegear", "gg"), setOf("gg"), retroArch("genesis_plus_gx"), setOf("gamegear")),
+        EmuSystem("megadrive", "Mega Drive", setOf("megadrive", "genesis"), setOf("md", "gen", "smd", "bin", "zip", "7z"), retroArch("genesis_plus_gx"), setOf("genesis-slash-megadrive")),
+        EmuSystem("mastersystem", "Master System", setOf("mastersystem", "sms"), setOf("sms", "zip", "7z"), retroArch("genesis_plus_gx"), setOf("sms")),
+        EmuSystem("gamegear", "Game Gear", setOf("gamegear", "gg"), setOf("gg", "zip", "7z"), retroArch("genesis_plus_gx"), setOf("gamegear")),
         EmuSystem("segacd", "Sega CD", setOf("segacd", "megacd"), setOf("chd", "cue"), retroArch("genesis_plus_gx"), setOf("sega-cd")),
         EmuSystem("dreamcast", "Dreamcast", setOf("dreamcast", "dc"), setOf("chd", "cdi", "gdi"), listOf(FLYCAST) + retroArch("flycast"), setOf("dc")),
         EmuSystem("pcengine", "PC Engine", setOf("pcengine", "tg16", "turbografx16"), setOf("pce", "chd", "cue"), retroArch("mednafen_pce_fast"), setOf("turbografx16--1")),
-        EmuSystem("atari2600", "Atari 2600", setOf("atari2600"), setOf("a26", "bin"), retroArch("stella"), setOf("atari2600")),
+        EmuSystem("atari2600", "Atari 2600", setOf("atari2600"), setOf("a26", "bin", "zip", "7z"), retroArch("stella"), setOf("atari2600")),
         EmuSystem("arcade", "Arcade", setOf("arcade", "fbneo", "mame"), setOf("zip", "7z"), retroArch("fbneo"), setOf("arcade")),
-        EmuSystem("ngp", "Neo Geo Pocket", setOf("ngp", "ngpc"), setOf("ngp", "ngc"), retroArch("mednafen_ngp"), setOf("neo-geo-pocket", "neo-geo-pocket-color")),
-        EmuSystem("wonderswan", "WonderSwan", setOf("wonderswan", "wonderswancolor", "ws", "wsc"), setOf("ws", "wsc"), retroArch("mednafen_wswan"), setOf("wonderswan", "wonderswan-color")),
+        EmuSystem("ngp", "Neo Geo Pocket", setOf("ngp", "ngpc"), setOf("ngp", "ngc", "zip", "7z"), retroArch("mednafen_ngp"), setOf("neo-geo-pocket", "neo-geo-pocket-color")),
+        EmuSystem("wonderswan", "WonderSwan", setOf("wonderswan", "wonderswancolor", "ws", "wsc"), setOf("ws", "wsc", "zip", "7z"), retroArch("mednafen_wswan"), setOf("wonderswan", "wonderswan-color")),
+        // Winlator's .desktop shortcuts
+        EmuSystem("windows", "Windows", setOf("windows"), setOf("desktop"), WINLATOR, setOf("win")),
     )
 
     /** The emulators the player added ([CustomEmulator]), kept here from the library's last scan so a launch needs no settings. */
@@ -256,6 +297,20 @@ object Emulation {
         packageName == LEMON -> "Lemon"
         packageName == LEMON_NIGHTLY -> "Lemon Nightly"
         packageName == KENJI_NX -> "Kenji-NX"
+        packageName == "com.armsx2" -> "ARMSX2"
+        packageName == "xendroid.compose.fork" -> "XenDroid+"
+        packageName == "xendroid.compose" -> "XenDroid"
+        packageName.startsWith("Ali.Xanite") -> "Xenra"
+        packageName.startsWith("aenu.ax360e") -> "aX360e"
+        packageName == "com.rfandango.haku_x" -> "hakuX"
+        packageName == "com.izzy2lost.x1box" -> "X1 BOX"
+        packageName.startsWith("info.cemu.") -> "Cemu"
+        packageName.startsWith("aenu.aps3e") -> "aPS3e"
+        packageName == "com.armsx3" -> "ARMSX3"
+        packageName == "com.sbro.emucorec" -> "EmuCoreC"
+        packageName == "com.winlator.cmod" -> "Winlator Cmod"
+        packageName == "com.winlator.vanilla" -> "Winlator"
+        packageName == "com.ludashi.benchmark" -> "Winlator Ludashi"
         else -> custom.firstOrNull { it.packageName == packageName }?.label ?: packageName
     }
 
@@ -301,6 +356,7 @@ object Emulation {
             // a Peanuts frontend entry (`<name> [<title ID>].nutshell`) is a game already on its Home: its title ID too, which
             // every version reads (seen on the device: a Peanuts build without .nutshell support took the entry for a dump)
             nutshellTitleId(path)?.let { intent.putExtra("title_id", it) }
+            if (emulator.clearTask) intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
             intent
         }
         is EmulatorLaunch.Saf -> {
@@ -329,6 +385,77 @@ object Emulation {
 
     /** The emulator package the game was given at discovery (its choice, the system's, or the first installed). */
     const val EXTRA_EMULATOR = "emulator"
+
+    /** The RetroArch core the game was given at discovery ([resolveCore]): only set when it plays in RetroArch. */
+    const val EXTRA_CORE = "core"
+
+    /**
+     * The RetroArch cores each system offers (libretro's names, `<core>_libretro_android.so`), its default first: the
+     * one [systems] starts it with. Lumen can't see which are installed (RetroArch's cores folder is private, even to
+     * Shizuku), so the player picks from these.
+     */
+    private val RETROARCH_CORES: Map<String, List<String>> = mapOf(
+        "nes" to listOf("fceumm", "mesen", "nestopia", "quicknes"),
+        "snes" to listOf("snes9x", "snes9x2010", "bsnes", "mesen-s"),
+        "n64" to listOf("mupen64plus_next_gles3", "mupen64plus_next_gles2", "parallel_n64"),
+        "gb" to listOf("gambatte", "sameboy", "gearboy", "mgba"),
+        "gbc" to listOf("gambatte", "sameboy", "gearboy", "mgba"),
+        "gba" to listOf("mgba", "vba_next", "vbam", "gpsp"),
+        "nds" to listOf("melondsds", "melonds", "desmume", "desmume2015"),
+        "psx" to listOf("swanstation", "mednafen_psx_hw", "mednafen_psx", "pcsx_rearmed"),
+        "megadrive" to listOf("genesis_plus_gx", "genesis_plus_gx_wide", "picodrive"),
+        "mastersystem" to listOf("genesis_plus_gx", "picodrive", "gearsystem", "smsplus"),
+        "gamegear" to listOf("genesis_plus_gx", "picodrive", "gearsystem", "smsplus"),
+        "segacd" to listOf("genesis_plus_gx", "picodrive"),
+        "pcengine" to listOf("mednafen_pce_fast", "mednafen_pce", "mednafen_supergrafx"),
+        "atari2600" to listOf("stella", "stella2014"),
+        "arcade" to listOf("fbneo", "mame2003_plus", "mame2010"),
+        "ngp" to listOf("mednafen_ngp", "race"),
+    )
+
+    /** The cores' names for players. */
+    private val CORE_NAMES: Map<String, String> = mapOf(
+        "fceumm" to "FCEUmm", "mesen" to "Mesen", "nestopia" to "Nestopia", "quicknes" to "QuickNES",
+        "snes9x" to "Snes9x", "snes9x2010" to "Snes9x 2010", "bsnes" to "bsnes", "mesen-s" to "Mesen-S",
+        "mupen64plus_next_gles3" to "Mupen64Plus-Next (GLES3)", "mupen64plus_next_gles2" to "Mupen64Plus-Next (GLES2)",
+        "parallel_n64" to "ParaLLEl N64",
+        "gambatte" to "Gambatte", "sameboy" to "SameBoy", "gearboy" to "Gearboy", "mgba" to "mGBA",
+        "vba_next" to "VBA Next", "vbam" to "VBA-M", "gpsp" to "gpSP",
+        "melondsds" to "melonDS DS", "melonds" to "melonDS", "desmume" to "DeSmuME", "desmume2015" to "DeSmuME 2015",
+        "swanstation" to "SwanStation", "mednafen_psx_hw" to "Beetle PSX HW", "mednafen_psx" to "Beetle PSX",
+        "pcsx_rearmed" to "PCSX ReARMed", "ppsspp" to "PPSSPP",
+        "genesis_plus_gx" to "Genesis Plus GX", "genesis_plus_gx_wide" to "Genesis Plus GX Wide", "picodrive" to "PicoDrive",
+        "gearsystem" to "Gearsystem", "smsplus" to "SMS Plus GX", "flycast" to "Flycast",
+        "mednafen_pce_fast" to "Beetle PCE Fast", "mednafen_pce" to "Beetle PCE", "mednafen_supergrafx" to "Beetle SuperGrafx",
+        "stella" to "Stella", "stella2014" to "Stella 2014",
+        "fbneo" to "FinalBurn Neo", "mame2003_plus" to "MAME 2003-Plus", "mame2010" to "MAME 2010",
+        "mednafen_ngp" to "Beetle NeoPop", "race" to "RACE", "mednafen_wswan" to "Beetle Cygne",
+    )
+
+    /** Whether [packageName] is a RetroArch build. */
+    fun isRetroArch(packageName: String?): Boolean = packageName != null && packageName in RETROARCH_PACKAGES
+
+    /** [system]'s RetroArch cores, its default first: empty when RetroArch doesn't play it. */
+    fun coresOf(system: EmuSystem): List<String> {
+        val default = system.emulators.firstNotNullOfOrNull { (it as? EmulatorLaunch.RetroArch)?.core } ?: return emptyList()
+        return RETROARCH_CORES[system.id] ?: listOf(default)
+    }
+
+    /** A core's name for players (its libretro name when Lumen doesn't know it). */
+    fun coreName(core: String): String = CORE_NAMES[core] ?: core
+
+    /**
+     * The RetroArch core a game plays with: its own choice ([gameChoice]), else its system's ([systemChoice]), else the
+     * system's default. A choice [system] doesn't offer is passed over; null when RetroArch doesn't play [system].
+     */
+    fun resolveCore(system: EmuSystem, gameChoice: String? = null, systemChoice: String? = null): String? {
+        val cores = coresOf(system)
+        return listOfNotNull(gameChoice, systemChoice).firstOrNull { it in cores } ?: cores.firstOrNull()
+    }
+
+    /** [emulator] with the core from the game's launch data, when it's RetroArch and [system] offers that core. */
+    fun withCore(emulator: EmulatorLaunch, system: EmuSystem, core: String?): EmulatorLaunch =
+        if (emulator is EmulatorLaunch.RetroArch && core != null && core in coresOf(system)) emulator.copy(core = core) else emulator
 }
 
 /**
@@ -425,6 +552,9 @@ class EmulationSource(
                     put(Emulation.EXTRA_DOCUMENT_ID, documentId)
                     put(Emulation.EXTRA_DOCUMENT_URI, documentUri)
                     emulator?.let { put(Emulation.EXTRA_EMULATOR, it.packageName) }
+                    if (emulator is EmulatorLaunch.RetroArch) {
+                        Emulation.resolveCore(system, choices.gameCores[id], choices.systemCores[system.id])?.let { put(Emulation.EXTRA_CORE, it) }
+                    }
                 },
                 // no emulator for it yet: Play says which one to install
                 installState = if (emulator != null) InstallState.INSTALLED else InstallState.UNKNOWN,

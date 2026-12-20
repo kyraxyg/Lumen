@@ -84,6 +84,37 @@ class AndroidLibraryRepositoryTest {
         assertNull(other.lastPlayedAtMillis)
     }
 
+    /** 2026-12-13: each return to Lumen rewrote a RomM server's 20,000 games, busy as a game started. */
+    @Test
+    fun aScanThatFindsTheSameGamesWritesNothing() = runBlocking {
+        var now = 5_000L
+        native.games = listOf(discovered("android:a", "Alpha"), discovered("android:b", "Beta"))
+        val repo = repository(clock = { now })
+        repo.refresh()
+        repo.games.awaitSize(2)
+        now = 9_000L
+        repo.refresh()
+        assertEquals("unchanged: not written again", 5_000L, db.gameDao().get("android:a")!!.updatedAt)
+
+        native.games = listOf(discovered("android:a", "Alpha 2"), discovered("android:b", "Beta"))
+        repo.refresh()
+        assertEquals("changed: written", "Alpha 2", db.gameDao().get("android:a")!!.title)
+    }
+
+    @Test
+    fun aGameTakenOutOfTheLibraryOtherwiseIsWrittenAgainByTheNextScan() = runBlocking {
+        native.games = listOf(discovered("android:a", "Alpha"))
+        val repo = repository()
+        repo.refresh()
+        repo.games.awaitSize(1)
+        // pinned by hand over the found row, then unpinned: the row goes, and the next scan must bring it back
+        db.gameDao().upsertManual(db.gameDao().get("android:a")!!.copy(manual = true))
+        repo.unpinAndroidApp("android:a")
+        assertNull(db.gameDao().get("android:a"))
+        repo.refresh()
+        assertEquals("Alpha", db.gameDao().get("android:a")?.title)
+    }
+
     @Test
     fun uninstalledGameDisappearsButKeepsItsOverrides() = runBlocking {
         native.games = listOf(discovered("android:a", "Alpha"), discovered("android:b", "Beta"))
@@ -100,6 +131,37 @@ class AndroidLibraryRepositoryTest {
         repo.refresh()
         val alpha = repo.games.awaitSize(2).first { it.id == "android:a" }
         assertTrue(alpha.isFavourite)
+    }
+
+    @Test
+    fun manualAndroidGameRefreshesItsActivityAndTracksUninstallWithoutLosingHistory() = runBlocking {
+        val id = GameIds.android("example.game")
+        val repo = repository()
+        val original = DiscoveredGame(id, "Game", "example.game", "example.game.Old", GameSource.ANDROID_NATIVE)
+        native.games = listOf(original)
+        repo.refresh()
+        val stored = db.gameDao().get(id)!!
+        db.gameDao().upsertManual(stored.copy(manual = true))
+        repo.setFavourite(id, true)
+        repo.setCustomTitle(id, "My Game")
+        db.sessionDao().insert(SessionEntity(0, id, "example.game", 1_000, 61_000, "ANDROID_NATIVE", null))
+
+        native.games = listOf(original.copy(componentClass = "example.game.New"))
+        repo.refresh()
+        assertEquals("example.game.New", db.gameDao().get(id)!!.componentClass)
+        assertTrue(db.gameDao().get(id)!!.favourite)
+        assertEquals("My Game", db.gameDao().get(id)!!.customTitle)
+        assertEquals(60_000L, db.sessionDao().playStats(id)!!.totalPlayMillis)
+
+        native.games = emptyList()
+        repo.refresh()
+        assertFalse(db.gameDao().get(id)!!.installed)
+        assertEquals(0, repo.games.awaitSize(0).size)
+        native.games = listOf(original.copy(componentClass = "example.game.New"))
+        repo.refresh()
+        assertTrue(db.gameDao().get(id)!!.installed)
+        assertTrue(db.gameDao().get(id)!!.favourite)
+        assertEquals(60_000L, db.sessionDao().playStats(id)!!.totalPlayMillis)
     }
 
     @Test
@@ -328,12 +390,12 @@ class AndroidLibraryRepositoryTest {
         }
     }
 
-    private fun repository(sources: List<LibrarySource> = listOf(native, gameNative)) = AndroidLibraryRepository(
+    private fun repository(sources: List<LibrarySource> = listOf(native, gameNative), clock: () -> Long = { 5_000L }) = AndroidLibraryRepository(
         context = RuntimeEnvironment.getApplication(),
         database = db,
         scope = scope,
         sources = sources,
-        clock = { 5_000L },
+        clock = clock,
     )
 
     private suspend fun StateFlow<List<GameEntry>>.awaitSize(size: Int): List<GameEntry> =

@@ -73,4 +73,12 @@ class TrailerBackendTest {
         assertTrue("loop: 0" in YouTubeTrailerPlayer.embedHtml("HLUY1nICQRY", muted = false, loop = false, generation = 1))
         assertEquals(setOf(100, 101, 150), YouTubeTrailerPlayer.UNPLAYABLE_ERRORS)
     }
+
+    @Test
+    fun youtubeEmbedFitsItsViewportWithoutZoomingAwayVideoEdges() {
+        val html = YouTubeTrailerPlayer.embedHtml("HLUY1nICQRY", muted = true, loop = true, generation = 1)
+        assertTrue("width=device-width, initial-scale=1" in html)
+        assertTrue("width: 100%; height: 100%" in html)
+        assertFalse("transform:" in html)
+    }
 }
