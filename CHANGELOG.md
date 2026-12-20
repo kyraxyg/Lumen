@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.1.1+odin.2
+
+- **More systems.** PS3 (aPS3e, ARMSX3, EmuCoreC), Wii U (Cemu), Xbox 360 (XenDroid+, XenDroid, aX360e, Xenra), Xbox
+  (hakuX, X1 BOX, Xenra) and Windows games through Winlator shortcuts, plus ARMSX2 for PS2.
+- **Your RetroArch core, your way.** Choose the core per system in Settings > Emulators, or per game in Game options >
+  Core, with Use for all.
+- **Zipped ROMs welcome.** ZIP and 7z ROMs are recognised for cartridge systems, and Azahar's compressed 3DS formats too.
+- **Faster, lighter library.** Returning to Lumen no longer rewrites every game, filtering big console libraries is quick,
+  and manually added Android games follow app updates and uninstalls without losing favourites or play time.
+- **Trailers fit the screen** without cropping or stretching.
+- **Hide a game and stay put.** Hidden in Game options keeps the menu open and your place in the list.
+- Fixes from other Lumen forks by howtheflip, JohnBarbounis, quinoesteban555 and RunAway189. Thank you!
+
 ## 2.1.1+odin.1
 
 The first pre-release of Lumen, Odin edition: everything in Lumen 2.1.1, plus all of this.
