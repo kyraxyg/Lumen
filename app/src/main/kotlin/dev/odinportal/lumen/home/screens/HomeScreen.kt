@@ -555,7 +555,20 @@ fun HomeScreen(controller: ShellController, entry: BackStackEntry) {
         }
     }
 
-    fun selectedGame(): GameView? = games.firstOrNull { it.id == selection.value } ?: games.firstOrNull()
+    // where the selected game last stood in the row: hidden while selected, the game now in its place is selected, not the
+    // row's first (device test 2026-12-20: the row jumped back to its start, far from where the player was)
+    // (kept as the selection is: the home is built again when the player comes back from Game options)
+    val selectedAt = rememberSaveable { intArrayOf(-1) }
+    fun selectedGame(): GameView? {
+        val id = selection.value ?: return games.firstOrNull()
+        val at = games.indexOfFirst { it.id == id }
+        if (at >= 0) return games[at]
+        return games.getOrNull(selectedAt[0].coerceAtMost(games.lastIndex)) ?: games.firstOrNull()
+    }
+    androidx.compose.runtime.SideEffect {
+        val at = games.indexOfFirst { it.id == selection.value }
+        if (at >= 0) selectedAt[0] = at
+    }
     val shownGame = selectedGame()
     LaunchedEffect(shownGame) { controller.homeGame = shownGame }
     dev.odinportal.lumen.home.ui.ArtPrefetch(games, selection.value, mode)
