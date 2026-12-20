@@ -139,6 +139,9 @@ internal fun optionCrumbs(gameTitle: String, levels: List<OptionLevel>): String 
     if (levels.size <= 1) OptionLevel.MAIN.title.uppercase()
     else (listOf(gameTitle) + levels.drop(1).dropLast(1).map { it.title }).joinToString("  ›  ").uppercase()
 
+/** How long a game may be missing from both lists (one has it again soon after Hidden flips) before Game options closes. */
+private const val GAME_GONE_MILLIS = 1_000L
+
 /** The title: the game's name on the main list, else the level's own title. */
 internal fun optionTitle(gameTitle: String, levels: List<OptionLevel>): String =
     if (levels.size <= 1) gameTitle else levels.last().title
@@ -153,14 +156,22 @@ fun GameOptionsScreen(controller: ShellController, entry: BackStackEntry, gameId
     val deps = controller.deps
     val games by deps.library.games.collectAsStateWithLifecycle()
     val hidden by deps.libraryActions.hiddenGames.collectAsStateWithLifecycle()
-    val game = games.firstOrNull { it.id == gameId } ?: hidden.firstOrNull { it.id == gameId }
+    val found = games.firstOrNull { it.id == gameId } ?: hidden.firstOrNull { it.id == gameId }
+    // Hidden flipped here: the game leaves the library's list a moment before the hidden list has it (two queries). The
+    // menu stays open on the game it knew meanwhile; it closed on its own and left the focus behind (device test 2026-12-20)
+    val known = remember(gameId) { arrayOfNulls<dev.odinportal.lumen.core.library.GameEntry>(1) }
+    if (found != null) known[0] = found
+    val game = found ?: known[0]
+    val gone = found == null
     val emulatorChoices by deps.libraryActions.emulatorChoices.collectAsStateWithLifecycle()
     val offHome by deps.preferences.offHomeGames.collectAsStateWithLifecycle()
     val userArt by deps.metadata.userArt.collectAsStateWithLifecycle()
     val thermalTool by deps.preferences.thermalTool.collectAsStateWithLifecycle()
 
-    LaunchedEffect(game == null) {
-        if (game == null && controller.navigator.current == entry) controller.navigator.back()
+    LaunchedEffect(gone) {
+        // gone for good (removed from the library): back to where it was opened from
+        if (gone && known[0] != null) kotlinx.coroutines.delay(GAME_GONE_MILLIS)
+        if (gone && controller.navigator.current == entry) controller.navigator.back()
     }
     if (game == null) return
 
