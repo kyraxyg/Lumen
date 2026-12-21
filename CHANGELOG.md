@@ -8,7 +8,7 @@ carries everything in Lumen 2.1.1, the best work from other Lumen forks, and a l
 
 ### A new name and a new look
 
-- **Meet Yasmin.** New name, new jasmine emblem: on your app drawer, the launcher icon (with a themed Android icon), and
+- **Meet Yasmin.** New name, new jasmine emblem with a tiny game console on every petal: on your app drawer, the launcher icon (with a themed Android icon), and
   the breathing loading mark inside the app. Versions start again at 1.0.0.
 - Updates now come from [kyraxyg/Yasmin](https://github.com/kyraxyg/Yasmin/releases), and Settings > Report a problem
   opens [Yasmin's issues](https://github.com/kyraxyg/Yasmin/issues). Yasmin installs as an update over Lumen, Odin

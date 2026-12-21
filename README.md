@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/logo/yasmin-logo-dark.svg">
-    <img src="docs/logo/yasmin-logo.svg" width="300" alt="Yasmin: a white jasmine over the sea under a rising sun">
+    <img src="docs/logo/yasmin-logo.svg" width="300" alt="Yasmin: a white jasmine over the sea under a rising sun, a tiny game console on every petal">
   </picture>
 </p>
 
@@ -255,7 +255,8 @@ Yasmin is developed on `main` in this repository and tested on an AYN Odin 3 Max
 releases keep merging cleanly.
 
 The logo lives in [`docs/logo/`](docs/logo): `yasmin-emblem.svg` (the emblem), `yasmin-logo.svg` /
-`yasmin-logo-dark.svg` (emblem and wordmark) and `yasmin-banner.svg` (social preview).
+`yasmin-logo-dark.svg` (emblem and wordmark) and `yasmin-banner.svg` (social preview). Each of the jasmine's five petals carries a tiny console: a hybrid handheld, two
+home consoles, a PC-gaming disc and a little droid for DroidDeck, drawn as generic silhouettes rather than any maker's logo.
 
 ## Credits
 
