@@ -78,7 +78,7 @@ class AndroidGameLauncher(
         } catch (_: ActivityNotFoundException) {
             return LaunchResult.Failed("${providerLabel(game)} is not installed or cannot open ${game.title}")
         } catch (_: SecurityException) {
-            return LaunchResult.Failed("Android blocked Lumen from opening ${game.title}")
+            return LaunchResult.Failed("Android blocked Yasmin from opening ${game.title}")
         }
         val launchedAt = clock()
         scope.launch { if (resume) sessionTracker.onGameResumed(game, launchedAt) else sessionTracker.onGameLaunched(game, launchedAt) }
@@ -91,7 +91,7 @@ class AndroidGameLauncher(
         return when (romAccess(uri)) {
             RomAccess.READABLE -> null
             RomAccess.MISSING -> "The file for ${game.title} isn't there any more. It may have been moved or deleted, or its SD card is out."
-            RomAccess.NO_PERMISSION -> "Lumen can no longer read your ROMs folder. Choose it again in Settings > Game sources."
+            RomAccess.NO_PERMISSION -> "Yasmin can no longer read your ROMs folder. Choose it again in Settings > Game sources."
         }
     }
 

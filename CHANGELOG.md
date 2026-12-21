@@ -1,5 +1,81 @@
 # Changelog
 
+## 1.0.0
+
+**Yasmin 1.0.0 is here.** Yasmin is the new name of Lumen, Odin edition: a controller-first Android home screen and
+game launcher, forked from [Lumen by mattxslv](https://github.com/mattxslv/Lumen) and tuned for the AYN Odin 3. It
+carries everything in Lumen 2.1.1, the best work from other Lumen forks, and a lot of its own.
+
+### A new name and a new look
+
+- **Meet Yasmin.** New name, new jasmine emblem: on your app drawer, the launcher icon (with a themed Android icon), and
+  the breathing loading mark inside the app. Versions start again at 1.0.0.
+- Updates now come from [kyraxyg/Yasmin](https://github.com/kyraxyg/Yasmin/releases), and Settings > Report a problem
+  opens [Yasmin's issues](https://github.com/kyraxyg/Yasmin/issues). Yasmin installs as an update over Lumen, Odin
+  edition, so your profiles, library and play history stay. Install 1.0.0 by hand once; it updates itself from then on.
+
+### Speaks your language
+
+- **Six languages, all the way through:** English, Türkçe, Italiano, Español, Français and Deutsch. Choose in Settings >
+  System > Language, or let Yasmin follow your device (Android's own per-app language).
+- Dates, play times, genres, the Activity page and every menu follow your choice, and it stays put even after a game
+  changes the screen. Game names, descriptions, news and achievements always show exactly as written.
+
+### Made for the Odin 3
+
+- **Thermal management tool:** choose PULSE or ClusterTune in Settings > System.
+- **Automatic per-game ClusterTune profiles.** Any game gets its own CPU, GPU and fan profile, ROMs and PC games
+  included. Press Play and the app that runs the game gets the profile; come back and its own setting returns. Yasmin
+  has a calm profile of its own while you browse. Your saved ClusterTune tuning is never overwritten.
+
+### A home for the whole family
+
+- Profile **PINs**, an **admin** profile (the first one) whose PIN is the parental PIN, and **kids' profiles** that see
+  only games the admin approved, with a daily play time limit. Kids' lists, Activity, suggestions and More like this
+  show only their games, and empty tabs and collections hide themselves. Who's playing? can't be skipped.
+
+### Art, systems and play
+
+- **iiDB art** for your ROMs: box art, backgrounds and logos from iiSU's game database with your own key, a picker to
+  choose any picture, and Y to search another name.
+- **Switch:** Lemon and Lemon Nightly next to Eden and Eden Nightly; Play with is a clear one-tap list.
+- **New systems:** PS3 (aPS3e, ARMSX3, EmuCoreC), Wii U (Cemu), Xbox 360 (XenDroid+, XenDroid, aX360e, Xenra), Xbox
+  (hakuX, X1 BOX, Xenra), Windows games through Winlator shortcuts, and ARMSX2 for PS2.
+- **RetroArch core per system and per game**, with Use for all.
+- **ZIP and 7z ROMs** for cartridge systems, and Azahar's compressed 3DS formats (zcci, zcxi, z3dsx).
+- **Close game, for real:** Yasmin checks that the game has stopped and tries again if needed; Now Playing clears
+  itself as soon as a game is gone, no Shizuku needed.
+- **Smoother with a controller:** focus never gets lost when you move fast or hide a game, held directions stop before
+  they run into a menu, and L1 / R1 skip empty tabs.
+- **Faster library:** returning home no longer rewrites every game, big console libraries filter quickly, and manually
+  added Android games follow app updates and uninstalls. Trailers fit the screen without cropping.
+
+### Backported from other Lumen forks
+
+Yasmin brings in fixes and features from other forks of [mattxslv/Lumen](https://github.com/mattxslv/Lumen). Each
+cherry-picked commit keeps its author. Thank you all!
+
+- **howtheflip**: ZIP and 7z ROMs for cartridge systems, Azahar's compressed 3DS formats. [howtheflip/Lumen@cacc504](https://github.com/howtheflip/Lumen/commit/cacc5043a4771c84149b195959e6319f1905821f)
+- **howtheflip**: Trailers fit without cropping or stretching. [howtheflip/Lumen@09494ec](https://github.com/howtheflip/Lumen/commit/09494ec40e1dbdab61ba0d9fa351bac4b3302888)
+- **howtheflip**: Fast filtering of large console libraries. [howtheflip/Lumen@ad70c3e](https://github.com/howtheflip/Lumen/commit/ad70c3e04b1b6dd4ead414f6cc49cad76a8eb7f5)
+- **JohnBarbounis**: Manually added Android games follow app updates and uninstalls. [JohnBarbounis/Lumen@a56f64d](https://github.com/JohnBarbounis/Lumen/commit/a56f64d1ccbfa7702d6381eb426de14bea306f7c)
+- **quinoesteban555**: Returning home no longer rewrites every game. [quinoesteban555/Lumen@dc788d9](https://github.com/quinoesteban555/Lumen/commit/dc788d914e2550c9e29bab183439aa27b9bb6920)
+- **RunAway189**: RetroArch core per system and per game. [RunAway189/Lumen@26a0415](https://github.com/RunAway189/Lumen/commit/26a04154a75c44532a2f7329fb6c974ebbcffaba)
+- **quinoesteban555**: PS3, Wii U, Xbox 360, Xbox, Winlator shortcuts and ARMSX2 for PS2 (ported by hand). [quinoesteban555/Lumen](https://github.com/quinoesteban555/Lumen/tree/1b364df7950c517d057c9ced3b2a54a431d5bec4)
+
+### From upstream Lumen
+
+- Everything in **Lumen 2.1.1**, plus upstream fixes that hadn't shipped yet: artwork saves for shortcuts and ROMs with
+  very long names ([mattxslv/Lumen#17](https://github.com/mattxslv/Lumen/pull/17)), and Shizuku pause and resume no
+  longer gets stuck ([mattxslv/Lumen#18](https://github.com/mattxslv/Lumen/pull/18)).
+
+---
+
+# Before Yasmin
+
+The history below is from when this project was called Lumen, Odin edition (versions `2.1.1+odin.N`), and from
+upstream Lumen before that.
+
 ## 2.1.1+odin.4
 
 - **Report a problem to Lumen, Odin edition.** Settings > Report a problem now opens this edition's own issues

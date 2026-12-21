@@ -78,7 +78,7 @@ class RetroAchievementsApi(private val http: MetadataHttp) {
         const val WRONG_ACCOUNT = "RetroAchievements didn't accept that username and key."
         const val BUSY = "RetroAchievements is busy. Try again in a minute."
         const val UNREACHABLE = "Can't reach RetroAchievements."
-        private const val BAD_ANSWER = "RetroAchievements sent something Lumen can't read."
+        private const val BAD_ANSWER = "RetroAchievements sent something Yasmin can't read."
 
         /** Some consoles' lists with hashes run to megabytes. */
         const val GAME_LIST_MAX_BYTES = 24 * 1024 * 1024

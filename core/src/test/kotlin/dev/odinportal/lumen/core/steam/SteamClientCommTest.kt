@@ -111,7 +111,7 @@ class SteamClientCommTest {
     private suspend fun TestScope.signedIn(): SteamAccountManager {
         SteamTokenStore(cipher, storage).save(SteamSession(jwt(), jwt(exp = now / 1000 + 7200), STEAM_ID, "gaben"))
         val cache = MemoryOwnedGamesCache(OwnedGamesSnapshot(STEAM_ID, now, listOf(OwnedSteamGame(400, "Portal", 0, 0))))
-        return SteamAccountManager(SteamClient(http), SteamTokenStore(cipher, storage), cache, this, "Lumen (test)", {}, clock = { now }, sleep = {})
+        return SteamAccountManager(SteamClient(http), SteamTokenStore(cipher, storage), cache, this, "Yasmin (test)", {}, clock = { now }, sleep = {})
     }
 
     @Test

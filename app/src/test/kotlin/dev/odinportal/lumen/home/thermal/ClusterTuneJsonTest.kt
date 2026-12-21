@@ -62,7 +62,7 @@ class ClusterTuneJsonTest {
     fun aFailedReplyKeepsItsCodeAndAccessGetsAdvice() {
         val reply = ClusterTuneJson.reply(false, "access_pending", "waiting", "{}")
         assertEquals(ClusterTuneReply.Failed("access_pending", "waiting"), reply)
-        assertEquals("Allow Lumen in ClusterTune's notification, then try again.", ClusterTuneJson.advice("access_pending"))
+        assertEquals("Allow Yasmin in ClusterTune's notification, then try again.", ClusterTuneJson.advice("access_pending"))
         assertNull(ClusterTuneJson.advice("operation_failed"))
     }
 }

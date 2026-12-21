@@ -31,7 +31,7 @@ class GameNativeSource(
 
         val tree = SafTree(context, Uri.parse(location))
         check(tree.hasReadGrant()) {
-            "Lumen lost access to the GameNative folder. Choose it again."
+            "Yasmin lost access to the GameNative folder. Choose it again."
         }
         val entries = mutableListOf<GameNativeSyncParser.Entry>()
         val covers = mutableMapOf<String, String>()

@@ -53,14 +53,14 @@ fun AboutScreen(controller: ShellController, entry: BackStackEntry) {
     }
 
     val items = buildList {
-        add(SettingsItem.Header("Lumen"))
-        add(SettingsItem.Text("about:version", "Lumen ${controller.deps.versionName}", strong = true))
+        add(SettingsItem.Header("Yasmin"))
+        add(SettingsItem.Text("about:version", "Yasmin ${controller.deps.versionName}", strong = true))
         add(SettingsItem.Text("about:summary", "MIT License."))
         add(SettingsItem.Header("Visual design"))
         add(
             SettingsItem.Text(
                 "about:selene",
-                "Lumen's look recreates Selene, the Playnite theme by Matthew Silva (mattxslv), used under the MIT License. " +
+                "Yasmin's look recreates Selene, the Playnite theme by Matthew Silva (mattxslv), used under the MIT License. " +
                     "Copyright (c) 2026 Matthew Silva.",
             ),
         )

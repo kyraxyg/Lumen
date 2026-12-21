@@ -12,6 +12,6 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "Lumen"
+rootProject.name = "Yasmin"
 include(":app", ":core", ":privileged")
 include(":benchmark")

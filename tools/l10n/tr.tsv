@@ -31,7 +31,7 @@ Achievements for your ROMs. Your Web API key is at retroachievements.org/setting
 Activity	Etkinlik
 Add another folder	Başka klasör ekle
 Add emulator	Emülatör ekle
-Add games and Lumen picks one for you.	Oyun ekle, Lumen senin için birini seçsin.
+Add games and Yasmin picks one for you.	Oyun ekle, Yasmin senin için birini seçsin.
 Add iiDB key	iiDB anahtarı ekle
 Add installed games	Yüklü oyunları ekle
 Add key	Anahtar ekle
@@ -42,7 +42,7 @@ Add to home screen in an app (Winlator, GameHub…) adds the game to Android.	Bi
 Add your Steam games	Steam oyunlarını ekle
 Added automatically	Otomatik eklendi
 Added to games	Oyunlara eklendi
-Added to Lumen	Lumen'e eklendi
+Added to Yasmin	Yasmin'e eklendi
 Adding games…	Oyunlar ekleniyor…
 Address	Adres
 Address, such as 192.168.1.20	Adres, örneğin 192.168.1.20
@@ -54,8 +54,8 @@ All games	Tüm oyunlar
 All set	Her şey hazır
 Allow	İzin ver
 Allow folder access first.	Önce klasör erişimine izin ver.
-Allow Lumen in Shizuku and it turns on by itself. Double Home needs it too.	Shizuku'da Lumen'e izin ver, kendiliğinden açılır. Çift Home için de gerekli.
-Allow Lumen in Shizuku.	Shizuku'da Lumen'e izin ver.
+Allow Yasmin in Shizuku and it turns on by itself. Double Home needs it too.	Shizuku'da Yasmin'e izin ver, kendiliğinden açılır. Çift Home için de gerekli.
+Allow Yasmin in Shizuku.	Shizuku'da Yasmin'e izin ver.
 Allowed	İzin verildi
 Allowed games	İzin verilen oyunlar
 Also B to cancel a launch, and Close game. Turns on by itself with Shizuku, otherwise in Accessibility.	Ayrıca B ile başlatmayı iptal eder ve oyunu kapatır. Shizuku ile kendiliğinden açılır, yoksa Erişilebilirlik'ten.
@@ -66,9 +66,9 @@ Always 60 Hz	Her zaman 60 Hz
 Always on	Her zaman açık
 Among your most played	En çok oynadıkların arasında
 An iiDB key is letters and digits, with no spaces.	iiDB anahtarı boşluk içermeyen harf ve rakamlardan oluşur.
-Android asks you to confirm. Lumen starts again once it's in.	Android onay isteyecek. Yüklenince Lumen yeniden başlar.
+Android asks you to confirm. Yasmin starts again once it's in.	Android onay isteyecek. Yüklenince Yasmin yeniden başlar.
 Android didn't install it.	Android yüklemedi.
-Android didn't take the update. Allow Lumen to install apps, then try again.	Android güncellemeyi almadı. Lumen'in uygulama yüklemesine izin ver ve tekrar dene.
+Android didn't take the update. Allow Yasmin to install apps, then try again.	Android güncellemeyi almadı. Yasmin'in uygulama yüklemesine izin ver ve tekrar dene.
 Android refused the pin request	Android sabitleme isteğini reddetti
 Android settings	Android ayarları
 Android wallpaper	Android duvar kağıdı
@@ -150,7 +150,7 @@ Checking	Kontrol ediliyor
 Checking for updates…	Güncellemeler denetleniyor…
 Checking GameNative	GameNative kontrol ediliyor
 Checking…	Kontrol ediliyor…
-Checks for a new Lumen once a day.	Günde bir kez yeni Lumen sürümünü denetler.
+Checks for a new Yasmin once a day.	Günde bir kez yeni Yasmin sürümünü denetler.
 Chilean peso	Şili pesosu
 Chinese yuan	Çin yuanı
 Choose	Seç
@@ -232,8 +232,8 @@ Couldn't turn off art server	Görsel sunucusu kapatılamadı
 Couldn't uninstall	Kaldırılamadı
 Couldn't use that folder	Bu klasör kullanılamadı
 Couldn't use the picture	Resim kullanılamadı
-Counts playtime for games started outside Lumen.	Lumen dışında başlatılan oyunların süresini sayar.
-Counts playtime for games started outside Lumen. The data stays on this device.	Lumen dışında başlatılan oyunların süresini sayar. Veriler bu cihazda kalır.
+Counts playtime for games started outside Yasmin.	Yasmin dışında başlatılan oyunların süresini sayar.
+Counts playtime for games started outside Yasmin. The data stays on this device.	Yasmin dışında başlatılan oyunların süresini sayar. Veriler bu cihazda kalır.
 Cover	Kapak
 Covers, backgrounds, logos and screenshots · a few MB per game	Kapaklar, arka planlar, logolar ve ekran görüntüleri · oyun başına birkaç MB
 Covers, backgrounds, logos and screenshots: a few MB per game.	Kapaklar, arka planlar, logolar ve ekran görüntüleri: oyun başına birkaç MB.
@@ -277,9 +277,9 @@ DroidDeck frontend files	DroidDeck frontend dosyaları
 Drop	Bırak
 Dual screen	Çift ekran
 Dynamic	Dinamik
-Dynamic drops to 60 Hz while Lumen is still; games aren't affected.	Lumen hareketsizken Dinamik 60 Hz'e iner; oyunlar etkilenmez.
+Dynamic drops to 60 Hz while Yasmin is still; games aren't affected.	Yasmin hareketsizken Dinamik 60 Hz'e iner; oyunlar etkilenmez.
 Each console's ROMs, PC games and Android games get a tab of their own.	Her konsolun ROM'ları, PC oyunları ve Android oyunları kendi sekmesini alır.
-Each time Lumen starts. Off: the last player signs in.	Lumen her başladığında. Kapalı: son oyuncu oturum açar.
+Each time Yasmin starts. Off: the last player signs in.	Yasmin her başladığında. Kapalı: son oyuncu oturum açar.
 Edit profile	Profili düzenle
 Emulators	Emülatörler
 Enabled	Etkin
@@ -316,7 +316,7 @@ Following	Takip ediliyor
 Font	Yazı tipi
 Force stop	Zorla durdur
 Forget this PC	Bu PC'yi unut
-Forgot the PIN? Clearing Lumen's storage in Android Settings > Apps removes it, with Lumen's profiles and settings.	PIN'i mi unuttun? Android Ayarlar > Uygulamalar'dan Lumen'in depolamasını temizlemek onu, Lumen'in profilleri ve ayarlarıyla birlikte siler.
+Forgot the PIN? Clearing Yasmin's storage in Android Settings > Apps removes it, with Yasmin's profiles and settings.	PIN'i mi unuttun? Android Ayarlar > Uygulamalar'dan Yasmin'in depolamasını temizlemek onu, Yasmin'in profilleri ve ayarlarıyla birlikte siler.
 Found	Bulundu
 Free	Ücretsiz
 Free from 	Ücretsiz: 
@@ -406,7 +406,7 @@ Interface size	Arayüz boyutu
 Interface sounds	Arayüz sesleri
 Internal storage	Dahili depolama
 Israeli new shekel	İsrail yeni şekeli
-It isn't signed like this Lumen, so Android kept the one you have.	Bu Lumen gibi imzalanmamış, bu yüzden Android mevcut olanı tuttu.
+It isn't signed like this Yasmin, so Android kept the one you have.	Bu Yasmin gibi imzalanmamış, bu yüzden Android mevcut olanı tuttu.
 It may still be open in the same emulator. Unsaved progress is lost.	Aynı emülatörde hâlâ açık olabilir. Kaydedilmemiş ilerleme kaybolur.
 It stays installed, and Hidden games in Settings brings it back.	Yüklü kalır; Ayarlar'daki Gizli oyunlar onu geri getirir.
 Its performance mode, fan and refresh rate. Yours come back when it closes.	Performans modu, fanı ve yenileme hızı. Kapanınca seninkiler geri gelir.
@@ -438,11 +438,11 @@ Least complete	En az tamamlanan
 Leave empty for the original name	Orijinal ad için boş bırak
 Leave off if Android already swaps them.	Android zaten yer değiştiriyorsa kapalı bırak.
 Leaves out games already in your library.	Kütüphanende olan oyunları dışarıda bırakır.
-Let's get Lumen ready	Lumen'i hazırlayalım
-Lets Lumen change the screen brightness.	Lumen'in ekran parlaklığını değiştirmesine izin verir.
-Lets Lumen show and clear your notifications here.	Lumen'in bildirimlerini burada göstermesine ve temizlemesine izin verir.
-Lets Lumen turn auto-rotate on and off.	Lumen'in otomatik döndürmeyi açıp kapatmasına izin verir.
-Lets Lumen turn Do Not Disturb on and off.	Lumen'in Rahatsız Etmeyin'i açıp kapatmasına izin verir.
+Let's get Yasmin ready	Yasmin'i hazırlayalım
+Lets Yasmin change the screen brightness.	Yasmin'in ekran parlaklığını değiştirmesine izin verir.
+Lets Yasmin show and clear your notifications here.	Yasmin'in bildirimlerini burada göstermesine ve temizlemesine izin verir.
+Lets Yasmin turn auto-rotate on and off.	Yasmin'in otomatik döndürmeyi açıp kapatmasına izin verir.
+Lets Yasmin turn Do Not Disturb on and off.	Yasmin'in Rahatsız Etmeyin'i açıp kapatmasına izin verir.
 Library	Kütüphane
 Library didn't open	Kütüphane açılmadı
 Library folder	Kütüphane klasörü
@@ -467,30 +467,30 @@ Logos	Logolar
 Long	Uzun
 Looking for PCs…	PC'ler aranıyor…
 Lowest price	En düşük fiyat
-Lumen can no longer read your ROMs folder. Choose it again in Settings > Game sources.	Lumen artık ROM klasörünü okuyamıyor. Ayarlar > Oyun kaynakları'ndan tekrar seç.
-Lumen can't keep a Web API key here	Lumen burada Web API anahtarı saklayamaz
-Lumen can't save in your ROMs folder. Choose it again in Game sources.	Lumen ROM klasörüne kaydedemiyor. Oyun kaynakları'ndan tekrar seç.
-Lumen couldn't keep the key safely on this device.	Lumen anahtarı bu cihazda güvenle saklayamadı.
-Lumen couldn't read the saved key. Enter it again.	Lumen kayıtlı anahtarı okuyamadı. Tekrar gir.
-Lumen couldn't read the saved Steam sign-in. Sign in again.	Lumen kayıtlı Steam oturumunu okuyamadı. Tekrar giriş yap.
-Lumen finds the games you install in GameNative by itself.	Lumen, GameNative'de yüklediğin oyunları kendisi bulur.
-Lumen finds your PC running Sunshine or Apollo and adds its games.	Lumen, Sunshine ya da Apollo çalıştıran PC'ni bulur ve oyunlarını ekler.
-Lumen is not the default home app; Moonlight shortcut discovery needs it	Lumen varsayılan ana ekran uygulaması değil; Moonlight kısayollarını bulmak için gerekli
-Lumen is the default home app	Lumen varsayılan ana ekran uygulaması
-Lumen isn't home	Lumen ana ekran değil
-Lumen keeps stopping	Lumen durmaya devam ediyor
-Lumen loading screen is off	Lumen yükleme ekranı kapalı
-Lumen lost access to it. Remove it, then add it again.	Lumen erişimini kaybetti. Kaldır, sonra tekrar ekle.
-Lumen lost access to the DroidDeck frontend files folder. Pick the folder again.	Lumen, DroidDeck frontend dosyaları klasörüne erişimini kaybetti. Klasörü tekrar seç.
-Lumen lost access to the GameNative folder. Choose it again.	Lumen, GameNative klasörüne erişimini kaybetti. Tekrar seç.
-Lumen needs access to your photos and videos.	Lumen'in fotoğraflarına ve videolarına erişmesi gerekiyor.
-Lumen needs access to your photos and videos. Nothing leaves the device.	Lumen'in fotoğraflarına ve videolarına erişmesi gerekiyor. Hiçbir şey cihazdan çıkmaz.
-Lumen picks from your 	Lumen şunlardan seçer: 
-Lumen problem report	Lumen sorun raporu
-Lumen reads only GameNative's notifications.	Lumen yalnızca GameNative'in bildirimlerini okur.
-Lumen's look recreates Selene, the Playnite theme by Matthew Silva (mattxslv), used under the MIT License. 	Lumen'in görünümü, Matthew Silva'nın (mattxslv) Playnite teması Selene'yi MIT Lisansı altında yeniden yaratır. 
-Lumen's own shortcuts aren't games	Lumen'in kendi kısayolları oyun değil
-Make Lumen your home app, then add the shortcut again in its app (Winlator, GameHub…).	Lumen'i ana ekran uygulaman yap, sonra kısayolu uygulamasında (Winlator, GameHub…) tekrar ekle.
+Yasmin can no longer read your ROMs folder. Choose it again in Settings > Game sources.	Yasmin artık ROM klasörünü okuyamıyor. Ayarlar > Oyun kaynakları'ndan tekrar seç.
+Yasmin can't keep a Web API key here	Yasmin burada Web API anahtarı saklayamaz
+Yasmin can't save in your ROMs folder. Choose it again in Game sources.	Yasmin ROM klasörüne kaydedemiyor. Oyun kaynakları'ndan tekrar seç.
+Yasmin couldn't keep the key safely on this device.	Yasmin anahtarı bu cihazda güvenle saklayamadı.
+Yasmin couldn't read the saved key. Enter it again.	Yasmin kayıtlı anahtarı okuyamadı. Tekrar gir.
+Yasmin couldn't read the saved Steam sign-in. Sign in again.	Yasmin kayıtlı Steam oturumunu okuyamadı. Tekrar giriş yap.
+Yasmin finds the games you install in GameNative by itself.	Yasmin, GameNative'de yüklediğin oyunları kendisi bulur.
+Yasmin finds your PC running Sunshine or Apollo and adds its games.	Yasmin, Sunshine ya da Apollo çalıştıran PC'ni bulur ve oyunlarını ekler.
+Yasmin is not the default home app; Moonlight shortcut discovery needs it	Yasmin varsayılan ana ekran uygulaması değil; Moonlight kısayollarını bulmak için gerekli
+Yasmin is the default home app	Yasmin varsayılan ana ekran uygulaması
+Yasmin isn't home	Yasmin ana ekran değil
+Yasmin keeps stopping	Yasmin durmaya devam ediyor
+Yasmin loading screen is off	Yasmin yükleme ekranı kapalı
+Yasmin lost access to it. Remove it, then add it again.	Yasmin erişimini kaybetti. Kaldır, sonra tekrar ekle.
+Yasmin lost access to the DroidDeck frontend files folder. Pick the folder again.	Yasmin, DroidDeck frontend dosyaları klasörüne erişimini kaybetti. Klasörü tekrar seç.
+Yasmin lost access to the GameNative folder. Choose it again.	Yasmin, GameNative klasörüne erişimini kaybetti. Tekrar seç.
+Yasmin needs access to your photos and videos.	Yasmin'in fotoğraflarına ve videolarına erişmesi gerekiyor.
+Yasmin needs access to your photos and videos. Nothing leaves the device.	Yasmin'in fotoğraflarına ve videolarına erişmesi gerekiyor. Hiçbir şey cihazdan çıkmaz.
+Yasmin picks from your 	Yasmin şunlardan seçer: 
+Yasmin problem report	Yasmin sorun raporu
+Yasmin reads only GameNative's notifications.	Yasmin yalnızca GameNative'in bildirimlerini okur.
+Yasmin's look recreates Selene, the Playnite theme by Matthew Silva (mattxslv), used under the MIT License. 	Yasmin'in görünümü, Matthew Silva'nın (mattxslv) Playnite teması Selene'yi MIT Lisansı altında yeniden yaratır. 
+Yasmin's own shortcuts aren't games	Yasmin'in kendi kısayolları oyun değil
+Make Yasmin your home app, then add the shortcut again in its app (Winlator, GameHub…).	Yasmin'i ana ekran uygulaman yap, sonra kısayolu uygulamasında (Winlator, GameHub…) tekrar ekle.
 Malaysian ringgit	Malezya ringgiti
 Manage feeds	Akışları yönet
 Matched by title. Unlocks count only with a version RetroAchievements supports.	Ada göre eşleşti. Açılan başarımlar yalnızca RetroAchievements'ın desteklediği bir sürümle sayılır.
@@ -583,14 +583,14 @@ None	Hiçbiri
 None found yet	Henüz bulunamadı
 None of your Steam games has achievements yet.	Steam oyunlarının hiçbirinde henüz başarım yok.
 Norwegian krone	Norveç kronu
-Not a Lumen backup	Lumen yedeği değil
+Not a Yasmin backup	Yasmin yedeği değil
 Not allowed	İzin verilmedi
 Not answering	Yanıt vermiyor
 Not available	Kullanılamıyor
 Not checked yet	Henüz kontrol edilmedi
 Not connected	Bağlı değil
 Not exporting yet	Henüz dışa aktarmıyor
-Not granted; play time ends when you return to Lumen	İzin verilmedi; oyun süresi Lumen'e dönünce biter
+Not granted; play time ends when you return to Yasmin	İzin verilmedi; oyun süresi Yasmin'e dönünce biter
 Not installed	Yüklü değil
 Not loaded	Yüklenmedi
 Not now	Şimdi değil
@@ -646,7 +646,7 @@ Open the ROM	ROM'u aç
 Open the Steam app on your phone	Telefonunda Steam uygulamasını aç
 Opens on	Açılış
 Optional	İsteğe bağlı
-Optional. Lumen works without Shizuku.	İsteğe bağlı. Lumen, Shizuku olmadan da çalışır.
+Optional. Yasmin works without Shizuku.	İsteğe bağlı. Yasmin, Shizuku olmadan da çalışır.
 Order	Sıra
 Origin	Kaynak
 Other	Diğer
@@ -674,7 +674,7 @@ Performance mode	Performans modu
 Performance tuner conflict	Performans ayarlayıcı çakışması
 Peruvian sol	Peru solü
 Philippine peso	Filipin pesosu
-Photos and videos access is off. Turn it on in Lumen's app info under Permissions.	Fotoğraf ve video erişimi kapalı. Lumen'in uygulama bilgisinde İzinler'den aç.
+Photos and videos access is off. Turn it on in Yasmin's app info under Permissions.	Fotoğraf ve video erişimi kapalı. Yasmin'in uygulama bilgisinde İzinler'den aç.
 Pick up again	Kaldığın yerden devam et
 Picture in use	Kullanılan resim
 Pictures under cards	Kartların altındaki resimler
@@ -711,7 +711,7 @@ Points	Puan
 Polish złoty	Polonya zlotisi
 Power saving	Güç tasarrufu
 Press A again to restart	Yeniden başlatmak için tekrar A'ya bas
-Press A again to restart Lumen	Lumen'i yeniden başlatmak için tekrar A'ya bas
+Press A again to restart Yasmin	Yasmin'i yeniden başlatmak için tekrar A'ya bas
 Press A again to shut down	Kapatmak için tekrar A'ya bas
 Press Home twice to go home	Ana ekrana gitmek için Home'a iki kez bas
 Press Y on a game and choose Add to collection.	Bir oyunda Y'ye bas ve Koleksiyona ekle'yi seç.
@@ -749,7 +749,7 @@ Recently Changed	Son Değişenler
 Recently played	Son oynananlar
 Recently unlocked	Son açılanlar
 Recommended	Önerilen
-Recommended. Lets Lumen pause games fully, notice when one closes and keep its loading screen on.	Önerilir. Lumen'in oyunları tamamen duraklatmasını, kapandığını fark etmesini ve yükleme ekranını açık tutmasını sağlar.
+Recommended. Lets Yasmin pause games fully, notice when one closes and keep its loading screen on.	Önerilir. Yasmin'in oyunları tamamen duraklatmasını, kapandığını fark etmesini ve yükleme ekranını açık tutmasını sağlar.
 Red	Kırmızı
 Reduce motion	Hareketi azalt
 Refresh	Yenile
@@ -772,11 +772,11 @@ Report a problem	Sorun bildir
 Report copied	Rapor kopyalandı
 Rescan	Yeniden tara
 Reset	Sıfırla
-Reset Lumen settings	Lumen ayarlarını sıfırla
-Reset Lumen settings?	Lumen ayarları sıfırlansın mı?
+Reset Yasmin settings	Yasmin ayarlarını sıfırla
+Reset Yasmin settings?	Yasmin ayarları sıfırlansın mı?
 Reset order	Sırayı sıfırla
 Restart	Yeniden başlat
-Restart Lumen	Lumen'i yeniden başlat
+Restart Yasmin	Yasmin'i yeniden başlat
 Restart?	Yeniden başlatılsın mı?
 Restore	Geri yükle
 Restore settings	Ayarları geri yükle
@@ -786,7 +786,7 @@ Retake	Yeniden çek
 RetroAchievements didn't accept that username and key.	RetroAchievements bu kullanıcı adını ve anahtarı kabul etmedi.
 RetroAchievements has no achievements for this game.	RetroAchievements'ta bu oyun için başarım yok.
 RetroAchievements is busy. Try again in a minute.	RetroAchievements meşgul. Bir dakika sonra tekrar dene.
-RetroAchievements sent something Lumen can't read.	RetroAchievements, Lumen'in okuyamadığı bir şey gönderdi.
+RetroAchievements sent something Yasmin can't read.	RetroAchievements, Yasmin'in okuyamadığı bir şey gönderdi.
 Return to Android	Android'e dön
 RomM isn't available.	RomM kullanılamıyor.
 RomM server	RomM sunucusu
@@ -914,7 +914,7 @@ Steam games	Steam oyunları
 Steam games (Steam must be open on the PC), its Playnite games and games in its folders.	Steam oyunları (PC'de Steam açık olmalı), Playnite oyunları ve klasörlerindeki oyunlar.
 Steam games you haven't installed leave the library.	Yüklemediğin Steam oyunları kütüphaneden çıkar.
 Steam Guard > Scan a QR code	Steam Guard > QR kodu tara
-Steam is limiting sign-in renewals. Lumen tries again later.	Steam giriş yenilemelerini sınırlıyor. Lumen daha sonra tekrar dener.
+Steam is limiting sign-in renewals. Yasmin tries again later.	Steam giriş yenilemelerini sınırlıyor. Yasmin daha sonra tekrar dener.
 Steam library	Steam kütüphanesi
 Steam refused the sign-in	Steam girişi reddetti
 Steam sign-in QR code	Steam giriş QR kodu
@@ -965,7 +965,7 @@ Tap the shield (Steam Guard)	Kalkana (Steam Guard) dokun
 Teal	Deniz mavisi
 Text size	Yazı boyutu
 Thai baht	Tayland bahtı
-That download isn't Lumen, so Android kept the one you have.	O indirme Lumen değil, bu yüzden Android mevcut olanı tuttu.
+That download isn't Yasmin, so Android kept the one you have.	O indirme Yasmin değil, bu yüzden Android mevcut olanı tuttu.
 The app and its data are deleted.	Uygulama ve verileri silinir.
 The background art shifts a little as you tilt the device.	Cihazı eğdikçe arka plan görseli biraz kayar.
 The capability probe returned nothing.	Yetenek yoklaması bir şey döndürmedi.
@@ -1060,7 +1060,7 @@ Up to date	Güncel
 Update available	Güncelleme var
 Update check	Güncelleme denetimi
 Update games automatically	Oyunları otomatik güncelle
-Update Lumen	Lumen'i güncelle
+Update Yasmin	Yasmin'i güncelle
 Update notifications	Güncelleme bildirimleri
 Update now	Şimdi güncelle
 US dollar	ABD doları
@@ -1068,7 +1068,7 @@ US dollar, Middle East prices	ABD doları, Orta Doğu fiyatları
 Usage access	Kullanım erişimi
 Use automatic art	Otomatik görseli kullan
 Use it	Kullan
-Use Lumen as home	Lumen'i ana ekran yap
+Use Yasmin as home	Yasmin'i ana ekran yap
 Use ROMs folder	ROM klasörünü kullan
 Use this currency	Bu para birimini kullan
 Use this folder	Bu klasörü kullan
@@ -1098,7 +1098,7 @@ White	Beyaz
 Who's playing?	Kim oynuyor?
 Wi-Fi · Connected	Wi-Fi · Bağlı
 With the name	Adıyla
-With Vibepollo on the PC, Lumen also links its Playnite library and finds games in its folders, 	PC'de Vibepollo varken Lumen, Playnite kütüphanesini de bağlar ve klasörlerindeki oyunları bulur, 
+With Vibepollo on the PC, Yasmin also links its Playnite library and finds games in its folders, 	PC'de Vibepollo varken Yasmin, Playnite kütüphanesini de bağlar ve klasörlerindeki oyunları bulur, 
 Wrong folder	Yanlış klasör
 Wrong PIN	Yanlış PIN
 Yes	Evet
@@ -1149,7 +1149,7 @@ ${free.size} free games this week	Bu hafta {0} ücretsiz oyun
 ${game.title} cannot be launched	{0} başlatılamıyor
 ${game.title} has no launcher activity	{0} için başlatıcı etkinliği yok
 ${game.title} has no valid GameNative app id	{0} için geçerli bir GameNative uygulama kimliği yok
-${game.title} is for a system Lumen doesn't know	{0}, Lumen'in tanımadığı bir sistem için
+${game.title} is for a system Yasmin doesn't know	{0}, Yasmin'in tanımadığı bir sistem için
 ${game.title}'s shortcut is gone. Add it again from its app.	{0} kısayolu artık yok. Uygulamasından tekrar ekle.
 ${host.name} is offline	{0} çevrimdışı
 ${it.unlocked} of ${it.total} trophies	{1} kupadan {0}
@@ -1184,7 +1184,7 @@ Added to ${made.name}	{0} koleksiyonuna eklendi
 Adding ${steam.done + 1} of ${steam.total}…	{1} oyundan {0}. ekleniyor…
 Adding games from ${host.name}	{0} cihazından oyunlar ekleniyor
 Adding installed games to ${host.name}	Yüklü oyunlar {0} cihazına ekleniyor
-Android blocked Lumen from opening ${game.title}	Android, Lumen'in {0} oyununu açmasını engelledi
+Android blocked Yasmin from opening ${game.title}	Android, Yasmin'in {0} oyununu açmasını engelledi
 Automatic · ${gamesLabel(state.games)}	Otomatik · {0}
 Bluetooth · $it	Bluetooth · {0}
 Buy on ${item.storeName}	{0} mağazasından satın al
@@ -1219,9 +1219,9 @@ Icon for ${platform.name}	{0} için simge
 In DroidDeck's Games page, press the sync icon at the top right, then Sync all game files to folder, and pick ${treeFolderLabel(folder)}.	DroidDeck'in Games sayfasında sağ üstteki eşitleme simgesine bas, sonra Sync all game files to folder'ı seç ve {0} klasörünü seç.
 In GameNative, open Settings > Interface > Frontend Sync and choose ${treeFolderLabel(folder)}.	GameNative'de Settings > Interface > Frontend Sync'i aç ve {0} klasörünü seç.
 Last played $it	Son oynama {0}
-Lumen can add the Steam games installed on ${host.name}.	Lumen, {0} cihazında yüklü Steam oyunlarını ekleyebilir.
-Lumen copies the title so you can paste it into $app's search.	Lumen başlığı kopyalar, böylece {0} aramasına yapıştırabilirsin.
-Lumen doesn't play $systemId games.	Lumen {0} oyunlarını oynatmaz.
+Yasmin can add the Steam games installed on ${host.name}.	Yasmin, {0} cihazında yüklü Steam oyunlarını ekleyebilir.
+Yasmin copies the title so you can paste it into $app's search.	Yasmin başlığı kopyalar, böylece {0} aramasına yapıştırabilirsin.
+Yasmin doesn't play $systemId games.	Yasmin {0} oyunlarını oynatmaz.
 More from ${item.storeName}	{0} mağazasından daha fazlası
 Most played: ${it.title} (${playHours(it.entry.totalPlayMillis)})	En çok oynanan: {0} ({1})
 New from ${fromGame.game}	{0} oyunundan yeni
@@ -1263,7 +1263,7 @@ Search: $query	Arama: {0}
 See it on ${item.storeName}	{0} mağazasında gör
 Sign in to an account only $name uses. The other profiles keep this one.	Yalnızca {0} profilinin kullandığı bir hesaba giriş yap. Diğer profiller bunu tutar.
 Sign in to Steam again by $text to keep achievements up to date.	Başarımları güncel tutmak için {0} tarihine kadar Steam'e tekrar giriş yap.
-Sign in to Steam and Lumen adds the games installed on ${host.name}.	Steam'e giriş yap, Lumen {0} cihazında yüklü oyunları eklesin.
+Sign in to Steam and Yasmin adds the games installed on ${host.name}.	Steam'e giriş yap, Yasmin {0} cihazında yüklü oyunları eklesin.
 Signed in as ${signedIn.displayName}. Finding your games…	{0} olarak giriş yapıldı. Oyunların bulunuyor…
 Sort by: ${sort.label}	Sıralama: {0}
 Steam account for $name	{0} için Steam hesabı
@@ -1284,7 +1284,7 @@ You have ${controller.deps.versionName}.	Sende {0} var.
 Your own pictures come from ${treeFolderLabel(ownFolder)}.	Kendi resimlerin {0} klasöründen gelir.
 Your unlocks couldn't be read: $error	Açtıkların okunamadı: {0}
 Language	Dil
-Change it in Android settings > Apps > Lumen.	Android ayarları > Uygulamalar > Lumen içinden değiştir.
+Change it in Android settings > Apps > Yasmin.	Android ayarları > Uygulamalar > Yasmin içinden değiştir.
 Thermal management tool	Termal yönetim aracı
 Where Game options sets a game's CPU and GPU profile.	Oyun seçeneklerinde oyunun CPU ve GPU profilini ayarlayan uygulama.
 ${tool.label} (not installed)	{0} (yüklü değil)
@@ -1295,12 +1295,12 @@ ClusterTune's own	ClusterTune'un kendi ayarı
 ${game.title}: ClusterTune's own	{0}: ClusterTune'un kendi ayarı
 Couldn't reach ClusterTune.	ClusterTune'a ulaşılamadı.
 Couldn't set the profile.	Profil ayarlanamadı.
-Allow Lumen in ClusterTune's notification, then try again.	ClusterTune bildiriminden Lumen'e izin ver, sonra tekrar dene.
-Allow Lumen in ClusterTune > Settings > App access.	ClusterTune > Settings > App access bölümünden Lumen'e izin ver.
+Allow Yasmin in ClusterTune's notification, then try again.	ClusterTune bildiriminden Yasmin'e izin ver, sonra tekrar dene.
+Allow Yasmin in ClusterTune > Settings > App access.	ClusterTune > Settings > App access bölümünden Yasmin'e izin ver.
 Open ClusterTune and finish its setup.	ClusterTune'u aç ve kurulumunu tamamla.
 That profile is gone from ClusterTune.	Bu profil artık ClusterTune'da yok.
-Lumen's profile	Lumen profili
-ClusterTune profile while Lumen is on screen.	Lumen ekrandayken geçerli ClusterTune profili.
+Yasmin's profile	Yasmin profili
+ClusterTune profile while Yasmin is on screen.	Yasmin ekrandayken geçerli ClusterTune profili.
 Approved for kids	Çocuk için onaylı
 Kids' profiles show only these games.	Çocuk profilleri yalnızca bu oyunları görür.
 Profile settings	Profil ayarları

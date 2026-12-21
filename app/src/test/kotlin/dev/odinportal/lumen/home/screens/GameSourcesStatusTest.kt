@@ -78,7 +78,7 @@ class GameSourcesStatusTest {
         val s = status(folders = StoredFolders(null, gn, dd, null))
         assertTrue(s.accessAllowed)
         assertFalse(status(folders = StoredFolders(null, gn, null, null)).accessAllowed)
-        assertFalse("a library folder Lumen lost access to", status(folders = StoredFolders(lib, null, null, null), lost = setOf(lib)).accessAllowed)
+        assertFalse("a library folder Yasmin lost access to", status(folders = StoredFolders(lib, null, null, null), lost = setOf(lib)).accessAllowed)
     }
 
     @Test

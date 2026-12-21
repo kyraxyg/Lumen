@@ -64,7 +64,7 @@ class SteamQrSession(
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: Exception) {
-                        "Steam approved the sign-in, but Lumen couldn't save it: ${e.message ?: e.javaClass.simpleName}"
+                        "Steam approved the sign-in, but Yasmin couldn't save it: ${e.message ?: e.javaClass.simpleName}"
                     }
                     emit(if (failure == null) SteamQrState.Approved else SteamQrState.Error(failure))
                     return@flow

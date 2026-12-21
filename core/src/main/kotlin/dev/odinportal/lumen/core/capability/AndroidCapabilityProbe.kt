@@ -63,9 +63,9 @@ class AndroidCapabilityProbe(
             !roleManager.isRoleAvailable(RoleManager.ROLE_HOME) ->
                 CapabilityStatus.UNAVAILABLE to "This device does not offer a home app role"
             roleManager.isRoleHeld(RoleManager.ROLE_HOME) ->
-                CapabilityStatus.AVAILABLE to "Lumen is the default home app"
+                CapabilityStatus.AVAILABLE to "Yasmin is the default home app"
             else ->
-                CapabilityStatus.DEGRADED to "Lumen is not the default home app; Moonlight shortcut discovery needs it"
+                CapabilityStatus.DEGRADED to "Yasmin is not the default home app; Moonlight shortcut discovery needs it"
         }
         return CapabilityItem(ID_HOME_ROLE, "Default home app", status, detail)
     }
@@ -78,7 +78,7 @@ class AndroidCapabilityProbe(
                 ID_USAGE_ACCESS,
                 "Usage access",
                 CapabilityStatus.DEGRADED,
-                "Not granted; play time ends when you return to Lumen",
+                "Not granted; play time ends when you return to Yasmin",
             )
         }
 

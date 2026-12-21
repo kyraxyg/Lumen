@@ -48,7 +48,7 @@ class LumenPrivilegedService(context: Context) : ILumenPrivileged.Stub() {
     override fun onTransact(code: Int, data: Parcel, reply: Parcel?, flags: Int): Boolean {
         val callingUid = Binder.getCallingUid()
         if (!callerPolicy.isAllowed(callingUid, code)) {
-            throw SecurityException("uid $callingUid may not call Lumen's privileged service")
+            throw SecurityException("uid $callingUid may not call Yasmin's privileged service")
         }
         return super.onTransact(code, data, reply, flags)
     }

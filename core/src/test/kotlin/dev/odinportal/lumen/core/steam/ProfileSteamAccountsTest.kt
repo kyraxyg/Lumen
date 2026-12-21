@@ -34,7 +34,7 @@ class ProfileSteamAccountsTest {
         tokens = SteamTokenStore(cipher, storage),
         cache = cache,
         scope = backgroundScope,
-        deviceName = "Lumen (test)",
+        deviceName = "Yasmin (test)",
         onLibraryChanged = {},
         keys = CredentialStore(cipher, storage),
         clock = { now },

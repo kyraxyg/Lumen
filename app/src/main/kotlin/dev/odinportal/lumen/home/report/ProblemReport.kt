@@ -9,8 +9,8 @@ import dev.odinportal.lumen.core.steam.SteamAccountState
 import dev.odinportal.lumen.privileged.PrivilegedState
 
 /** Where Settings > Report a problem sends people, shown and opened without the scheme's noise. */
-const val ISSUES_URL = "https://github.com/kyraxyg/Lumen/issues"
-const val ISSUES_LABEL = "github.com/kyraxyg/Lumen/issues"
+const val ISSUES_URL = "https://github.com/kyraxyg/Yasmin/issues"
+const val ISSUES_LABEL = "github.com/kyraxyg/Yasmin/issues"
 
 /** The build and the device, as Android reports them (no serials, no user names). */
 data class ReportEnvironment(
@@ -75,8 +75,8 @@ object ProblemReport {
 
     fun build(env: ReportEnvironment, state: ProblemReportState, log: List<String>, lastCrash: String?): String {
         val head = buildString {
-            appendLine("Lumen problem report")
-            appendLine("Lumen: ${env.versionName} (${env.versionCode}), ${env.buildType}, ${env.packageName}")
+            appendLine("Yasmin problem report")
+            appendLine("Yasmin: ${env.versionName} (${env.versionCode}), ${env.buildType}, ${env.packageName}")
             appendLine("Device: ${env.manufacturer} ${env.model}")
             appendLine("Android: ${env.androidRelease} (SDK ${env.sdk}), ${env.buildDisplay}")
             appendLine("Fingerprint: ${env.fingerprint}")
@@ -96,7 +96,7 @@ object ProblemReport {
                 "Access: Shizuku ${shizukuState(state.shizuku)}, " +
                     "loading screen service ${yesNo(state.loadingScreenService)}, " +
                     "usage access ${yesNo(state.usageAccess)}, " +
-                    "Lumen is home ${yesNo(state.lumenIsHome)}",
+                    "Yasmin is home ${yesNo(state.lumenIsHome)}",
             )
         }
         val scrub = Scrubber(state.privateValues + state.games.map { it.title } + accountValues(state))

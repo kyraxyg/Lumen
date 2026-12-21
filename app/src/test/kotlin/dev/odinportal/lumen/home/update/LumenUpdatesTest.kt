@@ -131,7 +131,7 @@ class LumenUpdatesTest {
 
     @Test
     fun updatesComeFromThisEditionsRepository() {
-        assertEquals("kyraxyg/Lumen", GitHubReleaseSource.PUBLIC_REPO)
+        assertEquals("kyraxyg/Yasmin", GitHubReleaseSource.PUBLIC_REPO)
     }
 
     @Test
@@ -147,11 +147,11 @@ class LumenUpdatesTest {
         val json = """[
             {"tag_name":"v2.1.1+odin.3","draft":true,"prerelease":true,"body":"","assets":[]},
             {"tag_name":"v2.1.1+odin.2","prerelease":true,"body":"new","assets":[
-                {"name":"Lumen-2.1.1+odin.2.apk","browser_download_url":"https://github.com/kyraxyg/Lumen/releases/download/v2.1.1%2Bodin.2/Lumen-2.1.1+odin.2.apk"}]},
+                {"name":"Lumen-2.1.1+odin.2.apk","browser_download_url":"https://github.com/kyraxyg/Yasmin/releases/download/v2.1.1%2Bodin.2/Lumen-2.1.1+odin.2.apk"}]},
             {"tag_name":"v2.1.1+odin.1","prerelease":true,"body":"old","assets":[]}]"""
         val source = GitHubReleaseSource("ua", "me/app") { HttpAnswer(200, body = json) }
         assertEquals(
-            ReleaseLookup.Found(LumenRelease("2.1.1+odin.2", "new", "https://github.com/kyraxyg/Lumen/releases/download/v2.1.1%2Bodin.2/Lumen-2.1.1+odin.2.apk")),
+            ReleaseLookup.Found(LumenRelease("2.1.1+odin.2", "new", "https://github.com/kyraxyg/Yasmin/releases/download/v2.1.1%2Bodin.2/Lumen-2.1.1+odin.2.apk")),
             source.latest(),
         )
         val noTag = GitHubReleaseSource("ua", "me/app") { HttpAnswer(200, body = "[{}]") }
@@ -181,7 +181,7 @@ class LumenUpdatesTest {
     @Test
     fun eachResultHasAShortHonestNotice() {
         assertNull(updateNotice(UpdateStatus.Available(LumenRelease("0.2.0", "", null)), "0.1.0"))
-        assertEquals(UpdateNotice("Lumen 0.1.0", "Up to date", error = false), updateNotice(UpdateStatus.UpToDate, "0.1.0"))
+        assertEquals(UpdateNotice("Yasmin 0.1.0", "Up to date", error = false), updateNotice(UpdateStatus.UpToDate, "0.1.0"))
         val nothing = updateNotice(UpdateStatus.NothingPublished, "0.1.0")!!
         assertEquals("No updates yet", nothing.body)
         assertFalse("nothing published is normal, not an error", nothing.error)

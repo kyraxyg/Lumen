@@ -87,7 +87,7 @@ class DroidDeckSource(
         if (!Integrations.isInstalled(context.packageManager, providerPackage)) return emptyList()
         if (treeUriString == null) return merge(null, owned)
         val tree = SafTree(context, Uri.parse(treeUriString))
-        check(tree.hasReadGrant()) { "Lumen lost access to the DroidDeck frontend files folder. Pick the folder again." }
+        check(tree.hasReadGrant()) { "Yasmin lost access to the DroidDeck frontend files folder. Pick the folder again." }
 
         val root = tree.children(tree.rootId, LABEL)
         val entries = root

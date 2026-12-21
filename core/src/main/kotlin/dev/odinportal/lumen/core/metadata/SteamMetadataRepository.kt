@@ -700,7 +700,7 @@ class SteamMetadataRepository(
             } catch (_: DownloadsStopped) {
                 emptyList()
             } catch (e: JSONException) {
-                throw IOException("${source.label} sent something Lumen can't read", e)
+                throw IOException("${source.label} sent something Yasmin can't read", e)
             }
         }
 

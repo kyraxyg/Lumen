@@ -127,7 +127,7 @@ class UrlConnectionSteamHttp(private val userAgent: String) : SteamHttp {
         fun requireAllowed(protocol: String, host: String, web: Boolean) {
             val allowed = if (web) SteamWebLogin.HOSTS else setOf(SteamWebApi.HOST)
             require(protocol.lowercase() == "https" && host.lowercase() in allowed) {
-                "Lumen only talks to ${allowed.sorted().joinToString { "https://$it" }} for this Steam call"
+                "Yasmin only talks to ${allowed.sorted().joinToString { "https://$it" }} for this Steam call"
             }
         }
 
@@ -147,14 +147,14 @@ class UrlConnectionSteamHttp(private val userAgent: String) : SteamHttp {
         }
 
         fun cookieHeader(cookies: Map<String, String>): String = cookies.entries.joinToString("; ") { (name, value) ->
-            require(COOKIE_NAME.matches(name) && value.none { it.isISOControl() || it == ';' }) { "Lumen won't send a malformed cookie" }
+            require(COOKIE_NAME.matches(name) && value.none { it.isISOControl() || it == ';' }) { "Yasmin won't send a malformed cookie" }
             "$name=$value"
         }
 
         /** [fields] as `multipart/form-data`, the way Steam's sign-in page posts them. */
         fun multipartBody(fields: Map<String, String>, boundary: String): ByteArray = buildString {
             fields.forEach { (name, value) ->
-                require(FIELD_NAME.matches(name) && value.none { it == '\r' || it == '\n' }) { "Lumen won't send a malformed form field" }
+                require(FIELD_NAME.matches(name) && value.none { it == '\r' || it == '\n' }) { "Yasmin won't send a malformed form field" }
                 append("--").append(boundary).append("\r\n")
                 append("Content-Disposition: form-data; name=\"").append(name).append("\"\r\n\r\n")
                 append(value).append("\r\n")

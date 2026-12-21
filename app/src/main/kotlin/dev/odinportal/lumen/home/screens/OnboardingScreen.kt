@@ -223,7 +223,7 @@ fun OnboardingScreen(controller: ShellController, entry: BackStackEntry, firstRu
                 key = "usage",
                 title = "Usage access",
                 icon = SetupIcon.USAGE,
-                about = "Counts playtime for games started outside Lumen. The data stays on this device.",
+                about = "Counts playtime for games started outside Yasmin. The data stays on this device.",
                 ready = usageAccess,
                 optional = true,
                 readyWord = "Allowed",
@@ -240,7 +240,7 @@ fun OnboardingScreen(controller: ShellController, entry: BackStackEntry, firstRu
                 key = "shizuku",
                 title = "Shizuku",
                 icon = SetupIcon.SHIZUKU,
-                about = "Recommended. Lets Lumen pause games fully, notice when one closes and keep its loading screen on.",
+                about = "Recommended. Lets Yasmin pause games fully, notice when one closes and keep its loading screen on.",
                 ready = step == ShizukuStep.READY,
                 iconPackage = SHIZUKU_PACKAGE,
                 optional = true,
@@ -333,7 +333,7 @@ fun OnboardingScreen(controller: ShellController, entry: BackStackEntry, firstRu
     val type = Lumen.typography
     Box(Modifier.fillMaxSize().background(colors.scrimAt(0.62f)), contentAlignment = Alignment.Center) {
         Column(Modifier.padding(bottom = 20.su), horizontalAlignment = Alignment.CenterHorizontally) {
-            LText("Let's get Lumen ready", type.title)
+            LText("Let's get Yasmin ready", type.title)
             LText(
                 "You can come back to this in Settings > System > Setup check.",
                 type.label.copy(fontSize = Lumen.scale.sp(21f)),

@@ -83,7 +83,7 @@ object GameSourcesKeys {
 internal const val FOLDER_ACCESS_STEP = "Choose Use this folder, then Allow."
 
 /** GameNative's card with no folder: Lumen finds its installed games itself; the folder only makes it exact. */
-internal const val GAMENATIVE_SYNC_OPTIONAL = "Lumen finds the games you install in GameNative by itself."
+internal const val GAMENATIVE_SYNC_OPTIONAL = "Yasmin finds the games you install in GameNative by itself."
 
 /** GameNative signed out of Steam with no games: its Frontend Sync folder is the way in. */
 internal const val GAMENATIVE_NEEDS_SYNC = "Sign in to Steam, or allow folder access to use GameNative's Frontend Sync."
@@ -503,7 +503,7 @@ private fun extraRomsCard(controller: ShellController, folder: String, state: Ro
         key = GameSourcesKeys.extraRoms(folder),
         title = treeFolderLabel(folder),
         icon = SetupIcon.ROMS,
-        about = if (state == RomsState.AccessLost) "Lumen lost access to it. Remove it, then add it again." else ROMS_EXTRA_ABOUT,
+        about = if (state == RomsState.AccessLost) "Yasmin lost access to it. Remove it, then add it again." else ROMS_EXTRA_ABOUT,
         ready = state is RomsState.Connected,
         optional = state != RomsState.AccessLost,
         readyWord = status,
@@ -605,7 +605,7 @@ private fun romsCard(controller: ShellController, state: RomsState): SetupItem {
  */
 private fun shortcutsCard(controller: ShellController, state: ShortcutsState): SetupItem {
     val status = when {
-        !state.lumenIsHome -> "Lumen isn't home"
+        !state.lumenIsHome -> "Yasmin isn't home"
         state.games > 0 -> gamesLabel(state.games)
         else -> "Ready"
     }
@@ -618,7 +618,7 @@ private fun shortcutsCard(controller: ShellController, state: ShortcutsState): S
         optional = true,
         readyWord = status,
         missingWord = status,
-        action = if (state.lumenIsHome) "Rescan" else "Use Lumen as home",
+        action = if (state.lumenIsHome) "Rescan" else "Use Yasmin as home",
         run = if (state.lumenIsHome) {
             { controller.sounds.play(UiSound.CONFIRM); controller.refreshLibrary() }
         } else {
@@ -630,7 +630,7 @@ private fun shortcutsCard(controller: ShellController, state: ShortcutsState): S
     )
 }
 
-internal const val SHORTCUTS_NEED_HOME = "Make Lumen your home app, then add the shortcut again in its app (Winlator, GameHub…)."
+internal const val SHORTCUTS_NEED_HOME = "Make Yasmin your home app, then add the shortcut again in its app (Winlator, GameHub…)."
 internal const val SHORTCUTS_READY = "Add to home screen in an app (Winlator, GameHub…) adds the game to Android."
 
 /** PC streaming: the Sunshine or Apollo host's games through Moonlight (its icon when installed); A opens its screen. */

@@ -31,7 +31,7 @@ Achievements for your ROMs. Your Web API key is at retroachievements.org/setting
 Activity	Attività
 Add another folder	Aggiungi un'altra cartella
 Add emulator	Aggiungi emulatore
-Add games and Lumen picks one for you.	Aggiungi giochi e Lumen ne sceglie uno per te.
+Add games and Yasmin picks one for you.	Aggiungi giochi e Yasmin ne sceglie uno per te.
 Add iiDB key	Aggiungi chiave iiDB
 Add installed games	Aggiungi giochi installati
 Add key	Aggiungi chiave
@@ -42,7 +42,7 @@ Add to home screen in an app (Winlator, GameHub…) adds the game to Android.	"A
 Add your Steam games	Aggiungi i tuoi giochi Steam
 Added automatically	Aggiunto automaticamente
 Added to games	Aggiunto ai giochi
-Added to Lumen	Aggiunto a Lumen
+Added to Yasmin	Aggiunto a Yasmin
 Adding games…	Aggiunta giochi…
 Address	Indirizzo
 Address, such as 192.168.1.20	Indirizzo, ad esempio 192.168.1.20
@@ -54,8 +54,8 @@ All games	Tutti i giochi
 All set	Tutto pronto
 Allow	Consenti
 Allow folder access first.	Consenti prima l'accesso alla cartella.
-Allow Lumen in Shizuku and it turns on by itself. Double Home needs it too.	Consenti Lumen in Shizuku e si attiva da solo. Anche il doppio Home ne ha bisogno.
-Allow Lumen in Shizuku.	Consenti Lumen in Shizuku.
+Allow Yasmin in Shizuku and it turns on by itself. Double Home needs it too.	Consenti Yasmin in Shizuku e si attiva da solo. Anche il doppio Home ne ha bisogno.
+Allow Yasmin in Shizuku.	Consenti Yasmin in Shizuku.
 Allowed	Consentito
 Allowed games	Giochi consentiti
 Also B to cancel a launch, and Close game. Turns on by itself with Shizuku, otherwise in Accessibility.	Anche B per annullare un avvio e Chiudi gioco. Si attiva da solo con Shizuku, altrimenti in Accessibilità.
@@ -66,9 +66,9 @@ Always 60 Hz	Sempre 60 Hz
 Always on	Sempre attivo
 Among your most played	Tra i tuoi più giocati
 An iiDB key is letters and digits, with no spaces.	Una chiave iiDB contiene lettere e cifre, senza spazi.
-Android asks you to confirm. Lumen starts again once it's in.	Android ti chiede di confermare. Lumen si riavvia appena è dentro.
+Android asks you to confirm. Yasmin starts again once it's in.	Android ti chiede di confermare. Yasmin si riavvia appena è dentro.
 Android didn't install it.	Android non l'ha installato.
-Android didn't take the update. Allow Lumen to install apps, then try again.	Android non ha accettato l'aggiornamento. Consenti a Lumen di installare app, poi riprova.
+Android didn't take the update. Allow Yasmin to install apps, then try again.	Android non ha accettato l'aggiornamento. Consenti a Yasmin di installare app, poi riprova.
 Android refused the pin request	Android ha rifiutato la richiesta di fissaggio
 Android settings	Impostazioni Android
 Android wallpaper	Sfondo Android
@@ -150,7 +150,7 @@ Checking	Verifica
 Checking for updates…	Ricerca aggiornamenti…
 Checking GameNative	Verifica di GameNative
 Checking…	Verifica…
-Checks for a new Lumen once a day.	Cerca una nuova versione di Lumen una volta al giorno.
+Checks for a new Yasmin once a day.	Cerca una nuova versione di Yasmin una volta al giorno.
 Chilean peso	Peso cileno
 Chinese yuan	Yuan cinese
 Choose	Scegli
@@ -232,8 +232,8 @@ Couldn't turn off art server	Impossibile disattivare il server grafica
 Couldn't uninstall	Impossibile disinstallare
 Couldn't use that folder	Impossibile usare quella cartella
 Couldn't use the picture	Impossibile usare l'immagine
-Counts playtime for games started outside Lumen.	Conta il tempo di gioco per i giochi avviati fuori da Lumen.
-Counts playtime for games started outside Lumen. The data stays on this device.	Conta il tempo di gioco per i giochi avviati fuori da Lumen. I dati restano su questo dispositivo.
+Counts playtime for games started outside Yasmin.	Conta il tempo di gioco per i giochi avviati fuori da Yasmin.
+Counts playtime for games started outside Yasmin. The data stays on this device.	Conta il tempo di gioco per i giochi avviati fuori da Yasmin. I dati restano su questo dispositivo.
 Cover	Copertina
 Covers, backgrounds, logos and screenshots · a few MB per game	Copertine, sfondi, loghi e screenshot · qualche MB per gioco
 Covers, backgrounds, logos and screenshots: a few MB per game.	Copertine, sfondi, loghi e screenshot: qualche MB per gioco.
@@ -277,9 +277,9 @@ DroidDeck frontend files	File frontend di DroidDeck
 Drop	In uscita
 Dual screen	Doppio schermo
 Dynamic	Dinamico
-Dynamic drops to 60 Hz while Lumen is still; games aren't affected.	Dinamico scende a 60 Hz quando Lumen è fermo; i giochi non ne risentono.
+Dynamic drops to 60 Hz while Yasmin is still; games aren't affected.	Dinamico scende a 60 Hz quando Yasmin è fermo; i giochi non ne risentono.
 Each console's ROMs, PC games and Android games get a tab of their own.	Le ROM di ogni console, i giochi PC e i giochi Android hanno una scheda propria.
-Each time Lumen starts. Off: the last player signs in.	A ogni avvio di Lumen. Disattivato: accede l'ultimo giocatore.
+Each time Yasmin starts. Off: the last player signs in.	A ogni avvio di Yasmin. Disattivato: accede l'ultimo giocatore.
 Edit profile	Modifica profilo
 Emulators	Emulatori
 Enabled	Attivato
@@ -316,7 +316,7 @@ Following	Seguiti
 Font	Carattere
 Force stop	Forza arresto
 Forget this PC	Dimentica questo PC
-Forgot the PIN? Clearing Lumen's storage in Android Settings > Apps removes it, with Lumen's profiles and settings.	PIN dimenticato? Cancellare la memoria di Lumen in Impostazioni Android > App lo rimuove, insieme a profili e impostazioni di Lumen.
+Forgot the PIN? Clearing Yasmin's storage in Android Settings > Apps removes it, with Yasmin's profiles and settings.	PIN dimenticato? Cancellare la memoria di Yasmin in Impostazioni Android > App lo rimuove, insieme a profili e impostazioni di Yasmin.
 Found	Trovato
 Free	Gratis
 Free from 	Gratis dal 
@@ -406,7 +406,7 @@ Interface size	Dimensione interfaccia
 Interface sounds	Suoni dell'interfaccia
 Internal storage	Memoria interna
 Israeli new shekel	Nuovo siclo israeliano
-It isn't signed like this Lumen, so Android kept the one you have.	Non è firmato come questo Lumen, quindi Android ha mantenuto quello che hai.
+It isn't signed like this Yasmin, so Android kept the one you have.	Non è firmato come questo Yasmin, quindi Android ha mantenuto quello che hai.
 It may still be open in the same emulator. Unsaved progress is lost.	Potrebbe essere ancora aperto nello stesso emulatore. I progressi non salvati andranno persi.
 It stays installed, and Hidden games in Settings brings it back.	Resta installato e Giochi nascosti nelle Impostazioni lo riporta indietro.
 Its performance mode, fan and refresh rate. Yours come back when it closes.	La sua modalità prestazioni, ventola e frequenza di aggiornamento. Le tue tornano quando si chiude.
@@ -438,11 +438,11 @@ Least complete	Meno completati
 Leave empty for the original name	Lascia vuoto per il nome originale
 Leave off if Android already swaps them.	Lascia disattivato se Android li scambia già.
 Leaves out games already in your library.	Esclude i giochi già nella tua libreria.
-Let's get Lumen ready	Prepariamo Lumen
-Lets Lumen change the screen brightness.	Consente a Lumen di cambiare la luminosità dello schermo.
-Lets Lumen show and clear your notifications here.	Consente a Lumen di mostrare e cancellare qui le tue notifiche.
-Lets Lumen turn auto-rotate on and off.	Consente a Lumen di attivare e disattivare la rotazione automatica.
-Lets Lumen turn Do Not Disturb on and off.	Consente a Lumen di attivare e disattivare Non disturbare.
+Let's get Yasmin ready	Prepariamo Yasmin
+Lets Yasmin change the screen brightness.	Consente a Yasmin di cambiare la luminosità dello schermo.
+Lets Yasmin show and clear your notifications here.	Consente a Yasmin di mostrare e cancellare qui le tue notifiche.
+Lets Yasmin turn auto-rotate on and off.	Consente a Yasmin di attivare e disattivare la rotazione automatica.
+Lets Yasmin turn Do Not Disturb on and off.	Consente a Yasmin di attivare e disattivare Non disturbare.
 Library	Libreria
 Library didn't open	La libreria non si è aperta
 Library folder	Cartella libreria
@@ -467,30 +467,30 @@ Logos	Loghi
 Long	Lunga
 Looking for PCs…	Ricerca PC…
 Lowest price	Prezzo più basso
-Lumen can no longer read your ROMs folder. Choose it again in Settings > Game sources.	Lumen non può più leggere la cartella ROM. Sceglila di nuovo in Impostazioni > Fonti giochi.
-Lumen can't keep a Web API key here	Lumen non può conservare qui una chiave Web API
-Lumen can't save in your ROMs folder. Choose it again in Game sources.	Lumen non può salvare nella cartella ROM. Sceglila di nuovo in Fonti giochi.
-Lumen couldn't keep the key safely on this device.	Lumen non è riuscito a conservare la chiave in modo sicuro su questo dispositivo.
-Lumen couldn't read the saved key. Enter it again.	Lumen non è riuscito a leggere la chiave salvata. Inseriscila di nuovo.
-Lumen couldn't read the saved Steam sign-in. Sign in again.	Lumen non è riuscito a leggere l'accesso Steam salvato. Accedi di nuovo.
-Lumen finds the games you install in GameNative by itself.	Lumen trova da solo i giochi che installi in GameNative.
-Lumen finds your PC running Sunshine or Apollo and adds its games.	Lumen trova il tuo PC con Sunshine o Apollo e aggiunge i suoi giochi.
-Lumen is not the default home app; Moonlight shortcut discovery needs it	Lumen non è l'app Home predefinita; il rilevamento delle scorciatoie Moonlight ne ha bisogno
-Lumen is the default home app	Lumen è l'app Home predefinita
-Lumen isn't home	Lumen non è la Home
-Lumen keeps stopping	Lumen continua ad arrestarsi
-Lumen loading screen is off	La schermata di caricamento di Lumen è disattivata
-Lumen lost access to it. Remove it, then add it again.	Lumen ha perso l'accesso. Rimuovila, poi aggiungila di nuovo.
-Lumen lost access to the DroidDeck frontend files folder. Pick the folder again.	Lumen ha perso l'accesso alla cartella dei file frontend di DroidDeck. Sceglila di nuovo.
-Lumen lost access to the GameNative folder. Choose it again.	Lumen ha perso l'accesso alla cartella GameNative. Sceglila di nuovo.
-Lumen needs access to your photos and videos.	Lumen ha bisogno dell'accesso a foto e video.
-Lumen needs access to your photos and videos. Nothing leaves the device.	Lumen ha bisogno dell'accesso a foto e video. Niente lascia il dispositivo.
-Lumen picks from your 	Lumen sceglie tra i tuoi 
-Lumen problem report	Segnalazione problema Lumen
-Lumen reads only GameNative's notifications.	Lumen legge solo le notifiche di GameNative.
-Lumen's look recreates Selene, the Playnite theme by Matthew Silva (mattxslv), used under the MIT License. 	L'aspetto di Lumen ricrea Selene, il tema Playnite di Matthew Silva (mattxslv), usato con licenza MIT. 
-Lumen's own shortcuts aren't games	Le scorciatoie di Lumen non sono giochi
-Make Lumen your home app, then add the shortcut again in its app (Winlator, GameHub…).	Rendi Lumen la tua app Home, poi aggiungi di nuovo la scorciatoia nella sua app (Winlator, GameHub…).
+Yasmin can no longer read your ROMs folder. Choose it again in Settings > Game sources.	Yasmin non può più leggere la cartella ROM. Sceglila di nuovo in Impostazioni > Fonti giochi.
+Yasmin can't keep a Web API key here	Yasmin non può conservare qui una chiave Web API
+Yasmin can't save in your ROMs folder. Choose it again in Game sources.	Yasmin non può salvare nella cartella ROM. Sceglila di nuovo in Fonti giochi.
+Yasmin couldn't keep the key safely on this device.	Yasmin non è riuscito a conservare la chiave in modo sicuro su questo dispositivo.
+Yasmin couldn't read the saved key. Enter it again.	Yasmin non è riuscito a leggere la chiave salvata. Inseriscila di nuovo.
+Yasmin couldn't read the saved Steam sign-in. Sign in again.	Yasmin non è riuscito a leggere l'accesso Steam salvato. Accedi di nuovo.
+Yasmin finds the games you install in GameNative by itself.	Yasmin trova da solo i giochi che installi in GameNative.
+Yasmin finds your PC running Sunshine or Apollo and adds its games.	Yasmin trova il tuo PC con Sunshine o Apollo e aggiunge i suoi giochi.
+Yasmin is not the default home app; Moonlight shortcut discovery needs it	Yasmin non è l'app Home predefinita; il rilevamento delle scorciatoie Moonlight ne ha bisogno
+Yasmin is the default home app	Yasmin è l'app Home predefinita
+Yasmin isn't home	Yasmin non è la Home
+Yasmin keeps stopping	Yasmin continua ad arrestarsi
+Yasmin loading screen is off	La schermata di caricamento di Yasmin è disattivata
+Yasmin lost access to it. Remove it, then add it again.	Yasmin ha perso l'accesso. Rimuovila, poi aggiungila di nuovo.
+Yasmin lost access to the DroidDeck frontend files folder. Pick the folder again.	Yasmin ha perso l'accesso alla cartella dei file frontend di DroidDeck. Sceglila di nuovo.
+Yasmin lost access to the GameNative folder. Choose it again.	Yasmin ha perso l'accesso alla cartella GameNative. Sceglila di nuovo.
+Yasmin needs access to your photos and videos.	Yasmin ha bisogno dell'accesso a foto e video.
+Yasmin needs access to your photos and videos. Nothing leaves the device.	Yasmin ha bisogno dell'accesso a foto e video. Niente lascia il dispositivo.
+Yasmin picks from your 	Yasmin sceglie tra i tuoi 
+Yasmin problem report	Segnalazione problema Yasmin
+Yasmin reads only GameNative's notifications.	Yasmin legge solo le notifiche di GameNative.
+Yasmin's look recreates Selene, the Playnite theme by Matthew Silva (mattxslv), used under the MIT License. 	L'aspetto di Yasmin ricrea Selene, il tema Playnite di Matthew Silva (mattxslv), usato con licenza MIT. 
+Yasmin's own shortcuts aren't games	Le scorciatoie di Yasmin non sono giochi
+Make Yasmin your home app, then add the shortcut again in its app (Winlator, GameHub…).	Rendi Yasmin la tua app Home, poi aggiungi di nuovo la scorciatoia nella sua app (Winlator, GameHub…).
 Malaysian ringgit	Ringgit malese
 Manage feeds	Gestisci feed
 Matched by title. Unlocks count only with a version RetroAchievements supports.	Abbinato per titolo. Gli sblocchi contano solo con una versione supportata da RetroAchievements.
@@ -583,14 +583,14 @@ None	Nessuno
 None found yet	Ancora nessuno trovato
 None of your Steam games has achievements yet.	Nessuno dei tuoi giochi Steam ha ancora obiettivi.
 Norwegian krone	Corona norvegese
-Not a Lumen backup	Non è un backup di Lumen
+Not a Yasmin backup	Non è un backup di Yasmin
 Not allowed	Non consentito
 Not answering	Non risponde
 Not available	Non disponibile
 Not checked yet	Non ancora verificato
 Not connected	Non connesso
 Not exporting yet	Non ancora in esportazione
-Not granted; play time ends when you return to Lumen	Non concesso; il tempo di gioco finisce quando torni a Lumen
+Not granted; play time ends when you return to Yasmin	Non concesso; il tempo di gioco finisce quando torni a Yasmin
 Not installed	Non installato
 Not loaded	Non caricato
 Not now	Non ora
@@ -646,7 +646,7 @@ Open the ROM	Apri la ROM
 Open the Steam app on your phone	Apri l'app Steam sul telefono
 Opens on	Si apre su
 Optional	Facoltativo
-Optional. Lumen works without Shizuku.	Facoltativo. Lumen funziona senza Shizuku.
+Optional. Yasmin works without Shizuku.	Facoltativo. Yasmin funziona senza Shizuku.
 Order	Ordine
 Origin	Origine
 Other	Altro
@@ -674,7 +674,7 @@ Performance mode	Modalità prestazioni
 Performance tuner conflict	Conflitto tra ottimizzatori di prestazioni
 Peruvian sol	Sol peruviano
 Philippine peso	Peso filippino
-Photos and videos access is off. Turn it on in Lumen's app info under Permissions.	L'accesso a foto e video è disattivato. Attivalo nelle info app di Lumen, in Autorizzazioni.
+Photos and videos access is off. Turn it on in Yasmin's app info under Permissions.	L'accesso a foto e video è disattivato. Attivalo nelle info app di Yasmin, in Autorizzazioni.
 Pick up again	Riprendi
 Picture in use	Immagine in uso
 Pictures under cards	Immagini sotto le schede
@@ -711,7 +711,7 @@ Points	Punti
 Polish złoty	Złoty polacco
 Power saving	Risparmio energetico
 Press A again to restart	Premi di nuovo A per riavviare
-Press A again to restart Lumen	Premi di nuovo A per riavviare Lumen
+Press A again to restart Yasmin	Premi di nuovo A per riavviare Yasmin
 Press A again to shut down	Premi di nuovo A per spegnere
 Press Home twice to go home	Premi Home due volte per tornare alla home
 Press Y on a game and choose Add to collection.	Premi Y su un gioco e scegli Aggiungi a raccolta.
@@ -749,7 +749,7 @@ Recently Changed	Modificati di recente
 Recently played	Giocati di recente
 Recently unlocked	Sbloccati di recente
 Recommended	Consigliato
-Recommended. Lets Lumen pause games fully, notice when one closes and keep its loading screen on.	Consigliato. Consente a Lumen di mettere completamente in pausa i giochi, accorgersi quando uno si chiude e mantenere la sua schermata di caricamento.
+Recommended. Lets Yasmin pause games fully, notice when one closes and keep its loading screen on.	Consigliato. Consente a Yasmin di mettere completamente in pausa i giochi, accorgersi quando uno si chiude e mantenere la sua schermata di caricamento.
 Red	Rosso
 Reduce motion	Riduci movimento
 Refresh	Aggiorna
@@ -772,11 +772,11 @@ Report a problem	Segnala un problema
 Report copied	Segnalazione copiata
 Rescan	Nuova scansione
 Reset	Ripristina
-Reset Lumen settings	Ripristina impostazioni di Lumen
-Reset Lumen settings?	Ripristinare le impostazioni di Lumen?
+Reset Yasmin settings	Ripristina impostazioni di Yasmin
+Reset Yasmin settings?	Ripristinare le impostazioni di Yasmin?
 Reset order	Ripristina ordine
 Restart	Riavvia
-Restart Lumen	Riavvia Lumen
+Restart Yasmin	Riavvia Yasmin
 Restart?	Riavviare?
 Restore	Ripristina
 Restore settings	Ripristina impostazioni
@@ -786,7 +786,7 @@ Retake	Rifai
 RetroAchievements didn't accept that username and key.	RetroAchievements non ha accettato quel nome utente e chiave.
 RetroAchievements has no achievements for this game.	RetroAchievements non ha obiettivi per questo gioco.
 RetroAchievements is busy. Try again in a minute.	RetroAchievements è occupato. Riprova tra un minuto.
-RetroAchievements sent something Lumen can't read.	RetroAchievements ha inviato qualcosa che Lumen non sa leggere.
+RetroAchievements sent something Yasmin can't read.	RetroAchievements ha inviato qualcosa che Yasmin non sa leggere.
 Return to Android	Torna ad Android
 RomM isn't available.	RomM non è disponibile.
 RomM server	Server RomM
@@ -914,7 +914,7 @@ Steam games	Giochi Steam
 Steam games (Steam must be open on the PC), its Playnite games and games in its folders.	Giochi Steam (Steam deve essere aperto sul PC), i suoi giochi Playnite e i giochi nelle sue cartelle.
 Steam games you haven't installed leave the library.	I giochi Steam non installati lasciano la libreria.
 Steam Guard > Scan a QR code	Steam Guard > Scansiona un codice QR
-Steam is limiting sign-in renewals. Lumen tries again later.	Steam sta limitando i rinnovi di accesso. Lumen riproverà più tardi.
+Steam is limiting sign-in renewals. Yasmin tries again later.	Steam sta limitando i rinnovi di accesso. Yasmin riproverà più tardi.
 Steam library	Libreria Steam
 Steam refused the sign-in	Steam ha rifiutato l'accesso
 Steam sign-in QR code	Codice QR di accesso a Steam
@@ -965,7 +965,7 @@ Tap the shield (Steam Guard)	Tocca lo scudo (Steam Guard)
 Teal	Verde acqua
 Text size	Dimensione testo
 Thai baht	Baht thailandese
-That download isn't Lumen, so Android kept the one you have.	Quel download non è Lumen, quindi Android ha mantenuto quello che hai.
+That download isn't Yasmin, so Android kept the one you have.	Quel download non è Yasmin, quindi Android ha mantenuto quello che hai.
 The app and its data are deleted.	L'app e i suoi dati vengono eliminati.
 The background art shifts a little as you tilt the device.	La grafica di sfondo si sposta un po' quando inclini il dispositivo.
 The capability probe returned nothing.	La verifica delle funzionalità non ha restituito nulla.
@@ -1060,7 +1060,7 @@ Up to date	Aggiornato
 Update available	Aggiornamento disponibile
 Update check	Controllo aggiornamenti
 Update games automatically	Aggiorna i giochi automaticamente
-Update Lumen	Aggiorna Lumen
+Update Yasmin	Aggiorna Yasmin
 Update notifications	Notifiche di aggiornamento
 Update now	Aggiorna ora
 US dollar	Dollaro USA
@@ -1068,7 +1068,7 @@ US dollar, Middle East prices	Dollaro USA, prezzi Medio Oriente
 Usage access	Accesso ai dati di utilizzo
 Use automatic art	Usa grafica automatica
 Use it	Usalo
-Use Lumen as home	Usa Lumen come Home
+Use Yasmin as home	Usa Yasmin come Home
 Use ROMs folder	Usa cartella ROM
 Use this currency	Usa questa valuta
 Use this folder	Usa questa cartella
@@ -1098,7 +1098,7 @@ White	Bianco
 Who's playing?	Chi gioca?
 Wi-Fi · Connected	Wi-Fi · Connesso
 With the name	Con il nome
-With Vibepollo on the PC, Lumen also links its Playnite library and finds games in its folders, 	Con Vibepollo sul PC, Lumen collega anche la sua libreria Playnite e trova i giochi nelle sue cartelle, 
+With Vibepollo on the PC, Yasmin also links its Playnite library and finds games in its folders, 	Con Vibepollo sul PC, Yasmin collega anche la sua libreria Playnite e trova i giochi nelle sue cartelle, 
 Wrong folder	Cartella sbagliata
 Wrong PIN	PIN errato
 Yes	Sì
@@ -1149,7 +1149,7 @@ ${free.size} free games this week	{0} giochi gratis questa settimana
 ${game.title} cannot be launched	{0} non può essere avviato
 ${game.title} has no launcher activity	{0} non ha un'attività di avvio
 ${game.title} has no valid GameNative app id	{0} non ha un ID app GameNative valido
-${game.title} is for a system Lumen doesn't know	{0} è per un sistema che Lumen non conosce
+${game.title} is for a system Yasmin doesn't know	{0} è per un sistema che Yasmin non conosce
 ${game.title}'s shortcut is gone. Add it again from its app.	La scorciatoia di {0} non c'è più. Aggiungila di nuovo dalla sua app.
 ${host.name} is offline	{0} è offline
 ${it.unlocked} of ${it.total} trophies	{0} di {1} trofei
@@ -1184,7 +1184,7 @@ Added to ${made.name}	Aggiunto a {0}
 Adding ${steam.done + 1} of ${steam.total}…	Aggiunta {0} di {1}…
 Adding games from ${host.name}	Aggiunta giochi da {0}
 Adding installed games to ${host.name}	Aggiunta giochi installati da {0}
-Android blocked Lumen from opening ${game.title}	Android ha impedito a Lumen di aprire {0}
+Android blocked Yasmin from opening ${game.title}	Android ha impedito a Yasmin di aprire {0}
 Automatic · ${gamesLabel(state.games)}	Automatico · {0}
 Bluetooth · $it	Bluetooth · {0}
 Buy on ${item.storeName}	Acquista su {0}
@@ -1219,9 +1219,9 @@ Icon for ${platform.name}	Icona per {0}
 In DroidDeck's Games page, press the sync icon at the top right, then Sync all game files to folder, and pick ${treeFolderLabel(folder)}.	Nella pagina Games di DroidDeck, premi l'icona di sincronizzazione in alto a destra, poi Sync all game files to folder e scegli {0}.
 In GameNative, open Settings > Interface > Frontend Sync and choose ${treeFolderLabel(folder)}.	In GameNative, apri Settings > Interface > Frontend Sync e scegli {0}.
 Last played $it	Ultima partita {0}
-Lumen can add the Steam games installed on ${host.name}.	Lumen può aggiungere i giochi Steam installati su {0}.
-Lumen copies the title so you can paste it into $app's search.	Lumen copia il titolo così puoi incollarlo nella ricerca di {0}.
-Lumen doesn't play $systemId games.	Lumen non riproduce giochi {0}.
+Yasmin can add the Steam games installed on ${host.name}.	Yasmin può aggiungere i giochi Steam installati su {0}.
+Yasmin copies the title so you can paste it into $app's search.	Yasmin copia il titolo così puoi incollarlo nella ricerca di {0}.
+Yasmin doesn't play $systemId games.	Yasmin non riproduce giochi {0}.
 More from ${item.storeName}	Altro da {0}
 Most played: ${it.title} (${playHours(it.entry.totalPlayMillis)})	Più giocato: {0} ({1})
 New from ${fromGame.game}	Novità da {0}
@@ -1263,7 +1263,7 @@ Search: $query	Cerca: {0}
 See it on ${item.storeName}	Vedi su {0}
 Sign in to an account only $name uses. The other profiles keep this one.	Accedi a un account usato solo da {0}. Gli altri profili mantengono questo.
 Sign in to Steam again by $text to keep achievements up to date.	Accedi di nuovo a Steam entro il {0} per tenere aggiornati gli obiettivi.
-Sign in to Steam and Lumen adds the games installed on ${host.name}.	Accedi a Steam e Lumen aggiunge i giochi installati su {0}.
+Sign in to Steam and Yasmin adds the games installed on ${host.name}.	Accedi a Steam e Yasmin aggiunge i giochi installati su {0}.
 Signed in as ${signedIn.displayName}. Finding your games…	Accesso come {0}. Ricerca dei tuoi giochi…
 Sort by: ${sort.label}	Ordina per: {0}
 Steam account for $name	Account Steam per {0}
@@ -1284,7 +1284,7 @@ You have ${controller.deps.versionName}.	Hai {0}.
 Your own pictures come from ${treeFolderLabel(ownFolder)}.	Le tue immagini vengono da {0}.
 Your unlocks couldn't be read: $error	Impossibile leggere i tuoi sblocchi: {0}
 Language	Lingua
-Change it in Android settings > Apps > Lumen.	Cambiala in Impostazioni Android > App > Lumen.
+Change it in Android settings > Apps > Yasmin.	Cambiala in Impostazioni Android > App > Yasmin.
 Thermal management tool	Strumento di gestione termica
 Where Game options sets a game's CPU and GPU profile.	Dove Opzioni gioco imposta il profilo CPU e GPU di un gioco.
 ${tool.label} (not installed)	{0} (non installato)
@@ -1295,12 +1295,12 @@ ClusterTune's own	Quello di ClusterTune
 ${game.title}: ClusterTune's own	{0}: quello di ClusterTune
 Couldn't reach ClusterTune.	Impossibile raggiungere ClusterTune.
 Couldn't set the profile.	Impossibile impostare il profilo.
-Allow Lumen in ClusterTune's notification, then try again.	Consenti Lumen nella notifica di ClusterTune, poi riprova.
-Allow Lumen in ClusterTune > Settings > App access.	Consenti Lumen in ClusterTune > Settings > App access.
+Allow Yasmin in ClusterTune's notification, then try again.	Consenti Yasmin nella notifica di ClusterTune, poi riprova.
+Allow Yasmin in ClusterTune > Settings > App access.	Consenti Yasmin in ClusterTune > Settings > App access.
 Open ClusterTune and finish its setup.	Apri ClusterTune e completa la sua configurazione.
 That profile is gone from ClusterTune.	Quel profilo non c'è più in ClusterTune.
-Lumen's profile	Profilo di Lumen
-ClusterTune profile while Lumen is on screen.	Profilo ClusterTune mentre Lumen è sullo schermo.
+Yasmin's profile	Profilo di Yasmin
+ClusterTune profile while Yasmin is on screen.	Profilo ClusterTune mentre Yasmin è sullo schermo.
 Approved for kids	Approvato per bambini
 Kids' profiles show only these games.	I profili bambini mostrano solo questi giochi.
 Profile settings	Impostazioni profilo

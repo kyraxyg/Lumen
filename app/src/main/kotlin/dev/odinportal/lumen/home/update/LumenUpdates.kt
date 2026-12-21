@@ -57,9 +57,9 @@ data class UpdateNotice(val title: String, val body: String, val error: Boolean)
 /** The notice for [status], or null when there is an update (the Update screen opens instead). */
 fun updateNotice(status: UpdateStatus, currentVersion: String): UpdateNotice? = when (status) {
     is UpdateStatus.Available -> null
-    UpdateStatus.UpToDate -> UpdateNotice("Lumen $currentVersion", "Up to date", error = false)
-    UpdateStatus.NothingPublished -> UpdateNotice("Lumen $currentVersion", "No updates yet", error = false)
-    UpdateStatus.SourceUnavailable -> UpdateNotice("Lumen $currentVersion", "No updates available", error = false)
+    UpdateStatus.UpToDate -> UpdateNotice("Yasmin $currentVersion", "Up to date", error = false)
+    UpdateStatus.NothingPublished -> UpdateNotice("Yasmin $currentVersion", "No updates yet", error = false)
+    UpdateStatus.SourceUnavailable -> UpdateNotice("Yasmin $currentVersion", "No updates available", error = false)
     UpdateStatus.Offline -> UpdateNotice("Update check", "No internet connection", error = true)
     UpdateStatus.RateLimited -> UpdateNotice("Update check", "Try again in an hour", error = true)
     is UpdateStatus.Failed -> UpdateNotice("Update check", "Couldn't check", error = true)

@@ -272,7 +272,7 @@ object Emulation {
         val builds = setOf(EDEN_NIGHTLY, EDEN_LEGACY, EDEN_LEGACY_NIGHTLY, LEMON_NIGHTLY)
         val names = emulatorsOf(system).filter { it.opens(fileName) && it.packageName !in builds }.map { emulatorName(it.packageName) }.distinct()
         val type = fileName?.substringAfterLast('.', "")?.lowercase()?.takeIf { it.isNotEmpty() }
-        if (names.isEmpty()) return "No emulator Lumen knows opens ${type?.let { ".$it" } ?: "this"} files. Add one in Custom emulators."
+        if (names.isEmpty()) return "No emulator Yasmin knows opens ${type?.let { ".$it" } ?: "this"} files. Add one in Custom emulators."
         val apps = if (names.size == 1) names[0] else names.dropLast(1).joinToString(", ") + " or " + names.last()
         return "No emulator for ${system.name} is installed. Install $apps."
     }
@@ -478,7 +478,7 @@ class EmulationSource(
         val trees = treeUrisProvider().map { SafTree(context, Uri.parse(it)) }
         if (trees.isEmpty()) return serverGames(emptyMap())
         trees.firstOrNull { !it.hasReadGrant() }?.let { lost ->
-            error("Lumen lost access to the folder ${Emulation.fileNameOf(lost.rootId) ?: "for ROMs"}. Choose it again in Game sources.")
+            error("Yasmin lost access to the folder ${Emulation.fileNameOf(lost.rootId) ?: "for ROMs"}. Choose it again in Game sources.")
         }
         val pm = context.packageManager
         val installed = mutableMapOf<String, Boolean>()

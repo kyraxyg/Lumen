@@ -138,9 +138,9 @@ class NoticeQueueTest {
         val (_, controller) = shell()
         controller.showNotice("Checking for updates…", "", NoticeKind.INFO, key = "check")
         val first = controller.notice!!
-        controller.showNotice("Lumen 1.1.0", "Up to date", NoticeKind.DONE, key = "check")
+        controller.showNotice("Yasmin 1.1.0", "Up to date", NoticeKind.DONE, key = "check")
 
-        assertEquals("Lumen 1.1.0", controller.notice?.title)
+        assertEquals("Yasmin 1.1.0", controller.notice?.title)
         assertEquals("the same card, no slide out and in", first.id, controller.notice?.id)
         assertTrue(controller.queuedNotices.isEmpty())
     }

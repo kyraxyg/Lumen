@@ -107,7 +107,7 @@ class LibraryFoldersTest {
         )
         val upper = LibraryFolders.adopt(listOf(grant("primary:Documents/LUMEN/DroidDeck/")), library = true, needs = all)
         assertEquals("tree:primary:Documents/LUMEN/DroidDeck/", upper.droidDeck)
-        assertNull("a folder named like a source outside Lumen isn't taken", LibraryFolders.adopt(listOf(grant("primary:gamenative")), library = true, needs = all).gameNative)
+        assertNull("a folder named like a source outside Yasmin isn't taken", LibraryFolders.adopt(listOf(grant("primary:gamenative")), library = true, needs = all).gameNative)
     }
 
     @Test

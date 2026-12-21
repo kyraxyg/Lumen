@@ -316,7 +316,7 @@ class StickLightFadeTest {
         fade.recover(screenOn = true)
         scope.advanceUntilIdle()
         assertTrue("waits for root", parked.value && root.calls.isEmpty())
-        assertTrue("and starts it: Lumen's screen may never draw", root.started)
+        assertTrue("and starts it: Yasmin's screen may never draw", root.started)
         root.state.value = PrivilegedState.Connected(ServiceInfo(0, 1, "pserver", 1))
         scope.advanceUntilIdle()
         assertFalse(parked.value)

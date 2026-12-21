@@ -243,7 +243,7 @@ open class ScreenshotTest {
             LumenIcon.ERROR,
             "Remove The Legend of Heroes: Trails through Daybreak II Deluxe Edition and every one of its downloadable extras?",
             "Its playtime, favourites and screenshots stay in Activity and Captures, and a library update may bring the game back " +
-                "later. Lumen does not touch the game's own files or saves, so nothing in the game itself is lost when it goes, " +
+                "later. Yasmin does not touch the game's own files or saves, so nothing in the game itself is lost when it goes, " +
                 "and you can add it again whenever you like from the source it came from.",
             "Remove everything from this device",
             "Keep it",
@@ -256,7 +256,7 @@ open class ScreenshotTest {
     @Test
     fun dialogResetSettings() = shoot("dialog-reset") {
         navigate(Destination.Settings)
-        question(LumenIcon.RESTART, "Reset Lumen settings?", "Profiles, sign-ins, theme and library stay.", "Reset", "Keep them")
+        question(LumenIcon.RESTART, "Reset Yasmin settings?", "Profiles, sign-ins, theme and library stay.", "Reset", "Keep them")
     }
 
     @Test
@@ -328,7 +328,7 @@ open class ScreenshotTest {
     fun noticeInfoLong() = shoot("notice-info-long") {
         showNotice(
             "The Legend of Heroes: Trails through Daybreak II is downloading",
-            "GameNative is still fetching it, so Lumen shows it in the library as soon as the download finishes.",
+            "GameNative is still fetching it, so Yasmin shows it in the library as soon as the download finishes.",
             dev.odinportal.lumen.home.shell.NoticeKind.INFO,
         )
     }
@@ -676,7 +676,7 @@ open class ScreenshotTest {
             finishedAtMillis = System.currentTimeMillis(),
             results = listOf(
                 SourceRefreshResult(GameSource.ANDROID_NATIVE, 9, null),
-                SourceRefreshResult(GameSource.GAMENATIVE, 0, "Lumen lost access to the GameNative folder. Choose it again in Settings."),
+                SourceRefreshResult(GameSource.GAMENATIVE, 0, "Yasmin lost access to the GameNative folder. Choose it again in Settings."),
                 SourceRefreshResult(GameSource.MOONLIGHT, 1, null),
             ),
         )
@@ -956,9 +956,9 @@ open class ScreenshotTest {
         override suspend fun probe() = CapabilityReport(
             deviceLabel = "AYN Odin 3 Portal",
             items = listOf(
-                CapabilityItem("launch", "Launch games", CapabilityStatus.AVAILABLE, "Lumen can start installed apps and games."),
-                CapabilityItem("usage", "Usage access", CapabilityStatus.UNAVAILABLE, "Not granted. Playtime counts only games started from Lumen."),
-                CapabilityItem("home", "Default home", CapabilityStatus.DEGRADED, "Lumen is installed as a home app but not the default."),
+                CapabilityItem("launch", "Launch games", CapabilityStatus.AVAILABLE, "Yasmin can start installed apps and games."),
+                CapabilityItem("usage", "Usage access", CapabilityStatus.UNAVAILABLE, "Not granted. Playtime counts only games started from Yasmin."),
+                CapabilityItem("home", "Default home", CapabilityStatus.DEGRADED, "Yasmin is installed as a home app but not the default."),
             ),
         )
     }
@@ -969,7 +969,7 @@ open class ScreenshotTest {
         private const val BALL_X_PIT = "gamenative:STEAM:2062430"
         private const val REMOVE_GAME_BODY = "The game stays installed."
         private const val UNINSTALL_BODY = "The app and its data are deleted."
-        private const val SERVICE_LOST_TITLE = "Lumen loading screen is off"
+        private const val SERVICE_LOST_TITLE = "Yasmin loading screen is off"
         private const val SERVICE_LOST_BODY = "Double Home needs it too."
         private const val SETTLE_ROUNDS = 25
         private const val SETTLE_SLEEP_MILLIS = 40L

@@ -9,7 +9,7 @@ import java.util.UUID
 
 /** Moonlight's pinned shortcuts are readable only while Lumen is the default HOME (shortcut host). */
 class MoonlightNotShortcutHostException :
-    IllegalStateException("Lumen is not the default home app, so Moonlight's pinned shortcuts cannot be read")
+    IllegalStateException("Yasmin is not the default home app, so Moonlight's pinned shortcuts cannot be read")
 
 /**
  * Moonlight has no query API: its PosterContentProvider serves box art only. Games are discovered from

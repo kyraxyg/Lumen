@@ -42,7 +42,7 @@ class ClipPlayerLifecycleTest {
 
         compose.runOnUiThread { owner.registry.currentState = Lifecycle.State.CREATED }
         compose.waitForIdle()
-        assertEquals("paused once Lumen is stopped", false, player.playWhenReady)
+        assertEquals("paused once Yasmin is stopped", false, player.playWhenReady)
         assertEquals("the viewer shows it paused on the way back", true, viewer.paused)
     }
 }

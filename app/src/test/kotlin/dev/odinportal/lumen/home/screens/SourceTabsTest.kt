@@ -194,7 +194,7 @@ class SourceTabsTest {
         press(KeyEvent.KEYCODE_BUTTON_A)
         compose.waitForIdle()
         assertEquals(1, shell.folderPicker.opened)
-        assertEquals("the picker opens on the folder Lumen made ready", listOf(shell.library.suggestedLibrary), shell.folderPicker.initialUris)
+        assertEquals("the picker opens on the folder Yasmin made ready", listOf(shell.library.suggestedLibrary), shell.folderPicker.initialUris)
         assertEquals("content://tree/lumen", shell.library.library.value)
         assertEquals("content://tree/lumen/document/droiddeck", shell.library.droidDeck.value)
     }

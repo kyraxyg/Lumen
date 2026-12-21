@@ -355,10 +355,10 @@ class GameSourcesScreenTest {
         press(KeyEvent.KEYCODE_DPAD_DOWN)
         press(KeyEvent.KEYCODE_DPAD_DOWN)
         card(GameSourcesKeys.SHORTCUTS).assertIsSelected()
-        shown("LUMEN ISN'T HOME")
+        shown("YASMIN ISN'T HOME")
         compose.onNodeWithText(SHORTCUTS_NEED_HOME).assertExists()
         press(KeyEvent.KEYCODE_BUTTON_A)
-        assertTrue("A lists Lumen among the home apps", alias.isEnabled())
+        assertTrue("A lists Yasmin among the home apps", alias.isEnabled())
 
         // back from Android's home settings with Lumen as home: shortcuts arrive, and they count
         compose.runOnUiThread {

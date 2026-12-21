@@ -4,21 +4,14 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Selene's mark (viewBox 14 24 72 72) turned upside down into the 66dp safe zone. -->
+    <!-- Yasmin's mark (the five-petal jasmine, 72 units, see YASMIN_MARK in StoreMarks.kt) in the 66dp safe zone. -->
     <group
-        android:scaleX="0.8333333"
-        android:scaleY="-0.8333333"
-        android:translateX="12.333333"
-        android:translateY="104">
+        android:scaleX="0.8"
+        android:scaleY="0.8"
+        android:translateX="25.2"
+        android:translateY="26.8">
         <path
             android:fillColor="#FFFFFFFF"
-            android:pathData="M23.109,44.577 A31,31 0 1,0 76.891,44.577 A27,27 0 1,1 23.109,44.577 Z" />
-        <path
-            android:pathData="M41,42 A9,9 0 1,0 59,42 A9,9 0 1,0 41,42 Z"
-            android:strokeColor="#FFFFFFFF"
-            android:strokeWidth="3.2" />
-        <path
-            android:fillColor="#FFFFFFFF"
-            android:pathData="M46.8,42 A3.2,3.2 0 1,0 53.2,42 A3.2,3.2 0 1,0 46.8,42 Z" />
+            android:pathData="M36,36 C47.62,27.5 50.73,7.1 40.96,2 Q37.24,2.34 36,4.38 Q34.76,2.34 31.04,2 C21.27,7.1 24.38,27.5 36,36Z M36,36 C47.68,44.43 68.04,41.07 69.87,30.21 Q68.4,26.78 66.07,26.23 Q67.63,24.42 66.8,20.78 C58.94,13.07 40.49,22.32 36,36Z M36,36 C31.59,49.71 41.07,68.04 51.97,66.42 Q54.78,63.96 54.59,61.58 Q56.79,62.5 60,60.59 C64.9,50.73 50.4,36.04 36,36Z M36,36 C21.6,36.04 7.1,50.73 12,60.59 Q15.21,62.5 17.41,61.58 Q17.22,63.96 20.03,66.42 C30.93,68.04 40.41,49.71 36,36Z M36,36 C31.51,22.32 13.06,13.07 5.2,20.78 Q4.37,24.42 5.93,26.23 Q3.6,26.78 2.13,30.21 C3.96,41.07 24.32,44.43 36,36Z" />
     </group>
 </vector>

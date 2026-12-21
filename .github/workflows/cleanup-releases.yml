@@ -1,0 +1,35 @@
+name: Clean up old releases
+
+# One-off, by hand only (Actions > Clean up old releases > Run workflow): deletes every GitHub release and tag from the
+# Lumen, Odin edition days (anything but v1.0.0 and later Yasmin versions), so Yasmin's release list starts at 1.0.0.
+# Type DELETE in the box to run it.
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type DELETE to remove every release and tag older than Yasmin 1.0.0'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    name: Clean up
+    runs-on: ubuntu-latest
+    if: github.event.inputs.confirm == 'DELETE'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Delete old releases and tags
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          old() { [[ "$1" == v2.* || "$1" == v0.* || "$1" == *+odin.* ]]; }
+          gh release list --limit 200 --json tagName --jq '.[].tagName' | while read -r tag; do
+            if old "$tag"; then echo "release $tag"; gh release delete "$tag" --yes --cleanup-tag; fi
+          done
+          git tag -l | while read -r tag; do
+            if old "$tag"; then echo "tag $tag"; git push origin ":refs/tags/$tag"; fi
+          done

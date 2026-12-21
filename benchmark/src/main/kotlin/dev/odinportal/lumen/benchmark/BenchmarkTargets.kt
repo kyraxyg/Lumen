@@ -24,7 +24,7 @@ internal object BenchmarkTargets {
 internal fun MacrobenchmarkScope.reachSpotlight() {
     repeat(3) {
         when {
-            device.hasObject(By.text("Let's get Lumen ready")) -> device.pressBack()
+            device.hasObject(By.text("Let's get Yasmin ready")) -> device.pressBack()
             device.hasObject(By.text("Not now")) -> device.findObject(By.text("Not now"))?.click()
             else -> return
         }

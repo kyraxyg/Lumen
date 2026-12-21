@@ -216,7 +216,7 @@ class DialogDesignTest {
     fun aLongLineIsCappedAtFourLines() {
         ask(
             body = "Its playtime, favourites and screenshots stay in Activity and Captures, and a library update may bring the game " +
-                "back later. Lumen does not touch the game's own files or saves, so nothing in the game itself is lost when it " +
+                "back later. Yasmin does not touch the game's own files or saves, so nothing in the game itself is lost when it " +
                 "goes, and you can add it again whenever you like from the source it came from.",
         )
         val body = layout(DIALOG_BODY_TAG)
@@ -247,7 +247,7 @@ class DialogDesignTest {
     fun aNoticeHasNoAppLabel() {
         compose.runOnUiThread { controller.showNotice("BALL x PIT", "Couldn't start") }
         compose.waitForIdle()
-        compose.onNodeWithText("Lumen").assertDoesNotExist()
+        compose.onNodeWithText("Yasmin").assertDoesNotExist()
         compose.onNodeWithText("Couldn't start").assertExists()
     }
 
@@ -257,7 +257,7 @@ class DialogDesignTest {
         compose.runOnUiThread {
             controller.showNotice(
                 "A game with a long name",
-                "Your settings are saved and Lumen uses them from the next time it opens.",
+                "Your settings are saved and Yasmin uses them from the next time it opens.",
                 NoticeKind.DONE,
             )
         }

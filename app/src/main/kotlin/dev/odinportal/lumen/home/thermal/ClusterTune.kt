@@ -155,8 +155,8 @@ internal object ClusterTuneJson {
 
     /** What to tell the player when a call failed; null when there is nothing to add to "Couldn't …". */
     fun advice(code: String): String? = when (code) {
-        "access_pending" -> "Allow Lumen in ClusterTune's notification, then try again."
-        "access_denied" -> "Allow Lumen in ClusterTune > Settings > App access."
+        "access_pending" -> "Allow Yasmin in ClusterTune's notification, then try again."
+        "access_denied" -> "Allow Yasmin in ClusterTune > Settings > App access."
         "unavailable" -> "Open ClusterTune and finish its setup."
         "profile_not_found" -> "That profile is gone from ClusterTune."
         else -> null
