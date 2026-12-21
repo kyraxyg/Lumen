@@ -646,7 +646,7 @@ fun SettingsScreen(controller: ShellController, entry: BackStackEntry) {
         SettingsItem.Choice(
             key = "refresh_rate",
             label = "Refresh rate",
-            about = "Dynamic drops to 60 Hz while Lumen is still; games aren't affected.",
+            about = "Dynamic drops to 60 Hz while Yasmin is still; games aren't affected.",
             options = RefreshPolicy.entries.map { it.label() },
             selected = refreshPolicy.ordinal,
             onSelect = { i -> deps.preferences.setRefreshPolicy(RefreshPolicy.entries[i]) },
@@ -782,7 +782,7 @@ fun SettingsScreen(controller: ShellController, entry: BackStackEntry) {
         ).toTypedArray(),
         SettingsItem.Toggle(
             key = "use_as_home",
-            label = "Use Lumen as home",
+            label = "Use Yasmin as home",
             about = "Off: Home opens the system launcher.",
             checked = homeAliasEnabled,
             onToggle = { on ->
@@ -796,7 +796,7 @@ fun SettingsScreen(controller: ShellController, entry: BackStackEntry) {
             SettingsItem.Toggle(
                 key = SettingsKeys.WHO_AT_START,
                 label = "Who's playing?",
-                about = "Each time Lumen starts. Off: the last player signs in.",
+                about = "Each time Yasmin starts. Off: the last player signs in.",
                 checked = controller.profiles.book.askAtStart,
                 onToggle = { on -> controller.profiles.setAskAtStart(on) },
             )
@@ -1016,7 +1016,7 @@ fun SettingsScreen(controller: ShellController, entry: BackStackEntry) {
         SettingsItem.Action(
             key = "gamenative_downloads",
             label = "GameNative download alerts",
-            about = "Lumen reads only GameNative's notifications.",
+            about = "Yasmin reads only GameNative's notifications.",
             onActivate = { controller.openSystemScreen(deps.gameDownloads::openAccessSettings) },
             trailingText = if (downloadAlertsOn) "On" else "Off",
             trailingColor = if (downloadAlertsOn) Lumen.colors.ink85 else Lumen.colors.ink60,
@@ -1158,7 +1158,7 @@ fun SettingsScreen(controller: ShellController, entry: BackStackEntry) {
         } else if (clusterTune == null || clusterTune.loading || clusterTune.error != null) {
             SettingsItem.Action(
                 key = SettingsKeys.LUMEN_PROFILE,
-                label = "Lumen's profile",
+                label = "Yasmin's profile",
                 about = clusterTune?.error,
                 onActivate = { controller.loadClusterTune() },
                 trailingText = if (clusterTune?.error != null) "Try again" else "…",
@@ -1169,8 +1169,8 @@ fun SettingsScreen(controller: ShellController, entry: BackStackEntry) {
             val current = clusterTune.lumen?.takeIf { it.isProfile }?.profile
             SettingsItem.Choice(
                 key = SettingsKeys.LUMEN_PROFILE,
-                label = "Lumen's profile",
-                about = "ClusterTune profile while Lumen is on screen.",
+                label = "Yasmin's profile",
+                about = "ClusterTune profile while Yasmin is on screen.",
                 options = listOf(CLUSTERTUNE_OWN) + profiles.map { it.name },
                 selected = current?.let { c -> profiles.indexOfFirst { it.id == c.id } + 1 }?.coerceAtLeast(0) ?: 0,
                 onSelect = { i -> controller.setLumenClusterTuneProfile(profiles.getOrNull(i - 1)) },
@@ -1187,7 +1187,7 @@ fun SettingsScreen(controller: ShellController, entry: BackStackEntry) {
         SettingsItem.Action(
             key = "usage_access",
             label = "Usage access",
-            about = "Counts playtime for games started outside Lumen.",
+            about = "Counts playtime for games started outside Yasmin.",
             onActivate = { controller.openSystemScreen(deps.systemActions::openUsageAccessSettings) },
         ),
         SettingsItem.Action(
@@ -1219,7 +1219,7 @@ fun SettingsScreen(controller: ShellController, entry: BackStackEntry) {
         ),
         SettingsItem.Action(
             key = SettingsKeys.RESET,
-            label = "Reset Lumen settings",
+            label = "Reset Yasmin settings",
             onActivate = { askResetSettings(controller) },
             chevron = false,
         ),
@@ -1678,7 +1678,7 @@ private fun askResetSettings(controller: ShellController) {
     controller.openDialog(
         ShellDialog(
             icon = LumenIcon.RESTART,
-            title = "Reset Lumen settings?",
+            title = "Reset Yasmin settings?",
             body = "Profiles, sign-ins, theme and library stay.",
             yesLabel = "Reset",
             noLabel = "Keep them",

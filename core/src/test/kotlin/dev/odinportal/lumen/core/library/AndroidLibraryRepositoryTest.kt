@@ -200,12 +200,12 @@ class AndroidLibraryRepositoryTest {
         repo.refresh()
         repo.games.awaitSize(2)
 
-        gameNative.failure = IllegalStateException("Lumen lost access to the GameNative Frontend Sync folder.")
+        gameNative.failure = IllegalStateException("Yasmin lost access to the GameNative Frontend Sync folder.")
         repo.refresh()
 
         val report = repo.lastRefresh.value!!
         assertEquals(listOf(GameSource.GAMENATIVE), report.failures.map { it.source })
-        assertEquals("Lumen lost access to the GameNative Frontend Sync folder.", report.failures.single().error)
+        assertEquals("Yasmin lost access to the GameNative Frontend Sync folder.", report.failures.single().error)
         assertEquals(2, repo.games.value.size)
     }
 

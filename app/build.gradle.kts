@@ -24,8 +24,8 @@ android {
         applicationId = "dev.odinportal.lumen.home"
         minSdk = 33
         targetSdk = 35
-        versionCode = 9
-        versionName = "2.1.1+odin.4"
+        versionCode = 10
+        versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // the deployed artwork server (server/art-proxy), e.g. -Plumen.artServerUrl=https://lumen-art.<account>.workers.dev;
         // empty = off until the user sets one in Settings

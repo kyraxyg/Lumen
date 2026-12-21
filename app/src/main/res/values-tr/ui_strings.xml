@@ -33,7 +33,7 @@
     <string name="ui_activity" formatted="false">Etkinlik</string>
     <string name="ui_add_another_folder" formatted="false">Başka klasör ekle</string>
     <string name="ui_add_emulator" formatted="false">Emülatör ekle</string>
-    <string name="ui_add_games_and_lumen_picks_one_for_you" formatted="false">Oyun ekle, Lumen senin için birini seçsin.</string>
+    <string name="ui_add_games_and_yasmin_picks_one_for_you" formatted="false">Oyun ekle, Yasmin senin için birini seçsin.</string>
     <string name="ui_add_iidb_key" formatted="false">iiDB anahtarı ekle</string>
     <string name="ui_add_installed_games" formatted="false">Yüklü oyunları ekle</string>
     <string name="ui_add_key" formatted="false">Anahtar ekle</string>
@@ -44,7 +44,7 @@
     <string name="ui_add_your_steam_games" formatted="false">Steam oyunlarını ekle</string>
     <string name="ui_added_automatically" formatted="false">Otomatik eklendi</string>
     <string name="ui_added_to_games" formatted="false">Oyunlara eklendi</string>
-    <string name="ui_added_to_lumen" formatted="false">Lumen\'e eklendi</string>
+    <string name="ui_added_to_yasmin" formatted="false">Yasmin\'e eklendi</string>
     <string name="ui_adding_games" formatted="false">Oyunlar ekleniyor…</string>
     <string name="ui_address" formatted="false">Adres</string>
     <string name="ui_address_such_as_192_168_1_20" formatted="false">Adres, örneğin 192.168.1.20</string>
@@ -56,8 +56,8 @@
     <string name="ui_all_set" formatted="false">Her şey hazır</string>
     <string name="ui_allow" formatted="false">İzin ver</string>
     <string name="ui_allow_folder_access_first" formatted="false">Önce klasör erişimine izin ver.</string>
-    <string name="ui_allow_lumen_in_shizuku_and_it_turns_on_b" formatted="false">Shizuku\'da Lumen\'e izin ver, kendiliğinden açılır. Çift Home için de gerekli.</string>
-    <string name="ui_allow_lumen_in_shizuku" formatted="false">Shizuku\'da Lumen\'e izin ver.</string>
+    <string name="ui_allow_yasmin_in_shizuku_and_it_turns_on_" formatted="false">Shizuku\'da Yasmin\'e izin ver, kendiliğinden açılır. Çift Home için de gerekli.</string>
+    <string name="ui_allow_yasmin_in_shizuku" formatted="false">Shizuku\'da Yasmin\'e izin ver.</string>
     <string name="ui_allowed" formatted="false">İzin verildi</string>
     <string name="ui_allowed_games" formatted="false">İzin verilen oyunlar</string>
     <string name="ui_also_b_to_cancel_a_launch_and_close_game" formatted="false">Ayrıca B ile başlatmayı iptal eder ve oyunu kapatır. Shizuku ile kendiliğinden açılır, yoksa Erişilebilirlik\'ten.</string>
@@ -68,9 +68,9 @@
     <string name="ui_always_on" formatted="false">Her zaman açık</string>
     <string name="ui_among_your_most_played" formatted="false">En çok oynadıkların arasında</string>
     <string name="ui_an_iidb_key_is_letters_and_digits_with_n" formatted="false">iiDB anahtarı boşluk içermeyen harf ve rakamlardan oluşur.</string>
-    <string name="ui_android_asks_you_to_confirm_lumen_starts" formatted="false">Android onay isteyecek. Yüklenince Lumen yeniden başlar.</string>
+    <string name="ui_android_asks_you_to_confirm_yasmin_start" formatted="false">Android onay isteyecek. Yüklenince Yasmin yeniden başlar.</string>
     <string name="ui_android_didn_t_install_it" formatted="false">Android yüklemedi.</string>
-    <string name="ui_android_didn_t_take_the_update_allow_lum" formatted="false">Android güncellemeyi almadı. Lumen\'in uygulama yüklemesine izin ver ve tekrar dene.</string>
+    <string name="ui_android_didn_t_take_the_update_allow_yas" formatted="false">Android güncellemeyi almadı. Yasmin\'in uygulama yüklemesine izin ver ve tekrar dene.</string>
     <string name="ui_android_refused_the_pin_request" formatted="false">Android sabitleme isteğini reddetti</string>
     <string name="ui_android_settings" formatted="false">Android ayarları</string>
     <string name="ui_android_wallpaper" formatted="false">Android duvar kağıdı</string>
@@ -152,7 +152,7 @@
     <string name="ui_checking_for_updates" formatted="false">Güncellemeler denetleniyor…</string>
     <string name="ui_checking_gamenative" formatted="false">GameNative kontrol ediliyor</string>
     <string name="ui_checking_2" formatted="false">Kontrol ediliyor…</string>
-    <string name="ui_checks_for_a_new_lumen_once_a_day" formatted="false">Günde bir kez yeni Lumen sürümünü denetler.</string>
+    <string name="ui_checks_for_a_new_yasmin_once_a_day" formatted="false">Günde bir kez yeni Yasmin sürümünü denetler.</string>
     <string name="ui_chilean_peso" formatted="false">Şili pesosu</string>
     <string name="ui_chinese_yuan" formatted="false">Çin yuanı</string>
     <string name="ui_choose" formatted="false">Seç</string>
@@ -234,8 +234,8 @@
     <string name="ui_couldn_t_uninstall" formatted="false">Kaldırılamadı</string>
     <string name="ui_couldn_t_use_that_folder" formatted="false">Bu klasör kullanılamadı</string>
     <string name="ui_couldn_t_use_the_picture" formatted="false">Resim kullanılamadı</string>
-    <string name="ui_counts_playtime_for_games_started_outsid" formatted="false">Lumen dışında başlatılan oyunların süresini sayar.</string>
-    <string name="ui_counts_playtime_for_games_started_outsid_2" formatted="false">Lumen dışında başlatılan oyunların süresini sayar. Veriler bu cihazda kalır.</string>
+    <string name="ui_counts_playtime_for_games_started_outsid" formatted="false">Yasmin dışında başlatılan oyunların süresini sayar.</string>
+    <string name="ui_counts_playtime_for_games_started_outsid_2" formatted="false">Yasmin dışında başlatılan oyunların süresini sayar. Veriler bu cihazda kalır.</string>
     <string name="ui_cover" formatted="false">Kapak</string>
     <string name="ui_covers_backgrounds_logos_and_screenshots" formatted="false">Kapaklar, arka planlar, logolar ve ekran görüntüleri · oyun başına birkaç MB</string>
     <string name="ui_covers_backgrounds_logos_and_screenshots_2" formatted="false">Kapaklar, arka planlar, logolar ve ekran görüntüleri: oyun başına birkaç MB.</string>
@@ -279,9 +279,9 @@
     <string name="ui_drop" formatted="false">Bırak</string>
     <string name="ui_dual_screen" formatted="false">Çift ekran</string>
     <string name="ui_dynamic" formatted="false">Dinamik</string>
-    <string name="ui_dynamic_drops_to_60_hz_while_lumen_is_st" formatted="false">Lumen hareketsizken Dinamik 60 Hz\'e iner; oyunlar etkilenmez.</string>
+    <string name="ui_dynamic_drops_to_60_hz_while_yasmin_is_s" formatted="false">Yasmin hareketsizken Dinamik 60 Hz\'e iner; oyunlar etkilenmez.</string>
     <string name="ui_each_console_s_roms_pc_games_and_android" formatted="false">Her konsolun ROM\'ları, PC oyunları ve Android oyunları kendi sekmesini alır.</string>
-    <string name="ui_each_time_lumen_starts_off_the_last_play" formatted="false">Lumen her başladığında. Kapalı: son oyuncu oturum açar.</string>
+    <string name="ui_each_time_yasmin_starts_off_the_last_pla" formatted="false">Yasmin her başladığında. Kapalı: son oyuncu oturum açar.</string>
     <string name="ui_edit_profile" formatted="false">Profili düzenle</string>
     <string name="ui_emulators" formatted="false">Emülatörler</string>
     <string name="ui_enabled" formatted="false">Etkin</string>
@@ -318,7 +318,7 @@
     <string name="ui_font" formatted="false">Yazı tipi</string>
     <string name="ui_force_stop" formatted="false">Zorla durdur</string>
     <string name="ui_forget_this_pc" formatted="false">Bu PC\'yi unut</string>
-    <string name="ui_forgot_the_pin_clearing_lumen_s_storage_" formatted="false">PIN\'i mi unuttun? Android Ayarlar &gt; Uygulamalar\'dan Lumen\'in depolamasını temizlemek onu, Lumen\'in profilleri ve ayarlarıyla birlikte siler.</string>
+    <string name="ui_forgot_the_pin_clearing_yasmin_s_storage" formatted="false">PIN\'i mi unuttun? Android Ayarlar &gt; Uygulamalar\'dan Yasmin\'in depolamasını temizlemek onu, Yasmin\'in profilleri ve ayarlarıyla birlikte siler.</string>
     <string name="ui_found" formatted="false">Bulundu</string>
     <string name="ui_free" formatted="false">Ücretsiz</string>
     <string name="ui_free_from" formatted="false">"Ücretsiz: "</string>
@@ -408,7 +408,7 @@
     <string name="ui_interface_sounds" formatted="false">Arayüz sesleri</string>
     <string name="ui_internal_storage" formatted="false">Dahili depolama</string>
     <string name="ui_israeli_new_shekel" formatted="false">İsrail yeni şekeli</string>
-    <string name="ui_it_isn_t_signed_like_this_lumen_so_andro" formatted="false">Bu Lumen gibi imzalanmamış, bu yüzden Android mevcut olanı tuttu.</string>
+    <string name="ui_it_isn_t_signed_like_this_yasmin_so_andr" formatted="false">Bu Yasmin gibi imzalanmamış, bu yüzden Android mevcut olanı tuttu.</string>
     <string name="ui_it_may_still_be_open_in_the_same_emulato" formatted="false">Aynı emülatörde hâlâ açık olabilir. Kaydedilmemiş ilerleme kaybolur.</string>
     <string name="ui_it_stays_installed_and_hidden_games_in_s" formatted="false">Yüklü kalır; Ayarlar\'daki Gizli oyunlar onu geri getirir.</string>
     <string name="ui_its_performance_mode_fan_and_refresh_rat" formatted="false">Performans modu, fanı ve yenileme hızı. Kapanınca seninkiler geri gelir.</string>
@@ -440,11 +440,11 @@
     <string name="ui_leave_empty_for_the_original_name" formatted="false">Orijinal ad için boş bırak</string>
     <string name="ui_leave_off_if_android_already_swaps_them" formatted="false">Android zaten yer değiştiriyorsa kapalı bırak.</string>
     <string name="ui_leaves_out_games_already_in_your_library" formatted="false">Kütüphanende olan oyunları dışarıda bırakır.</string>
-    <string name="ui_let_s_get_lumen_ready" formatted="false">Lumen\'i hazırlayalım</string>
-    <string name="ui_lets_lumen_change_the_screen_brightness" formatted="false">Lumen\'in ekran parlaklığını değiştirmesine izin verir.</string>
-    <string name="ui_lets_lumen_show_and_clear_your_notificat" formatted="false">Lumen\'in bildirimlerini burada göstermesine ve temizlemesine izin verir.</string>
-    <string name="ui_lets_lumen_turn_auto_rotate_on_and_off" formatted="false">Lumen\'in otomatik döndürmeyi açıp kapatmasına izin verir.</string>
-    <string name="ui_lets_lumen_turn_do_not_disturb_on_and_of" formatted="false">Lumen\'in Rahatsız Etmeyin\'i açıp kapatmasına izin verir.</string>
+    <string name="ui_let_s_get_yasmin_ready" formatted="false">Yasmin\'i hazırlayalım</string>
+    <string name="ui_lets_yasmin_change_the_screen_brightness" formatted="false">Yasmin\'in ekran parlaklığını değiştirmesine izin verir.</string>
+    <string name="ui_lets_yasmin_show_and_clear_your_notifica" formatted="false">Yasmin\'in bildirimlerini burada göstermesine ve temizlemesine izin verir.</string>
+    <string name="ui_lets_yasmin_turn_auto_rotate_on_and_off" formatted="false">Yasmin\'in otomatik döndürmeyi açıp kapatmasına izin verir.</string>
+    <string name="ui_lets_yasmin_turn_do_not_disturb_on_and_o" formatted="false">Yasmin\'in Rahatsız Etmeyin\'i açıp kapatmasına izin verir.</string>
     <string name="ui_library" formatted="false">Kütüphane</string>
     <string name="ui_library_didn_t_open" formatted="false">Kütüphane açılmadı</string>
     <string name="ui_library_folder" formatted="false">Kütüphane klasörü</string>
@@ -469,30 +469,30 @@
     <string name="ui_long" formatted="false">Uzun</string>
     <string name="ui_looking_for_pcs" formatted="false">PC\'ler aranıyor…</string>
     <string name="ui_lowest_price" formatted="false">En düşük fiyat</string>
-    <string name="ui_lumen_can_no_longer_read_your_roms_folde" formatted="false">Lumen artık ROM klasörünü okuyamıyor. Ayarlar &gt; Oyun kaynakları\'ndan tekrar seç.</string>
-    <string name="ui_lumen_can_t_keep_a_web_api_key_here" formatted="false">Lumen burada Web API anahtarı saklayamaz</string>
-    <string name="ui_lumen_can_t_save_in_your_roms_folder_cho" formatted="false">Lumen ROM klasörüne kaydedemiyor. Oyun kaynakları\'ndan tekrar seç.</string>
-    <string name="ui_lumen_couldn_t_keep_the_key_safely_on_th" formatted="false">Lumen anahtarı bu cihazda güvenle saklayamadı.</string>
-    <string name="ui_lumen_couldn_t_read_the_saved_key_enter_" formatted="false">Lumen kayıtlı anahtarı okuyamadı. Tekrar gir.</string>
-    <string name="ui_lumen_couldn_t_read_the_saved_steam_sign" formatted="false">Lumen kayıtlı Steam oturumunu okuyamadı. Tekrar giriş yap.</string>
-    <string name="ui_lumen_finds_the_games_you_install_in_gam" formatted="false">Lumen, GameNative\'de yüklediğin oyunları kendisi bulur.</string>
-    <string name="ui_lumen_finds_your_pc_running_sunshine_or_" formatted="false">Lumen, Sunshine ya da Apollo çalıştıran PC\'ni bulur ve oyunlarını ekler.</string>
-    <string name="ui_lumen_is_not_the_default_home_app_moonli" formatted="false">Lumen varsayılan ana ekran uygulaması değil; Moonlight kısayollarını bulmak için gerekli</string>
-    <string name="ui_lumen_is_the_default_home_app" formatted="false">Lumen varsayılan ana ekran uygulaması</string>
-    <string name="ui_lumen_isn_t_home" formatted="false">Lumen ana ekran değil</string>
-    <string name="ui_lumen_keeps_stopping" formatted="false">Lumen durmaya devam ediyor</string>
-    <string name="ui_lumen_loading_screen_is_off" formatted="false">Lumen yükleme ekranı kapalı</string>
-    <string name="ui_lumen_lost_access_to_it_remove_it_then_a" formatted="false">Lumen erişimini kaybetti. Kaldır, sonra tekrar ekle.</string>
-    <string name="ui_lumen_lost_access_to_the_droiddeck_front" formatted="false">Lumen, DroidDeck frontend dosyaları klasörüne erişimini kaybetti. Klasörü tekrar seç.</string>
-    <string name="ui_lumen_lost_access_to_the_gamenative_fold" formatted="false">Lumen, GameNative klasörüne erişimini kaybetti. Tekrar seç.</string>
-    <string name="ui_lumen_needs_access_to_your_photos_and_vi" formatted="false">Lumen\'in fotoğraflarına ve videolarına erişmesi gerekiyor.</string>
-    <string name="ui_lumen_needs_access_to_your_photos_and_vi_2" formatted="false">Lumen\'in fotoğraflarına ve videolarına erişmesi gerekiyor. Hiçbir şey cihazdan çıkmaz.</string>
-    <string name="ui_lumen_picks_from_your" formatted="false">"Lumen şunlardan seçer: "</string>
-    <string name="ui_lumen_problem_report" formatted="false">Lumen sorun raporu</string>
-    <string name="ui_lumen_reads_only_gamenative_s_notificati" formatted="false">Lumen yalnızca GameNative\'in bildirimlerini okur.</string>
-    <string name="ui_lumen_s_look_recreates_selene_the_playni" formatted="false">"Lumen\'in görünümü, Matthew Silva\'nın (mattxslv) Playnite teması Selene\'yi MIT Lisansı altında yeniden yaratır. "</string>
-    <string name="ui_lumen_s_own_shortcuts_aren_t_games" formatted="false">Lumen\'in kendi kısayolları oyun değil</string>
-    <string name="ui_make_lumen_your_home_app_then_add_the_sh" formatted="false">Lumen\'i ana ekran uygulaman yap, sonra kısayolu uygulamasında (Winlator, GameHub…) tekrar ekle.</string>
+    <string name="ui_yasmin_can_no_longer_read_your_roms_fold" formatted="false">Yasmin artık ROM klasörünü okuyamıyor. Ayarlar &gt; Oyun kaynakları\'ndan tekrar seç.</string>
+    <string name="ui_yasmin_can_t_keep_a_web_api_key_here" formatted="false">Yasmin burada Web API anahtarı saklayamaz</string>
+    <string name="ui_yasmin_can_t_save_in_your_roms_folder_ch" formatted="false">Yasmin ROM klasörüne kaydedemiyor. Oyun kaynakları\'ndan tekrar seç.</string>
+    <string name="ui_yasmin_couldn_t_keep_the_key_safely_on_t" formatted="false">Yasmin anahtarı bu cihazda güvenle saklayamadı.</string>
+    <string name="ui_yasmin_couldn_t_read_the_saved_key_enter" formatted="false">Yasmin kayıtlı anahtarı okuyamadı. Tekrar gir.</string>
+    <string name="ui_yasmin_couldn_t_read_the_saved_steam_sig" formatted="false">Yasmin kayıtlı Steam oturumunu okuyamadı. Tekrar giriş yap.</string>
+    <string name="ui_yasmin_finds_the_games_you_install_in_ga" formatted="false">Yasmin, GameNative\'de yüklediğin oyunları kendisi bulur.</string>
+    <string name="ui_yasmin_finds_your_pc_running_sunshine_or" formatted="false">Yasmin, Sunshine ya da Apollo çalıştıran PC\'ni bulur ve oyunlarını ekler.</string>
+    <string name="ui_yasmin_is_not_the_default_home_app_moonl" formatted="false">Yasmin varsayılan ana ekran uygulaması değil; Moonlight kısayollarını bulmak için gerekli</string>
+    <string name="ui_yasmin_is_the_default_home_app" formatted="false">Yasmin varsayılan ana ekran uygulaması</string>
+    <string name="ui_yasmin_isn_t_home" formatted="false">Yasmin ana ekran değil</string>
+    <string name="ui_yasmin_keeps_stopping" formatted="false">Yasmin durmaya devam ediyor</string>
+    <string name="ui_yasmin_loading_screen_is_off" formatted="false">Yasmin yükleme ekranı kapalı</string>
+    <string name="ui_yasmin_lost_access_to_it_remove_it_then_" formatted="false">Yasmin erişimini kaybetti. Kaldır, sonra tekrar ekle.</string>
+    <string name="ui_yasmin_lost_access_to_the_droiddeck_fron" formatted="false">Yasmin, DroidDeck frontend dosyaları klasörüne erişimini kaybetti. Klasörü tekrar seç.</string>
+    <string name="ui_yasmin_lost_access_to_the_gamenative_fol" formatted="false">Yasmin, GameNative klasörüne erişimini kaybetti. Tekrar seç.</string>
+    <string name="ui_yasmin_needs_access_to_your_photos_and_v" formatted="false">Yasmin\'in fotoğraflarına ve videolarına erişmesi gerekiyor.</string>
+    <string name="ui_yasmin_needs_access_to_your_photos_and_v_2" formatted="false">Yasmin\'in fotoğraflarına ve videolarına erişmesi gerekiyor. Hiçbir şey cihazdan çıkmaz.</string>
+    <string name="ui_yasmin_picks_from_your" formatted="false">"Yasmin şunlardan seçer: "</string>
+    <string name="ui_yasmin_problem_report" formatted="false">Yasmin sorun raporu</string>
+    <string name="ui_yasmin_reads_only_gamenative_s_notificat" formatted="false">Yasmin yalnızca GameNative\'in bildirimlerini okur.</string>
+    <string name="ui_yasmin_s_look_recreates_selene_the_playn" formatted="false">"Yasmin\'in görünümü, Matthew Silva\'nın (mattxslv) Playnite teması Selene\'yi MIT Lisansı altında yeniden yaratır. "</string>
+    <string name="ui_yasmin_s_own_shortcuts_aren_t_games" formatted="false">Yasmin\'in kendi kısayolları oyun değil</string>
+    <string name="ui_make_yasmin_your_home_app_then_add_the_s" formatted="false">Yasmin\'i ana ekran uygulaman yap, sonra kısayolu uygulamasında (Winlator, GameHub…) tekrar ekle.</string>
     <string name="ui_malaysian_ringgit" formatted="false">Malezya ringgiti</string>
     <string name="ui_manage_feeds" formatted="false">Akışları yönet</string>
     <string name="ui_matched_by_title_unlocks_count_only_with" formatted="false">Ada göre eşleşti. Açılan başarımlar yalnızca RetroAchievements\'ın desteklediği bir sürümle sayılır.</string>
@@ -585,14 +585,14 @@
     <string name="ui_none_found_yet" formatted="false">Henüz bulunamadı</string>
     <string name="ui_none_of_your_steam_games_has_achievement" formatted="false">Steam oyunlarının hiçbirinde henüz başarım yok.</string>
     <string name="ui_norwegian_krone" formatted="false">Norveç kronu</string>
-    <string name="ui_not_a_lumen_backup" formatted="false">Lumen yedeği değil</string>
+    <string name="ui_not_a_yasmin_backup" formatted="false">Yasmin yedeği değil</string>
     <string name="ui_not_allowed" formatted="false">İzin verilmedi</string>
     <string name="ui_not_answering" formatted="false">Yanıt vermiyor</string>
     <string name="ui_not_available" formatted="false">Kullanılamıyor</string>
     <string name="ui_not_checked_yet" formatted="false">Henüz kontrol edilmedi</string>
     <string name="ui_not_connected" formatted="false">Bağlı değil</string>
     <string name="ui_not_exporting_yet" formatted="false">Henüz dışa aktarmıyor</string>
-    <string name="ui_not_granted_play_time_ends_when_you_retu" formatted="false">İzin verilmedi; oyun süresi Lumen\'e dönünce biter</string>
+    <string name="ui_not_granted_play_time_ends_when_you_retu" formatted="false">İzin verilmedi; oyun süresi Yasmin\'e dönünce biter</string>
     <string name="ui_not_installed" formatted="false">Yüklü değil</string>
     <string name="ui_not_loaded" formatted="false">Yüklenmedi</string>
     <string name="ui_not_now" formatted="false">Şimdi değil</string>
@@ -648,7 +648,7 @@
     <string name="ui_open_the_steam_app_on_your_phone" formatted="false">Telefonunda Steam uygulamasını aç</string>
     <string name="ui_opens_on" formatted="false">Açılış</string>
     <string name="ui_optional" formatted="false">İsteğe bağlı</string>
-    <string name="ui_optional_lumen_works_without_shizuku" formatted="false">İsteğe bağlı. Lumen, Shizuku olmadan da çalışır.</string>
+    <string name="ui_optional_yasmin_works_without_shizuku" formatted="false">İsteğe bağlı. Yasmin, Shizuku olmadan da çalışır.</string>
     <string name="ui_order" formatted="false">Sıra</string>
     <string name="ui_origin" formatted="false">Kaynak</string>
     <string name="ui_other" formatted="false">Diğer</string>
@@ -676,7 +676,7 @@
     <string name="ui_performance_tuner_conflict" formatted="false">Performans ayarlayıcı çakışması</string>
     <string name="ui_peruvian_sol" formatted="false">Peru solü</string>
     <string name="ui_philippine_peso" formatted="false">Filipin pesosu</string>
-    <string name="ui_photos_and_videos_access_is_off_turn_it_" formatted="false">Fotoğraf ve video erişimi kapalı. Lumen\'in uygulama bilgisinde İzinler\'den aç.</string>
+    <string name="ui_photos_and_videos_access_is_off_turn_it_" formatted="false">Fotoğraf ve video erişimi kapalı. Yasmin\'in uygulama bilgisinde İzinler\'den aç.</string>
     <string name="ui_pick_up_again" formatted="false">Kaldığın yerden devam et</string>
     <string name="ui_picture_in_use" formatted="false">Kullanılan resim</string>
     <string name="ui_pictures_under_cards" formatted="false">Kartların altındaki resimler</string>
@@ -713,7 +713,7 @@
     <string name="ui_polish_z_oty" formatted="false">Polonya zlotisi</string>
     <string name="ui_power_saving" formatted="false">Güç tasarrufu</string>
     <string name="ui_press_a_again_to_restart" formatted="false">Yeniden başlatmak için tekrar A\'ya bas</string>
-    <string name="ui_press_a_again_to_restart_lumen" formatted="false">Lumen\'i yeniden başlatmak için tekrar A\'ya bas</string>
+    <string name="ui_press_a_again_to_restart_yasmin" formatted="false">Yasmin\'i yeniden başlatmak için tekrar A\'ya bas</string>
     <string name="ui_press_a_again_to_shut_down" formatted="false">Kapatmak için tekrar A\'ya bas</string>
     <string name="ui_press_home_twice_to_go_home" formatted="false">Ana ekrana gitmek için Home\'a iki kez bas</string>
     <string name="ui_press_y_on_a_game_and_choose_add_to_coll" formatted="false">Bir oyunda Y\'ye bas ve Koleksiyona ekle\'yi seç.</string>
@@ -751,7 +751,7 @@
     <string name="ui_recently_played" formatted="false">Son oynananlar</string>
     <string name="ui_recently_unlocked" formatted="false">Son açılanlar</string>
     <string name="ui_recommended" formatted="false">Önerilen</string>
-    <string name="ui_recommended_lets_lumen_pause_games_fully" formatted="false">Önerilir. Lumen\'in oyunları tamamen duraklatmasını, kapandığını fark etmesini ve yükleme ekranını açık tutmasını sağlar.</string>
+    <string name="ui_recommended_lets_yasmin_pause_games_full" formatted="false">Önerilir. Yasmin\'in oyunları tamamen duraklatmasını, kapandığını fark etmesini ve yükleme ekranını açık tutmasını sağlar.</string>
     <string name="ui_red" formatted="false">Kırmızı</string>
     <string name="ui_reduce_motion" formatted="false">Hareketi azalt</string>
     <string name="ui_refresh" formatted="false">Yenile</string>
@@ -774,11 +774,11 @@
     <string name="ui_report_copied" formatted="false">Rapor kopyalandı</string>
     <string name="ui_rescan" formatted="false">Yeniden tara</string>
     <string name="ui_reset" formatted="false">Sıfırla</string>
-    <string name="ui_reset_lumen_settings" formatted="false">Lumen ayarlarını sıfırla</string>
-    <string name="ui_reset_lumen_settings_2" formatted="false">Lumen ayarları sıfırlansın mı?</string>
+    <string name="ui_reset_yasmin_settings" formatted="false">Yasmin ayarlarını sıfırla</string>
+    <string name="ui_reset_yasmin_settings_2" formatted="false">Yasmin ayarları sıfırlansın mı?</string>
     <string name="ui_reset_order" formatted="false">Sırayı sıfırla</string>
     <string name="ui_restart" formatted="false">Yeniden başlat</string>
-    <string name="ui_restart_lumen" formatted="false">Lumen\'i yeniden başlat</string>
+    <string name="ui_restart_yasmin" formatted="false">Yasmin\'i yeniden başlat</string>
     <string name="ui_restart_2" formatted="false">Yeniden başlatılsın mı?</string>
     <string name="ui_restore" formatted="false">Geri yükle</string>
     <string name="ui_restore_settings" formatted="false">Ayarları geri yükle</string>
@@ -788,7 +788,7 @@
     <string name="ui_retroachievements_didn_t_accept_that_use" formatted="false">RetroAchievements bu kullanıcı adını ve anahtarı kabul etmedi.</string>
     <string name="ui_retroachievements_has_no_achievements_fo" formatted="false">RetroAchievements\'ta bu oyun için başarım yok.</string>
     <string name="ui_retroachievements_is_busy_try_again_in_a" formatted="false">RetroAchievements meşgul. Bir dakika sonra tekrar dene.</string>
-    <string name="ui_retroachievements_sent_something_lumen_c" formatted="false">RetroAchievements, Lumen\'in okuyamadığı bir şey gönderdi.</string>
+    <string name="ui_retroachievements_sent_something_yasmin_" formatted="false">RetroAchievements, Yasmin\'in okuyamadığı bir şey gönderdi.</string>
     <string name="ui_return_to_android" formatted="false">Android\'e dön</string>
     <string name="ui_romm_isn_t_available" formatted="false">RomM kullanılamıyor.</string>
     <string name="ui_romm_server" formatted="false">RomM sunucusu</string>
@@ -916,7 +916,7 @@
     <string name="ui_steam_games_steam_must_be_open_on_the_pc" formatted="false">Steam oyunları (PC\'de Steam açık olmalı), Playnite oyunları ve klasörlerindeki oyunlar.</string>
     <string name="ui_steam_games_you_haven_t_installed_leave_" formatted="false">Yüklemediğin Steam oyunları kütüphaneden çıkar.</string>
     <string name="ui_steam_guard_scan_a_qr_code" formatted="false">Steam Guard &gt; QR kodu tara</string>
-    <string name="ui_steam_is_limiting_sign_in_renewals_lumen" formatted="false">Steam giriş yenilemelerini sınırlıyor. Lumen daha sonra tekrar dener.</string>
+    <string name="ui_steam_is_limiting_sign_in_renewals_yasmi" formatted="false">Steam giriş yenilemelerini sınırlıyor. Yasmin daha sonra tekrar dener.</string>
     <string name="ui_steam_library" formatted="false">Steam kütüphanesi</string>
     <string name="ui_steam_refused_the_sign_in" formatted="false">Steam girişi reddetti</string>
     <string name="ui_steam_sign_in_qr_code" formatted="false">Steam giriş QR kodu</string>
@@ -967,7 +967,7 @@
     <string name="ui_teal" formatted="false">Deniz mavisi</string>
     <string name="ui_text_size" formatted="false">Yazı boyutu</string>
     <string name="ui_thai_baht" formatted="false">Tayland bahtı</string>
-    <string name="ui_that_download_isn_t_lumen_so_android_kep" formatted="false">O indirme Lumen değil, bu yüzden Android mevcut olanı tuttu.</string>
+    <string name="ui_that_download_isn_t_yasmin_so_android_ke" formatted="false">O indirme Yasmin değil, bu yüzden Android mevcut olanı tuttu.</string>
     <string name="ui_the_app_and_its_data_are_deleted" formatted="false">Uygulama ve verileri silinir.</string>
     <string name="ui_the_background_art_shifts_a_little_as_yo" formatted="false">Cihazı eğdikçe arka plan görseli biraz kayar.</string>
     <string name="ui_the_capability_probe_returned_nothing" formatted="false">Yetenek yoklaması bir şey döndürmedi.</string>
@@ -1062,7 +1062,7 @@
     <string name="ui_update_available" formatted="false">Güncelleme var</string>
     <string name="ui_update_check" formatted="false">Güncelleme denetimi</string>
     <string name="ui_update_games_automatically" formatted="false">Oyunları otomatik güncelle</string>
-    <string name="ui_update_lumen" formatted="false">Lumen\'i güncelle</string>
+    <string name="ui_update_yasmin" formatted="false">Yasmin\'i güncelle</string>
     <string name="ui_update_notifications" formatted="false">Güncelleme bildirimleri</string>
     <string name="ui_update_now" formatted="false">Şimdi güncelle</string>
     <string name="ui_us_dollar" formatted="false">ABD doları</string>
@@ -1070,7 +1070,7 @@
     <string name="ui_usage_access" formatted="false">Kullanım erişimi</string>
     <string name="ui_use_automatic_art" formatted="false">Otomatik görseli kullan</string>
     <string name="ui_use_it" formatted="false">Kullan</string>
-    <string name="ui_use_lumen_as_home" formatted="false">Lumen\'i ana ekran yap</string>
+    <string name="ui_use_yasmin_as_home" formatted="false">Yasmin\'i ana ekran yap</string>
     <string name="ui_use_roms_folder" formatted="false">ROM klasörünü kullan</string>
     <string name="ui_use_this_currency" formatted="false">Bu para birimini kullan</string>
     <string name="ui_use_this_folder" formatted="false">Bu klasörü kullan</string>
@@ -1100,7 +1100,7 @@
     <string name="ui_who_s_playing" formatted="false">Kim oynuyor?</string>
     <string name="ui_wi_fi_connected" formatted="false">Wi-Fi · Bağlı</string>
     <string name="ui_with_the_name" formatted="false">Adıyla</string>
-    <string name="ui_with_vibepollo_on_the_pc_lumen_also_link" formatted="false">"PC\'de Vibepollo varken Lumen, Playnite kütüphanesini de bağlar ve klasörlerindeki oyunları bulur, "</string>
+    <string name="ui_with_vibepollo_on_the_pc_yasmin_also_lin" formatted="false">"PC\'de Vibepollo varken Yasmin, Playnite kütüphanesini de bağlar ve klasörlerindeki oyunları bulur, "</string>
     <string name="ui_wrong_folder" formatted="false">Yanlış klasör</string>
     <string name="ui_wrong_pin" formatted="false">Yanlış PIN</string>
     <string name="ui_yes" formatted="false">Evet</string>
@@ -1127,7 +1127,7 @@
     <string name="ui_zoom_in" formatted="false">Yakınlaştır</string>
     <string name="ui_zoom_out" formatted="false">Uzaklaştır</string>
     <string name="ui_language" formatted="false">Dil</string>
-    <string name="ui_change_it_in_android_settings_apps_lumen" formatted="false">Android ayarları &gt; Uygulamalar &gt; Lumen içinden değiştir.</string>
+    <string name="ui_change_it_in_android_settings_apps_yasmi" formatted="false">Android ayarları &gt; Uygulamalar &gt; Yasmin içinden değiştir.</string>
     <string name="ui_thermal_management_tool" formatted="false">Termal yönetim aracı</string>
     <string name="ui_where_game_options_sets_a_game_s_cpu_and" formatted="false">Oyun seçeneklerinde oyunun CPU ve GPU profilini ayarlayan uygulama.</string>
     <string name="ui_performance_in_clustertune" formatted="false">ClusterTune\'da performans</string>
@@ -1136,12 +1136,12 @@
     <string name="ui_clustertune_s_own" formatted="false">ClusterTune\'un kendi ayarı</string>
     <string name="ui_couldn_t_reach_clustertune" formatted="false">ClusterTune\'a ulaşılamadı.</string>
     <string name="ui_couldn_t_set_the_profile" formatted="false">Profil ayarlanamadı.</string>
-    <string name="ui_allow_lumen_in_clustertune_s_notificatio" formatted="false">ClusterTune bildiriminden Lumen\'e izin ver, sonra tekrar dene.</string>
-    <string name="ui_allow_lumen_in_clustertune_settings_app_" formatted="false">ClusterTune &gt; Settings &gt; App access bölümünden Lumen\'e izin ver.</string>
+    <string name="ui_allow_yasmin_in_clustertune_s_notificati" formatted="false">ClusterTune bildiriminden Yasmin\'e izin ver, sonra tekrar dene.</string>
+    <string name="ui_allow_yasmin_in_clustertune_settings_app" formatted="false">ClusterTune &gt; Settings &gt; App access bölümünden Yasmin\'e izin ver.</string>
     <string name="ui_open_clustertune_and_finish_its_setup" formatted="false">ClusterTune\'u aç ve kurulumunu tamamla.</string>
     <string name="ui_that_profile_is_gone_from_clustertune" formatted="false">Bu profil artık ClusterTune\'da yok.</string>
-    <string name="ui_lumen_s_profile" formatted="false">Lumen profili</string>
-    <string name="ui_clustertune_profile_while_lumen_is_on_sc" formatted="false">Lumen ekrandayken geçerli ClusterTune profili.</string>
+    <string name="ui_yasmin_s_profile" formatted="false">Yasmin profili</string>
+    <string name="ui_clustertune_profile_while_yasmin_is_on_s" formatted="false">Yasmin ekrandayken geçerli ClusterTune profili.</string>
     <string name="ui_approved_for_kids" formatted="false">Çocuk için onaylı</string>
     <string name="ui_kids_profiles_show_only_these_games" formatted="false">Çocuk profilleri yalnızca bu oyunları görür.</string>
     <string name="ui_profile_settings" formatted="false">Profil ayarları</string>
@@ -1227,7 +1227,7 @@
     <string name="ui_game_title_cannot_be_launched">%1$s başlatılamıyor</string>
     <string name="ui_game_title_has_no_launcher_activity">%1$s için başlatıcı etkinliği yok</string>
     <string name="ui_game_title_has_no_valid_gamenative_app_i">%1$s için geçerli bir GameNative uygulama kimliği yok</string>
-    <string name="ui_game_title_is_for_a_system_lumen_doesn_t">%1$s, Lumen\'in tanımadığı bir sistem için</string>
+    <string name="ui_game_title_is_for_a_system_yasmin_doesn_">%1$s, Yasmin\'in tanımadığı bir sistem için</string>
     <string name="ui_game_title_s_shortcut_is_gone_add_it_aga">%1$s kısayolu artık yok. Uygulamasından tekrar ekle.</string>
     <string name="ui_host_name_is_offline">%1$s çevrimdışı</string>
     <string name="ui_it_unlocked_of_it_total_trophies">%2$s kupadan %1$s</string>
@@ -1262,7 +1262,7 @@
     <string name="ui_adding_steam_done_1_of_steam_total">%2$s oyundan %1$s. ekleniyor…</string>
     <string name="ui_adding_games_from_host_name">%1$s cihazından oyunlar ekleniyor</string>
     <string name="ui_adding_installed_games_to_host_name">Yüklü oyunlar %1$s cihazına ekleniyor</string>
-    <string name="ui_android_blocked_lumen_from_opening_game_">Android, Lumen\'in %1$s oyununu açmasını engelledi</string>
+    <string name="ui_android_blocked_yasmin_from_opening_game">Android, Yasmin\'in %1$s oyununu açmasını engelledi</string>
     <string name="ui_automatic_gameslabel_state_games">Otomatik · %1$s</string>
     <string name="ui_bluetooth_it">Bluetooth · %1$s</string>
     <string name="ui_buy_on_item_storename">%1$s mağazasından satın al</string>
@@ -1297,9 +1297,9 @@
     <string name="ui_in_droiddeck_s_games_page_press_the_sync">DroidDeck\'in Games sayfasında sağ üstteki eşitleme simgesine bas, sonra Sync all game files to folder\'ı seç ve %1$s klasörünü seç.</string>
     <string name="ui_in_gamenative_open_settings_interface_fr">GameNative\'de Settings &gt; Interface &gt; Frontend Sync\'i aç ve %1$s klasörünü seç.</string>
     <string name="ui_last_played_it">Son oynama %1$s</string>
-    <string name="ui_lumen_can_add_the_steam_games_installed_">Lumen, %1$s cihazında yüklü Steam oyunlarını ekleyebilir.</string>
-    <string name="ui_lumen_copies_the_title_so_you_can_paste_">Lumen başlığı kopyalar, böylece %1$s aramasına yapıştırabilirsin.</string>
-    <string name="ui_lumen_doesn_t_play_systemid_games">Lumen %1$s oyunlarını oynatmaz.</string>
+    <string name="ui_yasmin_can_add_the_steam_games_installed">Yasmin, %1$s cihazında yüklü Steam oyunlarını ekleyebilir.</string>
+    <string name="ui_yasmin_copies_the_title_so_you_can_paste">Yasmin başlığı kopyalar, böylece %1$s aramasına yapıştırabilirsin.</string>
+    <string name="ui_yasmin_doesn_t_play_systemid_games">Yasmin %1$s oyunlarını oynatmaz.</string>
     <string name="ui_more_from_item_storename">%1$s mağazasından daha fazlası</string>
     <string name="ui_most_played_it_title_playhours_it_entry_">En çok oynanan: %1$s (%2$s)</string>
     <string name="ui_new_from_fromgame_game">%1$s oyunundan yeni</string>
@@ -1341,7 +1341,7 @@
     <string name="ui_see_it_on_item_storename">%1$s mağazasında gör</string>
     <string name="ui_sign_in_to_an_account_only_name_uses_the">Yalnızca %1$s profilinin kullandığı bir hesaba giriş yap. Diğer profiller bunu tutar.</string>
     <string name="ui_sign_in_to_steam_again_by_text_to_keep_a">Başarımları güncel tutmak için %1$s tarihine kadar Steam\'e tekrar giriş yap.</string>
-    <string name="ui_sign_in_to_steam_and_lumen_adds_the_game">Steam\'e giriş yap, Lumen %1$s cihazında yüklü oyunları eklesin.</string>
+    <string name="ui_sign_in_to_steam_and_yasmin_adds_the_gam">Steam\'e giriş yap, Yasmin %1$s cihazında yüklü oyunları eklesin.</string>
     <string name="ui_signed_in_as_signedin_displayname_findin">%1$s olarak giriş yapıldı. Oyunların bulunuyor…</string>
     <string name="ui_sort_by_sort_label">Sıralama: %1$s</string>
     <string name="ui_steam_account_for_name">%1$s için Steam hesabı</string>

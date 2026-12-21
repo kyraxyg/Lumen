@@ -257,7 +257,7 @@ class SystemKeyboardTest {
         compose.waitForIdle()
         compose.onNodeWithTag(SearchKeys.FIELD).assertIsFocused()
         compose.onNodeWithTag(SearchKeys.RESULTS).assertIsNotFocused()
-        assertTrue("an arrow on the keyboard is not Lumen's Down", ime.visible.value)
+        assertTrue("an arrow on the keyboard is not Yasmin's Down", ime.visible.value)
     }
 
     @Test

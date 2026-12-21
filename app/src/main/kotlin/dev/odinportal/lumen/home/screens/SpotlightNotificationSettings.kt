@@ -386,7 +386,7 @@ internal fun notificationItems(
         SettingsItem.Toggle(
             key = NotificationSettingsKeys.UPDATE_CHECKS,
             label = "Update notifications",
-            about = "Checks for a new Lumen once a day.",
+            about = "Checks for a new Yasmin once a day.",
             checked = settings.updateChecks,
             onToggle = { on -> change { it.copy(updateChecks = on) } },
         )

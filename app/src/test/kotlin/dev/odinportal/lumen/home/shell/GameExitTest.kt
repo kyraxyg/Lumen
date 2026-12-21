@@ -52,7 +52,7 @@ class GameExitTest {
         assertTrue("force stop or death on screen", GameExit.failedToStart(null, evidence = false))
         assertFalse("GameNative on its library", GameExit.failedToStart(state(task = true, app = true, child = false), evidence = null))
         assertFalse("a process gone behind a task that stays", GameExit.failedToStart(state(task = true, app = false, child = false), evidence = null))
-        assertFalse("Lumen's inference alone", GameExit.failedToStart(null, evidence = true))
+        assertFalse("Yasmin's inference alone", GameExit.failedToStart(null, evidence = true))
         assertFalse("nothing known", GameExit.failedToStart(null, evidence = null))
     }
 

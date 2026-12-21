@@ -305,7 +305,7 @@ class SteamAccountManager(
                 SteamTokenStore.Stored.Unreadable -> {
                     tokens.clear()
                     cache.write(null)
-                    accountState.value = SteamAccountState.SignedOut("Lumen couldn't read the saved Steam sign-in. Sign in again.")
+                    accountState.value = SteamAccountState.SignedOut("Yasmin couldn't read the saved Steam sign-in. Sign in again.")
                 }
                 is SteamTokenStore.Stored.Present -> {
                     val current = stored.session
@@ -602,7 +602,7 @@ class SteamAccountManager(
 
     override suspend fun setWebApiKey(key: String?) {
         loaded.await()
-        val store = checkNotNull(keys) { "Lumen can't keep a Web API key here" }
+        val store = checkNotNull(keys) { "Yasmin can't keep a Web API key here" }
         store.setSteamWebApiKey(key)
         keyState.value = store.steamWebApiKeyState()
         // fetched again at once with the key (or the token), so a wrong key or a private profile shows on the account row

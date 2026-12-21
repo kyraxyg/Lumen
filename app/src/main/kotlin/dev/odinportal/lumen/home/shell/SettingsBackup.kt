@@ -175,7 +175,7 @@ data class SettingsBackup(
         /** Reads a backup; values it doesn't have (or doesn't know) keep [current]'s. Throws when it isn't a Lumen backup. */
         fun fromJson(text: String, current: SettingsBackup): SettingsBackup {
             val root = JSONObject(text)
-            require(root.has("lumenBackup")) { "This file isn't a Lumen backup" }
+            require(root.has("lumenBackup")) { "This file isn't a Yasmin backup" }
             val shell = root.optJSONObject("shell") ?: JSONObject()
             val ui = root.optJSONObject("ui") ?: JSONObject()
             val downloads = root.optJSONObject("downloads")

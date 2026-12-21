@@ -154,21 +154,22 @@ internal fun expandArcFlags(data: String): String {
     return out.toString().trim()
 }
 
-/** Selene's mark (the crescent with the ringed full moon above it), 72 units, even-odd. */
-private const val SELENE_MARK = "M 9.109,20.577 A 31,31 0 1 0 62.891,20.577 A 27,27 0 1 1 9.109,20.577 Z " +
-    "M 46.6,18 A 10.6,10.6 0 1 0 25.4,18 A 10.6,10.6 0 1 0 46.6,18 Z " +
-    "M 43.4,18 A 7.4,7.4 0 1 0 28.6,18 A 7.4,7.4 0 1 0 43.4,18 Z " +
-    "M 39.2,18 A 3.2,3.2 0 1 0 32.8,18 A 3.2,3.2 0 1 0 39.2,18 Z"
+/** Yasmin's mark: the five-petal jasmine of the emblem (docs/logo/yasmin-emblem.svg), 72 units, centred on 36, 36. */
+private const val YASMIN_MARK = "M36,36 C47.62,27.5 50.73,7.1 40.96,2 Q37.24,2.34 36,4.38 Q34.76,2.34 31.04,2 C21.27,7.1 24.38,27.5 36,36Z " +
+    "M36,36 C47.68,44.43 68.04,41.07 69.87,30.21 Q68.4,26.78 66.07,26.23 Q67.63,24.42 66.8,20.78 C58.94,13.07 40.49,22.32 36,36Z " +
+    "M36,36 C31.59,49.71 41.07,68.04 51.97,66.42 Q54.78,63.96 54.59,61.58 Q56.79,62.5 60,60.59 C64.9,50.73 50.4,36.04 36,36Z " +
+    "M36,36 C21.6,36.04 7.1,50.73 12,60.59 Q15.21,62.5 17.41,61.58 Q17.22,63.96 20.03,66.42 C30.93,68.04 40.41,49.71 36,36Z " +
+    "M36,36 C31.51,22.32 13.06,13.07 5.2,20.78 Q4.37,24.42 5.93,26.23 Q3.6,26.78 2.13,30.21 C3.96,41.07 24.32,44.43 36,36Z"
 
 /**
- * Selene's loading mark (`Brand.Mark(size, breathe: true)`, `Ui.Mark`), as Lumen's logo: Selene's crescent flipped, the
- * arch on top and the ringed moon below, in solid [color], with the accent's soft halo round the moon breathing from 0.45
- * to 1 over 2.2 s and back (SineInOut). The one loading animation everywhere; with reduced motion the halo stays lit.
+ * The loading mark (Selene's `Brand.Mark(size, breathe: true)`, `Ui.Mark`), drawn as Yasmin's jasmine in solid [color],
+ * with the accent's soft halo round the flower's heart breathing from 0.45 to 1 over 2.2 s and back (SineInOut). The one
+ * loading animation everywhere; with reduced motion the halo stays lit.
  */
 @Composable
 fun SeleneLoadingMark(color: Color, modifier: Modifier = Modifier, halo: Color = Lumen.colors.accent) {
     val path = remember {
-        PathParser().parsePathString(SELENE_MARK).toPath().apply { fillType = androidx.compose.ui.graphics.PathFillType.EvenOdd }
+        PathParser().parsePathString(YASMIN_MARK).toPath()
     }
     val glow: State<Float> = if (Lumen.motion.reduced) {
         remember { mutableFloatStateOf(1f) }
@@ -184,13 +185,13 @@ fun SeleneLoadingMark(color: Color, modifier: Modifier = Modifier, halo: Color =
         )
     }
     val haloBrush = remember(halo) {
-        // (Selene's stops, centred on the moon: 36, 18 in the mark's 72 units, flipped to 36, 54; radius 32)
+        // (Selene's stops, centred on the flower's heart: 36, 36 in the mark's 72 units; radius 32)
         Brush.radialGradient(
             0f to halo.copy(alpha = 0.7f),
             0.3f to halo.copy(alpha = 0.38f),
             0.65f to halo.copy(alpha = 0.12f),
             1f to halo.copy(alpha = 0f),
-            center = Offset(36f, 54f),
+            center = Offset(36f, 36f),
             radius = 32f,
         )
     }
@@ -198,12 +199,9 @@ fun SeleneLoadingMark(color: Color, modifier: Modifier = Modifier, halo: Color =
         val unit = minOf(size.width, size.height) / 72f
         scale(unit, unit, pivot = Offset.Zero) {
             // the halo is only drawn, never recomposed: its breath is read here
-            drawCircle(haloBrush, radius = 32f, center = Offset(36f, 54f), alpha = glow.value)
+            drawCircle(haloBrush, radius = 32f, center = Offset(36f, 36f), alpha = glow.value)
         }
-        // (flipped: Lumen's logo is Selene's mark upside down)
-        translate(top = 72f * unit) {
-            scale(unit, -unit, pivot = Offset.Zero) { drawPath(path, color) }
-        }
+        scale(unit, unit, pivot = Offset.Zero) { drawPath(path, color) }
     }
 }
 

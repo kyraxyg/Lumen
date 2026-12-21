@@ -14,7 +14,7 @@ class LumenPalette(val id: String, val name: String, val light: Boolean, val col
 object SelenePalettes {
     val all: List<LumenPalette> = listOf(
         // Selene's own theme, Lumen's default (its id stays "selene" so saved settings keep it)
-        LumenPalette("selene", "Lumen", light = false, LumenColors.Selene),
+        LumenPalette("selene", "Yasmin", light = false, LumenColors.Selene),
         LumenPalette(
             "catppuccin-latte", "Catppuccin Latte", light = true,
             LumenColors(

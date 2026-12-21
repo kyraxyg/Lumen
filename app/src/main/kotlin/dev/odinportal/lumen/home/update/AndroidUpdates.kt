@@ -64,7 +64,7 @@ class GitHubReleaseSource(
         private const val TAG = "LumenUpdate"
         private const val API = "https://api.github.com"
         /** Lumen, Odin edition's own repository: updates come from here, not from upstream mattxslv/Lumen. */
-        const val PUBLIC_REPO = "kyraxyg/Lumen"
+        const val PUBLIC_REPO = "kyraxyg/Yasmin"
         private const val RELEASES_PER_PAGE = 20
 
         /** A non-200, non-404 answer: the hourly limit (403 or 429 with no requests left), GitHub down, or another error. */
@@ -189,9 +189,9 @@ class AndroidUpdateInstaller(private val context: Context, private val userAgent
                     mutableRefusal.value = when (status) {
                         PackageInstaller.STATUS_FAILURE_ABORTED -> "The install was cancelled."
                         PackageInstaller.STATUS_FAILURE_CONFLICT, PackageInstaller.STATUS_FAILURE_INCOMPATIBLE ->
-                            "It isn't signed like this Lumen, so Android kept the one you have."
+                            "It isn't signed like this Yasmin, so Android kept the one you have."
                         PackageInstaller.STATUS_FAILURE_STORAGE -> "There isn't enough space for it."
-                        PackageInstaller.STATUS_FAILURE_INVALID -> "That download isn't Lumen, so Android kept the one you have."
+                        PackageInstaller.STATUS_FAILURE_INVALID -> "That download isn't Yasmin, so Android kept the one you have."
                         else -> "Android didn't install it."
                     }
                 }
@@ -217,4 +217,4 @@ internal fun readReleaseJson(input: java.io.InputStream): String {
 
 /** The downloaded APK's name: the release tag kept to version characters, so it can never name a path. */
 internal fun apkFileName(version: String): String =
-    "Lumen-${version.filter { it.isLetterOrDigit() || it == '.' || it == '-' || it == '_' }.take(40).ifEmpty { "update" }}.apk"
+    "Yasmin-${version.filter { it.isLetterOrDigit() || it == '.' || it == '-' || it == '_' }.take(40).ifEmpty { "update" }}.apk"

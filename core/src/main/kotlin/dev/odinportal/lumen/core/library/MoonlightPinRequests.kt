@@ -39,7 +39,7 @@ object MoonlightPinRequests {
         val shortcut = request.shortcut ?: return MoonlightPinResult.Rejected("Only shortcuts can be pinned")
         if (!Integrations.isMoonlightClient(shortcut.packageName)) {
             if (!PinnedShortcuts.accepts(shortcut.packageName, ownPackage = "")) {
-                return MoonlightPinResult.Rejected("Lumen's own shortcuts aren't games")
+                return MoonlightPinResult.Rejected("Yasmin's own shortcuts aren't games")
             }
             if (!request.accept()) return MoonlightPinResult.Rejected("Android refused the pin request")
             val game = PinnedShortcuts.entry(shortcut.packageName, shortcut.id, shortcut.label, request.savedIcon())

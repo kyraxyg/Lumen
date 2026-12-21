@@ -37,7 +37,7 @@ class SteamAccountManagerTest {
         tokens = SteamTokenStore(cipher, storage),
         cache = cache,
         scope = this,
-        deviceName = "Lumen (test)",
+        deviceName = "Yasmin (test)",
         onLibraryChanged = { libraryChanges++ },
         keys = keys,
         clock = { time },

@@ -74,12 +74,12 @@ class SecurityHardeningTest {
 
     @Test
     fun `a release tag never names a path`() {
-        assertEquals("Lumen-1.0.0.apk", apkFileName("1.0.0"))
-        assertEquals("Lumen-1.1.0-rc1.apk", apkFileName("1.1.0-rc1"))
+        assertEquals("Yasmin-1.0.0.apk", apkFileName("1.0.0"))
+        assertEquals("Yasmin-1.1.0-rc1.apk", apkFileName("1.1.0-rc1"))
         val hostile = apkFileName("../../files/datastore/x")
         assertFalse(hostile.contains('/'))
         assertFalse(hostile.contains('\\'))
-        assertEquals("Lumen-update.apk", apkFileName("///"))
+        assertEquals("Yasmin-update.apk", apkFileName("///"))
     }
 
     @Test
@@ -94,7 +94,7 @@ class SecurityHardeningTest {
 
     @Test
     fun `a Steam id that isn't digits never reaches a file name or the network`() = kotlinx.coroutines.test.runTest {
-        val avatars = AndroidAvatarPictures(context, "Lumen test")
+        val avatars = AndroidAvatarPictures(context, "Yasmin test")
         assertNull(avatars.steam("../../shared_prefs/x"))
         assertNull(avatars.steam("7656@evil.example"))
         assertNull(avatars.steam(""))

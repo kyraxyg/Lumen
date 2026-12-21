@@ -94,7 +94,7 @@ class GameNativeDetectorTest {
     fun theFirstScanIsDueOnlyWhileGamesAreUnknownAndNotAfterItRan() {
         assertTrue(detector.autoScanDue())
         serviceOn = false
-        assertFalse("Lumen's service is off", detector.autoScanDue())
+        assertFalse("Yasmin's service is off", detector.autoScanDue())
         serviceOn = true
         store.recordScan(setOf(1145360), setOf(1145360, 620))
         assertFalse(detector.autoScanDue())

@@ -33,7 +33,7 @@
     <string name="ui_activity" formatted="false">Actividad</string>
     <string name="ui_add_another_folder" formatted="false">Añadir otra carpeta</string>
     <string name="ui_add_emulator" formatted="false">Añadir emulador</string>
-    <string name="ui_add_games_and_lumen_picks_one_for_you" formatted="false">Añade juegos y Lumen elegirá uno por ti.</string>
+    <string name="ui_add_games_and_yasmin_picks_one_for_you" formatted="false">Añade juegos y Yasmin elegirá uno por ti.</string>
     <string name="ui_add_iidb_key" formatted="false">Añadir clave de iiDB</string>
     <string name="ui_add_installed_games" formatted="false">Añadir juegos instalados</string>
     <string name="ui_add_key" formatted="false">Añadir clave</string>
@@ -44,7 +44,7 @@
     <string name="ui_add_your_steam_games" formatted="false">Añade tus juegos de Steam</string>
     <string name="ui_added_automatically" formatted="false">Añadido automáticamente</string>
     <string name="ui_added_to_games" formatted="false">Añadido a juegos</string>
-    <string name="ui_added_to_lumen" formatted="false">Añadido a Lumen</string>
+    <string name="ui_added_to_yasmin" formatted="false">Añadido a Yasmin</string>
     <string name="ui_adding_games" formatted="false">Añadiendo juegos…</string>
     <string name="ui_address" formatted="false">Dirección</string>
     <string name="ui_address_such_as_192_168_1_20" formatted="false">Dirección, por ejemplo 192.168.1.20</string>
@@ -56,8 +56,8 @@
     <string name="ui_all_set" formatted="false">Todo listo</string>
     <string name="ui_allow" formatted="false">Permitir</string>
     <string name="ui_allow_folder_access_first" formatted="false">Permite primero el acceso a la carpeta.</string>
-    <string name="ui_allow_lumen_in_shizuku_and_it_turns_on_b" formatted="false">Permite Lumen en Shizuku y se activará solo. El doble Inicio también lo necesita.</string>
-    <string name="ui_allow_lumen_in_shizuku" formatted="false">Permite Lumen en Shizuku.</string>
+    <string name="ui_allow_yasmin_in_shizuku_and_it_turns_on_" formatted="false">Permite Yasmin en Shizuku y se activará solo. El doble Inicio también lo necesita.</string>
+    <string name="ui_allow_yasmin_in_shizuku" formatted="false">Permite Yasmin en Shizuku.</string>
     <string name="ui_allowed" formatted="false">Permitido</string>
     <string name="ui_allowed_games" formatted="false">Juegos permitidos</string>
     <string name="ui_also_b_to_cancel_a_launch_and_close_game" formatted="false">También B para cancelar un inicio, y Cerrar juego. Se activa solo con Shizuku; si no, en Accesibilidad.</string>
@@ -68,9 +68,9 @@
     <string name="ui_always_on" formatted="false">Siempre activo</string>
     <string name="ui_among_your_most_played" formatted="false">Entre tus más jugados</string>
     <string name="ui_an_iidb_key_is_letters_and_digits_with_n" formatted="false">Una clave de iiDB tiene letras y números, sin espacios.</string>
-    <string name="ui_android_asks_you_to_confirm_lumen_starts" formatted="false">Android te pide confirmar. Lumen se reinicia una vez dentro.</string>
+    <string name="ui_android_asks_you_to_confirm_yasmin_start" formatted="false">Android te pide confirmar. Yasmin se reinicia una vez dentro.</string>
     <string name="ui_android_didn_t_install_it" formatted="false">Android no lo instaló.</string>
-    <string name="ui_android_didn_t_take_the_update_allow_lum" formatted="false">Android no aceptó la actualización. Permite que Lumen instale apps y vuelve a intentarlo.</string>
+    <string name="ui_android_didn_t_take_the_update_allow_yas" formatted="false">Android no aceptó la actualización. Permite que Yasmin instale apps y vuelve a intentarlo.</string>
     <string name="ui_android_refused_the_pin_request" formatted="false">Android rechazó la solicitud de anclaje</string>
     <string name="ui_android_settings" formatted="false">Ajustes de Android</string>
     <string name="ui_android_wallpaper" formatted="false">Fondo de pantalla de Android</string>
@@ -152,7 +152,7 @@
     <string name="ui_checking_for_updates" formatted="false">Buscando actualizaciones…</string>
     <string name="ui_checking_gamenative" formatted="false">Comprobando GameNative</string>
     <string name="ui_checking_2" formatted="false">Comprobando…</string>
-    <string name="ui_checks_for_a_new_lumen_once_a_day" formatted="false">Busca una nueva versión de Lumen una vez al día.</string>
+    <string name="ui_checks_for_a_new_yasmin_once_a_day" formatted="false">Busca una nueva versión de Yasmin una vez al día.</string>
     <string name="ui_chilean_peso" formatted="false">Peso chileno</string>
     <string name="ui_chinese_yuan" formatted="false">Yuan chino</string>
     <string name="ui_choose" formatted="false">Elegir</string>
@@ -234,8 +234,8 @@
     <string name="ui_couldn_t_uninstall" formatted="false">No se pudo desinstalar</string>
     <string name="ui_couldn_t_use_that_folder" formatted="false">No se pudo usar esa carpeta</string>
     <string name="ui_couldn_t_use_the_picture" formatted="false">No se pudo usar la imagen</string>
-    <string name="ui_counts_playtime_for_games_started_outsid" formatted="false">Cuenta el tiempo de juego de los juegos iniciados fuera de Lumen.</string>
-    <string name="ui_counts_playtime_for_games_started_outsid_2" formatted="false">Cuenta el tiempo de juego de los juegos iniciados fuera de Lumen. Los datos se quedan en este dispositivo.</string>
+    <string name="ui_counts_playtime_for_games_started_outsid" formatted="false">Cuenta el tiempo de juego de los juegos iniciados fuera de Yasmin.</string>
+    <string name="ui_counts_playtime_for_games_started_outsid_2" formatted="false">Cuenta el tiempo de juego de los juegos iniciados fuera de Yasmin. Los datos se quedan en este dispositivo.</string>
     <string name="ui_cover" formatted="false">Portada</string>
     <string name="ui_covers_backgrounds_logos_and_screenshots" formatted="false">Portadas, fondos, logos y capturas · unos MB por juego</string>
     <string name="ui_covers_backgrounds_logos_and_screenshots_2" formatted="false">Portadas, fondos, logos y capturas: unos MB por juego.</string>
@@ -279,9 +279,9 @@
     <string name="ui_drop" formatted="false">Lanzamiento</string>
     <string name="ui_dual_screen" formatted="false">Pantalla doble</string>
     <string name="ui_dynamic" formatted="false">Dinámico</string>
-    <string name="ui_dynamic_drops_to_60_hz_while_lumen_is_st" formatted="false">Dinámico baja a 60 Hz cuando Lumen está quieto; los juegos no se ven afectados.</string>
+    <string name="ui_dynamic_drops_to_60_hz_while_yasmin_is_s" formatted="false">Dinámico baja a 60 Hz cuando Yasmin está quieto; los juegos no se ven afectados.</string>
     <string name="ui_each_console_s_roms_pc_games_and_android" formatted="false">Las ROM de cada consola, los juegos de PC y los de Android tienen su propia pestaña.</string>
-    <string name="ui_each_time_lumen_starts_off_the_last_play" formatted="false">Cada vez que Lumen se inicia. Desactivado: entra el último jugador.</string>
+    <string name="ui_each_time_yasmin_starts_off_the_last_pla" formatted="false">Cada vez que Yasmin se inicia. Desactivado: entra el último jugador.</string>
     <string name="ui_edit_profile" formatted="false">Editar perfil</string>
     <string name="ui_emulators" formatted="false">Emuladores</string>
     <string name="ui_enabled" formatted="false">Activado</string>
@@ -318,7 +318,7 @@
     <string name="ui_font" formatted="false">Fuente</string>
     <string name="ui_force_stop" formatted="false">Forzar detención</string>
     <string name="ui_forget_this_pc" formatted="false">Olvidar este PC</string>
-    <string name="ui_forgot_the_pin_clearing_lumen_s_storage_" formatted="false">¿Olvidaste el PIN? Borrar el almacenamiento de Lumen en Ajustes de Android &gt; Aplicaciones lo elimina, junto con los perfiles y ajustes de Lumen.</string>
+    <string name="ui_forgot_the_pin_clearing_yasmin_s_storage" formatted="false">¿Olvidaste el PIN? Borrar el almacenamiento de Yasmin en Ajustes de Android &gt; Aplicaciones lo elimina, junto con los perfiles y ajustes de Yasmin.</string>
     <string name="ui_found" formatted="false">Encontrado</string>
     <string name="ui_free" formatted="false">Gratis</string>
     <string name="ui_free_from" formatted="false">"Gratis desde "</string>
@@ -408,7 +408,7 @@
     <string name="ui_interface_sounds" formatted="false">Sonidos de la interfaz</string>
     <string name="ui_internal_storage" formatted="false">Almacenamiento interno</string>
     <string name="ui_israeli_new_shekel" formatted="false">Nuevo séquel israelí</string>
-    <string name="ui_it_isn_t_signed_like_this_lumen_so_andro" formatted="false">No está firmado como este Lumen, así que Android mantuvo el que tienes.</string>
+    <string name="ui_it_isn_t_signed_like_this_yasmin_so_andr" formatted="false">No está firmado como este Yasmin, así que Android mantuvo el que tienes.</string>
     <string name="ui_it_may_still_be_open_in_the_same_emulato" formatted="false">Puede que siga abierto en el mismo emulador. Se perderá el progreso no guardado.</string>
     <string name="ui_it_stays_installed_and_hidden_games_in_s" formatted="false">Sigue instalado, y Juegos ocultos en Ajustes lo recupera.</string>
     <string name="ui_its_performance_mode_fan_and_refresh_rat" formatted="false">Su modo de rendimiento, ventilador y frecuencia de actualización. Los tuyos vuelven al cerrarlo.</string>
@@ -440,11 +440,11 @@
     <string name="ui_leave_empty_for_the_original_name" formatted="false">Déjalo vacío para el nombre original</string>
     <string name="ui_leave_off_if_android_already_swaps_them" formatted="false">Déjalo desactivado si Android ya los intercambia.</string>
     <string name="ui_leaves_out_games_already_in_your_library" formatted="false">Excluye los juegos que ya están en tu biblioteca.</string>
-    <string name="ui_let_s_get_lumen_ready" formatted="false">Preparemos Lumen</string>
-    <string name="ui_lets_lumen_change_the_screen_brightness" formatted="false">Permite que Lumen cambie el brillo de la pantalla.</string>
-    <string name="ui_lets_lumen_show_and_clear_your_notificat" formatted="false">Permite que Lumen muestre y borre aquí tus notificaciones.</string>
-    <string name="ui_lets_lumen_turn_auto_rotate_on_and_off" formatted="false">Permite que Lumen active y desactive el giro automático.</string>
-    <string name="ui_lets_lumen_turn_do_not_disturb_on_and_of" formatted="false">Permite que Lumen active y desactive No molestar.</string>
+    <string name="ui_let_s_get_yasmin_ready" formatted="false">Preparemos Yasmin</string>
+    <string name="ui_lets_yasmin_change_the_screen_brightness" formatted="false">Permite que Yasmin cambie el brillo de la pantalla.</string>
+    <string name="ui_lets_yasmin_show_and_clear_your_notifica" formatted="false">Permite que Yasmin muestre y borre aquí tus notificaciones.</string>
+    <string name="ui_lets_yasmin_turn_auto_rotate_on_and_off" formatted="false">Permite que Yasmin active y desactive el giro automático.</string>
+    <string name="ui_lets_yasmin_turn_do_not_disturb_on_and_o" formatted="false">Permite que Yasmin active y desactive No molestar.</string>
     <string name="ui_library" formatted="false">Biblioteca</string>
     <string name="ui_library_didn_t_open" formatted="false">La biblioteca no se abrió</string>
     <string name="ui_library_folder" formatted="false">Carpeta de biblioteca</string>
@@ -469,30 +469,30 @@
     <string name="ui_long" formatted="false">Larga</string>
     <string name="ui_looking_for_pcs" formatted="false">Buscando PC…</string>
     <string name="ui_lowest_price" formatted="false">Precio más bajo</string>
-    <string name="ui_lumen_can_no_longer_read_your_roms_folde" formatted="false">Lumen ya no puede leer tu carpeta de ROM. Vuelve a elegirla en Ajustes &gt; Fuentes de juegos.</string>
-    <string name="ui_lumen_can_t_keep_a_web_api_key_here" formatted="false">Lumen no puede guardar aquí una clave Web API</string>
-    <string name="ui_lumen_can_t_save_in_your_roms_folder_cho" formatted="false">Lumen no puede guardar en tu carpeta de ROM. Vuelve a elegirla en Fuentes de juegos.</string>
-    <string name="ui_lumen_couldn_t_keep_the_key_safely_on_th" formatted="false">Lumen no pudo guardar la clave de forma segura en este dispositivo.</string>
-    <string name="ui_lumen_couldn_t_read_the_saved_key_enter_" formatted="false">Lumen no pudo leer la clave guardada. Introdúcela de nuevo.</string>
-    <string name="ui_lumen_couldn_t_read_the_saved_steam_sign" formatted="false">Lumen no pudo leer el inicio de sesión de Steam guardado. Vuelve a iniciar sesión.</string>
-    <string name="ui_lumen_finds_the_games_you_install_in_gam" formatted="false">Lumen encuentra solo los juegos que instalas en GameNative.</string>
-    <string name="ui_lumen_finds_your_pc_running_sunshine_or_" formatted="false">Lumen encuentra tu PC con Sunshine o Apollo y añade sus juegos.</string>
-    <string name="ui_lumen_is_not_the_default_home_app_moonli" formatted="false">Lumen no es la app de inicio predeterminada; la detección de accesos directos de Moonlight lo necesita</string>
-    <string name="ui_lumen_is_the_default_home_app" formatted="false">Lumen es la app de inicio predeterminada</string>
-    <string name="ui_lumen_isn_t_home" formatted="false">Lumen no es el inicio</string>
-    <string name="ui_lumen_keeps_stopping" formatted="false">Lumen se sigue cerrando</string>
-    <string name="ui_lumen_loading_screen_is_off" formatted="false">La pantalla de carga de Lumen está desactivada</string>
-    <string name="ui_lumen_lost_access_to_it_remove_it_then_a" formatted="false">Lumen perdió el acceso. Quítala y vuelve a añadirla.</string>
-    <string name="ui_lumen_lost_access_to_the_droiddeck_front" formatted="false">Lumen perdió el acceso a la carpeta de archivos de frontend de DroidDeck. Elige la carpeta de nuevo.</string>
-    <string name="ui_lumen_lost_access_to_the_gamenative_fold" formatted="false">Lumen perdió el acceso a la carpeta de GameNative. Elígela de nuevo.</string>
-    <string name="ui_lumen_needs_access_to_your_photos_and_vi" formatted="false">Lumen necesita acceso a tus fotos y vídeos.</string>
-    <string name="ui_lumen_needs_access_to_your_photos_and_vi_2" formatted="false">Lumen necesita acceso a tus fotos y vídeos. Nada sale del dispositivo.</string>
-    <string name="ui_lumen_picks_from_your" formatted="false">"Lumen elige entre tus "</string>
-    <string name="ui_lumen_problem_report" formatted="false">Informe de problema de Lumen</string>
-    <string name="ui_lumen_reads_only_gamenative_s_notificati" formatted="false">Lumen solo lee las notificaciones de GameNative.</string>
-    <string name="ui_lumen_s_look_recreates_selene_the_playni" formatted="false">"El aspecto de Lumen recrea Selene, el tema de Playnite de Matthew Silva (mattxslv), usado bajo la licencia MIT. "</string>
-    <string name="ui_lumen_s_own_shortcuts_aren_t_games" formatted="false">Los accesos directos de Lumen no son juegos</string>
-    <string name="ui_make_lumen_your_home_app_then_add_the_sh" formatted="false">Haz de Lumen tu app de inicio y vuelve a añadir el acceso directo en su app (Winlator, GameHub…).</string>
+    <string name="ui_yasmin_can_no_longer_read_your_roms_fold" formatted="false">Yasmin ya no puede leer tu carpeta de ROM. Vuelve a elegirla en Ajustes &gt; Fuentes de juegos.</string>
+    <string name="ui_yasmin_can_t_keep_a_web_api_key_here" formatted="false">Yasmin no puede guardar aquí una clave Web API</string>
+    <string name="ui_yasmin_can_t_save_in_your_roms_folder_ch" formatted="false">Yasmin no puede guardar en tu carpeta de ROM. Vuelve a elegirla en Fuentes de juegos.</string>
+    <string name="ui_yasmin_couldn_t_keep_the_key_safely_on_t" formatted="false">Yasmin no pudo guardar la clave de forma segura en este dispositivo.</string>
+    <string name="ui_yasmin_couldn_t_read_the_saved_key_enter" formatted="false">Yasmin no pudo leer la clave guardada. Introdúcela de nuevo.</string>
+    <string name="ui_yasmin_couldn_t_read_the_saved_steam_sig" formatted="false">Yasmin no pudo leer el inicio de sesión de Steam guardado. Vuelve a iniciar sesión.</string>
+    <string name="ui_yasmin_finds_the_games_you_install_in_ga" formatted="false">Yasmin encuentra solo los juegos que instalas en GameNative.</string>
+    <string name="ui_yasmin_finds_your_pc_running_sunshine_or" formatted="false">Yasmin encuentra tu PC con Sunshine o Apollo y añade sus juegos.</string>
+    <string name="ui_yasmin_is_not_the_default_home_app_moonl" formatted="false">Yasmin no es la app de inicio predeterminada; la detección de accesos directos de Moonlight lo necesita</string>
+    <string name="ui_yasmin_is_the_default_home_app" formatted="false">Yasmin es la app de inicio predeterminada</string>
+    <string name="ui_yasmin_isn_t_home" formatted="false">Yasmin no es el inicio</string>
+    <string name="ui_yasmin_keeps_stopping" formatted="false">Yasmin se sigue cerrando</string>
+    <string name="ui_yasmin_loading_screen_is_off" formatted="false">La pantalla de carga de Yasmin está desactivada</string>
+    <string name="ui_yasmin_lost_access_to_it_remove_it_then_" formatted="false">Yasmin perdió el acceso. Quítala y vuelve a añadirla.</string>
+    <string name="ui_yasmin_lost_access_to_the_droiddeck_fron" formatted="false">Yasmin perdió el acceso a la carpeta de archivos de frontend de DroidDeck. Elige la carpeta de nuevo.</string>
+    <string name="ui_yasmin_lost_access_to_the_gamenative_fol" formatted="false">Yasmin perdió el acceso a la carpeta de GameNative. Elígela de nuevo.</string>
+    <string name="ui_yasmin_needs_access_to_your_photos_and_v" formatted="false">Yasmin necesita acceso a tus fotos y vídeos.</string>
+    <string name="ui_yasmin_needs_access_to_your_photos_and_v_2" formatted="false">Yasmin necesita acceso a tus fotos y vídeos. Nada sale del dispositivo.</string>
+    <string name="ui_yasmin_picks_from_your" formatted="false">"Yasmin elige entre tus "</string>
+    <string name="ui_yasmin_problem_report" formatted="false">Informe de problema de Yasmin</string>
+    <string name="ui_yasmin_reads_only_gamenative_s_notificat" formatted="false">Yasmin solo lee las notificaciones de GameNative.</string>
+    <string name="ui_yasmin_s_look_recreates_selene_the_playn" formatted="false">"El aspecto de Yasmin recrea Selene, el tema de Playnite de Matthew Silva (mattxslv), usado bajo la licencia MIT. "</string>
+    <string name="ui_yasmin_s_own_shortcuts_aren_t_games" formatted="false">Los accesos directos de Yasmin no son juegos</string>
+    <string name="ui_make_yasmin_your_home_app_then_add_the_s" formatted="false">Haz de Yasmin tu app de inicio y vuelve a añadir el acceso directo en su app (Winlator, GameHub…).</string>
     <string name="ui_malaysian_ringgit" formatted="false">Ringgit malayo</string>
     <string name="ui_manage_feeds" formatted="false">Gestionar fuentes</string>
     <string name="ui_matched_by_title_unlocks_count_only_with" formatted="false">Emparejado por título. Los desbloqueos solo cuentan con una versión compatible con RetroAchievements.</string>
@@ -585,14 +585,14 @@
     <string name="ui_none_found_yet" formatted="false">Aún no se encontró ninguno</string>
     <string name="ui_none_of_your_steam_games_has_achievement" formatted="false">Ninguno de tus juegos de Steam tiene logros aún.</string>
     <string name="ui_norwegian_krone" formatted="false">Corona noruega</string>
-    <string name="ui_not_a_lumen_backup" formatted="false">No es una copia de seguridad de Lumen</string>
+    <string name="ui_not_a_yasmin_backup" formatted="false">No es una copia de seguridad de Yasmin</string>
     <string name="ui_not_allowed" formatted="false">No permitido</string>
     <string name="ui_not_answering" formatted="false">No responde</string>
     <string name="ui_not_available" formatted="false">No disponible</string>
     <string name="ui_not_checked_yet" formatted="false">Aún no comprobado</string>
     <string name="ui_not_connected" formatted="false">No conectado</string>
     <string name="ui_not_exporting_yet" formatted="false">Aún no se exporta</string>
-    <string name="ui_not_granted_play_time_ends_when_you_retu" formatted="false">No concedido; el tiempo de juego termina al volver a Lumen</string>
+    <string name="ui_not_granted_play_time_ends_when_you_retu" formatted="false">No concedido; el tiempo de juego termina al volver a Yasmin</string>
     <string name="ui_not_installed" formatted="false">No instalado</string>
     <string name="ui_not_loaded" formatted="false">No cargado</string>
     <string name="ui_not_now" formatted="false">Ahora no</string>
@@ -648,7 +648,7 @@
     <string name="ui_open_the_steam_app_on_your_phone" formatted="false">Abre la app de Steam en tu teléfono</string>
     <string name="ui_opens_on" formatted="false">Se abre en</string>
     <string name="ui_optional" formatted="false">Opcional</string>
-    <string name="ui_optional_lumen_works_without_shizuku" formatted="false">Opcional. Lumen funciona sin Shizuku.</string>
+    <string name="ui_optional_yasmin_works_without_shizuku" formatted="false">Opcional. Yasmin funciona sin Shizuku.</string>
     <string name="ui_order" formatted="false">Orden</string>
     <string name="ui_origin" formatted="false">Origen</string>
     <string name="ui_other" formatted="false">Otro</string>
@@ -676,7 +676,7 @@
     <string name="ui_performance_tuner_conflict" formatted="false">Conflicto de optimizadores de rendimiento</string>
     <string name="ui_peruvian_sol" formatted="false">Sol peruano</string>
     <string name="ui_philippine_peso" formatted="false">Peso filipino</string>
-    <string name="ui_photos_and_videos_access_is_off_turn_it_" formatted="false">El acceso a fotos y vídeos está desactivado. Actívalo en la info de la app Lumen, en Permisos.</string>
+    <string name="ui_photos_and_videos_access_is_off_turn_it_" formatted="false">El acceso a fotos y vídeos está desactivado. Actívalo en la info de la app Yasmin, en Permisos.</string>
     <string name="ui_pick_up_again" formatted="false">Retomar</string>
     <string name="ui_picture_in_use" formatted="false">Imagen en uso</string>
     <string name="ui_pictures_under_cards" formatted="false">Imágenes bajo las tarjetas</string>
@@ -713,7 +713,7 @@
     <string name="ui_polish_z_oty" formatted="false">Esloti polaco</string>
     <string name="ui_power_saving" formatted="false">Ahorro de energía</string>
     <string name="ui_press_a_again_to_restart" formatted="false">Pulsa A otra vez para reiniciar</string>
-    <string name="ui_press_a_again_to_restart_lumen" formatted="false">Pulsa A otra vez para reiniciar Lumen</string>
+    <string name="ui_press_a_again_to_restart_yasmin" formatted="false">Pulsa A otra vez para reiniciar Yasmin</string>
     <string name="ui_press_a_again_to_shut_down" formatted="false">Pulsa A otra vez para apagar</string>
     <string name="ui_press_home_twice_to_go_home" formatted="false">Pulsa Inicio dos veces para ir al inicio</string>
     <string name="ui_press_y_on_a_game_and_choose_add_to_coll" formatted="false">Pulsa Y en un juego y elige Añadir a colección.</string>
@@ -751,7 +751,7 @@
     <string name="ui_recently_played" formatted="false">Jugados recientemente</string>
     <string name="ui_recently_unlocked" formatted="false">Desbloqueados recientemente</string>
     <string name="ui_recommended" formatted="false">Recomendado</string>
-    <string name="ui_recommended_lets_lumen_pause_games_fully" formatted="false">Recomendado. Permite que Lumen pause los juegos por completo, detecte cuándo se cierra uno y mantenga su pantalla de carga.</string>
+    <string name="ui_recommended_lets_yasmin_pause_games_full" formatted="false">Recomendado. Permite que Yasmin pause los juegos por completo, detecte cuándo se cierra uno y mantenga su pantalla de carga.</string>
     <string name="ui_red" formatted="false">Rojo</string>
     <string name="ui_reduce_motion" formatted="false">Reducir movimiento</string>
     <string name="ui_refresh" formatted="false">Actualizar</string>
@@ -774,11 +774,11 @@
     <string name="ui_report_copied" formatted="false">Informe copiado</string>
     <string name="ui_rescan" formatted="false">Volver a escanear</string>
     <string name="ui_reset" formatted="false">Restablecer</string>
-    <string name="ui_reset_lumen_settings" formatted="false">Restablecer ajustes de Lumen</string>
-    <string name="ui_reset_lumen_settings_2" formatted="false">¿Restablecer los ajustes de Lumen?</string>
+    <string name="ui_reset_yasmin_settings" formatted="false">Restablecer ajustes de Yasmin</string>
+    <string name="ui_reset_yasmin_settings_2" formatted="false">¿Restablecer los ajustes de Yasmin?</string>
     <string name="ui_reset_order" formatted="false">Restablecer orden</string>
     <string name="ui_restart" formatted="false">Reiniciar</string>
-    <string name="ui_restart_lumen" formatted="false">Reiniciar Lumen</string>
+    <string name="ui_restart_yasmin" formatted="false">Reiniciar Yasmin</string>
     <string name="ui_restart_2" formatted="false">¿Reiniciar?</string>
     <string name="ui_restore" formatted="false">Restaurar</string>
     <string name="ui_restore_settings" formatted="false">Restaurar ajustes</string>
@@ -788,7 +788,7 @@
     <string name="ui_retroachievements_didn_t_accept_that_use" formatted="false">RetroAchievements no aceptó ese usuario y clave.</string>
     <string name="ui_retroachievements_has_no_achievements_fo" formatted="false">RetroAchievements no tiene logros para este juego.</string>
     <string name="ui_retroachievements_is_busy_try_again_in_a" formatted="false">RetroAchievements está ocupado. Inténtalo dentro de un minuto.</string>
-    <string name="ui_retroachievements_sent_something_lumen_c" formatted="false">RetroAchievements envió algo que Lumen no puede leer.</string>
+    <string name="ui_retroachievements_sent_something_yasmin_" formatted="false">RetroAchievements envió algo que Yasmin no puede leer.</string>
     <string name="ui_return_to_android" formatted="false">Volver a Android</string>
     <string name="ui_romm_isn_t_available" formatted="false">RomM no está disponible.</string>
     <string name="ui_romm_server" formatted="false">Servidor RomM</string>
@@ -916,7 +916,7 @@
     <string name="ui_steam_games_steam_must_be_open_on_the_pc" formatted="false">Juegos de Steam (Steam debe estar abierto en el PC), sus juegos de Playnite y los juegos de sus carpetas.</string>
     <string name="ui_steam_games_you_haven_t_installed_leave_" formatted="false">Los juegos de Steam no instalados salen de la biblioteca.</string>
     <string name="ui_steam_guard_scan_a_qr_code" formatted="false">Steam Guard &gt; Escanear un código QR</string>
-    <string name="ui_steam_is_limiting_sign_in_renewals_lumen" formatted="false">Steam está limitando las renovaciones de sesión. Lumen lo volverá a intentar más tarde.</string>
+    <string name="ui_steam_is_limiting_sign_in_renewals_yasmi" formatted="false">Steam está limitando las renovaciones de sesión. Yasmin lo volverá a intentar más tarde.</string>
     <string name="ui_steam_library" formatted="false">Biblioteca de Steam</string>
     <string name="ui_steam_refused_the_sign_in" formatted="false">Steam rechazó el inicio de sesión</string>
     <string name="ui_steam_sign_in_qr_code" formatted="false">Código QR de inicio de sesión de Steam</string>
@@ -967,7 +967,7 @@
     <string name="ui_teal" formatted="false">Verde azulado</string>
     <string name="ui_text_size" formatted="false">Tamaño del texto</string>
     <string name="ui_thai_baht" formatted="false">Baht tailandés</string>
-    <string name="ui_that_download_isn_t_lumen_so_android_kep" formatted="false">Esa descarga no es Lumen, así que Android mantuvo el que tienes.</string>
+    <string name="ui_that_download_isn_t_yasmin_so_android_ke" formatted="false">Esa descarga no es Yasmin, así que Android mantuvo el que tienes.</string>
     <string name="ui_the_app_and_its_data_are_deleted" formatted="false">La app y sus datos se eliminan.</string>
     <string name="ui_the_background_art_shifts_a_little_as_yo" formatted="false">El arte de fondo se mueve un poco al inclinar el dispositivo.</string>
     <string name="ui_the_capability_probe_returned_nothing" formatted="false">La comprobación de capacidades no devolvió nada.</string>
@@ -1062,7 +1062,7 @@
     <string name="ui_update_available" formatted="false">Actualización disponible</string>
     <string name="ui_update_check" formatted="false">Comprobación de actualizaciones</string>
     <string name="ui_update_games_automatically" formatted="false">Actualizar juegos automáticamente</string>
-    <string name="ui_update_lumen" formatted="false">Actualizar Lumen</string>
+    <string name="ui_update_yasmin" formatted="false">Actualizar Yasmin</string>
     <string name="ui_update_notifications" formatted="false">Notificaciones de actualización</string>
     <string name="ui_update_now" formatted="false">Actualizar ahora</string>
     <string name="ui_us_dollar" formatted="false">Dólar estadounidense</string>
@@ -1070,7 +1070,7 @@
     <string name="ui_usage_access" formatted="false">Acceso a datos de uso</string>
     <string name="ui_use_automatic_art" formatted="false">Usar arte automático</string>
     <string name="ui_use_it" formatted="false">Usarlo</string>
-    <string name="ui_use_lumen_as_home" formatted="false">Usar Lumen como inicio</string>
+    <string name="ui_use_yasmin_as_home" formatted="false">Usar Yasmin como inicio</string>
     <string name="ui_use_roms_folder" formatted="false">Usar carpeta de ROM</string>
     <string name="ui_use_this_currency" formatted="false">Usar esta moneda</string>
     <string name="ui_use_this_folder" formatted="false">Usar esta carpeta</string>
@@ -1100,7 +1100,7 @@
     <string name="ui_who_s_playing" formatted="false">¿Quién juega?</string>
     <string name="ui_wi_fi_connected" formatted="false">Wi-Fi · Conectado</string>
     <string name="ui_with_the_name" formatted="false">Con el nombre</string>
-    <string name="ui_with_vibepollo_on_the_pc_lumen_also_link" formatted="false">"Con Vibepollo en el PC, Lumen también vincula su biblioteca de Playnite y encuentra juegos en sus carpetas, "</string>
+    <string name="ui_with_vibepollo_on_the_pc_yasmin_also_lin" formatted="false">"Con Vibepollo en el PC, Yasmin también vincula su biblioteca de Playnite y encuentra juegos en sus carpetas, "</string>
     <string name="ui_wrong_folder" formatted="false">Carpeta incorrecta</string>
     <string name="ui_wrong_pin" formatted="false">PIN incorrecto</string>
     <string name="ui_yes" formatted="false">Sí</string>
@@ -1127,7 +1127,7 @@
     <string name="ui_zoom_in" formatted="false">Acercar</string>
     <string name="ui_zoom_out" formatted="false">Alejar</string>
     <string name="ui_language" formatted="false">Idioma</string>
-    <string name="ui_change_it_in_android_settings_apps_lumen" formatted="false">Cámbialo en Ajustes de Android &gt; Aplicaciones &gt; Lumen.</string>
+    <string name="ui_change_it_in_android_settings_apps_yasmi" formatted="false">Cámbialo en Ajustes de Android &gt; Aplicaciones &gt; Yasmin.</string>
     <string name="ui_thermal_management_tool" formatted="false">Herramienta de gestión térmica</string>
     <string name="ui_where_game_options_sets_a_game_s_cpu_and" formatted="false">Donde Opciones del juego establece el perfil de CPU y GPU de un juego.</string>
     <string name="ui_performance_in_clustertune" formatted="false">Rendimiento en ClusterTune</string>
@@ -1136,12 +1136,12 @@
     <string name="ui_clustertune_s_own" formatted="false">El de ClusterTune</string>
     <string name="ui_couldn_t_reach_clustertune" formatted="false">No se pudo conectar con ClusterTune.</string>
     <string name="ui_couldn_t_set_the_profile" formatted="false">No se pudo establecer el perfil.</string>
-    <string name="ui_allow_lumen_in_clustertune_s_notificatio" formatted="false">Permite Lumen en la notificación de ClusterTune y vuelve a intentarlo.</string>
-    <string name="ui_allow_lumen_in_clustertune_settings_app_" formatted="false">Permite Lumen en ClusterTune &gt; Settings &gt; App access.</string>
+    <string name="ui_allow_yasmin_in_clustertune_s_notificati" formatted="false">Permite Yasmin en la notificación de ClusterTune y vuelve a intentarlo.</string>
+    <string name="ui_allow_yasmin_in_clustertune_settings_app" formatted="false">Permite Yasmin en ClusterTune &gt; Settings &gt; App access.</string>
     <string name="ui_open_clustertune_and_finish_its_setup" formatted="false">Abre ClusterTune y termina su configuración.</string>
     <string name="ui_that_profile_is_gone_from_clustertune" formatted="false">Ese perfil ya no está en ClusterTune.</string>
-    <string name="ui_lumen_s_profile" formatted="false">Perfil de Lumen</string>
-    <string name="ui_clustertune_profile_while_lumen_is_on_sc" formatted="false">Perfil de ClusterTune mientras Lumen está en pantalla.</string>
+    <string name="ui_yasmin_s_profile" formatted="false">Perfil de Yasmin</string>
+    <string name="ui_clustertune_profile_while_yasmin_is_on_s" formatted="false">Perfil de ClusterTune mientras Yasmin está en pantalla.</string>
     <string name="ui_approved_for_kids" formatted="false">Aprobado para niños</string>
     <string name="ui_kids_profiles_show_only_these_games" formatted="false">Los perfiles infantiles solo muestran estos juegos.</string>
     <string name="ui_profile_settings" formatted="false">Ajustes del perfil</string>
@@ -1227,7 +1227,7 @@
     <string name="ui_game_title_cannot_be_launched">%1$s no se puede iniciar</string>
     <string name="ui_game_title_has_no_launcher_activity">%1$s no tiene actividad de inicio</string>
     <string name="ui_game_title_has_no_valid_gamenative_app_i">%1$s no tiene un ID de app de GameNative válido</string>
-    <string name="ui_game_title_is_for_a_system_lumen_doesn_t">%1$s es para un sistema que Lumen no conoce</string>
+    <string name="ui_game_title_is_for_a_system_yasmin_doesn_">%1$s es para un sistema que Yasmin no conoce</string>
     <string name="ui_game_title_s_shortcut_is_gone_add_it_aga">El acceso directo de %1$s ya no está. Vuelve a añadirlo desde su app.</string>
     <string name="ui_host_name_is_offline">%1$s está sin conexión</string>
     <string name="ui_it_unlocked_of_it_total_trophies">%1$s de %2$s trofeos</string>
@@ -1262,7 +1262,7 @@
     <string name="ui_adding_steam_done_1_of_steam_total">Añadiendo %1$s de %2$s…</string>
     <string name="ui_adding_games_from_host_name">Añadiendo juegos de %1$s</string>
     <string name="ui_adding_installed_games_to_host_name">Añadiendo juegos instalados de %1$s</string>
-    <string name="ui_android_blocked_lumen_from_opening_game_">Android impidió que Lumen abriera %1$s</string>
+    <string name="ui_android_blocked_yasmin_from_opening_game">Android impidió que Yasmin abriera %1$s</string>
     <string name="ui_automatic_gameslabel_state_games">Automático · %1$s</string>
     <string name="ui_bluetooth_it">Bluetooth · %1$s</string>
     <string name="ui_buy_on_item_storename">Comprar en %1$s</string>
@@ -1297,9 +1297,9 @@
     <string name="ui_in_droiddeck_s_games_page_press_the_sync">En la página Games de DroidDeck, pulsa el icono de sincronización arriba a la derecha, luego Sync all game files to folder, y elige %1$s.</string>
     <string name="ui_in_gamenative_open_settings_interface_fr">En GameNative, abre Settings &gt; Interface &gt; Frontend Sync y elige %1$s.</string>
     <string name="ui_last_played_it">Última partida %1$s</string>
-    <string name="ui_lumen_can_add_the_steam_games_installed_">Lumen puede añadir los juegos de Steam instalados en %1$s.</string>
-    <string name="ui_lumen_copies_the_title_so_you_can_paste_">Lumen copia el título para que puedas pegarlo en la búsqueda de %1$s.</string>
-    <string name="ui_lumen_doesn_t_play_systemid_games">Lumen no ejecuta juegos de %1$s.</string>
+    <string name="ui_yasmin_can_add_the_steam_games_installed">Yasmin puede añadir los juegos de Steam instalados en %1$s.</string>
+    <string name="ui_yasmin_copies_the_title_so_you_can_paste">Yasmin copia el título para que puedas pegarlo en la búsqueda de %1$s.</string>
+    <string name="ui_yasmin_doesn_t_play_systemid_games">Yasmin no ejecuta juegos de %1$s.</string>
     <string name="ui_more_from_item_storename">Más de %1$s</string>
     <string name="ui_most_played_it_title_playhours_it_entry_">Más jugado: %1$s (%2$s)</string>
     <string name="ui_new_from_fromgame_game">Novedades de %1$s</string>
@@ -1341,7 +1341,7 @@
     <string name="ui_see_it_on_item_storename">Ver en %1$s</string>
     <string name="ui_sign_in_to_an_account_only_name_uses_the">Inicia sesión en una cuenta que solo usa %1$s. Los demás perfiles mantienen esta.</string>
     <string name="ui_sign_in_to_steam_again_by_text_to_keep_a">Vuelve a iniciar sesión en Steam antes del %1$s para mantener los logros al día.</string>
-    <string name="ui_sign_in_to_steam_and_lumen_adds_the_game">Inicia sesión en Steam y Lumen añadirá los juegos instalados en %1$s.</string>
+    <string name="ui_sign_in_to_steam_and_yasmin_adds_the_gam">Inicia sesión en Steam y Yasmin añadirá los juegos instalados en %1$s.</string>
     <string name="ui_signed_in_as_signedin_displayname_findin">Sesión iniciada como %1$s. Buscando tus juegos…</string>
     <string name="ui_sort_by_sort_label">Ordenar por: %1$s</string>
     <string name="ui_steam_account_for_name">Cuenta de Steam de %1$s</string>

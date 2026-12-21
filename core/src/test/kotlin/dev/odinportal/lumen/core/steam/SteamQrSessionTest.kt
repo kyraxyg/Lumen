@@ -26,7 +26,7 @@ class SteamQrSessionTest {
     private fun approvedAnswer() = ok("""{"response":{"refresh_token":"${jwt()}","access_token":"${jwt()}","account_name":"gaben"}}""")
 
     private fun session(maxRestarts: Int = 3, onApproved: suspend (SteamLogin) -> Unit = { approved += it }) =
-        SteamQrSession(SteamClient(http), "Lumen (test)", onApproved, sleep = { slept += it }, maxRestarts = maxRestarts)
+        SteamQrSession(SteamClient(http), "Yasmin (test)", onApproved, sleep = { slept += it }, maxRestarts = maxRestarts)
 
     @Test
     fun showsTheCodeThenApprovesPollingEverySecond() = runBlocking {
@@ -40,7 +40,7 @@ class SteamQrSessionTest {
         assertEquals("gaben", approved.single().accountName)
         assertEquals(STEAM_ID, approved.single().steamId)
         val begin = http.callsTo(SteamWebApi.BEGIN_QR_URL).single().fields!!
-        assertEquals("Lumen (test)", begin["device_friendly_name"])
+        assertEquals("Yasmin (test)", begin["device_friendly_name"])
         assertEquals("2", begin["platform_type"])
         assertEquals(mapOf("client_id" to "1", "request_id" to "cmVx1"), http.callsTo(SteamWebApi.POLL_URL).first().fields)
     }
@@ -135,7 +135,7 @@ class SteamQrSessionTest {
         val offline = FakeSteamHttp()
         offline.on(SteamWebApi.BEGIN_QR_URL, { begin(1) })
         offline.on(SteamWebApi.POLL_URL, { networkDown() })
-        val states = SteamQrSession(SteamClient(offline), "Lumen", {}, sleep = {}).states().toList()
+        val states = SteamQrSession(SteamClient(offline), "Yasmin", {}, sleep = {}).states().toList()
         assertEquals(SteamQrSession.MAX_NETWORK_FAILURES, offline.callsTo(SteamWebApi.POLL_URL).size)
         assertTrue((states.last() as SteamQrState.Error).message.startsWith("Can't reach Steam"))
     }
@@ -147,7 +147,7 @@ class SteamQrSessionTest {
 
         val states = session(onApproved = { throw IOException("disk full") }).states().toList()
 
-        assertEquals("Steam approved the sign-in, but Lumen couldn't save it: disk full", (states.last() as SteamQrState.Error).message)
+        assertEquals("Steam approved the sign-in, but Yasmin couldn't save it: disk full", (states.last() as SteamQrState.Error).message)
     }
 
     @Test
@@ -155,7 +155,7 @@ class SteamQrSessionTest {
         http.on(SteamWebApi.BEGIN_QR_URL, { begin(1, interval = 30) })
         http.on(SteamWebApi.POLL_URL, { waiting })
 
-        val states = SteamQrSession(SteamClient(http), "Lumen", {}, sleep = { slept += it }, maxRestarts = 0, maxSessionMillis = 90_000).states().toList()
+        val states = SteamQrSession(SteamClient(http), "Yasmin", {}, sleep = { slept += it }, maxRestarts = 0, maxSessionMillis = 90_000).states().toList()
 
         assertEquals(listOf(SteamQrState.ShowingQr("https://s.team/q/1/1"), SteamQrState.Expired), states)
         assertEquals(90, http.callsTo(SteamWebApi.POLL_URL).size)

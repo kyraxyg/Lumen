@@ -78,7 +78,7 @@ object SteamPlayerErrors {
     const val PRIVATE_PROFILE = "Your Steam game details are private. Make them public in Steam's privacy settings."
     const val SIGN_IN_AGAIN = "Sign in to Steam again to keep achievements up to date."
     const val KEY_REJECTED = "Steam didn't accept your Web API key. Check it in Settings."
-    const val RENEWAL_PAUSED = "Steam is limiting sign-in renewals. Lumen tries again later."
+    const val RENEWAL_PAUSED = "Steam is limiting sign-in renewals. Yasmin tries again later."
 
     private val WHOLE = setOf(PRIVATE_PROFILE, SIGN_IN_AGAIN, KEY_REJECTED, RENEWAL_PAUSED)
 
@@ -313,7 +313,7 @@ object SteamWebApi {
         if (refreshToken.isEmpty()) {
             val rotated = body.optString("new_challenge_url").takeIf { it.isNotEmpty() }
             if (rotated != null && !isChallengeUrl(rotated)) {
-                throw SteamApiException("Steam sent a QR code Lumen won't show (${describe(response)})", response.status, response.eresult)
+                throw SteamApiException("Steam sent a QR code Yasmin won't show (${describe(response)})", response.status, response.eresult)
             }
             return PollResult.Waiting(rotated, scanned = body.optBoolean("had_remote_interaction", false))
         }

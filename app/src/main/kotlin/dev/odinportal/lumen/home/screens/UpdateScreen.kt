@@ -89,10 +89,10 @@ fun UpdateScreen(controller: ShellController, entry: BackStackEntry) {
                 progress = 1f
                 if (installer.install(apk)) {
                     state = HANDED_OVER
-                    status = "Android asks you to confirm. Lumen starts again once it's in."
+                    status = "Android asks you to confirm. Yasmin starts again once it's in."
                 } else {
                     state = FAILED
-                    status = "Android didn't take the update. Allow Lumen to install apps, then try again."
+                    status = "Android didn't take the update. Allow Yasmin to install apps, then try again."
                 }
             } catch (e: CancellationException) {
                 throw e
@@ -140,7 +140,7 @@ fun UpdateScreen(controller: ShellController, entry: BackStackEntry) {
     Box(Modifier.fillMaxSize().background(colors.scrimAt(0.94f)), contentAlignment = Alignment.Center) {
         Column(Modifier.width((900f * k).su), horizontalAlignment = Alignment.CenterHorizontally) {
             SeleneLoadingMark(colors.ink, Modifier.size((84f * k).su))
-            LText("Lumen ${shown.version}", type.title.copy(fontSize = scale.sp(48f * k), fontWeight = FontWeight.SemiBold), Modifier.padding(top = (18f * k).su))
+            LText("Yasmin ${shown.version}", type.title.copy(fontSize = scale.sp(48f * k), fontWeight = FontWeight.SemiBold), Modifier.padding(top = (18f * k).su))
             LText(
                 "You have ${controller.deps.versionName}.",
                 type.bodyLarge.copy(fontSize = scale.sp(21f * k)),

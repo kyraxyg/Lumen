@@ -119,7 +119,7 @@ class RomMLibrary(
         withContext(Dispatchers.IO) {
             val cfg = current() ?: return@withContext "Set up your RomM server in Game sources first."
             val tree = romsTree?.let(Uri::parse) ?: return@withContext "Choose a ROMs folder in Game sources first: games from RomM are saved there."
-            val system = Emulation.system(systemId) ?: return@withContext "Lumen doesn't play $systemId games."
+            val system = Emulation.system(systemId) ?: return@withContext "Yasmin doesn't play $systemId games."
             val resolver = context.contentResolver
             val treeUri = SafLocation.grantUri(tree)
             val rootId = SafLocation.documentId(tree)
@@ -128,12 +128,12 @@ class RomMLibrary(
             mutable.update { it.copy(downloading = title, progress = 0f) }
             try {
                 val folderId = childFolder(treeUri, rootId, system.folders.first())
-                    ?: return@withContext "Lumen can't save in your ROMs folder. Choose it again in Game sources."
+                    ?: return@withContext "Yasmin can't save in your ROMs folder. Choose it again in Game sources."
                 val folderUri = DocumentsContract.buildDocumentUriUsingTree(treeUri, folderId)
                 // a partial file left by a download that stopped goes first
                 findChild(treeUri, folderId, partialName)?.let { DocumentsContract.deleteDocument(resolver, DocumentsContract.buildDocumentUriUsingTree(treeUri, it)) }
                 val created = DocumentsContract.createDocument(resolver, folderUri, "application/octet-stream", partialName)
-                    ?: return@withContext "Lumen can't save in your ROMs folder. Choose it again in Game sources."
+                    ?: return@withContext "Yasmin can't save in your ROMs folder. Choose it again in Game sources."
                 partial = created
                 val rom = RomMRom(romId, title, fileName, sizeBytes, -1, false, null)
                 clientFor(cfg).download(rom) { body, length ->
@@ -156,14 +156,14 @@ class RomMLibrary(
                             }
                         }
                         if (length > 0 && done < length) throw IOException("The download stopped before the end.")
-                    } ?: throw IOException("Lumen can't write in your ROMs folder.")
+                    } ?: throw IOException("Yasmin can't write in your ROMs folder.")
                 }
                 findChild(treeUri, folderId, fileName)?.let { DocumentsContract.deleteDocument(resolver, DocumentsContract.buildDocumentUriUsingTree(treeUri, it)) }
                 DocumentsContract.renameDocument(resolver, created, fileName)
                 partial = null
                 null
             } catch (e: SecurityException) {
-                "Lumen can't save in your ROMs folder. Choose it again in Game sources."
+                "Yasmin can't save in your ROMs folder. Choose it again in Game sources."
             } catch (e: IOException) {
                 e.message ?: "The download stopped."
             } finally {
