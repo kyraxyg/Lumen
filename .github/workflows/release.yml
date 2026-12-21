@@ -4,7 +4,8 @@ name: Release
 # app/lumen-dev.keystore, so every build installs over the last) is built and published as GitHub release v<versionName>
 # on the pushed commit, with that version's CHANGELOG section as its notes. A plain version (1.0.0) is a full release
 # and becomes Latest; a version with a suffix (1.1.0-beta.1) is a pre-release. Actions > Release > Run workflow runs it
-# by hand too.
+# by hand too. Pushing the same version again rebuilds it: the tag moves to the new commit and the APK and notes are
+# replaced.
 on:
   push:
     branches: ['main']
@@ -38,11 +39,12 @@ jobs:
           else
             echo "prerelease=false" >> "$GITHUB_OUTPUT"
           fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
           if gh release view "v$version" >/dev/null 2>&1; then
-            echo "v$version is already released: nothing to do"
-            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "v$version is already released: it is rebuilt and refreshed from this commit"
+            echo "exists=true" >> "$GITHUB_OUTPUT"
           else
-            echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "exists=false" >> "$GITHUB_OUTPUT"
           fi
 
       - uses: actions/setup-java@v4
@@ -65,10 +67,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.version.outputs.version }}
           PRERELEASE: ${{ steps.version.outputs.prerelease }}
+          EXISTS: ${{ steps.version.outputs.exists }}
         run: |
           awk -v head="## $VERSION" '$0 == head {on=1; next} on && (/^## / || /^# / || /^---$/) {exit} on {print}' CHANGELOG.md > notes.md
           cp app/build/outputs/apk/debug/*.apk "Yasmin-$VERSION.apk"
-          if [[ "$PRERELEASE" == "true" ]]; then
+          if [[ "$EXISTS" == "true" ]]; then
+            # the same version again (a re-spin before anyone moved on): point its tag at this commit, swap the APK and notes
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/v$VERSION" -f sha="$GITHUB_SHA" -F force=true
+            gh release upload "v$VERSION" "Yasmin-$VERSION.apk" --clobber
+            gh release edit "v$VERSION" --notes-file notes.md
+          elif [[ "$PRERELEASE" == "true" ]]; then
             gh release create "v$VERSION" "Yasmin-$VERSION.apk" \
               --prerelease --target "$GITHUB_SHA" --title "Yasmin $VERSION (beta)" --notes-file notes.md
           else
