@@ -32,8 +32,18 @@ class NativeSwitchTest {
         assertEquals("dev.eden.eden_emulator", Emulation.resolveEmulator(switch, all, fileName = "Game.xci")?.packageName)
         assertEquals("dev.eden.eden_emulator", Emulation.resolveEmulator(switch, all, fileName = "Game.nsp")?.packageName)
         assertEquals("dev.nxnative.android.peanuts", Emulation.resolveEmulator(switch, all, fileName = "Game.nup")?.packageName)
-        assertEquals("dev.nxnative.android.peanuts", Emulation.resolveEmulator(switch, all, gameChoice = "dev.eden.eden_emulator", fileName = "Game.nup")?.packageName)
+        assertEquals("dev.nxnative.android.peanuts", Emulation.resolveEmulator(switch, all, systemChoice = "dev.eden.eden_emulator", fileName = "Game.nup")?.packageName)
         assertEquals(null, Emulation.resolveEmulator(switch, { it == "dev.nxnative.android.peanuts" }, fileName = "Game.xci"))
+    }
+
+    /** Play with lists every installed Switch emulator (user, 2026-12-23), and a game's own pick is kept for any file. */
+    @Test
+    fun aGamesOwnPickPlaysEvenAFileItsEmulatorDoesNotClaim() {
+        val all = { _: String -> true }
+        assertEquals("dev.nxnative.android.peanuts", Emulation.resolveEmulator(switch, all, gameChoice = "dev.nxnative.android.peanuts", fileName = "Game.xci")?.packageName)
+        assertEquals("dev.bananative.android", Emulation.resolveEmulator(switch, all, gameChoice = "dev.bananative.android", fileName = "Game.xci")?.packageName)
+        // Use for all Switch games still only picks an emulator that opens the file
+        assertEquals("dev.eden.eden_emulator", Emulation.resolveEmulator(switch, all, systemChoice = "dev.nxnative.android.peanuts", fileName = "Game.xci")?.packageName)
         assertEquals("Eden", Emulation.emulatorName("dev.eden.eden_emulator"))
     }
 
