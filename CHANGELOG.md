@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2
+
+- **Native ports only for Peanuts and Banana.** Peanuts Native and Banana Native show in Play with only for native
+  port files (`.nup`, and Peanuts' `.nutshell` entries). Switch dumps (`.nsp`, `.xci`) list only the emulators that
+  open them, such as Eden and Lemon, and a dump is never started in a native port runner.
+
 ## 1.0.1
 
 - **Every Switch emulator in Play with.** Peanuts Native and Banana Native now show up in a Switch game's Play with
