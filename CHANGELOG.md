@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1
+
+- **Every Switch emulator in Play with.** Peanuts Native and Banana Native now show up in a Switch game's Play with
+  list next to Eden, Lemon and your custom emulators, whatever the game's file type (they were hidden for dumps they
+  don't list, such as `.xci`). Pick one for a game and Yasmin starts the game in it. *Use for all Nintendo Switch
+  games* still only picks an emulator that opens each file, so your other games keep playing where they did.
+
 ## 1.0.0
 
 **Yasmin 1.0.0 is here.** Yasmin is the new name of Lumen, Odin edition: a controller-first Android home screen and

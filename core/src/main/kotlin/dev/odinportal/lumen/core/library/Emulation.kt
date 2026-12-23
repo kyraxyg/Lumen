@@ -238,9 +238,16 @@ object Emulation {
     fun installedEmulator(system: EmuSystem, packageManager: PackageManager): EmulatorLaunch? =
         emulatorsOf(system).firstOrNull { Integrations.isInstalled(packageManager, it.packageName) }
 
-    /** Every installed emulator for [system] that opens [fileName] (null: any file), best first. */
-    fun installedEmulators(system: EmuSystem, packageManager: PackageManager, fileName: String? = null): List<EmulatorLaunch> =
-        emulatorsOf(system).filter { it.opens(fileName) && Integrations.isInstalled(packageManager, it.packageName) }
+    /**
+     * Every installed emulator for [system], best first: the ones that open [fileName] (null: any file), then the rest
+     * of the system's installed emulators, so Play with always lists them all (user, 2026-12-23: Peanuts Native and
+     * Banana Native were missing for a Switch dump). Only a game's own choice starts one that doesn't claim the file.
+     */
+    fun installedEmulators(system: EmuSystem, packageManager: PackageManager, fileName: String? = null): List<EmulatorLaunch> {
+        val installed = emulatorsOf(system).filter { Integrations.isInstalled(packageManager, it.packageName) }
+        val (opening, others) = installed.partition { it.opens(fileName) }
+        return opening + others
+    }
 
     /** A ROM's file name from its document id (`primary:ROMs/switch/Game.nsp` is `Game.nsp`). */
     fun fileNameOf(documentId: String?): String? = documentId?.substringAfterLast('/')?.substringAfterLast(':')?.takeIf { it.isNotBlank() }
@@ -256,11 +263,11 @@ object Emulation {
         systemChoice: String? = null,
         fileName: String? = null,
     ): EmulatorLaunch? {
-        // only one that opens this file (Eden can't open a native port's .nup, Peanuts not an .xci)
+        // the game's own Play with choice is kept even for a file its emulator doesn't claim (the player picked it there)
+        gameChoice?.let { choice -> emulatorsOf(system).firstOrNull { it.packageName == choice && isInstalled(it.packageName) } }?.let { return it }
+        // otherwise only one that opens this file (Eden can't open a native port's .nup, Peanuts not an .xci)
         val able = emulatorsOf(system).filter { it.opens(fileName) }
-        for (choice in listOfNotNull(gameChoice, systemChoice)) {
-            able.firstOrNull { it.packageName == choice && isInstalled(it.packageName) }?.let { return it }
-        }
+        systemChoice?.let { choice -> able.firstOrNull { it.packageName == choice && isInstalled(it.packageName) } }?.let { return it }
         return able.firstOrNull { isInstalled(it.packageName) }
     }
 
